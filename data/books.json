@@ -1,0 +1,382 @@
+[
+  {
+    "id": "the_stranger",
+    "title": "The Stranger",
+    "author": "Albert Camus",
+    "year": 1942,
+    "form": "novella",
+    "tagline": "An indifferent clerk kills a man and refuses to perform remorse.",
+    "primary": ["absurdist_fiction", "existentialist_fiction"],
+    "influence": ["legal_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 45, "interiority": 60, "tone": 65,
+      "emotional_intensity": 25, "humor": 10, "scope": 15,
+      "plot_vs_character": 40, "moral_ambiguity": 80,
+      "prescriptiveness": 35, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Flat, plain sentences and deliberate detachment despite a killing and a death sentence."
+  },
+  {
+    "id": "notes_from_underground",
+    "title": "Notes from Underground",
+    "author": "Fyodor Dostoevsky",
+    "year": 1864,
+    "form": "novella",
+    "tagline": "A spiteful recluse rants against reason, then recalls his humiliations.",
+    "primary": ["existentialist_fiction", "psychological_fiction"],
+    "influence": ["satire"],
+    "metrics": {
+      "momentum": 25, "prose_density": 55, "structural_complexity": 30,
+      "abstraction": 65, "interiority": 100, "tone": 75,
+      "emotional_intensity": 75, "humor": 40, "scope": 20,
+      "plot_vs_character": 15, "moral_ambiguity": 75,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pure consciousness monologue, beyond Raskolnikov; nearly plotless first half, bitterly self-mocking."
+  },
+  {
+    "id": "the_trial",
+    "title": "The Trial",
+    "author": "Franz Kafka",
+    "year": 1925,
+    "form": "novel",
+    "tagline": "A bank clerk is arrested and prosecuted for a crime never named.",
+    "primary": ["absurdist_fiction", "modernism"],
+    "influence": ["legal_fiction", "black_comedy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 55, "structural_complexity": 30,
+      "abstraction": 60, "interiority": 55, "tone": 80,
+      "emotional_intensity": 50, "humor": 35, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 85,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Guilt never explained; bleak ending undercut by deadpan bureaucratic absurdity."
+  },
+  {
+    "id": "the_myth_of_sisyphus",
+    "title": "The Myth of Sisyphus",
+    "author": "Albert Camus",
+    "year": 1942,
+    "form": "essays",
+    "tagline": "If life is absurd, why not suicide? Camus argues for revolt.",
+    "primary": ["absurdism"],
+    "influence": ["literary_and_cultural_criticism"],
+    "metrics": {
+      "momentum": 25, "prose_density": 65, "structural_complexity": 30,
+      "abstraction": 90, "interiority": 60, "tone": 40,
+      "emotional_intensity": 35, "humor": 5, "scope": 70,
+      "plot_vs_character": null, "moral_ambiguity": 55,
+      "prescriptiveness": 65, "rigor": 35
+    },
+    "confidence": "high",
+    "note": "Almost wholly abstract; lyrical rather than systematic; ends defiantly, not bleakly."
+  },
+  {
+    "id": "beyond_good_and_evil",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Nietzsche",
+    "year": 1886,
+    "form": "treatise",
+    "tagline": "Aphoristic assault on philosophers' prejudices and the morality of good versus evil.",
+    "primary": ["modern"],
+    "influence": ["nihilism_and_pessimism", "political_and_social_theory"],
+    "metrics": {
+      "momentum": 40, "prose_density": 75, "structural_complexity": 50,
+      "abstraction": 90, "interiority": 45, "tone": 55,
+      "emotional_intensity": 40, "humor": 40, "scope": 85,
+      "plot_vs_character": null, "moral_ambiguity": 75,
+      "prescriptiveness": 70, "rigor": 25
+    },
+    "confidence": "high",
+    "note": "Highly abstract, polemical aphorisms; biting irony; rejects moral dualism outright."
+  },
+  {
+    "id": "the_secret_history",
+    "title": "The Secret History",
+    "author": "Donna Tartt",
+    "year": 1992,
+    "form": "novel",
+    "tagline": "Elite classics students at a Vermont college kill one of their own.",
+    "primary": ["dark_academia", "psychological_fiction"],
+    "influence": ["crime", "tragedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 55, "structural_complexity": 25,
+      "abstraction": 35, "interiority": 70, "tone": 75,
+      "emotional_intensity": 65, "humor": 35, "scope": 20,
+      "plot_vs_character": 45, "moral_ambiguity": 85,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Inverted murder story; morally murky clique, intimate scope, wry social comedy."
+  },
+  {
+    "id": "gone_girl",
+    "title": "Gone Girl",
+    "author": "Gillian Flynn",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A wife vanishes, and her husband and her diary tell rival stories.",
+    "primary": ["psychological_thriller"],
+    "influence": ["mystery", "black_comedy"],
+    "metrics": {
+      "momentum": 85, "prose_density": 30, "structural_complexity": 50,
+      "abstraction": 20, "interiority": 70, "tone": 75,
+      "emotional_intensity": 65, "humor": 35, "scope": 20,
+      "plot_vs_character": 70, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Propulsive alternating unreliable narrators and a midpoint twist; cynical about marriage."
+  },
+  {
+    "id": "the_hobbit",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "year": 1937,
+    "form": "novel",
+    "tagline": "A home-loving hobbit joins dwarves to reclaim treasure from a dragon.",
+    "primary": ["epic_high_fantasy", "adventure", "children_s"],
+    "influence": ["fairy_tale"],
+    "metrics": {
+      "momentum": 70, "prose_density": 30, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 30, "tone": 20,
+      "emotional_intensity": 35, "humor": 55, "scope": 45,
+      "plot_vs_character": 75, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, chatty narrator; a single linear quest with steady whimsy."
+  },
+  {
+    "id": "a_game_of_thrones",
+    "title": "A Game of Thrones",
+    "author": "George R.R. Martin",
+    "year": 1996,
+    "form": "novel",
+    "tagline": "Noble houses scheme for a throne while winter and old threats return.",
+    "primary": ["epic_high_fantasy", "dark_fantasy"],
+    "influence": ["political_thriller"],
+    "metrics": {
+      "momentum": 70, "prose_density": 35, "structural_complexity": 70,
+      "abstraction": 20, "interiority": 55, "tone": 70,
+      "emotional_intensity": 70, "humor": 25, "scope": 80,
+      "plot_vs_character": 65, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Many rotating POV threads across a continent; shocking deaths and grey politics."
+  },
+  {
+    "id": "harry_potter_and_the_philosopher_s_stone",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "year": 1997,
+    "form": "novel",
+    "tagline": "An orphan learns he's a wizard and starts school at Hogwarts.",
+    "primary": ["portal_and_school_fantasy", "middle_grade"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 70, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 35, "tone": 15,
+      "emotional_intensity": 40, "humor": 50, "scope": 35,
+      "plot_vs_character": 65, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple, warm, clearly good versus evil; lightly comic school-year mystery."
+  },
+  {
+    "id": "1984",
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "form": "novel",
+    "tagline": "A Party worker secretly rebels against a regime that controls truth itself.",
+    "primary": ["totalitarian_dystopia", "political_and_social_fiction"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 55, "interiority": 65, "tone": 95,
+      "emotional_intensity": 80, "humor": 5, "scope": 85,
+      "plot_vs_character": 50, "moral_ambiguity": 25,
+      "prescriptiveness": 60, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total bleakness, no humor; embedded Goldstein treatise slows the drive."
+  },
+  {
+    "id": "brave_new_world",
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "year": 1932,
+    "form": "novel",
+    "tagline": "A pleasure-engineered world state meets an outsider raised on Shakespeare.",
+    "primary": ["dystopian", "satire"],
+    "influence": ["philosophical_fiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 40, "structural_complexity": 35,
+      "abstraction": 60, "interiority": 40, "tone": 75,
+      "emotional_intensity": 45, "humor": 45, "scope": 85,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Satirical, idea-driven, cooler than 1984; civilizational scope, despairing end."
+  },
+  {
+    "id": "dune",
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "form": "novel",
+    "tagline": "A ducal heir on a desert planet becomes a feared messiah.",
+    "primary": ["space_opera"],
+    "influence": ["political_thriller", "coming_of_age"],
+    "metrics": {
+      "momentum": 60, "prose_density": 50, "structural_complexity": 35,
+      "abstraction": 45, "interiority": 65, "tone": 55,
+      "emotional_intensity": 55, "humor": 5, "scope": 90,
+      "plot_vs_character": 60, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Imperial and ecological scope; humorless, heavy with invented lore and inner monologue."
+  },
+  {
+    "id": "the_fault_in_our_stars",
+    "title": "The Fault in Our Stars",
+    "author": "John Green",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "Two teenagers with cancer fall in love and chase an author.",
+    "primary": ["young_adult", "contemporary_romance"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 30, "interiority": 65, "tone": 50,
+      "emotional_intensity": 85, "humor": 60, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Witty banter-heavy teen voice paired with wrenching loss; very intimate."
+  },
+  {
+    "id": "dracula",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "year": 1897,
+    "form": "novel",
+    "tagline": "Letters and diaries track a band hunting a Transylvanian count in England.",
+    "primary": ["gothic_horror", "vampire"],
+    "influence": ["adventure"],
+    "metrics": {
+      "momentum": 55, "prose_density": 40, "structural_complexity": 60,
+      "abstraction": 15, "interiority": 45, "tone": 50,
+      "emotional_intensity": 60, "humor": 10, "scope": 35,
+      "plot_vs_character": 70, "moral_ambiguity": 10,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Epistolary, many narrators and documents; stark Victorian good versus evil."
+  },
+  {
+    "id": "catch_22",
+    "title": "Catch-22",
+    "author": "Joseph Heller",
+    "year": 1961,
+    "form": "novel",
+    "tagline": "A WWII bombardier tries every absurd trick to stop flying missions.",
+    "primary": ["anti_war", "black_comedy", "satire"],
+    "influence": ["absurdist_comedy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 45, "structural_complexity": 80,
+      "abstraction": 40, "interiority": 45, "tone": 65,
+      "emotional_intensity": 60, "humor": 95, "scope": 50,
+      "plot_vs_character": 35, "moral_ambiguity": 60,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-constant absurd humor; looping, scrambled chronology that turns horrific late."
+  },
+  {
+    "id": "blood_meridian",
+    "title": "Blood Meridian",
+    "author": "Cormac McCarthy",
+    "year": 1985,
+    "form": "novel",
+    "tagline": "A teenage runaway rides with scalp hunters across the 1840s borderlands.",
+    "primary": ["revisionist_western", "historical_fiction"],
+    "influence": ["philosophical_fiction"],
+    "metrics": {
+      "momentum": 40, "prose_density": 95, "structural_complexity": 20,
+      "abstraction": 50, "interiority": 10, "tone": 100,
+      "emotional_intensity": 55, "humor": 15, "scope": 65,
+      "plot_vs_character": 55, "moral_ambiguity": 90,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Biblical, ornate prose; almost no interiority; relentless violence, bleaker than The Road."
+  },
+  {
+    "id": "and_then_there_were_none",
+    "title": "And Then There Were None",
+    "author": "Agatha Christie",
+    "year": 1939,
+    "form": "novel",
+    "tagline": "Ten strangers on an island are killed one by one.",
+    "primary": ["whodunit"],
+    "influence": ["psychological_thriller"],
+    "metrics": {
+      "momentum": 85, "prose_density": 20, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 45, "tone": 70,
+      "emotional_intensity": 50, "humor": 10, "scope": 15,
+      "plot_vs_character": 85, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fast, plain, plot-driven; no sympathetic survivor, unusually grim for Christie."
+  },
+  {
+    "id": "infinite_jest",
+    "title": "Infinite Jest",
+    "author": "David Foster Wallace",
+    "year": 1996,
+    "form": "novel",
+    "tagline": "A tennis academy, a rehab halfway house, and a lethally entertaining film.",
+    "primary": ["postmodernism", "satire"],
+    "influence": ["dystopian", "black_comedy"],
+    "metrics": {
+      "momentum": 20, "prose_density": 95, "structural_complexity": 100,
+      "abstraction": 40, "interiority": 75, "tone": 65,
+      "emotional_intensity": 65, "humor": 75, "scope": 60,
+      "plot_vs_character": 20, "moral_ambiguity": 60,
+      "prescriptiveness": 35, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Maximal complexity: hundreds of endnotes, scrambled timeline; dense, digressive, funny and sad."
+  },
+  {
+    "id": "sapiens",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "year": 2011,
+    "form": "narrative_nonfiction",
+    "tagline": "How shared fictions let one ape species dominate the planet.",
+    "primary": ["sociology_and_anthropology", "popular_science"],
+    "influence": ["ancient_and_medieval_history", "modern_history"],
+    "metrics": {
+      "momentum": 75, "prose_density": 25, "structural_complexity": 25,
+      "abstraction": 75, "interiority": 10, "tone": 50,
+      "emotional_intensity": 20, "humor": 35, "scope": 100,
+      "plot_vs_character": null, "moral_ambiguity": 45,
+      "prescriptiveness": 50, "rigor": 50
+    },
+    "confidence": "high",
+    "note": "Maximal scope, brisk and punchy; broad synthesis, often loose on evidence."
+  }
+]
