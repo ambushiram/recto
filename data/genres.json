@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "forms": [
   "novel",
   "novella",
@@ -889,5 +889,59 @@
    "name": "How-to & skills",
    "parent": "self_help_and_practical"
   }
+ ],
+ "links": [
+  [
+   "existentialism",
+   "existentialist_fiction"
+  ],
+  [
+   "absurdism",
+   "absurdist_fiction"
+  ],
+  [
+   "philosophy",
+   "philosophical_fiction"
+  ],
+  [
+   "political_and_social_theory",
+   "political_and_social_fiction"
+  ],
+  [
+   "psychology",
+   "psychological_fiction"
+  ],
+  [
+   "mythology",
+   "mythic_fantasy"
+  ],
+  [
+   "memoir_and_autobiography",
+   "autofiction"
+  ],
+  [
+   "modern_history",
+   "historical_fiction"
+  ],
+  [
+   "ancient_and_medieval_history",
+   "ancient_world_setting"
+  ],
+  [
+   "ancient_and_medieval_history",
+   "medieval_setting"
+  ],
+  [
+   "military_history",
+   "war"
+  ],
+  [
+   "true_crime",
+   "crime"
+  ],
+  [
+   "nihilism_and_pessimism",
+   "existentialist_fiction"
+  ]
  ]
 }

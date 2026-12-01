@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "year": 2018,
+    "form": "treatise",
+    "tagline": "Tiny, compounding behavior changes and systems beat goals for lasting self-improvement.",
+    "primary": ["self_help_and_productivity"],
+    "influence": ["psychology"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 60, "interiority": 25, "tone": 5,
+      "emotional_intensity": 10, "humor": 15, "scope": 30,
+      "plot_vs_character": null, "moral_ambiguity": null,
+      "prescriptiveness": 95, "rigor": 45
+    },
+    "confidence": "high",
+    "note": "Relentlessly prescriptive and upbeat; studies cited but leans on anecdote."
+  },
+  {
+    "title": "The Sea of Monsters",
+    "author": "Rick Riordan",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "Percy sails into the Bermuda Triangle hunting the Golden Fleece to save camp.",
+    "primary": ["mythic_fantasy", "middle_grade", "adventure"],
+    "influence": [],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 40, "tone": 25,
+      "emotional_intensity": 40, "humor": 70, "scope": 40,
+      "plot_vs_character": 80, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fast quest structure with constant wisecracking narration; simple linear prose."
+  },
+  {
+    "title": "The Glass Castle",
+    "author": "Jeannette Walls",
+    "year": 2005,
+    "form": "life_writing",
+    "tagline": "A woman recalls growing up poor with brilliant, neglectful, nomadic parents.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 50, "tone": 55,
+      "emotional_intensity": 70, "humor": 30, "scope": 20,
+      "plot_vs_character": 45, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Concrete episodic scenes, plainly told; parents neither villains nor heroes."
+  },
+  {
+    "title": "House of Earth and Blood",
+    "author": "Sarah J. Maas",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A half-Fae woman and an enslaved angel hunt a murderer in a modern magic city.",
+    "primary": ["urban_fantasy", "romantasy"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 65, "prose_density": 30, "structural_complexity": 35,
+      "abstraction": 15, "interiority": 50, "tone": 50,
+      "emotional_intensity": 70, "humor": 30, "scope": 55,
+      "plot_vs_character": 65, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slow, long buildup then explosive climax; grief-heavy emotional beats."
+  },
+  {
+    "title": "Icebreaker",
+    "author": "Hannah Grace",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A college figure skater and a hockey captain forced to share ice fall together.",
+    "primary": ["sports_romance"],
+    "influence": ["erotica"],
+    "metrics": {
+      "momentum": 50, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 5, "interiority": 60, "tone": 15,
+      "emotional_intensity": 50, "humor": 45, "scope": 5,
+      "plot_vs_character": 30, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very intimate, concrete and warm; relationship-driven dual POV with banter."
+  },
+  {
+    "title": "Night",
+    "author": "Elie Wiesel",
+    "year": 1956,
+    "form": "life_writing",
+    "tagline": "A teenage boy and his father endure Auschwitz and Buchenwald, and his faith breaks.",
+    "primary": ["holocaust_literature", "memoir_and_autobiography"],
+    "influence": ["theology_and_mysticism"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 30, "interiority": 70, "tone": 95,
+      "emotional_intensity": 95, "humor": 0, "scope": 45,
+      "plot_vs_character": 50, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Among the bleakest, most wrenching testimonies; spare prose, zero humor."
+  },
+  {
+    "title": "The Assassin's Blade",
+    "author": "Sarah J. Maas",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "Five linked tales of a young assassin's missions before her imprisonment.",
+    "primary": ["sword_and_sorcery", "young_adult"],
+    "influence": ["romantasy"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 50, "tone": 60,
+      "emotional_intensity": 70, "humor": 20, "scope": 40,
+      "plot_vs_character": 65, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Mission-driven episodes building to a tragic ending; anthology structure."
+  },
+  {
+    "title": "Holes",
+    "author": "Louis Sachar",
+    "year": 1998,
+    "form": "novel",
+    "tagline": "A cursed boy digs holes at a desert juvenile camp, unearthing family history.",
+    "primary": ["middle_grade", "adventure"],
+    "influence": ["prison_fiction", "folklore"],
+    "metrics": {
+      "momentum": 75, "prose_density": 15, "structural_complexity": 55,
+      "abstraction": 15, "interiority": 30, "tone": 25,
+      "emotional_intensity": 40, "humor": 60, "scope": 30,
+      "plot_vs_character": 70, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple sentences but three interlocking timelines that click together."
+  },
+  {
+    "title": "Steve Jobs",
+    "author": "Walter Isaacson",
+    "year": 2011,
+    "form": "life_writing",
+    "tagline": "An authorized life of Apple's visionary, volatile co-founder.",
+    "primary": ["biography"],
+    "influence": ["business_and_finance"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 25,
+      "abstraction": 20, "interiority": 35, "tone": 40,
+      "emotional_intensity": 40, "humor": 20, "scope": 45,
+      "plot_vs_character": 55, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": 70
+    },
+    "confidence": "high",
+    "note": "Interview-based and well sourced; subject shown as both genius and cruel."
+  },
+  {
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "A stranded astronaut science-hacks his way to survival alone on Mars.",
+    "primary": ["hard_sf", "survival"],
+    "influence": [],
+    "metrics": {
+      "momentum": 85, "prose_density": 20, "structural_complexity": 30,
+      "abstraction": 15, "interiority": 45, "tone": 15,
+      "emotional_intensity": 45, "humor": 75, "scope": 40,
+      "plot_vs_character": 85, "moral_ambiguity": 10,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Problem-after-problem drive; sardonic log voice keeps it funny and hopeful."
+  },
+  {
+    "title": "The Great Alone",
+    "author": "Kristin Hannah",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "A girl's family moves to wild 1970s Alaska with her volatile veteran father.",
+    "primary": ["domestic_and_family_saga", "coming_of_age"],
+    "influence": ["survival", "historical_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 40, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 60, "tone": 70,
+      "emotional_intensity": 80, "humor": 10, "scope": 20,
+      "plot_vs_character": 45, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Domestic danger and harsh wilderness make it dark and emotionally heavy."
+  },
+  {
+    "title": "The Old Man and the Sea",
+    "author": "Ernest Hemingway",
+    "year": 1952,
+    "form": "novel",
+    "tagline": "An aging Cuban fisherman battles a giant marlin far out at sea.",
+    "primary": ["maritime"],
+    "influence": ["philosophical_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 15, "structural_complexity": 5,
+      "abstraction": 35, "interiority": 65, "tone": 50,
+      "emotional_intensity": 60, "humor": 5, "scope": 10,
+      "plot_vs_character": 50, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nearly single-thread, plain-sentenced and intimate: one man, one fish."
+  },
+  {
+    "title": "Malibu Rising",
+    "author": "Taylor Jenkins Reid",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "Four famous siblings' wild 1983 party unearths their family's buried past.",
+    "primary": ["domestic_and_family_saga", "book_club_fiction"],
+    "influence": ["historical_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 25, "structural_complexity": 60,
+      "abstraction": 15, "interiority": 50, "tone": 35,
+      "emotional_intensity": 60, "humor": 25, "scope": 25,
+      "plot_vs_character": 45, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Hour-by-hour party intercut with decades of flashbacks and many POVs."
+  },
+  {
+    "title": "November 9",
+    "author": "Colleen Hoover",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "Two young people agree to meet on the same date every year.",
+    "primary": ["contemporary_romance"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 60, "tone": 35,
+      "emotional_intensity": 70, "humor": 25, "scope": 5,
+      "plot_vs_character": 40, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Annual-meeting structure, dual POV; very intimate with dramatic twist."
+  },
+  {
+    "title": "Miss Peregrine's Home for Peculiar Children",
+    "author": "Ransom Riggs",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "A teen follows his grandfather's stories to a time-looped island orphanage.",
+    "primary": ["young_adult", "low_fantasy"],
+    "influence": ["time_travel", "gothic_horror"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 45, "tone": 45,
+      "emotional_intensity": 45, "humor": 25, "scope": 30,
+      "plot_vs_character": 60, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Middling across the board; eerie vintage-photo atmosphere more than intensity."
+  },
+  {
+    "title": "The Guest List",
+    "author": "Lucy Foley",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A society wedding on a remote Irish island ends with a body.",
+    "primary": ["whodunit", "psychological_thriller"],
+    "influence": [],
+    "metrics": {
+      "momentum": 75, "prose_density": 20, "structural_complexity": 65,
+      "abstraction": 10, "interiority": 55, "tone": 65,
+      "emotional_intensity": 55, "humor": 10, "scope": 15,
+      "plot_vs_character": 70, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Rotating narrators across two timelines withhold victim and killer."
+  },
+  {
+    "title": "The Secret Life of Bees",
+    "author": "Sue Monk Kidd",
+    "year": 2002,
+    "form": "novel",
+    "tagline": "A girl flees to beekeeping sisters in 1964 South Carolina seeking her mother.",
+    "primary": ["coming_of_age", "regional_fiction"],
+    "influence": ["historical_fiction", "book_club_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 40, "structural_complexity": 10,
+      "abstraction": 20, "interiority": 65, "tone": 25,
+      "emotional_intensity": 60, "humor": 25, "scope": 25,
+      "plot_vs_character": 30, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Warm, healing story despite racism and grief; linear, character-led."
+  },
+  {
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "year": 1811,
+    "form": "novel",
+    "tagline": "Two sisters, one prudent and one passionate, navigate love and lost fortune.",
+    "primary": ["comedy_of_manners"],
+    "influence": ["domestic_and_family_saga", "satire"],
+    "metrics": {
+      "momentum": 40, "prose_density": 45, "structural_complexity": 15,
+      "abstraction": 30, "interiority": 55, "tone": 20,
+      "emotional_intensity": 50, "humor": 55, "scope": 20,
+      "plot_vs_character": 35, "moral_ambiguity": 30,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slower, less comic than Pride and Prejudice; gently argues for balanced temperament."
+  },
+  {
+    "title": "Little Fires Everywhere",
+    "author": "Celeste Ng",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "An artist and her daughter unsettle a planned Ohio suburb's model family.",
+    "primary": ["domestic_and_family_saga", "book_club_fiction"],
+    "influence": ["political_and_social_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 35, "structural_complexity": 45,
+      "abstraction": 25, "interiority": 60, "tone": 50,
+      "emotional_intensity": 60, "humor": 10, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 80,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Custody dispute deliberately gives every side a case; no clear villain."
+  },
+  {
+    "title": "The Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "year": 1884,
+    "form": "novel",
+    "tagline": "A runaway boy and an escaped enslaved man raft down the Mississippi.",
+    "primary": ["picaresque", "satire"],
+    "influence": ["coming_of_age", "adventure"],
+    "metrics": {
+      "momentum": 55, "prose_density": 40, "structural_complexity": 20,
+      "abstraction": 25, "interiority": 55, "tone": 35,
+      "emotional_intensity": 45, "humor": 70, "scope": 45,
+      "plot_vs_character": 55, "moral_ambiguity": 50,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Comic dialect voice satirizing slaveholding society; Huck's conscience is the crux."
+  },
+  {
+    "title": "Ready Player One",
+    "author": "Ernest Cline",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "A poor teen races corporations through a virtual world for a dead creator's fortune.",
+    "primary": ["cyberpunk", "dystopian"],
+    "influence": ["adventure"],
+    "metrics": {
+      "momentum": 80, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 40, "tone": 45,
+      "emotional_intensity": 40, "humor": 40, "scope": 55,
+      "plot_vs_character": 80, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Puzzle-hunt drive with clear good-vs-corporate-evil framing."
+  },
+  {
+    "title": "The Ballad of Songbirds and Snakes",
+    "author": "Suzanne Collins",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "Young Coriolanus Snow mentors a District 12 tribute in the tenth Hunger Games.",
+    "primary": ["totalitarian_dystopia", "young_adult"],
+    "influence": ["tragedy", "political_and_social_fiction"],
+    "metrics": {
+      "momentum": 65, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 35, "interiority": 65, "tone": 75,
+      "emotional_intensity": 60, "humor": 10, "scope": 55,
+      "plot_vs_character": 50, "moral_ambiguity": 80,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Villain-origin tragedy; openly debates human nature and order."
+  },
+  {
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "year": 1911,
+    "form": "novel",
+    "tagline": "A sour orphan revives a hidden garden and an invalid cousin on the Yorkshire moors.",
+    "primary": ["children_s", "pastoral_and_rural"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 40, "prose_density": 35, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 45, "tone": 5,
+      "emotional_intensity": 45, "humor": 20, "scope": 10,
+      "plot_vs_character": 30, "moral_ambiguity": 15,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deeply hopeful; preaches fresh air, nature and positive thinking."
+  },
+  {
+    "title": "Shatter Me",
+    "author": "Tahereh Mafi",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "A girl whose touch kills is freed from confinement by a dystopian regime.",
+    "primary": ["young_adult", "dystopian"],
+    "influence": ["superhero", "melodrama"],
+    "metrics": {
+      "momentum": 65, "prose_density": 55, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 85, "tone": 60,
+      "emotional_intensity": 75, "humor": 10, "scope": 40,
+      "plot_vs_character": 45, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fragmented, metaphor-heavy, strikethrough narration; intensely interior and overwrought."
+  },
+  {
+    "title": "The Bell Jar",
+    "author": "Sylvia Plath",
+    "year": 1963,
+    "form": "novel",
+    "tagline": "A gifted young woman's New York summer gives way to breakdown and treatment.",
+    "primary": ["psychological_fiction", "autofiction"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 40, "prose_density": 45, "structural_complexity": 25,
+      "abstraction": 30, "interiority": 90, "tone": 80,
+      "emotional_intensity": 70, "humor": 35, "scope": 15,
+      "plot_vs_character": 15, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total interiority and bleak tone, cut with sharp dark wit."
+  }
+]

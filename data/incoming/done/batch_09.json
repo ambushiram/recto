@@ -1,0 +1,452 @@
+[
+  {
+    "title": "House of Sky and Breath",
+    "author": "Sarah J. Maas",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "Bryce and Hunt are drawn into a rebellion against Midgard's ruling Asteri.",
+    "primary": ["urban_fantasy", "romantasy"],
+    "influence": ["erotica"],
+    "metrics": {
+      "momentum": 70, "prose_density": 25, "structural_complexity": 45,
+      "abstraction": 15, "interiority": 50, "tone": 45,
+      "emotional_intensity": 70, "humor": 40, "scope": 65,
+      "plot_vs_character": 65, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Multiple POV threads raise complexity; world-shaking stakes widen scope."
+  },
+  {
+    "title": "Red Rising",
+    "author": "Pierce Brown",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A low-caste Martian miner infiltrates the ruling Golds to destroy them from within.",
+    "primary": ["dystopian", "military_sf"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 90, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 50, "tone": 70,
+      "emotional_intensity": 70, "humor": 15, "scope": 70,
+      "plot_vs_character": 75, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Hunger Games-level drive; brutal Institute war games keep tone dark."
+  },
+  {
+    "title": "Bridget Jones's Diary",
+    "author": "Helen Fielding",
+    "year": 1996,
+    "form": "novel",
+    "tagline": "A thirtysomething Londoner logs calories, cigarettes and romantic blunders across a year.",
+    "primary": ["romantic_comedy"],
+    "influence": ["comedy_of_manners"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 75, "tone": 15,
+      "emotional_intensity": 30, "humor": 90, "scope": 15,
+      "plot_vs_character": 35, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive comic voice in plain diary prose; tiny, personal scope."
+  },
+  {
+    "title": "Quicksilver",
+    "author": "Callie Hart",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A desert thief is dragged through quicksilver into a brooding fae warrior's war.",
+    "primary": ["romantasy"],
+    "influence": ["erotica", "portal_and_school_fantasy"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 60, "tone": 50,
+      "emotional_intensity": 60, "humor": 50, "scope": 40,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Banter-heavy first-person romance; single linear thread."
+  },
+  {
+    "title": "Cinder",
+    "author": "Marissa Meyer",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A cyborg mechanic in plague-hit New Beijing catches a prince's eye.",
+    "primary": ["young_adult", "fairy_tale"],
+    "influence": ["cyberpunk", "dystopian"],
+    "metrics": {
+      "momentum": 75, "prose_density": 20, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 45, "tone": 40,
+      "emotional_intensity": 50, "humor": 30, "scope": 55,
+      "plot_vs_character": 65, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brisk, plain YA retelling; interplanetary politics lift scope."
+  },
+  {
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "year": 1859,
+    "form": "novel",
+    "tagline": "Lives in London and Paris converge as the French Revolution turns to terror.",
+    "primary": ["historical_fiction"],
+    "influence": ["melodrama", "political_and_social_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 70, "structural_complexity": 45,
+      "abstraction": 35, "interiority": 35, "tone": 60,
+      "emotional_intensity": 70, "humor": 30, "scope": 70,
+      "plot_vs_character": 70, "moral_ambiguity": 50,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rhetorical Victorian prose; revolution-wide scope; warns against oppression and terror alike."
+  },
+  {
+    "title": "Thirteen Reasons Why",
+    "author": "Jay Asher",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "A teenager listens to tapes a classmate recorded explaining why she died.",
+    "primary": ["young_adult", "psychological_fiction"],
+    "influence": ["mystery", "school_story"],
+    "metrics": {
+      "momentum": 75, "prose_density": 20, "structural_complexity": 45,
+      "abstraction": 15, "interiority": 70, "tone": 80,
+      "emotional_intensity": 75, "humor": 5, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 45,
+      "prescriptiveness": 50, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, near-humorless; interleaved dual narration across one night."
+  },
+  {
+    "title": "The Correspondent",
+    "author": "Virginia Evans",
+    "year": 2025,
+    "form": "novel",
+    "tagline": "A retired lawyer's lifelong letters reveal the grief she has never spoken aloud.",
+    "primary": ["book_club_fiction"],
+    "influence": ["domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 35, "prose_density": 35, "structural_complexity": 40,
+      "abstraction": 25, "interiority": 80, "tone": 35,
+      "emotional_intensity": 60, "humor": 35, "scope": 15,
+      "plot_vs_character": 15, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Epistolary and deeply interior; quiet momentum, intimate scope."
+  },
+  {
+    "title": "The Grapes of Wrath",
+    "author": "John Steinbeck",
+    "year": 1939,
+    "form": "novel",
+    "tagline": "Dust Bowl Okies trek to California and find exploitation instead of promise.",
+    "primary": ["social_realism", "road_novel"],
+    "influence": ["political_and_social_fiction", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 45, "prose_density": 50, "structural_complexity": 35,
+      "abstraction": 45, "interiority": 30, "tone": 80,
+      "emotional_intensity": 80, "humor": 15, "scope": 70,
+      "plot_vs_character": 50, "moral_ambiguity": 35,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Intercalary chapters widen scope to a nation; openly argues for solidarity."
+  },
+  {
+    "title": "Emma",
+    "author": "Jane Austen",
+    "year": 1815,
+    "form": "novel",
+    "tagline": "A rich, meddling young woman matchmakes her village and misreads every heart, including hers.",
+    "primary": ["comedy_of_manners"],
+    "influence": ["romantic_comedy", "coming_of_age"],
+    "metrics": {
+      "momentum": 35, "prose_density": 45, "structural_complexity": 10,
+      "abstraction": 20, "interiority": 65, "tone": 10,
+      "emotional_intensity": 30, "humor": 75, "scope": 15,
+      "plot_vs_character": 25, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warmest tone; slower and more village-bound than Pride and Prejudice."
+  },
+  {
+    "title": "City of Glass",
+    "author": "Cassandra Clare",
+    "year": 2009,
+    "form": "novel",
+    "tagline": "Clary travels to Idris as Valentine's army threatens the whole Shadowhunter world.",
+    "primary": ["urban_fantasy", "young_adult"],
+    "influence": ["paranormal_romance"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 15, "interiority": 45, "tone": 45,
+      "emotional_intensity": 65, "humor": 40, "scope": 50,
+      "plot_vs_character": 65, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, quippy YA climax; war stakes broaden scope over earlier books."
+  },
+  {
+    "title": "A Little Life",
+    "author": "Hanya Yanagihara",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "Four college friends in New York, and one man's unhealable past.",
+    "primary": ["psychological_fiction", "tragedy"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 30, "prose_density": 45, "structural_complexity": 50,
+      "abstraction": 25, "interiority": 85, "tone": 95,
+      "emotional_intensity": 100, "humor": 15, "scope": 20,
+      "plot_vs_character": 15, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Maximal emotional intensity and Road-level bleakness from sustained suffering."
+  },
+  {
+    "title": "Unbroken",
+    "author": "Laura Hillenbrand",
+    "year": 2010,
+    "form": "life_writing",
+    "tagline": "An Olympic runner survives a crash, weeks adrift, and Japanese POW camps.",
+    "primary": ["biography", "military_history"],
+    "influence": ["survival"],
+    "metrics": {
+      "momentum": 80, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 35, "tone": 50,
+      "emotional_intensity": 80, "humor": 15, "scope": 40,
+      "plot_vs_character": 70, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": 75
+    },
+    "confidence": "high",
+    "note": "Thriller-paced, heavily researched nonfiction; harrowing but ends redemptive."
+  },
+  {
+    "title": "Part of Your World",
+    "author": "Abby Jimenez",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A city ER doctor falls for a younger small-town carpenter.",
+    "primary": ["contemporary_romance"],
+    "influence": ["romantic_comedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 60, "tone": 25,
+      "emotional_intensity": 55, "humor": 55, "scope": 15,
+      "plot_vs_character": 35, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plain, warm, funny dual-POV romance; intimate scope."
+  },
+  {
+    "title": "City of Ashes",
+    "author": "Cassandra Clare",
+    "year": 2008,
+    "form": "novel",
+    "tagline": "Clary and Jace reel from a family revelation as Valentine hunts the Mortal Instruments.",
+    "primary": ["urban_fantasy", "young_adult"],
+    "influence": ["paranormal_romance"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 15, "interiority": 45, "tone": 45,
+      "emotional_intensity": 60, "humor": 40, "scope": 40,
+      "plot_vs_character": 65, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Brisk, banter-laced YA; stakes still mostly city-sized."
+  },
+  {
+    "title": "The Boy in the Striped Pajamas",
+    "author": "John Boyne",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "A Nazi commandant's young son befriends a boy behind the camp fence.",
+    "primary": ["holocaust_literature"],
+    "influence": ["middle_grade", "tragedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 10, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 45, "tone": 80,
+      "emotional_intensity": 75, "humor": 10, "scope": 30,
+      "plot_vs_character": 50, "moral_ambiguity": 25,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simplest prose and structure; fable-like moral, devastating ending."
+  },
+  {
+    "title": "Regretting You",
+    "author": "Colleen Hoover",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "A mother and teenage daughter fracture after a crash exposes a double betrayal.",
+    "primary": ["contemporary_romance", "domestic_and_family_saga"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 65, "prose_density": 10, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 60, "tone": 45,
+      "emotional_intensity": 70, "humor": 25, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose; high melodramatic intensity in a single family."
+  },
+  {
+    "title": "The Girl Who Played with Fire",
+    "author": "Stieg Larsson",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "Accused of a double murder, Lisbeth Salander goes underground as Blomkvist digs.",
+    "primary": ["nordic_noir", "conspiracy_thriller"],
+    "influence": ["political_thriller"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 50,
+      "abstraction": 20, "interiority": 35, "tone": 65,
+      "emotional_intensity": 55, "humor": 10, "scope": 45,
+      "plot_vs_character": 75, "moral_ambiguity": 55,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slow opening then relentless; many POV threads; plot-driven."
+  },
+  {
+    "title": "American Gods",
+    "author": "Neil Gaiman",
+    "year": 2001,
+    "form": "novel",
+    "tagline": "An ex-con becomes bodyguard to an old god rallying forgotten deities for war.",
+    "primary": ["mythic_fantasy", "road_novel"],
+    "influence": ["urban_fantasy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 45, "structural_complexity": 50,
+      "abstraction": 50, "interiority": 40, "tone": 50,
+      "emotional_intensity": 40, "humor": 45, "scope": 75,
+      "plot_vs_character": 55, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Interludes and mythic sweep widen scope; tricksters blur morality."
+  },
+  {
+    "title": "Haunting Adeline",
+    "author": "H.D. Carlton",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "A writer in her grandmother's old manor is stalked by an obsessive masked man.",
+    "primary": ["dark_romance"],
+    "influence": ["erotica", "psychological_thriller"],
+    "metrics": {
+      "momentum": 60, "prose_density": 20, "structural_complexity": 30,
+      "abstraction": 5, "interiority": 55, "tone": 65,
+      "emotional_intensity": 70, "humor": 20, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Romanticized stalker hero drives high moral ambiguity; plain prose."
+  },
+  {
+    "title": "Caraval",
+    "author": "Stephanie Garber",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "Scarlett enters a magical, deceptive game to find her kidnapped sister.",
+    "primary": ["young_adult", "fairy_tale"],
+    "influence": ["mystery", "romantasy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 45, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 55, "tone": 30,
+      "emotional_intensity": 55, "humor": 20, "scope": 20,
+      "plot_vs_character": 60, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Lush, synesthetic prose for YA; twisty game keeps momentum up."
+  },
+  {
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "year": 1851,
+    "form": "novel",
+    "tagline": "Ishmael ships aboard the Pequod as Ahab hunts the white whale that maimed him.",
+    "primary": ["maritime", "philosophical_fiction", "tragedy"],
+    "influence": ["adventure"],
+    "metrics": {
+      "momentum": 25, "prose_density": 85, "structural_complexity": 75,
+      "abstraction": 65, "interiority": 55, "tone": 65,
+      "emotional_intensity": 55, "humor": 50, "scope": 70,
+      "plot_vs_character": 40, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cetology digressions stall momentum; dense, protean prose and forms."
+  },
+  {
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky",
+    "year": 1880,
+    "form": "novel",
+    "tagline": "Three brothers, a debauched father, a murder, and the question of God.",
+    "primary": ["philosophical_fiction", "psychological_fiction"],
+    "influence": ["mystery", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 35, "prose_density": 60, "structural_complexity": 50,
+      "abstraction": 75, "interiority": 85, "tone": 55,
+      "emotional_intensity": 80, "humor": 30, "scope": 50,
+      "plot_vs_character": 30, "moral_ambiguity": 80,
+      "prescriptiveness": 50, "rigor": null
+    },
+    "confidence": "high",
+    "note": "More abstract than Crime and Punishment; argues faith while voicing Ivan powerfully."
+  },
+  {
+    "title": "Lolita",
+    "author": "Vladimir Nabokov",
+    "year": 1955,
+    "form": "novel",
+    "tagline": "A predatory, unreliable narrator recounts abducting a girl across America.",
+    "primary": ["psychological_fiction", "road_novel"],
+    "influence": ["black_comedy", "metafiction", "tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 95, "structural_complexity": 35,
+      "abstraction": 30, "interiority": 90, "tone": 75,
+      "emotional_intensity": 55, "humor": 60, "scope": 15,
+      "plot_vs_character": 25, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ulysses-level ornate prose; narrator's wit masks clear atrocity."
+  },
+  {
+    "title": "Ulysses",
+    "author": "James Joyce",
+    "year": 1922,
+    "form": "novel",
+    "tagline": "One Dublin day, 16 June 1904, through Bloom, Stephen and Molly.",
+    "primary": ["modernism", "psychological_fiction"],
+    "influence": ["parody"],
+    "metrics": {
+      "momentum": 15, "prose_density": 95, "structural_complexity": 95,
+      "abstraction": 50, "interiority": 90, "tone": 35,
+      "emotional_intensity": 45, "humor": 60, "scope": 30,
+      "plot_vs_character": 5, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor book: scores fixed; maximal density and complexity, minimal plot."
+  }
+]

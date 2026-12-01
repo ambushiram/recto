@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Six of Crows",
+    "author": "Leigh Bardugo",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "Six young criminals attempt an impossible break-in at an impregnable fortress.",
+    "primary": ["heist", "dark_fantasy", "young_adult"],
+    "influence": [],
+    "metrics": {
+      "momentum": 80, "prose_density": 30, "structural_complexity": 55,
+      "abstraction": 15, "interiority": 55, "tone": 50,
+      "emotional_intensity": 60, "humor": 40, "scope": 30,
+      "plot_vs_character": 65, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rotating POVs and backstory flashbacks raise complexity; morally grey crew of thieves."
+  },
+  {
+    "title": "The Last Thing He Told Me",
+    "author": "Laura Dave",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "A woman and her stepdaughter search for answers after her husband vanishes.",
+    "primary": ["domestic_thriller", "mystery"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 70, "prose_density": 25, "structural_complexity": 30,
+      "abstraction": 15, "interiority": 55, "tone": 45,
+      "emotional_intensity": 50, "humor": 10, "scope": 15,
+      "plot_vs_character": 60, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Brisk, plain mystery with intimate family focus; little humor."
+  },
+  {
+    "title": "Yesteryear",
+    "author": "Caro Claire Burke",
+    "year": 2026,
+    "form": "novel",
+    "tagline": "A tradwife influencer's curated pioneer fantasy turns frighteningly real.",
+    "primary": ["satire", "psychological_thriller"],
+    "influence": ["time_travel"],
+    "metrics": {
+      "momentum": 70, "prose_density": 35, "structural_complexity": 30,
+      "abstraction": 35, "interiority": 65, "tone": 60,
+      "emotional_intensity": 60, "humor": 50, "scope": 25,
+      "plot_vs_character": 55, "moral_ambiguity": 55,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Scored from premise only; satirical target suggests moderate prescriptiveness."
+  },
+  {
+    "title": "The Summer I Turned Pretty",
+    "author": "Jenny Han",
+    "year": 2009,
+    "form": "novel",
+    "tagline": "A teenage girl's beach-house summer brings first love between two brothers.",
+    "primary": ["young_adult", "contemporary_romance", "coming_of_age"],
+    "influence": [],
+    "metrics": {
+      "momentum": 50, "prose_density": 15, "structural_complexity": 30,
+      "abstraction": 10, "interiority": 65, "tone": 25,
+      "emotional_intensity": 50, "humor": 25, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very plain prose, tightly intimate scope; past-summer flashbacks add mild structure."
+  },
+  {
+    "title": "How to Win Friends & Influence People",
+    "author": "Dale Carnegie",
+    "year": 1936,
+    "form": "treatise",
+    "tagline": "Practical principles for winning goodwill, illustrated with anecdotes.",
+    "primary": ["self_help_and_productivity"],
+    "influence": ["psychology", "business_and_finance"],
+    "metrics": {
+      "momentum": 45, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 55, "interiority": 25, "tone": 5,
+      "emotional_intensity": 15, "humor": 25, "scope": 35,
+      "plot_vs_character": null, "moral_ambiguity": 15,
+      "prescriptiveness": 95, "rigor": 20
+    },
+    "confidence": "high",
+    "note": "Pure instruction, relentlessly upbeat; anecdotal evidence keeps rigor low."
+  },
+  {
+    "title": "The Last Olympian",
+    "author": "Rick Riordan",
+    "year": 2009,
+    "form": "novel",
+    "tagline": "Demigod teens defend Manhattan as the Titan lord rises against Olympus.",
+    "primary": ["middle_grade", "mythic_fantasy", "adventure"],
+    "influence": ["urban_fantasy", "coming_of_age"],
+    "metrics": {
+      "momentum": 90, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 40, "tone": 35,
+      "emotional_intensity": 60, "humor": 65, "scope": 55,
+      "plot_vs_character": 80, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nonstop battle-driven plot with wisecracking narration."
+  },
+  {
+    "title": "The Unhoneymooners",
+    "author": "Christina Lauren",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "Two sworn enemies pose as newlyweds on a free Hawaiian honeymoon.",
+    "primary": ["romantic_comedy"],
+    "influence": [],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 5, "interiority": 60, "tone": 10,
+      "emotional_intensity": 30, "humor": 75, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Light, warm banter-driven romcom; minimal complexity or abstraction."
+  },
+  {
+    "title": "Yellowface",
+    "author": "R.F. Kuang",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "A struggling writer steals her dead rival's manuscript and publishes it.",
+    "primary": ["satire", "psychological_fiction"],
+    "influence": ["psychological_thriller"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 45, "interiority": 80, "tone": 60,
+      "emotional_intensity": 50, "humor": 50, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 80,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Unreliable, self-justifying narrator drives high interiority and moral ambiguity."
+  },
+  {
+    "title": "The Teacher",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A high-school scandal entangles a troubled student and two teachers.",
+    "primary": ["psychological_thriller"],
+    "influence": ["domestic_thriller"],
+    "metrics": {
+      "momentum": 85, "prose_density": 10, "structural_complexity": 40,
+      "abstraction": 10, "interiority": 50, "tone": 60,
+      "emotional_intensity": 55, "humor": 15, "scope": 15,
+      "plot_vs_character": 75, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Short chapters and twist-reliant alternating POVs; very plain sentences."
+  },
+  {
+    "title": "The Boyfriend",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A woman's perfect new boyfriend may be connected to a string of murders.",
+    "primary": ["psychological_thriller"],
+    "influence": ["crime"],
+    "metrics": {
+      "momentum": 85, "prose_density": 10, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 50, "tone": 55,
+      "emotional_intensity": 55, "humor": 20, "scope": 15,
+      "plot_vs_character": 75, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, simple, twist-driven; dual perspectives add modest complexity."
+  },
+  {
+    "title": "The Two Towers",
+    "author": "J.R.R. Tolkien",
+    "year": 1954,
+    "form": "novel",
+    "tagline": "The broken Fellowship fights for Rohan while Frodo nears Mordor.",
+    "primary": ["epic_high_fantasy", "adventure"],
+    "influence": ["mythic_fantasy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 60, "structural_complexity": 45,
+      "abstraction": 25, "interiority": 35, "tone": 55,
+      "emotional_intensity": 60, "humor": 15, "scope": 85,
+      "plot_vs_character": 60, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Civilizational stakes; split into two separate narrative halves; clear good versus evil."
+  },
+  {
+    "title": "Outlander",
+    "author": "Diana Gabaldon",
+    "year": 1991,
+    "form": "novel",
+    "tagline": "A WWII nurse falls through time into eighteenth-century Scotland.",
+    "primary": ["historical_romance", "time_travel"],
+    "influence": ["historical_fiction", "adventure"],
+    "metrics": {
+      "momentum": 55, "prose_density": 35, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 70, "tone": 50,
+      "emotional_intensity": 70, "humor": 40, "scope": 40,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wry first-person voice; violent, intense episodes raise emotional intensity."
+  },
+  {
+    "title": "The Wicked King",
+    "author": "Holly Black",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "A mortal girl secretly rules Faerie through a king she controls.",
+    "primary": ["young_adult", "romantasy"],
+    "influence": ["dark_fantasy", "political_thriller"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 70, "tone": 55,
+      "emotional_intensity": 60, "humor": 25, "scope": 35,
+      "plot_vs_character": 55, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Court betrayals and a ruthless heroine make moral lines murky."
+  },
+  {
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "year": 1866,
+    "form": "novel",
+    "tagline": "A destitute student murders a pawnbroker and is consumed by guilt.",
+    "primary": ["psychological_fiction", "philosophical_fiction"],
+    "influence": ["crime"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 30,
+      "abstraction": 60, "interiority": 95, "tone": 70,
+      "emotional_intensity": 85, "humor": 15, "scope": 35,
+      "plot_vs_character": 30, "moral_ambiguity": 90,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor scores; feverish interiority and an argued rejection of the extraordinary-man theory."
+  },
+  {
+    "title": "Twisted Games",
+    "author": "Ana Huang",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A princess falls for her stoic bodyguard as duty pulls her away.",
+    "primary": ["contemporary_romance"],
+    "influence": ["erotica"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 5, "interiority": 65, "tone": 25,
+      "emotional_intensity": 55, "humor": 20, "scope": 15,
+      "plot_vs_character": 35, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Relationship-centred, plain prose; nearly no abstraction."
+  },
+  {
+    "title": "Harry Potter and the Cursed Child",
+    "author": "Jack Thorne",
+    "year": 2016,
+    "form": "play",
+    "tagline": "Harry's estranged son meddles with time and unravels history.",
+    "primary": ["portal_and_school_fantasy", "time_travel"],
+    "influence": ["domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 80, "prose_density": 10, "structural_complexity": 50,
+      "abstraction": 15, "interiority": 35, "tone": 35,
+      "emotional_intensity": 50, "humor": 35, "scope": 35,
+      "plot_vs_character": 70, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Script format keeps prose minimal; alternate timelines raise structural complexity."
+  },
+  {
+    "title": "The Inheritance Games",
+    "author": "Jennifer Lynn Barnes",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A broke teen inherits a billionaire's fortune and his puzzles.",
+    "primary": ["young_adult", "mystery"],
+    "influence": ["contemporary_romance"],
+    "metrics": {
+      "momentum": 80, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 50, "tone": 25,
+      "emotional_intensity": 40, "humor": 35, "scope": 15,
+      "plot_vs_character": 70, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Puzzle-driven pace, simple prose, light and hopeful."
+  },
+  {
+    "title": "Allegiant",
+    "author": "Veronica Roth",
+    "year": 2013,
+    "form": "novel",
+    "tagline": "Tris and Four leave the fenced city and learn what lies beyond.",
+    "primary": ["dystopian", "young_adult"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 30,
+      "abstraction": 30, "interiority": 60, "tone": 65,
+      "emotional_intensity": 70, "humor": 10, "scope": 50,
+      "plot_vs_character": 60, "moral_ambiguity": 60,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Dual POV and a tragic ending; critique of genetic essentialism is fairly explicit."
+  },
+  {
+    "title": "Big Little Lies",
+    "author": "Liane Moriarty",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "Three mothers' secrets build toward a death at a school trivia night.",
+    "primary": ["domestic_thriller", "book_club_fiction"],
+    "influence": ["satire", "mystery"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 55,
+      "abstraction": 15, "interiority": 60, "tone": 45,
+      "emotional_intensity": 60, "humor": 55, "scope": 20,
+      "plot_vs_character": 50, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Countdown structure with interview fragments; comic suburban satire around darker abuse."
+  },
+  {
+    "title": "Anne of Green Gables",
+    "author": "L.M. Montgomery",
+    "year": 1908,
+    "form": "novel",
+    "tagline": "An imaginative orphan wins over the siblings who adopted her by mistake.",
+    "primary": ["coming_of_age", "pastoral_and_rural", "children_s"],
+    "influence": ["slice_of_life"],
+    "metrics": {
+      "momentum": 40, "prose_density": 40, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 55, "tone": 10,
+      "emotional_intensity": 45, "humor": 65, "scope": 15,
+      "plot_vs_character": 20, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, episodic and funny; simple moral world."
+  },
+  {
+    "title": "One Hundred Years of Solitude",
+    "author": "Gabriel García Márquez",
+    "year": 1967,
+    "form": "novel",
+    "tagline": "Seven generations of the Buendía family rise and fall in Macondo.",
+    "primary": ["magical_realism", "domestic_and_family_saga"],
+    "influence": ["political_and_social_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 60, "structural_complexity": 70,
+      "abstraction": 35, "interiority": 40, "tone": 60,
+      "emotional_intensity": 60, "humor": 55, "scope": 85,
+      "plot_vs_character": 40, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor scores; cyclical multigenerational structure and century-spanning scope."
+  },
+  {
+    "title": "Shadow and Bone",
+    "author": "Leigh Bardugo",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "An orphan mapmaker discovers a power that could free her war-torn country.",
+    "primary": ["young_adult", "epic_high_fantasy"],
+    "influence": ["romantasy", "coming_of_age"],
+    "metrics": {
+      "momentum": 70, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 60, "tone": 45,
+      "emotional_intensity": 55, "humor": 20, "scope": 50,
+      "plot_vs_character": 60, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Single linear first-person thread; chosen-one plot with a love triangle."
+  },
+  {
+    "title": "Matilda",
+    "author": "Roald Dahl",
+    "year": 1988,
+    "form": "novel",
+    "tagline": "A brilliant girl uses hidden powers against her awful parents and headmistress.",
+    "primary": ["children_s"],
+    "influence": ["black_comedy", "school_story"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 35, "tone": 20,
+      "emotional_intensity": 40, "humor": 85, "scope": 15,
+      "plot_vs_character": 55, "moral_ambiguity": 10,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive grotesque humor; villains and heroes sharply drawn."
+  },
+  {
+    "title": "The Night Circus",
+    "author": "Erin Morgenstern",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "Two young magicians are bound to a duel staged inside a magical circus.",
+    "primary": ["low_fantasy", "historical_fiction"],
+    "influence": ["historical_romance"],
+    "metrics": {
+      "momentum": 25, "prose_density": 70, "structural_complexity": 70,
+      "abstraction": 35, "interiority": 45, "tone": 30,
+      "emotional_intensity": 35, "humor": 20, "scope": 30,
+      "plot_vs_character": 25, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Lush, slow, atmospheric; nonlinear timelines and second-person interludes."
+  },
+  {
+    "title": "The House in the Cerulean Sea",
+    "author": "T.J. Klune",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A lonely caseworker inspects an island orphanage for magical children.",
+    "primary": ["low_fantasy"],
+    "influence": ["contemporary_romance", "satire"],
+    "metrics": {
+      "momentum": 40, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 60, "tone": 5,
+      "emotional_intensity": 45, "humor": 65, "scope": 20,
+      "plot_vs_character": 25, "moral_ambiguity": 15,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Among the warmest tones; openly argues for acceptance over prejudice."
+  }
+]

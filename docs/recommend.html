@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recto · Recommend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">Recto</a>
+    <nav>
+      <a href="browse.html">Browse</a>
+      <a href="recommend.html" class="active">Recommend</a>
+      <a href="lists.html">Lists</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Find your next book</h1>
+  <p class="muted">Add a few books you liked. We'll group them by taste and find what fits.</p>
+
+  <div class="picker">
+    <input id="search" type="text" placeholder="Search a title or author…" autocomplete="off">
+    <ul id="suggestions" class="suggestions" hidden></ul>
+  </div>
+  <div id="picked" class="picked"></div>
+  <button id="go" class="button" disabled>Recommend</button>
+
+  <div id="results"></div>
+</main>
+<script type="module">
+import { loadData, param } from "./js/data.js";
+import { recommend } from "./js/engine.js";
+import { esc, cover, bookRow, bookUrl, termList, showError } from "./js/ui.js";
+
+const search = document.getElementById("search");
+const suggestions = document.getElementById("suggestions");
+const pickedBox = document.getElementById("picked");
+const goButton = document.getElementById("go");
+const results = document.getElementById("results");
+
+let db;
+let picked = [];   // the books the user added
+let active = -1;   // highlighted suggestion (for arrow keys)
+
+try {
+  db = await loadData();
+  // ?books=1,2,3 in the address bar pre-fills the picks (so results can be shared)
+  const ids = (param("books") || "").split(",").map(Number).filter(Boolean);
+  picked = ids.map(id => db.bookById[id]).filter(Boolean);
+  renderPicked();
+  if (picked.length) run();
+} catch (error) {
+  showError(results, error);
+}
+
+// ---------- picking books ----------
+
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  if (q.length < 2) { suggestions.hidden = true; return; }
+  const matches = db.books
+    .filter(b => !picked.includes(b))
+    .filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
+    .slice(0, 8);
+  active = -1;
+  suggestions.innerHTML = matches.map(b =>
+    `<li data-id="${b.id}">${esc(b.title)} <span class="muted">· ${esc(b.author)}</span></li>`).join("")
+    || `<li class="muted">No match</li>`;
+  suggestions.hidden = false;
+});
+
+search.addEventListener("keydown", event => {
+  // Enter with an empty search box = the Recommend button
+  if (event.key === "Enter" && (search.value.trim() === "" || suggestions.hidden)) {
+    event.preventDefault();
+    if (picked.length) run();
+    return;
+  }
+  const items = [...suggestions.querySelectorAll("li[data-id]")];
+  if (event.key === "ArrowDown") active = Math.min(active + 1, items.length - 1);
+  else if (event.key === "ArrowUp") active = Math.max(active - 1, 0);
+  else if (event.key === "Enter" && items.length) { add(items[Math.max(active, 0)].dataset.id); return; }
+  else return;
+  event.preventDefault();
+  items.forEach((li, i) => li.classList.toggle("active", i === active));
+});
+
+suggestions.addEventListener("click", event => {
+  const li = event.target.closest("li[data-id]");
+  if (li) add(li.dataset.id);
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".picker")) suggestions.hidden = true;
+});
+
+function add(id) {
+  picked.push(db.bookById[id]);
+  search.value = "";
+  suggestions.hidden = true;
+  renderPicked();
+  search.focus();
+}
+
+pickedBox.addEventListener("click", event => {
+  const button = event.target.closest("button[data-id]");
+  if (!button) return;
+  picked = picked.filter(b => b.id !== Number(button.dataset.id));
+  renderPicked();
+});
+
+function renderPicked() {
+  pickedBox.innerHTML = picked.map(b =>
+    `<span class="chip">${esc(b.title)}<button data-id="${b.id}" aria-label="Remove">×</button></span>`).join("");
+  goButton.disabled = picked.length === 0;
+}
+
+goButton.addEventListener("click", run);
+
+// ---------- results ----------
+
+function run() {
+  history.replaceState(null, "", `?books=${picked.map(b => b.id).join(",")}`);
+  const result = recommend(db, picked);
+  let html = "";
+
+  if (!result.oneTaste) {
+    html += `<p class="notice">Your picks point in ${result.groups.length} different directions,
+      so there's no single best match. Here's our best try: suggestions for each group, then whatever they have in common.</p>`;
+  }
+
+  if (result.summary) html += `<p class="summary">${esc(result.summary)}</p>`;
+  html += `<h2>${result.oneTaste ? "Recommended for you" : "By taste"}</h2>`;
+  for (const group of result.groups) {
+    html += `
+      <section class="group">
+        <div class="group-head">
+          <div class="group-covers">${group.liked.map(b => `<a href="${bookUrl(b)}" title="${esc(b.title)}">${cover(b, "s")}</a>`).join("")}</div>
+          <div>
+            <div class="group-title">Because you liked ${group.liked.map(b => esc(b.title)).join(", ")}</div>
+            <div class="group-label">${esc(group.label)}</div>
+          </div>
+        </div>
+        ${group.shared.length ? `<div class="shared"><span class="group-label">In common:</span>${termList(group.shared)}</div>` : ""}
+        ${group.recommendations.map(r => bookRow(r.book, r.terms)).join("") || `<p class="muted">Nothing close enough yet.</p>`}
+      </section>`;
+  }
+
+  if (result.commonGround) {
+    const cg = result.commonGround;
+    html += `<h2>Common ground</h2>`;
+    if (cg.recommendations.length) {
+      html += `<section class="group">
+        <div class="group-label">What all your picks share</div>${termList(cg.terms)}
+        ${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}
+      </section>`;
+    } else {
+      html += `<p class="muted">Your picks have almost nothing measurable in common${cg.terms.length ? ` (only: ${esc(cg.terms.join(", "))})` : ""}.</p>`;
+    }
+  }
+
+  if (result.adventurous.length) {
+    html += `<h2>If you're feeling adventurous</h2>
+      <section class="group">
+        <div class="group-label">From the other side of the fiction / nonfiction line</div>
+        ${result.adventurous.map(r => `
+          <div class="group-label via">Closest to ${esc(r.via.title)}</div>
+          ${bookRow(r.book, r.terms)}`).join("")}
+      </section>`;
+  }
+
+  results.innerHTML = html;
+}
+</script>
+</body>
+</html>

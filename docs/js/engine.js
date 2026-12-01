@@ -1,0 +1,419 @@
+// engine.js - the recommendation logic. No page code here, only math on the data.
+//
+// A book is compared to another in two ways:
+//   1. metrics: how close their 0-100 scores are (only on metrics both books have)
+//   2. genres:  how much their genre tags overlap, including inherited parent genres
+// The two similarities are blended into one score between 0 and 1.
+
+export const CORE_METRICS = [
+  "momentum", "prose_density", "structural_complexity", "abstraction",
+  "interiority", "tone", "emotional_intensity", "humor", "scope",
+];
+export const CONDITIONAL_METRICS = ["plot_vs_character", "moral_ambiguity", "prescriptiveness", "rigor"];
+export const ALL_METRICS = [...CORE_METRICS, ...CONDITIONAL_METRICS];
+
+// Tunable numbers. Change these to change how recommendations behave.
+export const SETTINGS = {
+  metricWeight: 0.5,      // share of the final score that comes from metrics (the rest is genres)
+  primaryWeight: 1.0,     // weight of a primary genre tag
+  influenceWeight: 0.4,   // weight of an influence ("a bit of this") tag
+  parentDecay: 0.5,       // each level up the genre tree keeps half the weight
+  linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
+  clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
+  metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
+  singleTasteResults: 5,  // how many recs when all liked books are one taste
+  perClusterResults: 2,   // how many recs per taste when there are several
+  commonGroundResults: 3, // how many "common ground" recs when tastes differ
+  commonSpread: 20,       // liked books "agree" on a metric when all scores are within this range
+  minCommonTerms: 2,      // fewer shared things than this = no real common ground
+  maxTerms: 5,            // how many shared terms to show per recommendation
+  adventurousResults: 2,  // "if you're feeling adventurous" picks from across the fiction/nonfiction line
+  adventurousMinScore: 0.3, // ...and how good a match they must be without any genre link
+};
+
+// How a metric is named when books share a high or low value on it.
+// Most read "High momentum" / "Low rigor"; a few scales have clearer names.
+export const METRIC_TERMS = {
+  momentum:              { high: "High momentum",              low: "Low momentum" },
+  prose_density:         { high: "Dense prose",                low: "Plain prose" },
+  structural_complexity: { high: "High structural complexity", low: "Low structural complexity" },
+  abstraction:           { high: "High abstraction",           low: "Low abstraction" },
+  interiority:           { high: "High interiority",           low: "Low interiority" },
+  tone:                  { high: "Bleak tone",                 low: "Hopeful tone" },
+  emotional_intensity:   { high: "High emotional intensity",   low: "Low emotional intensity" },
+  humor:                 { high: "High humor",                 low: "Low humor" },
+  scope:                 { high: "Wide scope",                 low: "Intimate scope" },
+  plot_vs_character:     { high: "Plot-driven",                low: "Character-driven" },
+  moral_ambiguity:       { high: "High moral ambiguity",       low: "Low moral ambiguity" },
+  prescriptiveness:      { high: "High prescriptiveness",      low: "Low prescriptiveness" },
+  rigor:                 { high: "High rigor",                 low: "Low rigor" },
+};
+
+
+// ---------- setup: turn the raw data into something fast to compare ----------
+
+export function prepare(books, genres, series) {
+  const genreById = Object.fromEntries(genres.nodes.map(n => [n.id, n]));
+  const depthOf = id => (genreById[id].parent ? depthOf(genreById[id].parent) + 1 : 0);
+
+  // genre links connect fiction and nonfiction branches, e.g. absurdism <-> absurdist fiction
+  const linked = {};
+  for (const [a, b] of genres.links || []) {
+    (linked[a] ||= []).push(b);
+    (linked[b] ||= []).push(a);
+  }
+  for (const book of books) {
+    book.tagVector = buildTagVector(book, genreById, linked);
+    book.ownTags = new Set(Object.keys(buildTagVector(book, genreById, {}))); // without links, for wording
+  }
+
+  // first scored volume of every series: the only volume we ever recommend
+  const entryPoint = {};
+  for (const s of series) entryPoint[s.id] = s.volumes[0].book_id;
+
+  // catalog average per metric, so summaries can name what is unusual about a taste
+  const metricMeans = {};
+  for (const key of ALL_METRICS) {
+    const values = books.map(b => b.metrics[key]).filter(v => v != null);
+    metricMeans[key] = values.reduce((s, v) => s + v, 0) / values.length;
+  }
+
+  return {
+    books,
+    bookById: Object.fromEntries(books.map(b => [b.id, b])),
+    genreById,
+    depthOf,
+    series,
+    seriesById: Object.fromEntries(series.map(s => [s.id, s])),
+    linked,
+    metricMeans,
+    entryPoint,
+  };
+}
+
+// { genre id: weight } for a book, with parents inheriting a shrinking share
+function buildTagVector(book, genreById, linked) {
+  const vector = {};
+  const add = (id, weight, followLinks = true) => {
+    if (followLinks) for (const other of linked[id] || []) add(other, weight * SETTINGS.linkWeight, false);
+    let current = id;
+    while (current) {
+      vector[current] = Math.max(vector[current] || 0, weight);
+      weight *= SETTINGS.parentDecay;
+      current = genreById[current]?.parent;
+    }
+  };
+  for (const id of book.primary) add(id, SETTINGS.primaryWeight);
+  for (const id of book.influence) add(id, SETTINGS.influenceWeight);
+  return vector;
+}
+
+
+// ---------- similarity ----------
+
+// 1 = identical scores, 0 = unrelated. Skips metrics either book lacks.
+// Raw closeness is rescaled: any two random books are already ~0.74 close, because most
+// scores sit in the middle of the scale. Everything at or below the baseline counts as 0,
+// so metrics actually separate books instead of making everything look similar.
+export function metricSimilarity(a, b) {
+  let total = 0, count = 0;
+  for (const key of ALL_METRICS) {
+    const x = a.metrics[key], y = b.metrics[key];
+    if (x == null || y == null) continue;
+    total += Math.abs(x - y);
+    count++;
+  }
+  if (!count) return 0;
+  const raw = 1 - total / count / 100;
+  return Math.max(0, (raw - SETTINGS.metricBaseline) / (1 - SETTINGS.metricBaseline));
+}
+
+// cosine similarity of two tag vectors: 1 = same genres, 0 = nothing in common
+export function tagSimilarity(a, b) {
+  let dot = 0, normA = 0, normB = 0;
+  for (const [id, w] of Object.entries(a.tagVector)) {
+    normA += w * w;
+    if (b.tagVector[id]) dot += w * b.tagVector[id];
+  }
+  for (const w of Object.values(b.tagVector)) normB += w * w;
+  return normA && normB ? dot / Math.sqrt(normA * normB) : 0;
+}
+
+export function similarity(a, b) {
+  const m = SETTINGS.metricWeight;
+  return m * metricSimilarity(a, b) + (1 - m) * tagSimilarity(a, b);
+}
+
+// ---------- clustering the books a user liked ----------
+
+// Average-linkage clustering: keep merging the two most similar groups
+// until no pair of groups is more similar than the threshold.
+export function clusterBooks(books) {
+  let clusters = books.map(b => [b]);
+  const groupSimilarity = (g1, g2) => {
+    let sum = 0;
+    for (const a of g1) for (const b of g2) sum += similarity(a, b);
+    return sum / (g1.length * g2.length);
+  };
+  while (clusters.length > 1) {
+    let best = null;
+    for (let i = 0; i < clusters.length; i++) {
+      for (let j = i + 1; j < clusters.length; j++) {
+        const s = groupSimilarity(clusters[i], clusters[j]);
+        if (!best || s > best.s) best = { i, j, s };
+      }
+    }
+    if (best.s < SETTINGS.clusterThreshold) break;
+    clusters[best.i] = clusters[best.i].concat(clusters[best.j]);
+    clusters.splice(best.j, 1);
+  }
+  return clusters;
+}
+
+// an "average book" of a cluster: mean metrics and mean tag weights
+function centroid(group) {
+  const metrics = {};
+  for (const key of ALL_METRICS) {
+    const values = group.map(b => b.metrics[key]).filter(v => v != null);
+    metrics[key] = values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
+  }
+  const tagVector = {};
+  for (const b of group) {
+    for (const [id, w] of Object.entries(b.tagVector)) tagVector[id] = (tagVector[id] || 0) + w / group.length;
+  }
+  return { metrics, tagVector };
+}
+
+
+// ---------- recommending ----------
+
+// Books that may be recommended: not already liked, not a later volume of any series,
+// and not from a series the user already picked a volume of.
+function candidates(db, excluded) {
+  const excludedSeries = new Set(excluded.map(b => b.series_id).filter(id => id != null));
+  const excludedIds = new Set(excluded.map(b => b.id));
+  return db.books.filter(b =>
+    !excludedIds.has(b.id) &&
+    (b.series_id == null || (db.entryPoint[b.series_id] === b.id && !excludedSeries.has(b.series_id)))
+  );
+}
+
+function topMatches(target, pool, n, skipIds = new Set()) {
+  return pool
+    .filter(b => !skipIds.has(b.id))
+    .map(b => ({ book: b, score: similarity(target, b) }))
+    .sort((x, y) => y.score - x.score)
+    .slice(0, n);
+}
+
+// Main entry point for the recommendation page. Returns:
+// {
+//   oneTaste: true/false,                 false = the picks fall into several groups
+//   groups: [ { liked: [books], label, recommendations: [ { book, score, terms } ] } ],
+//   commonGround: null or { terms, recommendations }   only when there are several groups
+// }
+export function recommend(db, likedBooks) {
+  const clusters = clusterBooks(likedBooks);
+  const pool = candidates(db, likedBooks);
+  const oneTaste = clusters.length === 1;
+  const perCluster = oneTaste ? SETTINGS.singleTasteResults : SETTINGS.perClusterResults;
+  const used = new Set();
+
+  const groups = clusters.map(group => {
+    const center = centroid(group);
+    const picks = topMatches(center, pool, perCluster, used);
+    picks.forEach(p => used.add(p.book.id));
+    return {
+      liked: group,
+      label: clusterLabel(db, center, group),
+      shared: group.length > 1 ? agreement(db, group).terms : [],
+      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, group, p.book) })),
+    };
+  });
+
+  const common = oneTaste ? null : commonGround(db, likedBooks, pool, used);
+  common?.recommendations.forEach(r => used.add(r.book.id));
+  return {
+    oneTaste,
+    groups,
+    commonGround: common,
+    adventurous: adventurous(db, likedBooks, pool, used),
+    summary: oneTaste ? tasteSummary(db, likedBooks) : null,
+  };
+}
+
+// For a book's own page: similar books from outside its series.
+export function similarBooks(db, book, n = 6) {
+  const pool = candidates(db, [book]);
+  return topMatches(book, pool, n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, [book], p.book) }));
+}
+
+
+// ---------- adventurous picks ----------
+
+const FICTION_FORMS = new Set(["novel", "novella", "short_stories", "play", "poetry", "picture_book"]);
+const isFiction = book => FICTION_FORMS.has(book.form);
+
+// Picks from the other side of the fiction / nonfiction line, ranked by how well they match
+// the liked books (genre links let a psychological novel reach psychology, and so on).
+// Books with at least some genre overlap come first; otherwise it falls back to metrics alone.
+function adventurous(db, liked, pool, used) {
+  const fictionShare = liked.filter(isFiction).length / liked.length;
+  const wantFiction = fictionShare < 0.5;   // mostly nonfiction picks -> suggest fiction, and vice versa
+  const center = centroid(liked);
+  const picks = pool
+    .filter(b => !used.has(b.id) && isFiction(b) === wantFiction)
+    .map(b => ({ book: b, score: similarity(center, b), linked: tagSimilarity(center, b) > 0 }))
+    .filter(p => p.linked || p.score >= SETTINGS.adventurousMinScore)   // no random filler
+    .sort((x, y) => (y.linked - x.linked) || (y.score - x.score))
+    .slice(0, SETTINGS.adventurousResults);
+  // terms are taken against the liked book it matches best, since it rarely matches all of them
+  return picks.map(p => {
+    const closest = liked.reduce((best, b) => similarity(b, p.book) > similarity(best, p.book) ? b : best);
+    return { book: p.book, score: p.score, via: closest, terms: sharedTerms(db, [closest], p.book) };
+  });
+}
+
+
+// ---------- taste summary ----------
+
+// Plain words for the one-sentence summary of a taste ("bleak, introspective and morally grey").
+const METRIC_WORDS = {
+  momentum:              { high: "fast-paced",           low: "slow-burning" },
+  prose_density:         { high: "densely written",      low: "plainly written" },
+  structural_complexity: { high: "structurally complex", low: "straightforward" },
+  abstraction:           { high: "idea-driven",          low: "grounded" },
+  interiority:           { high: "introspective",        low: "outward-looking" },
+  tone:                  { high: "bleak",                low: "hopeful" },
+  emotional_intensity:   { high: "emotionally intense",  low: "emotionally restrained" },
+  humor:                 { high: "funny",                low: "serious" },
+  scope:                 { high: "epic in scope",        low: "intimate" },
+  plot_vs_character:     { high: "plot-driven",          low: "character-driven" },
+  moral_ambiguity:       { high: "morally grey",         low: "morally clear-cut" },
+  prescriptiveness:      { high: "opinionated",          low: "open-ended" },
+  rigor:                 { high: "rigorous",             low: "speculative" },
+};
+
+function listWords(words) {
+  return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words.at(-1);
+}
+
+// "Your picks are all bleak, introspective and morally grey. They share existentialist fiction."
+// For a single book: its three most distinctive traits instead. "Distinctive" means far from
+// the catalog average, so a trait almost every book has (like a simple structure) isn't picked.
+export function tasteSummary(db, liked) {
+  let metrics, genres, subject;
+  const unusual = m => Math.abs(m.avg - db.metricMeans[m.key]);
+  if (liked.length === 1) {
+    const book = liked[0];
+    metrics = ALL_METRICS
+      .filter(key => book.metrics[key] != null)
+      .map(key => ({ key, avg: book.metrics[key] }))
+      .filter(m => unusual(m) >= 15 && Math.abs(m.avg - 50) >= 15);
+    genres = [];
+    subject = `${book.title} is`;
+  } else {
+    ({ metrics, genres } = agreement(db, liked));
+    subject = "Your picks are all";
+  }
+  metrics = [...metrics].sort((a, b) => unusual(b) - unusual(a));
+  const words = metrics.slice(0, 3).map(m => METRIC_WORDS[m.key][m.avg >= 50 ? "high" : "low"]);
+  const genreNames = genres.slice(0, 2).map(id => db.genreById[id].name.toLowerCase());
+  if (!words.length && !genreNames.length) return null;
+  let sentence = words.length ? `${subject} ${listWords(words)}.` : "";
+  if (genreNames.length) sentence += `${sentence ? " " : ""}They share ${listWords(genreNames)}.`;
+  return sentence;
+}
+
+
+// ---------- common ground ----------
+
+// What ALL liked books agree on: metrics where every score is close together and clearly
+// high or low, plus genres every book has. Books are then ranked on those things only.
+// What a set of books agrees on: shared genres, and metrics where all scores are close
+// and clearly high or low.
+export function agreement(db, books) {
+  const metrics = [];
+  for (const key of ALL_METRICS) {
+    const values = books.map(b => b.metrics[key]);
+    if (values.some(v => v == null)) continue;
+    if (Math.max(...values) - Math.min(...values) > SETTINGS.commonSpread) continue;
+    const avg = values.reduce((s, v) => s + v, 0) / values.length;
+    if (avg >= 65 || avg <= 35) metrics.push({ key, avg, strength: Math.abs(avg - 50) });
+  }
+  metrics.sort((a, b) => b.strength - a.strength);
+  const genres = sharedGenreIds(db, books);
+  const terms = [
+    ...genres.slice(0, 3).map(id => db.genreById[id].name),
+    ...metrics.map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
+  ].slice(0, SETTINGS.maxTerms + 1);
+  return { terms, genres, metrics };
+}
+
+function commonGround(db, liked, pool, used) {
+  const { terms, genres, metrics } = agreement(db, liked);
+  if (terms.length < SETTINGS.minCommonTerms) return { terms, recommendations: [] }; // too little in common
+
+  const score = book => {
+    let total = 0, parts = 0;
+    for (const m of metrics) {
+      if (book.metrics[m.key] == null) continue;
+      total += 1 - Math.abs(book.metrics[m.key] - m.avg) / 100;
+      parts++;
+    }
+    for (const id of genres) { total += book.tagVector[id] ? 1 : 0; parts++; }
+    return parts ? total / parts : 0;
+  };
+  const picks = pool
+    .filter(b => !used.has(b.id))
+    .map(b => ({ book: b, score: score(b) }))
+    .sort((x, y) => y.score - x.score)
+    .slice(0, SETTINGS.commonGroundResults);
+  return {
+    terms: terms.slice(0, SETTINGS.maxTerms),
+    recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, liked, p.book) })),
+  };
+}
+
+
+// ---------- shared terms (why a book was recommended) ----------
+
+// The most specific genres that every book in the list has (top-level genres left out).
+function sharedGenreIds(db, books, namedFor = null) {
+  const ids = Object.keys(books[0].tagVector)
+    .filter(id => db.depthOf(id) > 0)                       // "Fantasy" alone says too little
+    .filter(id => namedFor ? namedFor.ownTags.has(id)       // use the recommended book's own wording
+                           : books.some(b => b.ownTags.has(id)))  // or at least one book's own tag
+    .filter(id => books.every(b => b.tagVector[id]));
+  // drop a genre when a more specific shared genre sits under it
+  const specific = ids
+    .filter(id => !ids.some(other => db.genreById[other].parent === id))
+    .sort((a, b) => db.depthOf(b) - db.depthOf(a));
+  // of two linked genres (existentialism / existentialist fiction) keep only the first
+  return specific.filter((id, i) => !specific.slice(0, i).some(prev => (db.linked[prev] || []).includes(id)));
+}
+
+// Up to maxTerms dry labels like "Dark academia", "High momentum", "Low rigor":
+// shared genres first, then metrics where the liked books and the recommendation
+// are all close together and clearly high or low (strongest first).
+export function sharedTerms(db, liked, rec) {
+  const genres = sharedGenreIds(db, [rec, ...liked], rec)
+    .slice(0, 2)
+    .map(id => db.genreById[id].name);
+  const { metrics } = agreement(db, [...liked, rec]);
+  return [
+    ...genres,
+    ...metrics.map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
+  ].slice(0, SETTINGS.maxTerms);
+}
+
+// A short name for a group, from its strongest specific genres.
+function clusterLabel(db, center, group) {
+  const ids = Object.entries(center.tagVector)
+    .filter(([id]) => db.depthOf(id) > 0)
+    .filter(([id]) => group.some(b => b.ownTags.has(id)))   // skip genres only reached through links
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([id]) => db.genreById[id].name);
+  return ids.join(" · ") || "Mixed";
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">Recto</a>
+    <nav>
+      <a href="browse.html">Browse</a>
+      <a href="recommend.html">Recommend</a>
+      <a href="lists.html">Lists</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="series"></div>
+</main>
+<script type="module">
+import { loadData, param } from "./js/data.js";
+import { esc, bookRow, showError } from "./js/ui.js";
+
+const box = document.getElementById("series");
+
+try {
+  const db = await loadData();
+  const series = db.seriesById[Number(param("id"))];
+  if (!series) throw new Error("This series isn't in the catalog.");
+  document.title = `${series.name} · Recto`;
+  const count = series.volumes.length;
+
+  box.innerHTML = `
+    <p class="muted">Series</p>
+    <h1>${esc(series.name)}</h1>
+    <p class="muted">${count} ${count === 1 ? "volume" : "volumes"} in the catalog</p>
+    <section class="group">
+      ${series.volumes.map(v => `
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div class="muted" style="width:2.5rem;text-align:right">#${v.position}</div>
+          <div style="flex:1">${bookRow(db.bookById[v.book_id])}</div>
+        </div>`).join("")}
+    </section>`;
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

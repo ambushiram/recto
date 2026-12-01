@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">Recto</a>
+    <nav>
+      <a href="browse.html">Browse</a>
+      <a href="recommend.html">Recommend</a>
+      <a href="lists.html">Lists</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="book"></div>
+</main>
+<script type="module">
+import { loadData, param } from "./js/data.js";
+import { similarBooks } from "./js/engine.js";
+import { esc, cover, bookUrl, seriesUrl, termList, formatYear, formatForm, showError } from "./js/ui.js";
+
+const box = document.getElementById("book");
+
+try {
+  const db = await loadData();
+  const book = db.bookById[Number(param("id"))];
+  if (!book) throw new Error("This book isn't in the catalog.");
+  document.title = `${book.title} · Recto`;
+
+  // series line: "Book 2 of Harry Potter" plus previous / next volume
+  let seriesHtml = "";
+  if (book.series_id != null) {
+    const series = db.seriesById[book.series_id];
+    const i = series.volumes.findIndex(v => v.book_id === book.id);
+    const prev = series.volumes[i - 1], next = series.volumes[i + 1];
+    seriesHtml = `<div class="series-nav">
+      <span>Book ${book.series_position} of <a href="${seriesUrl(series)}">${esc(series.name)}</a></span>
+      ${prev ? `<a href="book.html?id=${prev.book_id}">← ${esc(prev.title)}</a>` : ""}
+      ${next ? `<a href="book.html?id=${next.book_id}">${esc(next.title)} →</a>` : ""}
+    </div>`;
+  }
+
+  const genre = (id, kind) => `<span class="genre ${kind}">${esc(db.genreById[id].name)}</span>`;
+
+  box.innerHTML = `
+    <div class="book-head">
+      ${cover(book, "l")}
+      <div class="book-head-text">
+        <h1>${esc(book.title)}</h1>
+        <div class="facts">${esc(book.author)} · ${formatYear(book.year)} · ${formatForm(book.form)}</div>
+        <p class="tagline">${esc(book.tagline)}</p>
+        <div class="genres">
+          ${book.primary.map(id => genre(id, "primary")).join("")}
+          ${book.influence.map(id => genre(id, "influence")).join("")}
+        </div>
+        ${seriesHtml}
+      </div>
+    </div>
+    <h2>Similar books</h2>
+    <div class="strip">
+      ${similarBooks(db, book, 8).map(r => `
+        <a class="strip-item" href="${bookUrl(r.book)}">
+          ${cover(r.book, "m")}
+          <div class="book-title">${esc(r.book.title)}</div>
+          <div class="book-meta">${esc(r.book.author)}</div>
+          ${termList(r.terms.slice(0, 3))}
+        </a>`).join("")}
+    </div>`;
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

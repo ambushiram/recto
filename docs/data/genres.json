@@ -1,0 +1,947 @@
+{
+ "version": 3,
+ "forms": [
+  "novel",
+  "novella",
+  "short_stories",
+  "poetry",
+  "play",
+  "essays",
+  "life_writing",
+  "treatise",
+  "narrative_nonfiction",
+  "picture_book",
+  "scripture"
+ ],
+ "nodes": [
+  {
+   "id": "literary_and_realist_fiction",
+   "name": "Literary & Realist Fiction",
+   "parent": null
+  },
+  {
+   "id": "psychological_fiction",
+   "name": "Psychological fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "book_club_fiction",
+   "name": "Book-club fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "slice_of_life",
+   "name": "Slice of life",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "domestic_and_family_saga",
+   "name": "Domestic & family saga",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "coming_of_age",
+   "name": "Coming-of-age",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "school_story",
+   "name": "School story",
+   "parent": "coming_of_age"
+  },
+  {
+   "id": "campus_and_academic_fiction",
+   "name": "Campus & academic fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "dark_academia",
+   "name": "Dark academia",
+   "parent": "campus_and_academic_fiction"
+  },
+  {
+   "id": "social_realism",
+   "name": "Social realism",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "kitchen_sink_realism",
+   "name": "Kitchen sink realism",
+   "parent": "social_realism"
+  },
+  {
+   "id": "socialist_realism",
+   "name": "Socialist realism",
+   "parent": "social_realism"
+  },
+  {
+   "id": "urban_fiction",
+   "name": "Urban fiction",
+   "parent": "social_realism"
+  },
+  {
+   "id": "regional_fiction",
+   "name": "Regional fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "southern_gothic",
+   "name": "Southern Gothic",
+   "parent": "regional_fiction"
+  },
+  {
+   "id": "pastoral_and_rural",
+   "name": "Pastoral & rural",
+   "parent": "regional_fiction"
+  },
+  {
+   "id": "political_and_social_fiction",
+   "name": "Political & social fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "prison_fiction",
+   "name": "Prison fiction",
+   "parent": "political_and_social_fiction"
+  },
+  {
+   "id": "legal_fiction",
+   "name": "Legal fiction",
+   "parent": "political_and_social_fiction"
+  },
+  {
+   "id": "historical_fiction",
+   "name": "Historical fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "biographical_novel",
+   "name": "Biographical novel",
+   "parent": "historical_fiction"
+  },
+  {
+   "id": "ancient_world_setting",
+   "name": "Ancient world setting",
+   "parent": "historical_fiction"
+  },
+  {
+   "id": "medieval_setting",
+   "name": "Medieval setting",
+   "parent": "historical_fiction"
+  },
+  {
+   "id": "philosophical_fiction",
+   "name": "Philosophical fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "existentialist_fiction",
+   "name": "Existentialist fiction",
+   "parent": "philosophical_fiction"
+  },
+  {
+   "id": "absurdist_fiction",
+   "name": "Absurdist fiction",
+   "parent": "philosophical_fiction"
+  },
+  {
+   "id": "modernist_and_experimental",
+   "name": "Modernist & experimental",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "modernism",
+   "name": "Modernism",
+   "parent": "modernist_and_experimental"
+  },
+  {
+   "id": "postmodernism",
+   "name": "Postmodernism",
+   "parent": "modernist_and_experimental"
+  },
+  {
+   "id": "metafiction",
+   "name": "Metafiction",
+   "parent": "modernist_and_experimental"
+  },
+  {
+   "id": "surrealist_fiction",
+   "name": "Surrealist fiction",
+   "parent": "modernist_and_experimental"
+  },
+  {
+   "id": "dada",
+   "name": "Dada",
+   "parent": "modernist_and_experimental"
+  },
+  {
+   "id": "magical_realism",
+   "name": "Magical realism",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "autofiction",
+   "name": "Autofiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "tragedy",
+   "name": "Tragedy",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "comedy",
+   "name": "Comedy",
+   "parent": null
+  },
+  {
+   "id": "satire",
+   "name": "Satire",
+   "parent": "comedy"
+  },
+  {
+   "id": "political_satire",
+   "name": "Political satire",
+   "parent": "satire"
+  },
+  {
+   "id": "parody",
+   "name": "Parody",
+   "parent": "comedy"
+  },
+  {
+   "id": "black_comedy",
+   "name": "Black comedy",
+   "parent": "comedy"
+  },
+  {
+   "id": "absurdist_comedy",
+   "name": "Absurdist comedy",
+   "parent": "comedy"
+  },
+  {
+   "id": "comedy_of_manners",
+   "name": "Comedy of manners",
+   "parent": "comedy"
+  },
+  {
+   "id": "romance",
+   "name": "Romance",
+   "parent": null
+  },
+  {
+   "id": "contemporary_romance",
+   "name": "Contemporary romance",
+   "parent": "romance"
+  },
+  {
+   "id": "romantic_comedy",
+   "name": "Romantic comedy",
+   "parent": "romance"
+  },
+  {
+   "id": "historical_romance",
+   "name": "Historical romance",
+   "parent": "romance"
+  },
+  {
+   "id": "melodrama",
+   "name": "Melodrama",
+   "parent": "romance"
+  },
+  {
+   "id": "paranormal_romance",
+   "name": "Paranormal romance",
+   "parent": "romance"
+  },
+  {
+   "id": "dark_romance",
+   "name": "Dark romance",
+   "parent": "romance"
+  },
+  {
+   "id": "sports_romance",
+   "name": "Sports romance",
+   "parent": "romance"
+  },
+  {
+   "id": "erotica",
+   "name": "Erotica",
+   "parent": "romance"
+  },
+  {
+   "id": "mystery_crime_and_thriller",
+   "name": "Mystery, Crime & Thriller",
+   "parent": null
+  },
+  {
+   "id": "mystery",
+   "name": "Mystery",
+   "parent": "mystery_crime_and_thriller"
+  },
+  {
+   "id": "whodunit",
+   "name": "Whodunit",
+   "parent": "mystery"
+  },
+  {
+   "id": "cozy_mystery",
+   "name": "Cozy mystery",
+   "parent": "mystery"
+  },
+  {
+   "id": "police_procedural",
+   "name": "Police procedural",
+   "parent": "mystery"
+  },
+  {
+   "id": "noir",
+   "name": "Noir",
+   "parent": "mystery_crime_and_thriller"
+  },
+  {
+   "id": "hardboiled",
+   "name": "Hardboiled",
+   "parent": "noir"
+  },
+  {
+   "id": "nordic_noir",
+   "name": "Nordic noir",
+   "parent": "noir"
+  },
+  {
+   "id": "crime",
+   "name": "Crime",
+   "parent": "mystery_crime_and_thriller"
+  },
+  {
+   "id": "gangster",
+   "name": "Gangster",
+   "parent": "crime"
+  },
+  {
+   "id": "heist",
+   "name": "Heist",
+   "parent": "crime"
+  },
+  {
+   "id": "thriller",
+   "name": "Thriller",
+   "parent": "mystery_crime_and_thriller"
+  },
+  {
+   "id": "psychological_thriller",
+   "name": "Psychological thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "domestic_thriller",
+   "name": "Domestic thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "political_thriller",
+   "name": "Political thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "spy",
+   "name": "Spy",
+   "parent": "thriller"
+  },
+  {
+   "id": "legal_thriller",
+   "name": "Legal thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "techno_thriller",
+   "name": "Techno-thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "conspiracy_thriller",
+   "name": "Conspiracy thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "science_fiction",
+   "name": "Science Fiction",
+   "parent": null
+  },
+  {
+   "id": "hard_sf",
+   "name": "Hard SF",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "space_opera",
+   "name": "Space opera",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "military_sf",
+   "name": "Military SF",
+   "parent": "space_opera"
+  },
+  {
+   "id": "first_contact",
+   "name": "First contact",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "cyberpunk",
+   "name": "Cyberpunk",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "retrofuturism",
+   "name": "Retrofuturism",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "steampunk",
+   "name": "Steampunk",
+   "parent": "retrofuturism"
+  },
+  {
+   "id": "dystopian",
+   "name": "Dystopian",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "totalitarian_dystopia",
+   "name": "Totalitarian dystopia",
+   "parent": "dystopian"
+  },
+  {
+   "id": "utopian",
+   "name": "Utopian",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "post_apocalyptic",
+   "name": "Post-apocalyptic",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "alternate_history",
+   "name": "Alternate history",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "time_travel",
+   "name": "Time travel",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "social_sf",
+   "name": "Social SF",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "superhero",
+   "name": "Superhero",
+   "parent": "science_fiction"
+  },
+  {
+   "id": "fantasy",
+   "name": "Fantasy",
+   "parent": null
+  },
+  {
+   "id": "epic_high_fantasy",
+   "name": "Epic / high fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "sword_and_sorcery",
+   "name": "Sword and sorcery",
+   "parent": "fantasy"
+  },
+  {
+   "id": "low_fantasy",
+   "name": "Low fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "dark_fantasy",
+   "name": "Dark fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "grimdark",
+   "name": "Grimdark",
+   "parent": "dark_fantasy"
+  },
+  {
+   "id": "urban_fantasy",
+   "name": "Urban fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "portal_and_school_fantasy",
+   "name": "Portal & school fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "romantasy",
+   "name": "Romantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "mythic_fantasy",
+   "name": "Mythic fantasy",
+   "parent": "fantasy"
+  },
+  {
+   "id": "horror",
+   "name": "Horror",
+   "parent": null
+  },
+  {
+   "id": "gothic_horror",
+   "name": "Gothic horror",
+   "parent": "horror"
+  },
+  {
+   "id": "supernatural_horror",
+   "name": "Supernatural horror",
+   "parent": "horror"
+  },
+  {
+   "id": "haunted_house",
+   "name": "Haunted house",
+   "parent": "supernatural_horror"
+  },
+  {
+   "id": "vampire",
+   "name": "Vampire",
+   "parent": "supernatural_horror"
+  },
+  {
+   "id": "werewolf",
+   "name": "Werewolf",
+   "parent": "supernatural_horror"
+  },
+  {
+   "id": "zombie",
+   "name": "Zombie",
+   "parent": "supernatural_horror"
+  },
+  {
+   "id": "psychological_horror",
+   "name": "Psychological horror",
+   "parent": "horror"
+  },
+  {
+   "id": "cosmic_horror",
+   "name": "Cosmic horror",
+   "parent": "horror"
+  },
+  {
+   "id": "body_horror",
+   "name": "Body horror",
+   "parent": "horror"
+  },
+  {
+   "id": "folk_horror",
+   "name": "Folk horror",
+   "parent": "horror"
+  },
+  {
+   "id": "extreme_horror",
+   "name": "Extreme horror",
+   "parent": "horror"
+  },
+  {
+   "id": "adventure_and_survival",
+   "name": "Adventure & Survival",
+   "parent": null
+  },
+  {
+   "id": "adventure",
+   "name": "Adventure",
+   "parent": "adventure_and_survival"
+  },
+  {
+   "id": "swashbuckler",
+   "name": "Swashbuckler",
+   "parent": "adventure"
+  },
+  {
+   "id": "survival",
+   "name": "Survival",
+   "parent": "adventure_and_survival"
+  },
+  {
+   "id": "disaster",
+   "name": "Disaster",
+   "parent": "survival"
+  },
+  {
+   "id": "road_novel",
+   "name": "Road novel",
+   "parent": "adventure_and_survival"
+  },
+  {
+   "id": "maritime",
+   "name": "Maritime",
+   "parent": "adventure_and_survival"
+  },
+  {
+   "id": "picaresque",
+   "name": "Picaresque",
+   "parent": "adventure_and_survival"
+  },
+  {
+   "id": "war",
+   "name": "War",
+   "parent": null
+  },
+  {
+   "id": "anti_war",
+   "name": "Anti-war",
+   "parent": "war"
+  },
+  {
+   "id": "holocaust_literature",
+   "name": "Holocaust literature",
+   "parent": "war"
+  },
+  {
+   "id": "western",
+   "name": "Western",
+   "parent": null
+  },
+  {
+   "id": "revisionist_western",
+   "name": "Revisionist Western",
+   "parent": "western"
+  },
+  {
+   "id": "neo_western",
+   "name": "Neo-Western",
+   "parent": "western"
+  },
+  {
+   "id": "epic_and_myth",
+   "name": "Epic & Myth",
+   "parent": null
+  },
+  {
+   "id": "epic",
+   "name": "Epic",
+   "parent": "epic_and_myth"
+  },
+  {
+   "id": "mythology",
+   "name": "Mythology",
+   "parent": "epic_and_myth"
+  },
+  {
+   "id": "folklore",
+   "name": "Folklore",
+   "parent": "epic_and_myth"
+  },
+  {
+   "id": "fairy_tale",
+   "name": "Fairy tale",
+   "parent": "folklore"
+  },
+  {
+   "id": "children_s_and_young_adult",
+   "name": "Children's & Young Adult",
+   "parent": null
+  },
+  {
+   "id": "children_s",
+   "name": "Children's",
+   "parent": "children_s_and_young_adult"
+  },
+  {
+   "id": "middle_grade",
+   "name": "Middle grade",
+   "parent": "children_s_and_young_adult"
+  },
+  {
+   "id": "young_adult",
+   "name": "Young adult",
+   "parent": "children_s_and_young_adult"
+  },
+  {
+   "id": "philosophy",
+   "name": "Philosophy",
+   "parent": null
+  },
+  {
+   "id": "ancient_and_classical",
+   "name": "Ancient & classical",
+   "parent": "philosophy"
+  },
+  {
+   "id": "eastern",
+   "name": "Eastern",
+   "parent": "philosophy"
+  },
+  {
+   "id": "modern",
+   "name": "Modern",
+   "parent": "philosophy"
+  },
+  {
+   "id": "existentialism",
+   "name": "Existentialism",
+   "parent": "philosophy"
+  },
+  {
+   "id": "absurdism",
+   "name": "Absurdism",
+   "parent": "existentialism"
+  },
+  {
+   "id": "nihilism_and_pessimism",
+   "name": "Nihilism & pessimism",
+   "parent": "philosophy"
+  },
+  {
+   "id": "political_and_social_theory",
+   "name": "Political & social theory",
+   "parent": "philosophy"
+  },
+  {
+   "id": "religion_and_spirituality",
+   "name": "Religion & Spirituality",
+   "parent": null
+  },
+  {
+   "id": "scripture_and_sacred_texts",
+   "name": "Scripture & sacred texts",
+   "parent": "religion_and_spirituality"
+  },
+  {
+   "id": "theology_and_mysticism",
+   "name": "Theology & mysticism",
+   "parent": "religion_and_spirituality"
+  },
+  {
+   "id": "secularism_and_atheism",
+   "name": "Secularism & atheism",
+   "parent": "religion_and_spirituality"
+  },
+  {
+   "id": "history",
+   "name": "History",
+   "parent": null
+  },
+  {
+   "id": "ancient_and_medieval_history",
+   "name": "Ancient & medieval history",
+   "parent": "history"
+  },
+  {
+   "id": "modern_history",
+   "name": "Modern history",
+   "parent": "history"
+  },
+  {
+   "id": "military_history",
+   "name": "Military history",
+   "parent": "history"
+  },
+  {
+   "id": "social_sciences",
+   "name": "Social Sciences",
+   "parent": null
+  },
+  {
+   "id": "psychology",
+   "name": "Psychology",
+   "parent": "social_sciences"
+  },
+  {
+   "id": "sociology_and_anthropology",
+   "name": "Sociology & anthropology",
+   "parent": "social_sciences"
+  },
+  {
+   "id": "economics_and_business",
+   "name": "Economics & business",
+   "parent": "social_sciences"
+  },
+  {
+   "id": "economics",
+   "name": "Economics",
+   "parent": "economics_and_business"
+  },
+  {
+   "id": "business_and_finance",
+   "name": "Business & finance",
+   "parent": "economics_and_business"
+  },
+  {
+   "id": "politics_and_current_affairs",
+   "name": "Politics & current affairs",
+   "parent": "social_sciences"
+  },
+  {
+   "id": "science_and_nature",
+   "name": "Science & Nature",
+   "parent": null
+  },
+  {
+   "id": "popular_science",
+   "name": "Popular science",
+   "parent": "science_and_nature"
+  },
+  {
+   "id": "medicine_and_health",
+   "name": "Medicine & health",
+   "parent": "science_and_nature"
+  },
+  {
+   "id": "nature_and_environment",
+   "name": "Nature & environment",
+   "parent": "science_and_nature"
+  },
+  {
+   "id": "life_writing",
+   "name": "Life Writing",
+   "parent": null
+  },
+  {
+   "id": "biography",
+   "name": "Biography",
+   "parent": "life_writing"
+  },
+  {
+   "id": "memoir_and_autobiography",
+   "name": "Memoir & autobiography",
+   "parent": "life_writing"
+  },
+  {
+   "id": "diaries_and_letters",
+   "name": "Diaries & letters",
+   "parent": "life_writing"
+  },
+  {
+   "id": "narrative_nonfiction",
+   "name": "Narrative Nonfiction",
+   "parent": null
+  },
+  {
+   "id": "true_crime",
+   "name": "True crime",
+   "parent": "narrative_nonfiction"
+  },
+  {
+   "id": "journalism",
+   "name": "Journalism",
+   "parent": "narrative_nonfiction"
+  },
+  {
+   "id": "travel_writing",
+   "name": "Travel writing",
+   "parent": "narrative_nonfiction"
+  },
+  {
+   "id": "sports_writing",
+   "name": "Sports writing",
+   "parent": "narrative_nonfiction"
+  },
+  {
+   "id": "essays_criticism_and_culture",
+   "name": "Essays, Criticism & Culture",
+   "parent": null
+  },
+  {
+   "id": "essay",
+   "name": "Essay",
+   "parent": "essays_criticism_and_culture"
+  },
+  {
+   "id": "literary_and_cultural_criticism",
+   "name": "Literary & cultural criticism",
+   "parent": "essays_criticism_and_culture"
+  },
+  {
+   "id": "art_music_and_film",
+   "name": "Art, music & film",
+   "parent": "essays_criticism_and_culture"
+  },
+  {
+   "id": "self_help_and_practical",
+   "name": "Self-Help & Practical",
+   "parent": null
+  },
+  {
+   "id": "self_help_and_productivity",
+   "name": "Self-help & productivity",
+   "parent": "self_help_and_practical"
+  },
+  {
+   "id": "personal_finance",
+   "name": "Personal finance",
+   "parent": "self_help_and_practical"
+  },
+  {
+   "id": "how_to_and_skills",
+   "name": "How-to & skills",
+   "parent": "self_help_and_practical"
+  }
+ ],
+ "links": [
+  [
+   "existentialism",
+   "existentialist_fiction"
+  ],
+  [
+   "absurdism",
+   "absurdist_fiction"
+  ],
+  [
+   "philosophy",
+   "philosophical_fiction"
+  ],
+  [
+   "political_and_social_theory",
+   "political_and_social_fiction"
+  ],
+  [
+   "psychology",
+   "psychological_fiction"
+  ],
+  [
+   "mythology",
+   "mythic_fantasy"
+  ],
+  [
+   "memoir_and_autobiography",
+   "autofiction"
+  ],
+  [
+   "modern_history",
+   "historical_fiction"
+  ],
+  [
+   "ancient_and_medieval_history",
+   "ancient_world_setting"
+  ],
+  [
+   "ancient_and_medieval_history",
+   "medieval_setting"
+  ],
+  [
+   "military_history",
+   "war"
+  ],
+  [
+   "true_crime",
+   "crime"
+  ],
+  [
+   "nihilism_and_pessimism",
+   "existentialist_fiction"
+  ]
+ ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Bhagavad Gita",
+    "author": "Vyasa",
+    "year": -200,
+    "form": "scripture",
+    "tagline": "On a battlefield, Krishna teaches a hesitant warrior duty, devotion and detachment.",
+    "primary": ["scripture_and_sacred_texts", "eastern", "theology_and_mysticism"],
+    "influence": ["epic", "mythology"],
+    "metrics": {
+      "momentum": 25, "prose_density": 50, "structural_complexity": 20,
+      "abstraction": 90, "interiority": 65, "tone": 30,
+      "emotional_intensity": 45, "humor": 0, "scope": 85,
+      "plot_vs_character": 35, "moral_ambiguity": 45,
+      "prescriptiveness": 90, "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Almost pure doctrine with cosmic scope; the battle frame barely moves, and there is no humor."
+  },
+  {
+    "title": "Industrial Society and Its Future",
+    "author": "Theodore Kaczynski",
+    "year": 1995,
+    "form": "treatise",
+    "tagline": "A numbered manifesto claiming industrial technology destroys human autonomy and must collapse.",
+    "primary": ["political_and_social_theory"],
+    "influence": ["psychology", "sociology_and_anthropology", "nature_and_environment"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 30,
+      "abstraction": 80, "interiority": 15, "tone": 80,
+      "emotional_intensity": 35, "humor": 0, "scope": 95,
+      "plot_vs_character": null, "moral_ambiguity": 20,
+      "prescriptiveness": 95, "rigor": 30
+    },
+    "confidence": "medium",
+    "note": "Maximally prescriptive, civilizational scope; plain, flat prose; systematic form but thin evidence."
+  },
+  {
+    "title": "Critique of Pure Reason",
+    "author": "Immanuel Kant",
+    "year": 1781,
+    "form": "treatise",
+    "tagline": "Kant maps what reason can know and where metaphysics overreaches.",
+    "primary": ["modern"],
+    "influence": [],
+    "metrics": {
+      "momentum": 15, "prose_density": 95, "structural_complexity": 80,
+      "abstraction": 100, "interiority": 35, "tone": 40,
+      "emotional_intensity": 5, "humor": 0, "scope": 70,
+      "plot_vs_character": null, "moral_ambiguity": null,
+      "prescriptiveness": 65, "rigor": 85
+    },
+    "confidence": "high",
+    "note": "Peak abstraction and density, with a layered architectonic structure; emotionally cold and humorless."
+  },
+  {
+    "title": "The Elementary Particles",
+    "author": "Michel Houellebecq",
+    "year": 1998,
+    "form": "novel",
+    "tagline": "Two half-brothers, one lustful and one loveless, embody a dying Western individualism.",
+    "primary": ["philosophical_fiction", "satire"],
+    "influence": ["social_sf", "domestic_and_family_saga", "black_comedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 50, "structural_complexity": 50,
+      "abstraction": 60, "interiority": 65, "tone": 90,
+      "emotional_intensity": 60, "humor": 40, "scope": 75,
+      "plot_vs_character": 30, "moral_ambiguity": 70,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total bleakness and civilizational reach; essayistic digressions and a future-narrator frame lift complexity."
+  }
+]

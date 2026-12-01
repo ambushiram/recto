@@ -1,0 +1,452 @@
+[
+  {
+    "title": "It",
+    "author": "Stephen King",
+    "year": 1986,
+    "form": "novel",
+    "tagline": "Seven misfit friends fight a shape-shifting evil in Derry, as kids and adults.",
+    "primary": ["supernatural_horror", "coming_of_age"],
+    "influence": ["cosmic_horror"],
+    "metrics": {
+      "momentum": 55, "prose_density": 40, "structural_complexity": 75,
+      "abstraction": 25, "interiority": 60, "tone": 70,
+      "emotional_intensity": 80, "humor": 30, "scope": 45,
+      "plot_vs_character": 55, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Two interwoven timelines, many POVs and Derry interludes; long digressions temper momentum."
+  },
+  {
+    "title": "The Perfect Marriage",
+    "author": "Jeneva Rose",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A defense attorney represents her cheating husband, accused of murdering his mistress.",
+    "primary": ["domestic_thriller", "legal_thriller"],
+    "influence": ["psychological_thriller"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 45, "tone": 60,
+      "emotional_intensity": 55, "humor": 5, "scope": 15,
+      "plot_vs_character": 80, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plain prose and short twisty chapters drive high momentum; tightly domestic scope."
+  },
+  {
+    "title": "A Wrinkle in Time",
+    "author": "Madeleine L'Engle",
+    "year": 1962,
+    "form": "novel",
+    "tagline": "Meg travels across the universe to rescue her father from a conformist darkness.",
+    "primary": ["middle_grade", "portal_and_school_fantasy"],
+    "influence": ["dystopian", "coming_of_age"],
+    "metrics": {
+      "momentum": 65, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 55, "interiority": 50, "tone": 30,
+      "emotional_intensity": 50, "humor": 20, "scope": 70,
+      "plot_vs_character": 55, "moral_ambiguity": 10,
+      "prescriptiveness": 50, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic good-versus-evil struggle; clearly argues love and individuality defeat conformity."
+  },
+  {
+    "title": "Kingdom of Ash",
+    "author": "Sarah J. Maas",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "Scattered allies converge for a final war against a demon king.",
+    "primary": ["epic_high_fantasy", "romantasy"],
+    "influence": ["young_adult"],
+    "metrics": {
+      "momentum": 70, "prose_density": 35, "structural_complexity": 65,
+      "abstraction": 15, "interiority": 50, "tone": 55,
+      "emotional_intensity": 80, "humor": 15, "scope": 75,
+      "plot_vs_character": 65, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Sprawling multi-POV war finale with continent-wide stakes and heavy emotional payoffs."
+  },
+  {
+    "title": "The Odyssey",
+    "author": "Homer",
+    "year": -725,
+    "form": "poetry",
+    "tagline": "A cunning king spends ten years fighting his way home from Troy.",
+    "primary": ["epic", "mythology"],
+    "influence": ["adventure", "maritime"],
+    "metrics": {
+      "momentum": 60, "prose_density": 55, "structural_complexity": 60,
+      "abstraction": 25, "interiority": 35, "tone": 35,
+      "emotional_intensity": 55, "humor": 20, "scope": 55,
+      "plot_vs_character": 70, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nested flashback narration and the Telemachy raise structural complexity; episodic, event-driven."
+  },
+  {
+    "title": "A Man Called Ove",
+    "author": "Fredrik Backman",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A grieving, cantankerous widower is slowly pulled back into life by neighbors.",
+    "primary": ["book_club_fiction", "slice_of_life"],
+    "influence": ["black_comedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 20, "structural_complexity": 35,
+      "abstraction": 15, "interiority": 55, "tone": 25,
+      "emotional_intensity": 70, "humor": 65, "scope": 15,
+      "plot_vs_character": 20, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm and funny despite grief; intimate, character-driven, built to make readers cry."
+  },
+  {
+    "title": "Tuesdays with Morrie",
+    "author": "Mitch Albom",
+    "year": 1997,
+    "form": "life_writing",
+    "tagline": "A journalist's weekly visits with his dying old professor about life's lessons.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["self_help_and_productivity"],
+    "metrics": {
+      "momentum": 35, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 60, "interiority": 50, "tone": 35,
+      "emotional_intensity": 70, "humor": 20, "scope": 20,
+      "plot_vs_character": 15, "moral_ambiguity": 10,
+      "prescriptiveness": 80, "rigor": 5
+    },
+    "confidence": "high",
+    "note": "Openly preaches how to live; anecdotal, not rigorous; very simple sentences."
+  },
+  {
+    "title": "My Sister's Keeper",
+    "author": "Jodi Picoult",
+    "year": 2004,
+    "form": "novel",
+    "tagline": "A girl conceived as a donor sues her parents for rights to her body.",
+    "primary": ["book_club_fiction", "domestic_and_family_saga", "legal_fiction"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 55,
+      "abstraction": 30, "interiority": 65, "tone": 70,
+      "emotional_intensity": 85, "humor": 15, "scope": 15,
+      "plot_vs_character": 45, "moral_ambiguity": 80,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rotating narrators around a genuine ethical dilemma; wrenching, deliberately unresolved morally."
+  },
+  {
+    "title": "Sharp Objects",
+    "author": "Gillian Flynn",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "A troubled reporter returns home to cover two murdered girls.",
+    "primary": ["psychological_thriller", "southern_gothic"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 70, "prose_density": 40, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 75, "tone": 90,
+      "emotional_intensity": 75, "humor": 15, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total bleakness of small-town family rot, filtered through a damaged narrator's head."
+  },
+  {
+    "title": "Red, White & Royal Blue",
+    "author": "Casey McQuiston",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "The US president's son falls for the British prince he can't stand.",
+    "primary": ["romantic_comedy", "contemporary_romance"],
+    "influence": ["political_and_social_fiction"],
+    "metrics": {
+      "momentum": 65, "prose_density": 25, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 55, "tone": 10,
+      "emotional_intensity": 55, "humor": 75, "scope": 30,
+      "plot_vs_character": 40, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very hopeful and pervasively funny; banter-driven romance with light political backdrop."
+  },
+  {
+    "title": "Eleanor & Park",
+    "author": "Rainbow Rowell",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "Two misfit teens fall in love over comics and mixtapes in 1986.",
+    "primary": ["young_adult", "coming_of_age", "contemporary_romance"],
+    "influence": ["social_realism"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 25,
+      "abstraction": 10, "interiority": 70, "tone": 55,
+      "emotional_intensity": 70, "humor": 35, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deeply intimate, alternating inner voices; sweet romance shadowed by a harsh home life."
+  },
+  {
+    "title": "The Titan's Curse",
+    "author": "Rick Riordan",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "Percy and friends race to rescue Annabeth and the kidnapped goddess Artemis.",
+    "primary": ["middle_grade", "mythic_fantasy"],
+    "influence": ["adventure"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 35, "tone": 25,
+      "emotional_intensity": 45, "humor": 70, "scope": 50,
+      "plot_vs_character": 80, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Quest-driven, joke-filled first-person narration; simple sentences and a single linear thread."
+  },
+  {
+    "title": "Tower of Dawn",
+    "author": "Sarah J. Maas",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "A wounded lord seeks healing and allies in a distant southern empire.",
+    "primary": ["epic_high_fantasy", "romantasy"],
+    "influence": ["young_adult"],
+    "metrics": {
+      "momentum": 50, "prose_density": 35, "structural_complexity": 45,
+      "abstraction": 15, "interiority": 55, "tone": 40,
+      "emotional_intensity": 60, "humor": 15, "scope": 60,
+      "plot_vs_character": 50, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slower, healing-focused side volume; lore reveals widen scope beyond the main cast."
+  },
+  {
+    "title": "Gone with the Wind",
+    "author": "Margaret Mitchell",
+    "year": 1936,
+    "form": "novel",
+    "tagline": "A willful Southern belle claws through the Civil War and its aftermath.",
+    "primary": ["historical_fiction", "historical_romance"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 60, "prose_density": 40, "structural_complexity": 25,
+      "abstraction": 20, "interiority": 55, "tone": 55,
+      "emotional_intensity": 70, "humor": 25, "scope": 65,
+      "plot_vs_character": 45, "moral_ambiguity": 60,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Morally compromised heroine; romanticizes the Old South (Lost Cause), hence moderate prescriptiveness."
+  },
+  {
+    "title": "The Battle of the Labyrinth",
+    "author": "Rick Riordan",
+    "year": 2008,
+    "form": "novel",
+    "tagline": "Percy explores Daedalus's shifting maze to stop an invasion of camp.",
+    "primary": ["middle_grade", "mythic_fantasy"],
+    "influence": ["adventure"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 35, "tone": 30,
+      "emotional_intensity": 50, "humor": 65, "scope": 50,
+      "plot_vs_character": 80, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless episodic quest with constant humor; slightly darker stakes than earlier entries."
+  },
+  {
+    "title": "The Giving Tree",
+    "author": "Shel Silverstein",
+    "year": 1964,
+    "form": "picture_book",
+    "tagline": "A tree gives everything she has to a boy across his lifetime.",
+    "primary": ["children_s"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 5, "structural_complexity": 5,
+      "abstraction": 55, "interiority": 20, "tone": 60,
+      "emotional_intensity": 55, "humor": 5, "scope": 20,
+      "plot_vs_character": 40, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Minimal words, one thread; famously ambiguous whether selfless love here is ideal or troubling."
+  },
+  {
+    "title": "Becoming",
+    "author": "Michelle Obama",
+    "year": 2018,
+    "form": "life_writing",
+    "tagline": "From Chicago's South Side to the White House, a former First Lady's story.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["politics_and_current_affairs"],
+    "metrics": {
+      "momentum": 45, "prose_density": 25, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 60, "tone": 15,
+      "emotional_intensity": 45, "humor": 25, "scope": 35,
+      "plot_vs_character": 25, "moral_ambiguity": 15,
+      "prescriptiveness": 45, "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Hopeful, chronological, personal; mild advocacy for self-belief and public service."
+  },
+  {
+    "title": "The Inmate",
+    "author": "Freida McFadden",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A prison nurse practitioner must treat the ex she helped convict of murder.",
+    "primary": ["psychological_thriller"],
+    "influence": ["prison_fiction"],
+    "metrics": {
+      "momentum": 90, "prose_density": 10, "structural_complexity": 30,
+      "abstraction": 5, "interiority": 45, "tone": 55,
+      "emotional_intensity": 55, "humor": 10, "scope": 10,
+      "plot_vs_character": 85, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose, cliffhanger chapters, past/present split; pure twist-driven page-turner."
+  },
+  {
+    "title": "Just for the Summer",
+    "author": "Abby Jimenez",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "Two people cursed to be everyone's last ex before 'the one' date to break it.",
+    "primary": ["contemporary_romance", "romantic_comedy"],
+    "influence": [],
+    "metrics": {
+      "momentum": 55, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 60, "tone": 20,
+      "emotional_intensity": 60, "humor": 55, "scope": 10,
+      "plot_vs_character": 30, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Funny dual-POV romance with heavier family-wound subplots; warm, intimate, character-led."
+  },
+  {
+    "title": "None of This Is True",
+    "author": "Lisa Jewell",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "A podcaster profiles a stranger sharing her birthday, and regrets it.",
+    "primary": ["psychological_thriller"],
+    "influence": ["domestic_thriller"],
+    "metrics": {
+      "momentum": 75, "prose_density": 25, "structural_complexity": 50,
+      "abstraction": 10, "interiority": 50, "tone": 75,
+      "emotional_intensity": 60, "humor": 10, "scope": 15,
+      "plot_vs_character": 70, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Podcast and documentary-transcript framing adds structure; dark, unreliable, unsettling ending."
+  },
+  {
+    "title": "The Housemaid Is Watching",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "Millie moves to the suburbs and suspects her new neighbors hide something.",
+    "primary": ["domestic_thriller"],
+    "influence": ["psychological_thriller"],
+    "metrics": {
+      "momentum": 85, "prose_density": 10, "structural_complexity": 30,
+      "abstraction": 5, "interiority": 45, "tone": 50,
+      "emotional_intensity": 50, "humor": 15, "scope": 10,
+      "plot_vs_character": 85, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Series-standard fast, plain, twist-led thriller; specifics scored conservatively."
+  },
+  {
+    "title": "Red Queen",
+    "author": "Victoria Aveyard",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "A commoner reveals impossible powers in a kingdom ruled by superpowered elites.",
+    "primary": ["young_adult", "dystopian"],
+    "influence": ["superhero", "romantasy"],
+    "metrics": {
+      "momentum": 80, "prose_density": 20, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 50, "tone": 60,
+      "emotional_intensity": 60, "humor": 10, "scope": 55,
+      "plot_vs_character": 70, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, linear, betrayal-driven plot; class-war setting gives mid-range scope."
+  },
+  {
+    "title": "Into the Wild",
+    "author": "Jon Krakauer",
+    "year": 1996,
+    "form": "narrative_nonfiction",
+    "tagline": "Reconstructing why a young idealist walked alone into the Alaskan wilderness.",
+    "primary": ["journalism", "biography"],
+    "influence": ["nature_and_environment", "memoir_and_autobiography"],
+    "metrics": {
+      "momentum": 45, "prose_density": 35, "structural_complexity": 50,
+      "abstraction": 35, "interiority": 45, "tone": 70,
+      "emotional_intensity": 60, "humor": 5, "scope": 20,
+      "plot_vs_character": 50, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": 55
+    },
+    "confidence": "high",
+    "note": "Nonlinear, digresses into parallel lives and Krakauer's own; reported but sympathetic."
+  },
+  {
+    "title": "Wonder",
+    "author": "R.J. Palacio",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A boy with a facial difference starts school for the first time.",
+    "primary": ["middle_grade", "school_story"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 40,
+      "abstraction": 15, "interiority": 60, "tone": 10,
+      "emotional_intensity": 60, "humor": 40, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 15,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very hopeful; multiple narrators; explicitly urges readers to choose kindness."
+  },
+  {
+    "title": "The Tattooist of Auschwitz",
+    "author": "Heather Morris",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "The camp's prisoner-tattooist falls in love with a woman he numbers.",
+    "primary": ["holocaust_literature", "biographical_novel"],
+    "influence": ["historical_romance"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 40, "tone": 75,
+      "emotional_intensity": 70, "humor": 5, "scope": 35,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak setting softened by a love story; very plain prose; historical accuracy disputed."
+  }
+]

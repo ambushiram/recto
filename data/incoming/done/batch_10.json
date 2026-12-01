@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Things We Never Got Over",
+    "author": "Lucy Score",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A runaway bride lands in a small town and clashes with its grumpy barber.",
+    "primary": ["contemporary_romance"],
+    "influence": ["romantic_comedy", "crime"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 55, "tone": 25,
+      "emotional_intensity": 55, "humor": 55, "scope": 15,
+      "plot_vs_character": 40, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose and tight small-town focus; banter-heavy and warm despite a crime subplot."
+  },
+  {
+    "title": "The Name of the Wind",
+    "author": "Patrick Rothfuss",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "A legendary innkeeper recounts his gifted, hungry youth and years at the University.",
+    "primary": ["epic_high_fantasy", "coming_of_age"],
+    "influence": ["portal_and_school_fantasy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 50, "structural_complexity": 35,
+      "abstraction": 25, "interiority": 60, "tone": 40,
+      "emotional_intensity": 50, "humor": 35, "scope": 40,
+      "plot_vs_character": 45, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Frame narrative adds some structure; lyrical but readable, leisurely pacing through school life."
+  },
+  {
+    "title": "Powerless",
+    "author": "Lauren Roberts",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "A powerless thief hides among the gifted elite in deadly royal trials.",
+    "primary": ["romantasy", "young_adult"],
+    "influence": ["dystopian"],
+    "metrics": {
+      "momentum": 75, "prose_density": 20, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 50, "tone": 50,
+      "emotional_intensity": 55, "humor": 30, "scope": 40,
+      "plot_vs_character": 60, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast trial-driven plot in simple prose; enemies-to-lovers banter gives moderate humor."
+  },
+  {
+    "title": "One of Us Is Lying",
+    "author": "Karen M. McManus",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "Four students become suspects when a classmate dies during detention.",
+    "primary": ["whodunit", "young_adult"],
+    "influence": ["school_story"],
+    "metrics": {
+      "momentum": 80, "prose_density": 15, "structural_complexity": 40,
+      "abstraction": 10, "interiority": 50, "tone": 45,
+      "emotional_intensity": 50, "humor": 25, "scope": 15,
+      "plot_vs_character": 65, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short-chapter rotating four-narrator mystery; very plain prose and a single high-school setting."
+  },
+  {
+    "title": "The Four Winds",
+    "author": "Kristin Hannah",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "A mother flees the Dust Bowl for California and finds only exploitation.",
+    "primary": ["historical_fiction", "domestic_and_family_saga"],
+    "influence": ["social_realism"],
+    "metrics": {
+      "momentum": 50, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 25, "interiority": 55, "tone": 70,
+      "emotional_intensity": 80, "humor": 5, "scope": 45,
+      "plot_vs_character": 45, "moral_ambiguity": 30,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless hardship drives high intensity and bleakness; openly sides with migrant workers' organizing."
+  },
+  {
+    "title": "Then She Was Gone",
+    "author": "Lisa Jewell",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "Years after her daughter vanished, a mother meets a man with unsettling connections.",
+    "primary": ["psychological_thriller", "domestic_thriller"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 75, "prose_density": 20, "structural_complexity": 45,
+      "abstraction": 15, "interiority": 55, "tone": 70,
+      "emotional_intensity": 65, "humor": 10, "scope": 15,
+      "plot_vs_character": 65, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Shifting viewpoints and timelines build a dark, page-turning domestic mystery."
+  },
+  {
+    "title": "To All the Boys I've Loved Before",
+    "author": "Jenny Han",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A shy teen's secret love letters are mailed to every boy she crushed on.",
+    "primary": ["romantic_comedy", "young_adult"],
+    "influence": ["coming_of_age", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 50, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 65, "tone": 15,
+      "emotional_intensity": 40, "humor": 55, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, intimate first-person sister story; plain prose, single linear thread."
+  },
+  {
+    "title": "Jurassic Park",
+    "author": "Michael Crichton",
+    "year": 1990,
+    "form": "novel",
+    "tagline": "A theme park of cloned dinosaurs breaks down on a remote island.",
+    "primary": ["techno_thriller", "hard_sf"],
+    "influence": ["survival"],
+    "metrics": {
+      "momentum": 85, "prose_density": 30, "structural_complexity": 40,
+      "abstraction": 40, "interiority": 20, "tone": 60,
+      "emotional_intensity": 55, "humor": 20, "scope": 40,
+      "plot_vs_character": 85, "moral_ambiguity": 50,
+      "prescriptiveness": 65, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Event-driven chase with thin interiority; Malcolm's chaos-theory sermons push a clear anti-hubris message."
+  },
+  {
+    "title": "Mistborn: The Final Empire",
+    "author": "Brandon Sanderson",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "A street thief joins a crew plotting to overthrow an immortal tyrant.",
+    "primary": ["epic_high_fantasy", "heist"],
+    "influence": ["dystopian", "coming_of_age"],
+    "metrics": {
+      "momentum": 75, "prose_density": 25, "structural_complexity": 30,
+      "abstraction": 25, "interiority": 45, "tone": 55,
+      "emotional_intensity": 60, "humor": 25, "scope": 60,
+      "plot_vs_character": 70, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plot-driven heist with systematic magic; plain functional prose, empire-wide stakes."
+  },
+  {
+    "title": "Every Summer After",
+    "author": "Carley Fortune",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A woman returns to a lake town and the boy she left behind.",
+    "primary": ["contemporary_romance", "coming_of_age"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 25, "structural_complexity": 35,
+      "abstraction": 10, "interiority": 70, "tone": 35,
+      "emotional_intensity": 60, "humor": 25, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Then/now dual timeline; nostalgic, interior and tightly focused on one relationship and place."
+  },
+  {
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "A father and his son cross a dead America toward the sea.",
+    "primary": ["post_apocalyptic", "survival"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 35, "structural_complexity": 10,
+      "abstraction": 40, "interiority": 60, "tone": 95,
+      "emotional_intensity": 85, "humor": 5, "scope": 35,
+      "plot_vs_character": 40, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleakest tone and lowest humor; plain sentences but intense."
+  },
+  {
+    "title": "Atmosphere",
+    "author": "Taylor Jenkins Reid",
+    "year": 2025,
+    "form": "novel",
+    "tagline": "In the 1980s space program, two astronaut trainees fall in love.",
+    "primary": ["historical_fiction", "historical_romance"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 25, "structural_complexity": 40,
+      "abstraction": 20, "interiority": 60, "tone": 35,
+      "emotional_intensity": 65, "humor": 15, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Recent release known only in outline; scored as an accessible, emotional dual-timeline love story."
+  },
+  {
+    "title": "The Return of the King",
+    "author": "J.R.R. Tolkien",
+    "year": 1955,
+    "form": "novel",
+    "tagline": "The war for Middle-earth peaks as two hobbits carry the Ring to Mordor.",
+    "primary": ["epic_high_fantasy", "adventure"],
+    "influence": ["epic"],
+    "metrics": {
+      "momentum": 60, "prose_density": 55, "structural_complexity": 50,
+      "abstraction": 30, "interiority": 30, "tone": 45,
+      "emotional_intensity": 70, "humor": 10, "scope": 90,
+      "plot_vs_character": 65, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Civilizational scope and clear good versus evil; interlaced threads plus appendices."
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "year": 1844,
+    "form": "novel",
+    "tagline": "A wrongly imprisoned sailor escapes, gets rich, and engineers elaborate revenge.",
+    "primary": ["adventure", "melodrama"],
+    "influence": ["prison_fiction", "historical_fiction"],
+    "metrics": {
+      "momentum": 70, "prose_density": 45, "structural_complexity": 55,
+      "abstraction": 30, "interiority": 45, "tone": 45,
+      "emotional_intensity": 70, "humor": 20, "scope": 50,
+      "plot_vs_character": 75, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Sprawling interlocking subplots driven by plot; revenge's justice grows morally murky."
+  },
+  {
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "year": 1603,
+    "form": "play",
+    "tagline": "A Danish prince wavers over avenging his father's murder.",
+    "primary": ["tragedy"],
+    "influence": ["psychological_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 85, "structural_complexity": 35,
+      "abstraction": 60, "interiority": 90, "tone": 80,
+      "emotional_intensity": 80, "humor": 40, "scope": 35,
+      "plot_vs_character": 35, "moral_ambiguity": 80,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Soliloquies give near-maximal interiority; dense verse, real wit, deep moral uncertainty."
+  },
+  {
+    "title": "The Goldfinch",
+    "author": "Donna Tartt",
+    "year": 2013,
+    "form": "novel",
+    "tagline": "A boy who survives a museum bombing secretly keeps a priceless painting.",
+    "primary": ["coming_of_age", "book_club_fiction"],
+    "influence": ["picaresque", "crime"],
+    "metrics": {
+      "momentum": 40, "prose_density": 65, "structural_complexity": 30,
+      "abstraction": 40, "interiority": 80, "tone": 65,
+      "emotional_intensity": 70, "humor": 30, "scope": 30,
+      "plot_vs_character": 30, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Long, digressive, grief-soaked first-person narration; ornate prose and blurred morality."
+  },
+  {
+    "title": "Where the Wild Things Are",
+    "author": "Maurice Sendak",
+    "year": 1963,
+    "form": "picture_book",
+    "tagline": "Sent to bed without supper, Max sails off to rule wild monsters.",
+    "primary": ["children_s"],
+    "influence": ["fairy_tale"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 5,
+      "abstraction": 20, "interiority": 45, "tone": 15,
+      "emotional_intensity": 30, "humor": 35, "scope": 5,
+      "plot_vs_character": 50, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Minimal text, single thread, one child's imagination; warm ending."
+  },
+  {
+    "title": "The God of the Woods",
+    "author": "Liz Moore",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A wealthy family's daughter vanishes from an Adirondack summer camp.",
+    "primary": ["mystery", "book_club_fiction"],
+    "influence": ["historical_fiction", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 60, "prose_density": 40, "structural_complexity": 75,
+      "abstraction": 20, "interiority": 55, "tone": 60,
+      "emotional_intensity": 55, "humor": 10, "scope": 30,
+      "plot_vs_character": 55, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Many narrators and interleaved timelines make it structurally complex for a mystery."
+  },
+  {
+    "title": "Bossypants",
+    "author": "Tina Fey",
+    "year": 2011,
+    "form": "life_writing",
+    "tagline": "A comedy writer's funny account of growing up and running a TV show.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["essay", "art_music_and_film"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 30,
+      "abstraction": 25, "interiority": 50, "tone": 15,
+      "emotional_intensity": 20, "humor": 95, "scope": 20,
+      "plot_vs_character": 30, "moral_ambiguity": 30,
+      "prescriptiveness": 35, "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Joke-dense throughout, emotionally light; anecdotal, not systematic."
+  },
+  {
+    "title": "The Queen of Nothing",
+    "author": "Holly Black",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "An exiled mortal queen returns to Faerie as war threatens her throne.",
+    "primary": ["romantasy", "young_adult"],
+    "influence": ["dark_fantasy"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 55, "tone": 45,
+      "emotional_intensity": 55, "humor": 30, "scope": 35,
+      "plot_vs_character": 60, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brisk courtly scheming; morally grey faerie politics, single first-person thread."
+  },
+  {
+    "title": "Macbeth",
+    "author": "William Shakespeare",
+    "year": 1623,
+    "form": "play",
+    "tagline": "A prophecy drives a Scottish general and his wife to murder for the crown.",
+    "primary": ["tragedy"],
+    "influence": ["psychological_fiction", "supernatural_horror"],
+    "metrics": {
+      "momentum": 75, "prose_density": 80, "structural_complexity": 20,
+      "abstraction": 45, "interiority": 75, "tone": 90,
+      "emotional_intensity": 80, "humor": 10, "scope": 40,
+      "plot_vs_character": 55, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Shortest, fastest tragedy; very bleak, dense verse, guilt-haunted interiority."
+  },
+  {
+    "title": "The Host",
+    "author": "Stephenie Meyer",
+    "year": 2008,
+    "form": "novel",
+    "tagline": "An alien soul inhabits a human body whose owner refuses to disappear.",
+    "primary": ["social_sf", "melodrama"],
+    "influence": ["survival", "post_apocalyptic"],
+    "metrics": {
+      "momentum": 40, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 35, "interiority": 75, "tone": 40,
+      "emotional_intensity": 60, "humor": 15, "scope": 55,
+      "plot_vs_character": 35, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slow, introspective love-triangle story inside one shared mind; occupiers aren't simple villains."
+  },
+  {
+    "title": "A Clash of Kings",
+    "author": "George R.R. Martin",
+    "year": 1998,
+    "form": "novel",
+    "tagline": "Rival kings tear Westeros apart while threats gather beyond the Wall.",
+    "primary": ["epic_high_fantasy", "grimdark"],
+    "influence": ["political_thriller"],
+    "metrics": {
+      "momentum": 60, "prose_density": 45, "structural_complexity": 80,
+      "abstraction": 30, "interiority": 55, "tone": 75,
+      "emotional_intensity": 65, "humor": 30, "scope": 80,
+      "plot_vs_character": 60, "moral_ambiguity": 85,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Many POV threads across a continent; near-total moral greyness and grim tone."
+  },
+  {
+    "title": "The Adventures of Tom Sawyer",
+    "author": "Mark Twain",
+    "year": 1876,
+    "form": "novel",
+    "tagline": "A mischievous Missouri boy hunts treasure and witnesses a murder.",
+    "primary": ["adventure", "coming_of_age"],
+    "influence": ["regional_fiction", "satire"],
+    "metrics": {
+      "momentum": 55, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 35, "tone": 20,
+      "emotional_intensity": 35, "humor": 75, "scope": 20,
+      "plot_vs_character": 55, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Episodic, sunny and comic boyhood in one river town."
+  },
+  {
+    "title": "The Hate U Give",
+    "author": "Angie Thomas",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "A teen witnesses police kill her friend and must decide whether to speak.",
+    "primary": ["young_adult", "political_and_social_fiction"],
+    "influence": ["urban_fiction", "coming_of_age"],
+    "metrics": {
+      "momentum": 60, "prose_density": 20, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 65, "tone": 55,
+      "emotional_intensity": 80, "humor": 35, "scope": 30,
+      "plot_vs_character": 40, "moral_ambiguity": 35,
+      "prescriptiveness": 75, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching yet funny family voice; clearly argues against police violence and for speaking out."
+  }
+]

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recto · Browse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">Recto</a>
+    <nav>
+      <a href="browse.html" class="active">Browse</a>
+      <a href="recommend.html">Recommend</a>
+      <a href="lists.html">Lists</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Browse</h1>
+  <div class="toolbar">
+    <input id="filter" type="text" placeholder="Filter by title or author…">
+    <select id="sort">
+      <option value="title">Title A–Z</option>
+      <option value="author">Author A–Z</option>
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+    </select>
+    <span id="count" class="muted" style="align-self:center"></span>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+<script type="module">
+import { loadData } from "./js/data.js";
+import { esc, cover, bookUrl, showError } from "./js/ui.js";
+
+const grid = document.getElementById("grid");
+const filter = document.getElementById("filter");
+const sort = document.getElementById("sort");
+const count = document.getElementById("count");
+
+const sorters = {
+  title: (a, b) => a.title.localeCompare(b.title),
+  author: (a, b) => a.author.localeCompare(b.author),
+  new: (a, b) => b.year - a.year,
+  old: (a, b) => a.year - b.year,
+};
+
+try {
+  const db = await loadData();
+  const render = () => {
+    const q = filter.value.trim().toLowerCase();
+    const books = db.books
+      .filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
+      .sort(sorters[sort.value]);
+    count.textContent = `${books.length} books`;
+    grid.innerHTML = books.map(b => `
+      <a href="${bookUrl(b)}">
+        ${cover(b, "m")}
+        <div class="book-title">${esc(b.title)}</div>
+        <div class="book-meta">${esc(b.author)}</div>
+      </a>`).join("");
+  };
+  filter.addEventListener("input", render);
+  sort.addEventListener("change", render);
+  render();
+} catch (error) {
+  showError(grid, error);
+}
+</script>
+</body>
+</html>

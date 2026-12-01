@@ -1,0 +1,452 @@
+[
+  {
+    "title": "The Master and Margarita",
+    "author": "Mikhail Bulgakov",
+    "year": 1967,
+    "form": "novel",
+    "tagline": "The Devil visits Soviet Moscow while a novel about Pilate unfolds.",
+    "primary": ["political_satire", "magical_realism"],
+    "influence": ["ancient_world_setting", "black_comedy"],
+    "metrics": {
+      "momentum": 65, "prose_density": 50, "structural_complexity": 70,
+      "abstraction": 45, "interiority": 40, "tone": 45,
+      "emotional_intensity": 50, "humor": 75, "scope": 60,
+      "plot_vs_character": 55, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive comic satire; interwoven Moscow and Jerusalem strands raise structural complexity."
+  },
+  {
+    "title": "A Portrait of the Artist as a Young Man",
+    "author": "James Joyce",
+    "year": 1916,
+    "form": "novel",
+    "tagline": "An Irish boy breaks from family, church and nation to become an artist.",
+    "primary": ["coming_of_age", "modernism", "autofiction"],
+    "influence": ["philosophical_fiction"],
+    "metrics": {
+      "momentum": 35, "prose_density": 70, "structural_complexity": 40,
+      "abstraction": 50, "interiority": 90, "tone": 40,
+      "emotional_intensity": 55, "humor": 15, "scope": 20,
+      "plot_vs_character": 10, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Consciousness-driven prose that matures with Stephen; intimate focus, little plot."
+  },
+  {
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche",
+    "year": 1883,
+    "form": "treatise",
+    "tagline": "A prophet descends from the mountains to preach the Übermensch.",
+    "primary": ["modern", "existentialism"],
+    "influence": ["philosophical_fiction", "secularism_and_atheism"],
+    "metrics": {
+      "momentum": 25, "prose_density": 75, "structural_complexity": 35,
+      "abstraction": 90, "interiority": 60, "tone": 40,
+      "emotional_intensity": 55, "humor": 25, "scope": 85,
+      "plot_vs_character": 20, "moral_ambiguity": 60,
+      "prescriptiveness": 85, "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Prophetic, highly abstract and prescriptive; poetic aphorisms rather than systematic argument."
+  },
+  {
+    "title": "The Idiot",
+    "author": "Fyodor Dostoevsky",
+    "year": 1869,
+    "form": "novel",
+    "tagline": "A purely good prince is destroyed by Petersburg society's passions.",
+    "primary": ["psychological_fiction", "philosophical_fiction"],
+    "influence": ["tragedy", "melodrama"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 40,
+      "abstraction": 55, "interiority": 80, "tone": 75,
+      "emotional_intensity": 85, "humor": 25, "scope": 35,
+      "plot_vs_character": 40, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Feverish scenes and a crushing ending drive intensity; goodness itself proves ambiguous."
+  },
+  {
+    "title": "Paradise Lost",
+    "author": "John Milton",
+    "year": 1667,
+    "form": "poetry",
+    "tagline": "Satan's rebellion and humanity's fall from Eden, in epic blank verse.",
+    "primary": ["epic"],
+    "influence": ["theology_and_mysticism", "tragedy"],
+    "metrics": {
+      "momentum": 35, "prose_density": 95, "structural_complexity": 55,
+      "abstraction": 60, "interiority": 60, "tone": 55,
+      "emotional_intensity": 60, "humor": 5, "scope": 100,
+      "plot_vs_character": 55, "moral_ambiguity": 45,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic scope and Latinate density; argues to justify God, though Satan complicates it."
+  },
+  {
+    "title": "East of Eden",
+    "author": "John Steinbeck",
+    "year": 1952,
+    "form": "novel",
+    "tagline": "Two Salinas Valley families replay Cain and Abel across generations.",
+    "primary": ["domestic_and_family_saga", "pastoral_and_rural"],
+    "influence": ["philosophical_fiction", "historical_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 40, "structural_complexity": 45,
+      "abstraction": 45, "interiority": 60, "tone": 50,
+      "emotional_intensity": 75, "humor": 20, "scope": 55,
+      "plot_vs_character": 45, "moral_ambiguity": 55,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Emotionally heavy family conflict; openly argues for free will (timshel), moderately prescriptive."
+  },
+  {
+    "title": "Mason & Dixon",
+    "author": "Thomas Pynchon",
+    "year": 1997,
+    "form": "novel",
+    "tagline": "Two surveyors draw a line across pre-revolutionary America, retold by a fabulist.",
+    "primary": ["historical_fiction", "postmodernism", "picaresque"],
+    "influence": ["satire"],
+    "metrics": {
+      "momentum": 25, "prose_density": 95, "structural_complexity": 85,
+      "abstraction": 55, "interiority": 45, "tone": 45,
+      "emotional_intensity": 45, "humor": 70, "scope": 75,
+      "plot_vs_character": 50, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Dense 18th-century pastiche, endless digressions and framed tales; consistently comic."
+  },
+  {
+    "title": "Pale Fire",
+    "author": "Vladimir Nabokov",
+    "year": 1962,
+    "form": "novel",
+    "tagline": "A deranged scholar's commentary hijacks a dead poet's final poem.",
+    "primary": ["metafiction", "postmodernism"],
+    "influence": ["black_comedy", "psychological_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 80, "structural_complexity": 95,
+      "abstraction": 40, "interiority": 75, "tone": 45,
+      "emotional_intensity": 40, "humor": 70, "scope": 25,
+      "plot_vs_character": 30, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Poem, commentary and index cross-reference each other; near-maximal structure, sly humor."
+  },
+  {
+    "title": "A Confederacy of Dunces",
+    "author": "John Kennedy Toole",
+    "year": 1980,
+    "form": "novel",
+    "tagline": "A pompous medievalist blunders through jobs and chaos in New Orleans.",
+    "primary": ["picaresque", "absurdist_comedy"],
+    "influence": ["satire", "regional_fiction"],
+    "metrics": {
+      "momentum": 65, "prose_density": 45, "structural_complexity": 45,
+      "abstraction": 20, "interiority": 40, "tone": 25,
+      "emotional_intensity": 25, "humor": 95, "scope": 30,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-constant comedy; light emotional stakes and concrete, eccentric New Orleans characters."
+  },
+  {
+    "title": "Siddhartha",
+    "author": "Hermann Hesse",
+    "year": 1922,
+    "form": "novel",
+    "tagline": "A young Brahmin seeks enlightenment through asceticism, pleasure and a river.",
+    "primary": ["philosophical_fiction"],
+    "influence": ["eastern", "coming_of_age", "theology_and_mysticism"],
+    "metrics": {
+      "momentum": 40, "prose_density": 35, "structural_complexity": 15,
+      "abstraction": 70, "interiority": 75, "tone": 20,
+      "emotional_intensity": 40, "humor": 5, "scope": 30,
+      "plot_vs_character": 25, "moral_ambiguity": 40,
+      "prescriptiveness": 50, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple, linear parable; serene and hopeful, with spiritual ideas over concrete events."
+  },
+  {
+    "title": "Hunger",
+    "author": "Knut Hamsun",
+    "year": 1890,
+    "form": "novel",
+    "tagline": "A starving writer's mind unravels on the streets of Kristiania.",
+    "primary": ["psychological_fiction"],
+    "influence": ["modernism", "existentialist_fiction"],
+    "metrics": {
+      "momentum": 40, "prose_density": 40, "structural_complexity": 15,
+      "abstraction": 30, "interiority": 95, "tone": 75,
+      "emotional_intensity": 70, "humor": 30, "scope": 10,
+      "plot_vs_character": 10, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Almost entirely inside one starving mind; tiny scope, bleak but oddly comic."
+  },
+  {
+    "title": "The Magic Mountain",
+    "author": "Thomas Mann",
+    "year": 1924,
+    "form": "novel",
+    "tagline": "A visit to a Swiss sanatorium stretches into seven years of ideas.",
+    "primary": ["philosophical_fiction", "modernism"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 15, "prose_density": 80, "structural_complexity": 40,
+      "abstraction": 75, "interiority": 65, "tone": 55,
+      "emotional_intensity": 35, "humor": 45, "scope": 65,
+      "plot_vs_character": 15, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slow, digressive debates on time and ideology; ironic distance keeps emotion cool."
+  },
+  {
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "year": 1899,
+    "form": "novel",
+    "tagline": "A steamboat captain travels up the Congo in search of Kurtz.",
+    "primary": ["psychological_fiction", "maritime"],
+    "influence": ["modernism", "political_and_social_fiction"],
+    "metrics": {
+      "momentum": 40, "prose_density": 75, "structural_complexity": 40,
+      "abstraction": 55, "interiority": 65, "tone": 85,
+      "emotional_intensity": 60, "humor": 5, "scope": 50,
+      "plot_vs_character": 35, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brooding, murky frame narration; bleak about colonial horror and human nature."
+  },
+  {
+    "title": "No Longer Human",
+    "author": "Osamu Dazai",
+    "year": 1948,
+    "form": "novel",
+    "tagline": "A man who cannot understand people records his slide into ruin.",
+    "primary": ["psychological_fiction", "autofiction"],
+    "influence": ["existentialist_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 30, "structural_complexity": 25,
+      "abstraction": 35, "interiority": 95, "tone": 90,
+      "emotional_intensity": 75, "humor": 15, "scope": 15,
+      "plot_vs_character": 5, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Confessional, deeply bleak inner life in plain prose; tightly focused on one man."
+  },
+  {
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "year": 1862,
+    "form": "novel",
+    "tagline": "A pardoned convict seeks redemption while an inspector hunts him.",
+    "primary": ["historical_fiction", "political_and_social_fiction"],
+    "influence": ["melodrama", "tragedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 55, "structural_complexity": 60,
+      "abstraction": 55, "interiority": 60, "tone": 50,
+      "emotional_intensity": 85, "humor": 15, "scope": 75,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching melodrama and wide social scope; long essays openly advocate compassion and reform."
+  },
+  {
+    "title": "Steppenwolf",
+    "author": "Hermann Hesse",
+    "year": 1927,
+    "form": "novel",
+    "tagline": "A lonely intellectual torn between man and wolf enters the Magic Theatre.",
+    "primary": ["philosophical_fiction", "psychological_fiction"],
+    "influence": ["surrealist_fiction", "modernism"],
+    "metrics": {
+      "momentum": 35, "prose_density": 50, "structural_complexity": 55,
+      "abstraction": 70, "interiority": 95, "tone": 55,
+      "emotional_intensity": 60, "humor": 30, "scope": 30,
+      "plot_vs_character": 10, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Inner crisis dominates; frame, embedded treatise and surreal finale add structure."
+  },
+  {
+    "title": "American Psycho",
+    "author": "Bret Easton Ellis",
+    "year": 1991,
+    "form": "novel",
+    "tagline": "A Wall Street banker narrates brand names, business cards and murders.",
+    "primary": ["satire", "black_comedy"],
+    "influence": ["extreme_horror", "psychological_thriller"],
+    "metrics": {
+      "momentum": 40, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 25, "interiority": 70, "tone": 85,
+      "emotional_intensity": 35, "humor": 60, "scope": 40,
+      "plot_vs_character": 30, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak and violent but flatly detached narration; repetitive consumer catalogues slow momentum."
+  },
+  {
+    "title": "To the Lighthouse",
+    "author": "Virginia Woolf",
+    "year": 1927,
+    "form": "novel",
+    "tagline": "A family's summer house, a promised trip, and a decade's passing.",
+    "primary": ["modernism", "psychological_fiction"],
+    "influence": ["domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 15, "prose_density": 75, "structural_complexity": 55,
+      "abstraction": 45, "interiority": 95, "tone": 45,
+      "emotional_intensity": 55, "humor": 10, "scope": 20,
+      "plot_vs_character": 5, "moral_ambiguity": null,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nearly all consciousness with minimal event; shifting viewpoints and a time-collapsing middle."
+  },
+  {
+    "title": "Republic",
+    "author": "Plato",
+    "year": -375,
+    "form": "treatise",
+    "tagline": "Socrates builds an ideal city to define justice in the soul.",
+    "primary": ["ancient_and_classical", "political_and_social_theory"],
+    "influence": ["utopian"],
+    "metrics": {
+      "momentum": 35, "prose_density": 45, "structural_complexity": 35,
+      "abstraction": 90, "interiority": 25, "tone": 30,
+      "emotional_intensity": 15, "humor": 15, "scope": 85,
+      "plot_vs_character": null, "moral_ambiguity": 25,
+      "prescriptiveness": 90, "rigor": 55
+    },
+    "confidence": "high",
+    "note": "Highly abstract and prescriptive blueprint; systematic dialectic but not evidence-based."
+  },
+  {
+    "title": "The Recognitions",
+    "author": "William Gaddis",
+    "year": 1955,
+    "form": "novel",
+    "tagline": "A painter forges Old Masters amid a world of counterfeits and frauds.",
+    "primary": ["postmodernism", "satire"],
+    "influence": ["philosophical_fiction", "black_comedy"],
+    "metrics": {
+      "momentum": 20, "prose_density": 90, "structural_complexity": 85,
+      "abstraction": 65, "interiority": 50, "tone": 55,
+      "emotional_intensity": 40, "humor": 60, "scope": 55,
+      "plot_vs_character": 45, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Erudite, allusive density and sprawling cast; slow, satirical treatment of authenticity."
+  },
+  {
+    "title": "V.",
+    "author": "Thomas Pynchon",
+    "year": 1963,
+    "form": "novel",
+    "tagline": "A drifter and an obsessive chase an elusive woman through modern history.",
+    "primary": ["postmodernism"],
+    "influence": ["black_comedy", "spy", "historical_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 80, "structural_complexity": 85,
+      "abstraction": 50, "interiority": 35, "tone": 55,
+      "emotional_intensity": 35, "humor": 65, "scope": 70,
+      "plot_vs_character": 55, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Two alternating plotlines spanning decades and continents; zany humor, cool emotional register."
+  },
+  {
+    "title": "The Sailor Who Fell from Grace with the Sea",
+    "author": "Yukio Mishima",
+    "year": 1963,
+    "form": "novel",
+    "tagline": "A boy's nihilist gang turns on the sailor courting his mother.",
+    "primary": ["psychological_fiction", "coming_of_age"],
+    "influence": ["tragedy", "existentialist_fiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 55, "structural_complexity": 25,
+      "abstraction": 40, "interiority": 75, "tone": 85,
+      "emotional_intensity": 60, "humor": 5, "scope": 15,
+      "plot_vs_character": 35, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Cold, chilling nihilism in an intimate household; almost no humor."
+  },
+  {
+    "title": "Demons",
+    "author": "Fyodor Dostoevsky",
+    "year": 1872,
+    "form": "novel",
+    "tagline": "Radicals and nihilists bring chaos and murder to a provincial town.",
+    "primary": ["political_and_social_fiction", "philosophical_fiction"],
+    "influence": ["political_satire", "tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 50,
+      "abstraction": 70, "interiority": 70, "tone": 85,
+      "emotional_intensity": 80, "humor": 35, "scope": 55,
+      "plot_vs_character": 50, "moral_ambiguity": 70,
+      "prescriptiveness": 65, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, violent and ideas-heavy; clearly warns against revolutionary nihilism."
+  },
+  {
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "year": 180,
+    "form": "treatise",
+    "tagline": "A Roman emperor's private notes on Stoic self-discipline.",
+    "primary": ["ancient_and_classical"],
+    "influence": ["self_help_and_productivity", "diaries_and_letters"],
+    "metrics": {
+      "momentum": 20, "prose_density": 40, "structural_complexity": 20,
+      "abstraction": 85, "interiority": 90, "tone": 40,
+      "emotional_intensity": 25, "humor": 5, "scope": 50,
+      "plot_vs_character": null, "moral_ambiguity": 20,
+      "prescriptiveness": 90, "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Anchor book: abstract, introspective and strongly prescriptive; repetitive personal maxims."
+  },
+  {
+    "title": "Absalom, Absalom!",
+    "author": "William Faulkner",
+    "year": 1936,
+    "form": "novel",
+    "tagline": "Narrators reconstruct the rise and ruin of Thomas Sutpen's dynasty.",
+    "primary": ["southern_gothic", "modernism"],
+    "influence": ["historical_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 20, "prose_density": 95, "structural_complexity": 95,
+      "abstraction": 40, "interiority": 75, "tone": 85,
+      "emotional_intensity": 70, "humor": 5, "scope": 50,
+      "plot_vs_character": 35, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Endless sentences and layered, unreliable retellings; bleak saga of racial and family sin."
+  }
+]

@@ -5096,5 +5096,7199 @@
     },
     "confidence": "medium",
     "note": "Many POV threads and continent-wide war; cliffhanger ending pushes emotional intensity."
+  },
+  {
+    "id": 146,
+    "slug": "atomic_habits__james_clear",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "year": 2018,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Tiny, compounding behavior changes and systems beat goals for lasting self-improvement.",
+    "primary": [
+      "self_help_and_productivity"
+    ],
+    "influence": [
+      "psychology"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 20,
+      "abstraction": 60,
+      "interiority": 25,
+      "tone": 5,
+      "emotional_intensity": 10,
+      "humor": 15,
+      "scope": 30,
+      "plot_vs_character": null,
+      "moral_ambiguity": null,
+      "prescriptiveness": 95,
+      "rigor": 45
+    },
+    "confidence": "high",
+    "note": "Relentlessly prescriptive and upbeat; studies cited but leans on anecdote."
+  },
+  {
+    "id": 147,
+    "slug": "the_sea_of_monsters__rick_riordan",
+    "title": "The Sea of Monsters",
+    "author": "Rick Riordan",
+    "year": 2006,
+    "form": "novel",
+    "series_id": 13,
+    "series_position": 2,
+    "tagline": "Percy sails into the Bermuda Triangle hunting the Golden Fleece to save camp.",
+    "primary": [
+      "mythic_fantasy",
+      "middle_grade",
+      "adventure"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 15,
+      "structural_complexity": 10,
+      "abstraction": 10,
+      "interiority": 40,
+      "tone": 25,
+      "emotional_intensity": 40,
+      "humor": 70,
+      "scope": 40,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fast quest structure with constant wisecracking narration; simple linear prose."
+  },
+  {
+    "id": 148,
+    "slug": "the_glass_castle__jeannette_walls",
+    "title": "The Glass Castle",
+    "author": "Jeannette Walls",
+    "year": 2005,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A woman recalls growing up poor with brilliant, neglectful, nomadic parents.",
+    "primary": [
+      "memoir_and_autobiography"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 20,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 55,
+      "emotional_intensity": 70,
+      "humor": 30,
+      "scope": 20,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Concrete episodic scenes, plainly told; parents neither villains nor heroes."
+  },
+  {
+    "id": 149,
+    "slug": "house_of_earth_and_blood__sarah_j_maas",
+    "title": "House of Earth and Blood",
+    "author": "Sarah J. Maas",
+    "year": 2020,
+    "form": "novel",
+    "series_id": 36,
+    "series_position": 1,
+    "tagline": "A half-Fae woman and an enslaved angel hunt a murderer in a modern magic city.",
+    "primary": [
+      "urban_fantasy",
+      "romantasy"
+    ],
+    "influence": [
+      "mystery"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 30,
+      "structural_complexity": 35,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 50,
+      "emotional_intensity": 70,
+      "humor": 30,
+      "scope": 55,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slow, long buildup then explosive climax; grief-heavy emotional beats."
+  },
+  {
+    "id": 150,
+    "slug": "icebreaker__hannah_grace",
+    "title": "Icebreaker",
+    "author": "Hannah Grace",
+    "year": 2022,
+    "form": "novel",
+    "series_id": 37,
+    "series_position": 1,
+    "tagline": "A college figure skater and a hockey captain forced to share ice fall together.",
+    "primary": [
+      "sports_romance"
+    ],
+    "influence": [
+      "erotica"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 5,
+      "interiority": 60,
+      "tone": 15,
+      "emotional_intensity": 50,
+      "humor": 45,
+      "scope": 5,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very intimate, concrete and warm; relationship-driven dual POV with banter."
+  },
+  {
+    "id": 151,
+    "slug": "night__elie_wiesel",
+    "title": "Night",
+    "author": "Elie Wiesel",
+    "year": 1956,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A teenage boy and his father endure Auschwitz and Buchenwald, and his faith breaks.",
+    "primary": [
+      "holocaust_literature",
+      "memoir_and_autobiography"
+    ],
+    "influence": [
+      "theology_and_mysticism"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 10,
+      "abstraction": 30,
+      "interiority": 70,
+      "tone": 95,
+      "emotional_intensity": 95,
+      "humor": 0,
+      "scope": 45,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Among the bleakest, most wrenching testimonies; spare prose, zero humor."
+  },
+  {
+    "id": 152,
+    "slug": "the_assassins_blade__sarah_j_maas",
+    "title": "The Assassin's Blade",
+    "author": "Sarah J. Maas",
+    "year": 2014,
+    "form": "novel",
+    "series_id": 19,
+    "series_position": 0,
+    "tagline": "Five linked tales of a young assassin's missions before her imprisonment.",
+    "primary": [
+      "sword_and_sorcery",
+      "young_adult"
+    ],
+    "influence": [
+      "romantasy"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 35,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 60,
+      "emotional_intensity": 70,
+      "humor": 20,
+      "scope": 40,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Mission-driven episodes building to a tragic ending; anthology structure."
+  },
+  {
+    "id": 153,
+    "slug": "holes__louis_sachar",
+    "title": "Holes",
+    "author": "Louis Sachar",
+    "year": 1998,
+    "form": "novel",
+    "series_id": 38,
+    "series_position": 1,
+    "tagline": "A cursed boy digs holes at a desert juvenile camp, unearthing family history.",
+    "primary": [
+      "middle_grade",
+      "adventure"
+    ],
+    "influence": [
+      "prison_fiction",
+      "folklore"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 15,
+      "structural_complexity": 55,
+      "abstraction": 15,
+      "interiority": 30,
+      "tone": 25,
+      "emotional_intensity": 40,
+      "humor": 60,
+      "scope": 30,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple sentences but three interlocking timelines that click together."
+  },
+  {
+    "id": 154,
+    "slug": "steve_jobs__walter_isaacson",
+    "title": "Steve Jobs",
+    "author": "Walter Isaacson",
+    "year": 2011,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An authorized life of Apple's visionary, volatile co-founder.",
+    "primary": [
+      "biography"
+    ],
+    "influence": [
+      "business_and_finance"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 30,
+      "structural_complexity": 25,
+      "abstraction": 20,
+      "interiority": 35,
+      "tone": 40,
+      "emotional_intensity": 40,
+      "humor": 20,
+      "scope": 45,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": 70
+    },
+    "confidence": "high",
+    "note": "Interview-based and well sourced; subject shown as both genius and cruel."
+  },
+  {
+    "id": 155,
+    "slug": "the_martian__andy_weir",
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "year": 2011,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A stranded astronaut science-hacks his way to survival alone on Mars.",
+    "primary": [
+      "hard_sf",
+      "survival"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 20,
+      "structural_complexity": 30,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 15,
+      "emotional_intensity": 45,
+      "humor": 75,
+      "scope": 40,
+      "plot_vs_character": 85,
+      "moral_ambiguity": 10,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Problem-after-problem drive; sardonic log voice keeps it funny and hopeful."
+  },
+  {
+    "id": 156,
+    "slug": "the_great_alone__kristin_hannah",
+    "title": "The Great Alone",
+    "author": "Kristin Hannah",
+    "year": 2018,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A girl's family moves to wild 1970s Alaska with her volatile veteran father.",
+    "primary": [
+      "domestic_and_family_saga",
+      "coming_of_age"
+    ],
+    "influence": [
+      "survival",
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 40,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 60,
+      "tone": 70,
+      "emotional_intensity": 80,
+      "humor": 10,
+      "scope": 20,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Domestic danger and harsh wilderness make it dark and emotionally heavy."
+  },
+  {
+    "id": 157,
+    "slug": "the_old_man_and_the_sea__ernest_hemingway",
+    "title": "The Old Man and the Sea",
+    "author": "Ernest Hemingway",
+    "year": 1952,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An aging Cuban fisherman battles a giant marlin far out at sea.",
+    "primary": [
+      "maritime"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 15,
+      "structural_complexity": 5,
+      "abstraction": 35,
+      "interiority": 65,
+      "tone": 50,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 10,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nearly single-thread, plain-sentenced and intimate: one man, one fish."
+  },
+  {
+    "id": 158,
+    "slug": "malibu_rising__taylor_jenkins_reid",
+    "title": "Malibu Rising",
+    "author": "Taylor Jenkins Reid",
+    "year": 2021,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Four famous siblings' wild 1983 party unearths their family's buried past.",
+    "primary": [
+      "domestic_and_family_saga",
+      "book_club_fiction"
+    ],
+    "influence": [
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 25,
+      "structural_complexity": 60,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 35,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 25,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Hour-by-hour party intercut with decades of flashbacks and many POVs."
+  },
+  {
+    "id": 159,
+    "slug": "november_9__colleen_hoover",
+    "title": "November 9",
+    "author": "Colleen Hoover",
+    "year": 2015,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two young people agree to meet on the same date every year.",
+    "primary": [
+      "contemporary_romance"
+    ],
+    "influence": [
+      "melodrama"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 35,
+      "abstraction": 10,
+      "interiority": 60,
+      "tone": 35,
+      "emotional_intensity": 70,
+      "humor": 25,
+      "scope": 5,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Annual-meeting structure, dual POV; very intimate with dramatic twist."
+  },
+  {
+    "id": 160,
+    "slug": "miss_peregrines_home_for_peculiar_children__ransom_riggs",
+    "title": "Miss Peregrine's Home for Peculiar Children",
+    "author": "Ransom Riggs",
+    "year": 2011,
+    "form": "novel",
+    "series_id": 39,
+    "series_position": 1,
+    "tagline": "A teen follows his grandfather's stories to a time-looped island orphanage.",
+    "primary": [
+      "young_adult",
+      "low_fantasy"
+    ],
+    "influence": [
+      "time_travel",
+      "gothic_horror"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 30,
+      "structural_complexity": 25,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 45,
+      "emotional_intensity": 45,
+      "humor": 25,
+      "scope": 30,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Middling across the board; eerie vintage-photo atmosphere more than intensity."
+  },
+  {
+    "id": 161,
+    "slug": "the_guest_list__lucy_foley",
+    "title": "The Guest List",
+    "author": "Lucy Foley",
+    "year": 2020,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A society wedding on a remote Irish island ends with a body.",
+    "primary": [
+      "whodunit",
+      "psychological_thriller"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 20,
+      "structural_complexity": 65,
+      "abstraction": 10,
+      "interiority": 55,
+      "tone": 65,
+      "emotional_intensity": 55,
+      "humor": 10,
+      "scope": 15,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Rotating narrators across two timelines withhold victim and killer."
+  },
+  {
+    "id": 162,
+    "slug": "the_secret_life_of_bees__sue_monk_kidd",
+    "title": "The Secret Life of Bees",
+    "author": "Sue Monk Kidd",
+    "year": 2002,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A girl flees to beekeeping sisters in 1964 South Carolina seeking her mother.",
+    "primary": [
+      "coming_of_age",
+      "regional_fiction"
+    ],
+    "influence": [
+      "historical_fiction",
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 40,
+      "structural_complexity": 10,
+      "abstraction": 20,
+      "interiority": 65,
+      "tone": 25,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 25,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Warm, healing story despite racism and grief; linear, character-led."
+  },
+  {
+    "id": 163,
+    "slug": "sense_and_sensibility__jane_austen",
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "year": 1811,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two sisters, one prudent and one passionate, navigate love and lost fortune.",
+    "primary": [
+      "comedy_of_manners"
+    ],
+    "influence": [
+      "domestic_and_family_saga",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 45,
+      "structural_complexity": 15,
+      "abstraction": 30,
+      "interiority": 55,
+      "tone": 20,
+      "emotional_intensity": 50,
+      "humor": 55,
+      "scope": 20,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 30,
+      "prescriptiveness": 45,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slower, less comic than Pride and Prejudice; gently argues for balanced temperament."
+  },
+  {
+    "id": 164,
+    "slug": "little_fires_everywhere__celeste_ng",
+    "title": "Little Fires Everywhere",
+    "author": "Celeste Ng",
+    "year": 2017,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An artist and her daughter unsettle a planned Ohio suburb's model family.",
+    "primary": [
+      "domestic_and_family_saga",
+      "book_club_fiction"
+    ],
+    "influence": [
+      "political_and_social_fiction"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 35,
+      "structural_complexity": 45,
+      "abstraction": 25,
+      "interiority": 60,
+      "tone": 50,
+      "emotional_intensity": 60,
+      "humor": 10,
+      "scope": 30,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 80,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Custody dispute deliberately gives every side a case; no clear villain."
+  },
+  {
+    "id": 165,
+    "slug": "the_adventures_of_huckleberry_finn__mark_twain",
+    "title": "The Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "year": 1884,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A runaway boy and an escaped enslaved man raft down the Mississippi.",
+    "primary": [
+      "picaresque",
+      "satire"
+    ],
+    "influence": [
+      "coming_of_age",
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 40,
+      "structural_complexity": 20,
+      "abstraction": 25,
+      "interiority": 55,
+      "tone": 35,
+      "emotional_intensity": 45,
+      "humor": 70,
+      "scope": 45,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 50,
+      "prescriptiveness": 40,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Comic dialect voice satirizing slaveholding society; Huck's conscience is the crux."
+  },
+  {
+    "id": 166,
+    "slug": "ready_player_one__ernest_cline",
+    "title": "Ready Player One",
+    "author": "Ernest Cline",
+    "year": 2011,
+    "form": "novel",
+    "series_id": 40,
+    "series_position": 1,
+    "tagline": "A poor teen races corporations through a virtual world for a dead creator's fortune.",
+    "primary": [
+      "cyberpunk",
+      "dystopian"
+    ],
+    "influence": [
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 20,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 40,
+      "tone": 45,
+      "emotional_intensity": 40,
+      "humor": 40,
+      "scope": 55,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Puzzle-hunt drive with clear good-vs-corporate-evil framing."
+  },
+  {
+    "id": 167,
+    "slug": "the_ballad_of_songbirds_and_snakes__suzanne_collins",
+    "title": "The Ballad of Songbirds and Snakes",
+    "author": "Suzanne Collins",
+    "year": 2020,
+    "form": "novel",
+    "series_id": 6,
+    "series_position": 4,
+    "tagline": "Young Coriolanus Snow mentors a District 12 tribute in the tenth Hunger Games.",
+    "primary": [
+      "totalitarian_dystopia",
+      "young_adult"
+    ],
+    "influence": [
+      "tragedy",
+      "political_and_social_fiction"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 35,
+      "interiority": 65,
+      "tone": 75,
+      "emotional_intensity": 60,
+      "humor": 10,
+      "scope": 55,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 80,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Villain-origin tragedy; openly debates human nature and order."
+  },
+  {
+    "id": 168,
+    "slug": "the_secret_garden__frances_hodgson_burnett",
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "year": 1911,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A sour orphan revives a hidden garden and an invalid cousin on the Yorkshire moors.",
+    "primary": [
+      "children_s",
+      "pastoral_and_rural"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 35,
+      "structural_complexity": 10,
+      "abstraction": 25,
+      "interiority": 45,
+      "tone": 5,
+      "emotional_intensity": 45,
+      "humor": 20,
+      "scope": 10,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deeply hopeful; preaches fresh air, nature and positive thinking."
+  },
+  {
+    "id": 169,
+    "slug": "shatter_me__tahereh_mafi",
+    "title": "Shatter Me",
+    "author": "Tahereh Mafi",
+    "year": 2011,
+    "form": "novel",
+    "series_id": 41,
+    "series_position": 1,
+    "tagline": "A girl whose touch kills is freed from confinement by a dystopian regime.",
+    "primary": [
+      "young_adult",
+      "dystopian"
+    ],
+    "influence": [
+      "superhero",
+      "melodrama"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 55,
+      "structural_complexity": 20,
+      "abstraction": 15,
+      "interiority": 85,
+      "tone": 60,
+      "emotional_intensity": 75,
+      "humor": 10,
+      "scope": 40,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 35,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fragmented, metaphor-heavy, strikethrough narration; intensely interior and overwrought."
+  },
+  {
+    "id": 170,
+    "slug": "the_bell_jar__sylvia_plath",
+    "title": "The Bell Jar",
+    "author": "Sylvia Plath",
+    "year": 1963,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A gifted young woman's New York summer gives way to breakdown and treatment.",
+    "primary": [
+      "psychological_fiction",
+      "autofiction"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 45,
+      "structural_complexity": 25,
+      "abstraction": 30,
+      "interiority": 90,
+      "tone": 80,
+      "emotional_intensity": 70,
+      "humor": 35,
+      "scope": 15,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total interiority and bleak tone, cut with sharp dark wit."
+  },
+  {
+    "id": 171,
+    "slug": "it__stephen_king",
+    "title": "It",
+    "author": "Stephen King",
+    "year": 1986,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Seven misfit friends fight a shape-shifting evil in Derry, as kids and adults.",
+    "primary": [
+      "supernatural_horror",
+      "coming_of_age"
+    ],
+    "influence": [
+      "cosmic_horror"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 40,
+      "structural_complexity": 75,
+      "abstraction": 25,
+      "interiority": 60,
+      "tone": 70,
+      "emotional_intensity": 80,
+      "humor": 30,
+      "scope": 45,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Two interwoven timelines, many POVs and Derry interludes; long digressions temper momentum."
+  },
+  {
+    "id": 172,
+    "slug": "the_perfect_marriage__jeneva_rose",
+    "title": "The Perfect Marriage",
+    "author": "Jeneva Rose",
+    "year": 2020,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A defense attorney represents her cheating husband, accused of murdering his mistress.",
+    "primary": [
+      "domestic_thriller",
+      "legal_thriller"
+    ],
+    "influence": [
+      "psychological_thriller"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 15,
+      "structural_complexity": 35,
+      "abstraction": 10,
+      "interiority": 45,
+      "tone": 60,
+      "emotional_intensity": 55,
+      "humor": 5,
+      "scope": 15,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plain prose and short twisty chapters drive high momentum; tightly domestic scope."
+  },
+  {
+    "id": 173,
+    "slug": "a_wrinkle_in_time__madeleine_lengle",
+    "title": "A Wrinkle in Time",
+    "author": "Madeleine L'Engle",
+    "year": 1962,
+    "form": "novel",
+    "series_id": 42,
+    "series_position": 1,
+    "tagline": "Meg travels across the universe to rescue her father from a conformist darkness.",
+    "primary": [
+      "middle_grade",
+      "portal_and_school_fantasy"
+    ],
+    "influence": [
+      "dystopian",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 30,
+      "structural_complexity": 15,
+      "abstraction": 55,
+      "interiority": 50,
+      "tone": 30,
+      "emotional_intensity": 50,
+      "humor": 20,
+      "scope": 70,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 10,
+      "prescriptiveness": 50,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic good-versus-evil struggle; clearly argues love and individuality defeat conformity."
+  },
+  {
+    "id": 174,
+    "slug": "kingdom_of_ash__sarah_j_maas",
+    "title": "Kingdom of Ash",
+    "author": "Sarah J. Maas",
+    "year": 2018,
+    "form": "novel",
+    "series_id": 19,
+    "series_position": 7,
+    "tagline": "Scattered allies converge for a final war against a demon king.",
+    "primary": [
+      "epic_high_fantasy",
+      "romantasy"
+    ],
+    "influence": [
+      "young_adult"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 35,
+      "structural_complexity": 65,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 55,
+      "emotional_intensity": 80,
+      "humor": 15,
+      "scope": 75,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Sprawling multi-POV war finale with continent-wide stakes and heavy emotional payoffs."
+  },
+  {
+    "id": 175,
+    "slug": "the_odyssey__homer",
+    "title": "The Odyssey",
+    "author": "Homer",
+    "year": -725,
+    "form": "poetry",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A cunning king spends ten years fighting his way home from Troy.",
+    "primary": [
+      "epic",
+      "mythology"
+    ],
+    "influence": [
+      "adventure",
+      "maritime"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 55,
+      "structural_complexity": 60,
+      "abstraction": 25,
+      "interiority": 35,
+      "tone": 35,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 55,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nested flashback narration and the Telemachy raise structural complexity; episodic, event-driven."
+  },
+  {
+    "id": 176,
+    "slug": "a_man_called_ove__fredrik_backman",
+    "title": "A Man Called Ove",
+    "author": "Fredrik Backman",
+    "year": 2012,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A grieving, cantankerous widower is slowly pulled back into life by neighbors.",
+    "primary": [
+      "book_club_fiction",
+      "slice_of_life"
+    ],
+    "influence": [
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 20,
+      "structural_complexity": 35,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 25,
+      "emotional_intensity": 70,
+      "humor": 65,
+      "scope": 15,
+      "plot_vs_character": 20,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm and funny despite grief; intimate, character-driven, built to make readers cry."
+  },
+  {
+    "id": 177,
+    "slug": "tuesdays_with_morrie__mitch_albom",
+    "title": "Tuesdays with Morrie",
+    "author": "Mitch Albom",
+    "year": 1997,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A journalist's weekly visits with his dying old professor about life's lessons.",
+    "primary": [
+      "memoir_and_autobiography"
+    ],
+    "influence": [
+      "self_help_and_productivity"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 15,
+      "structural_complexity": 20,
+      "abstraction": 60,
+      "interiority": 50,
+      "tone": 35,
+      "emotional_intensity": 70,
+      "humor": 20,
+      "scope": 20,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 10,
+      "prescriptiveness": 80,
+      "rigor": 5
+    },
+    "confidence": "high",
+    "note": "Openly preaches how to live; anecdotal, not rigorous; very simple sentences."
+  },
+  {
+    "id": 178,
+    "slug": "my_sisters_keeper__jodi_picoult",
+    "title": "My Sister's Keeper",
+    "author": "Jodi Picoult",
+    "year": 2004,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A girl conceived as a donor sues her parents for rights to her body.",
+    "primary": [
+      "book_club_fiction",
+      "domestic_and_family_saga",
+      "legal_fiction"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 55,
+      "abstraction": 30,
+      "interiority": 65,
+      "tone": 70,
+      "emotional_intensity": 85,
+      "humor": 15,
+      "scope": 15,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 80,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rotating narrators around a genuine ethical dilemma; wrenching, deliberately unresolved morally."
+  },
+  {
+    "id": 179,
+    "slug": "sharp_objects__gillian_flynn",
+    "title": "Sharp Objects",
+    "author": "Gillian Flynn",
+    "year": 2006,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A troubled reporter returns home to cover two murdered girls.",
+    "primary": [
+      "psychological_thriller",
+      "southern_gothic"
+    ],
+    "influence": [
+      "mystery"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 40,
+      "structural_complexity": 20,
+      "abstraction": 15,
+      "interiority": 75,
+      "tone": 90,
+      "emotional_intensity": 75,
+      "humor": 15,
+      "scope": 15,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total bleakness of small-town family rot, filtered through a damaged narrator's head."
+  },
+  {
+    "id": 180,
+    "slug": "red_white_and_royal_blue__casey_mcquiston",
+    "title": "Red, White & Royal Blue",
+    "author": "Casey McQuiston",
+    "year": 2019,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "The US president's son falls for the British prince he can't stand.",
+    "primary": [
+      "romantic_comedy",
+      "contemporary_romance"
+    ],
+    "influence": [
+      "political_and_social_fiction"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 10,
+      "emotional_intensity": 55,
+      "humor": 75,
+      "scope": 30,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very hopeful and pervasively funny; banter-driven romance with light political backdrop."
+  },
+  {
+    "id": 181,
+    "slug": "eleanor_and_park__rainbow_rowell",
+    "title": "Eleanor & Park",
+    "author": "Rainbow Rowell",
+    "year": 2012,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two misfit teens fall in love over comics and mixtapes in 1986.",
+    "primary": [
+      "young_adult",
+      "coming_of_age",
+      "contemporary_romance"
+    ],
+    "influence": [
+      "social_realism"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 25,
+      "structural_complexity": 25,
+      "abstraction": 10,
+      "interiority": 70,
+      "tone": 55,
+      "emotional_intensity": 70,
+      "humor": 35,
+      "scope": 10,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deeply intimate, alternating inner voices; sweet romance shadowed by a harsh home life."
+  },
+  {
+    "id": 182,
+    "slug": "the_titans_curse__rick_riordan",
+    "title": "The Titan's Curse",
+    "author": "Rick Riordan",
+    "year": 2007,
+    "form": "novel",
+    "series_id": 13,
+    "series_position": 3,
+    "tagline": "Percy and friends race to rescue Annabeth and the kidnapped goddess Artemis.",
+    "primary": [
+      "middle_grade",
+      "mythic_fantasy"
+    ],
+    "influence": [
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 15,
+      "structural_complexity": 10,
+      "abstraction": 10,
+      "interiority": 35,
+      "tone": 25,
+      "emotional_intensity": 45,
+      "humor": 70,
+      "scope": 50,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Quest-driven, joke-filled first-person narration; simple sentences and a single linear thread."
+  },
+  {
+    "id": 183,
+    "slug": "tower_of_dawn__sarah_j_maas",
+    "title": "Tower of Dawn",
+    "author": "Sarah J. Maas",
+    "year": 2017,
+    "form": "novel",
+    "series_id": 19,
+    "series_position": 6,
+    "tagline": "A wounded lord seeks healing and allies in a distant southern empire.",
+    "primary": [
+      "epic_high_fantasy",
+      "romantasy"
+    ],
+    "influence": [
+      "young_adult"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 35,
+      "structural_complexity": 45,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 40,
+      "emotional_intensity": 60,
+      "humor": 15,
+      "scope": 60,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slower, healing-focused side volume; lore reveals widen scope beyond the main cast."
+  },
+  {
+    "id": 184,
+    "slug": "gone_with_the_wind__margaret_mitchell",
+    "title": "Gone with the Wind",
+    "author": "Margaret Mitchell",
+    "year": 1936,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A willful Southern belle claws through the Civil War and its aftermath.",
+    "primary": [
+      "historical_fiction",
+      "historical_romance"
+    ],
+    "influence": [
+      "melodrama"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 40,
+      "structural_complexity": 25,
+      "abstraction": 20,
+      "interiority": 55,
+      "tone": 55,
+      "emotional_intensity": 70,
+      "humor": 25,
+      "scope": 65,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 60,
+      "prescriptiveness": 45,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Morally compromised heroine; romanticizes the Old South (Lost Cause), hence moderate prescriptiveness."
+  },
+  {
+    "id": 185,
+    "slug": "the_battle_of_the_labyrinth__rick_riordan",
+    "title": "The Battle of the Labyrinth",
+    "author": "Rick Riordan",
+    "year": 2008,
+    "form": "novel",
+    "series_id": 13,
+    "series_position": 4,
+    "tagline": "Percy explores Daedalus's shifting maze to stop an invasion of camp.",
+    "primary": [
+      "middle_grade",
+      "mythic_fantasy"
+    ],
+    "influence": [
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 10,
+      "interiority": 35,
+      "tone": 30,
+      "emotional_intensity": 50,
+      "humor": 65,
+      "scope": 50,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless episodic quest with constant humor; slightly darker stakes than earlier entries."
+  },
+  {
+    "id": 186,
+    "slug": "the_giving_tree__shel_silverstein",
+    "title": "The Giving Tree",
+    "author": "Shel Silverstein",
+    "year": 1964,
+    "form": "picture_book",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A tree gives everything she has to a boy across his lifetime.",
+    "primary": [
+      "children_s"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 5,
+      "structural_complexity": 5,
+      "abstraction": 55,
+      "interiority": 20,
+      "tone": 60,
+      "emotional_intensity": 55,
+      "humor": 5,
+      "scope": 20,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Minimal words, one thread; famously ambiguous whether selfless love here is ideal or troubling."
+  },
+  {
+    "id": 187,
+    "slug": "becoming__michelle_obama",
+    "title": "Becoming",
+    "author": "Michelle Obama",
+    "year": 2018,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "From Chicago's South Side to the White House, a former First Lady's story.",
+    "primary": [
+      "memoir_and_autobiography"
+    ],
+    "influence": [
+      "politics_and_current_affairs"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 25,
+      "structural_complexity": 15,
+      "abstraction": 20,
+      "interiority": 60,
+      "tone": 15,
+      "emotional_intensity": 45,
+      "humor": 25,
+      "scope": 35,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 45,
+      "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Hopeful, chronological, personal; mild advocacy for self-belief and public service."
+  },
+  {
+    "id": 188,
+    "slug": "the_inmate__freida_mcfadden",
+    "title": "The Inmate",
+    "author": "Freida McFadden",
+    "year": 2022,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A prison nurse practitioner must treat the ex she helped convict of murder.",
+    "primary": [
+      "psychological_thriller"
+    ],
+    "influence": [
+      "prison_fiction"
+    ],
+    "metrics": {
+      "momentum": 90,
+      "prose_density": 10,
+      "structural_complexity": 30,
+      "abstraction": 5,
+      "interiority": 45,
+      "tone": 55,
+      "emotional_intensity": 55,
+      "humor": 10,
+      "scope": 10,
+      "plot_vs_character": 85,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose, cliffhanger chapters, past/present split; pure twist-driven page-turner."
+  },
+  {
+    "id": 189,
+    "slug": "just_for_the_summer__abby_jimenez",
+    "title": "Just for the Summer",
+    "author": "Abby Jimenez",
+    "year": 2024,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two people cursed to be everyone's last ex before 'the one' date to break it.",
+    "primary": [
+      "contemporary_romance",
+      "romantic_comedy"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 20,
+      "structural_complexity": 15,
+      "abstraction": 10,
+      "interiority": 60,
+      "tone": 20,
+      "emotional_intensity": 60,
+      "humor": 55,
+      "scope": 10,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Funny dual-POV romance with heavier family-wound subplots; warm, intimate, character-led."
+  },
+  {
+    "id": 190,
+    "slug": "none_of_this_is_true__lisa_jewell",
+    "title": "None of This Is True",
+    "author": "Lisa Jewell",
+    "year": 2023,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A podcaster profiles a stranger sharing her birthday, and regrets it.",
+    "primary": [
+      "psychological_thriller"
+    ],
+    "influence": [
+      "domestic_thriller"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 25,
+      "structural_complexity": 50,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 75,
+      "emotional_intensity": 60,
+      "humor": 10,
+      "scope": 15,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Podcast and documentary-transcript framing adds structure; dark, unreliable, unsettling ending."
+  },
+  {
+    "id": 191,
+    "slug": "the_housemaid_is_watching__freida_mcfadden",
+    "title": "The Housemaid Is Watching",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "series_id": 12,
+    "series_position": 3,
+    "tagline": "Millie moves to the suburbs and suspects her new neighbors hide something.",
+    "primary": [
+      "domestic_thriller"
+    ],
+    "influence": [
+      "psychological_thriller"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 10,
+      "structural_complexity": 30,
+      "abstraction": 5,
+      "interiority": 45,
+      "tone": 50,
+      "emotional_intensity": 50,
+      "humor": 15,
+      "scope": 10,
+      "plot_vs_character": 85,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "low",
+    "note": "Series-standard fast, plain, twist-led thriller; specifics scored conservatively."
+  },
+  {
+    "id": 192,
+    "slug": "red_queen__victoria_aveyard",
+    "title": "Red Queen",
+    "author": "Victoria Aveyard",
+    "year": 2015,
+    "form": "novel",
+    "series_id": 43,
+    "series_position": 1,
+    "tagline": "A commoner reveals impossible powers in a kingdom ruled by superpowered elites.",
+    "primary": [
+      "young_adult",
+      "dystopian"
+    ],
+    "influence": [
+      "superhero",
+      "romantasy"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 20,
+      "structural_complexity": 10,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 60,
+      "emotional_intensity": 60,
+      "humor": 10,
+      "scope": 55,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, linear, betrayal-driven plot; class-war setting gives mid-range scope."
+  },
+  {
+    "id": 193,
+    "slug": "into_the_wild__jon_krakauer",
+    "title": "Into the Wild",
+    "author": "Jon Krakauer",
+    "year": 1996,
+    "form": "narrative_nonfiction",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Reconstructing why a young idealist walked alone into the Alaskan wilderness.",
+    "primary": [
+      "journalism",
+      "biography"
+    ],
+    "influence": [
+      "nature_and_environment",
+      "memoir_and_autobiography"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 35,
+      "structural_complexity": 50,
+      "abstraction": 35,
+      "interiority": 45,
+      "tone": 70,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 20,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": 55
+    },
+    "confidence": "high",
+    "note": "Nonlinear, digresses into parallel lives and Krakauer's own; reported but sympathetic."
+  },
+  {
+    "id": 194,
+    "slug": "wonder__r_j_palacio",
+    "title": "Wonder",
+    "author": "R.J. Palacio",
+    "year": 2012,
+    "form": "novel",
+    "series_id": 44,
+    "series_position": 1,
+    "tagline": "A boy with a facial difference starts school for the first time.",
+    "primary": [
+      "middle_grade",
+      "school_story"
+    ],
+    "influence": [
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 40,
+      "abstraction": 15,
+      "interiority": 60,
+      "tone": 10,
+      "emotional_intensity": 60,
+      "humor": 40,
+      "scope": 10,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 70,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very hopeful; multiple narrators; explicitly urges readers to choose kindness."
+  },
+  {
+    "id": 195,
+    "slug": "the_tattooist_of_auschwitz__heather_morris",
+    "title": "The Tattooist of Auschwitz",
+    "author": "Heather Morris",
+    "year": 2018,
+    "form": "novel",
+    "series_id": 45,
+    "series_position": 1,
+    "tagline": "The camp's prisoner-tattooist falls in love with a woman he numbers.",
+    "primary": [
+      "holocaust_literature",
+      "biographical_novel"
+    ],
+    "influence": [
+      "historical_romance"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 40,
+      "tone": 75,
+      "emotional_intensity": 70,
+      "humor": 5,
+      "scope": 35,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak setting softened by a love story; very plain prose; historical accuracy disputed."
+  },
+  {
+    "id": 196,
+    "slug": "six_of_crows__leigh_bardugo",
+    "title": "Six of Crows",
+    "author": "Leigh Bardugo",
+    "year": 2015,
+    "form": "novel",
+    "series_id": 46,
+    "series_position": 1,
+    "tagline": "Six young criminals attempt an impossible break-in at an impregnable fortress.",
+    "primary": [
+      "heist",
+      "dark_fantasy",
+      "young_adult"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 30,
+      "structural_complexity": 55,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 50,
+      "emotional_intensity": 60,
+      "humor": 40,
+      "scope": 30,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rotating POVs and backstory flashbacks raise complexity; morally grey crew of thieves."
+  },
+  {
+    "id": 197,
+    "slug": "the_last_thing_he_told_me__laura_dave",
+    "title": "The Last Thing He Told Me",
+    "author": "Laura Dave",
+    "year": 2021,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A woman and her stepdaughter search for answers after her husband vanishes.",
+    "primary": [
+      "domestic_thriller",
+      "mystery"
+    ],
+    "influence": [
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 25,
+      "structural_complexity": 30,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 45,
+      "emotional_intensity": 50,
+      "humor": 10,
+      "scope": 15,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Brisk, plain mystery with intimate family focus; little humor."
+  },
+  {
+    "id": 198,
+    "slug": "yesteryear__caro_claire_burke",
+    "title": "Yesteryear",
+    "author": "Caro Claire Burke",
+    "year": 2026,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A tradwife influencer's curated pioneer fantasy turns frighteningly real.",
+    "primary": [
+      "satire",
+      "psychological_thriller"
+    ],
+    "influence": [
+      "time_travel"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 35,
+      "structural_complexity": 30,
+      "abstraction": 35,
+      "interiority": 65,
+      "tone": 60,
+      "emotional_intensity": 60,
+      "humor": 50,
+      "scope": 25,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 55,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "low",
+    "note": "Scored from premise only; satirical target suggests moderate prescriptiveness."
+  },
+  {
+    "id": 199,
+    "slug": "the_summer_i_turned_pretty__jenny_han",
+    "title": "The Summer I Turned Pretty",
+    "author": "Jenny Han",
+    "year": 2009,
+    "form": "novel",
+    "series_id": 47,
+    "series_position": 1,
+    "tagline": "A teenage girl's beach-house summer brings first love between two brothers.",
+    "primary": [
+      "young_adult",
+      "contemporary_romance",
+      "coming_of_age"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 15,
+      "structural_complexity": 30,
+      "abstraction": 10,
+      "interiority": 65,
+      "tone": 25,
+      "emotional_intensity": 50,
+      "humor": 25,
+      "scope": 10,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very plain prose, tightly intimate scope; past-summer flashbacks add mild structure."
+  },
+  {
+    "id": 200,
+    "slug": "how_to_win_friends_and_influence_people__dale_carnegie",
+    "title": "How to Win Friends & Influence People",
+    "author": "Dale Carnegie",
+    "year": 1936,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Practical principles for winning goodwill, illustrated with anecdotes.",
+    "primary": [
+      "self_help_and_productivity"
+    ],
+    "influence": [
+      "psychology",
+      "business_and_finance"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 20,
+      "structural_complexity": 15,
+      "abstraction": 55,
+      "interiority": 25,
+      "tone": 5,
+      "emotional_intensity": 15,
+      "humor": 25,
+      "scope": 35,
+      "plot_vs_character": null,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 95,
+      "rigor": 20
+    },
+    "confidence": "high",
+    "note": "Pure instruction, relentlessly upbeat; anecdotal evidence keeps rigor low."
+  },
+  {
+    "id": 201,
+    "slug": "the_last_olympian__rick_riordan",
+    "title": "The Last Olympian",
+    "author": "Rick Riordan",
+    "year": 2009,
+    "form": "novel",
+    "series_id": 13,
+    "series_position": 5,
+    "tagline": "Demigod teens defend Manhattan as the Titan lord rises against Olympus.",
+    "primary": [
+      "middle_grade",
+      "mythic_fantasy",
+      "adventure"
+    ],
+    "influence": [
+      "urban_fantasy",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 90,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 40,
+      "tone": 35,
+      "emotional_intensity": 60,
+      "humor": 65,
+      "scope": 55,
+      "plot_vs_character": 80,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nonstop battle-driven plot with wisecracking narration."
+  },
+  {
+    "id": 202,
+    "slug": "the_unhoneymooners__christina_lauren",
+    "title": "The Unhoneymooners",
+    "author": "Christina Lauren",
+    "year": 2019,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two sworn enemies pose as newlyweds on a free Hawaiian honeymoon.",
+    "primary": [
+      "romantic_comedy"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 10,
+      "abstraction": 5,
+      "interiority": 60,
+      "tone": 10,
+      "emotional_intensity": 30,
+      "humor": 75,
+      "scope": 10,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Light, warm banter-driven romcom; minimal complexity or abstraction."
+  },
+  {
+    "id": 203,
+    "slug": "yellowface__r_f_kuang",
+    "title": "Yellowface",
+    "author": "R.F. Kuang",
+    "year": 2023,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A struggling writer steals her dead rival's manuscript and publishes it.",
+    "primary": [
+      "satire",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "psychological_thriller"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 45,
+      "interiority": 80,
+      "tone": 60,
+      "emotional_intensity": 50,
+      "humor": 50,
+      "scope": 30,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 80,
+      "prescriptiveness": 45,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Unreliable, self-justifying narrator drives high interiority and moral ambiguity."
+  },
+  {
+    "id": 204,
+    "slug": "the_teacher__freida_mcfadden",
+    "title": "The Teacher",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A high-school scandal entangles a troubled student and two teachers.",
+    "primary": [
+      "psychological_thriller"
+    ],
+    "influence": [
+      "domestic_thriller"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 10,
+      "structural_complexity": 40,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 60,
+      "emotional_intensity": 55,
+      "humor": 15,
+      "scope": 15,
+      "plot_vs_character": 75,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Short chapters and twist-reliant alternating POVs; very plain sentences."
+  },
+  {
+    "id": 205,
+    "slug": "the_boyfriend__freida_mcfadden",
+    "title": "The Boyfriend",
+    "author": "Freida McFadden",
+    "year": 2024,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A woman's perfect new boyfriend may be connected to a string of murders.",
+    "primary": [
+      "psychological_thriller"
+    ],
+    "influence": [
+      "crime"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 10,
+      "structural_complexity": 35,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 55,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 15,
+      "plot_vs_character": 75,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, simple, twist-driven; dual perspectives add modest complexity."
+  },
+  {
+    "id": 206,
+    "slug": "the_two_towers__j_r_r_tolkien",
+    "title": "The Two Towers",
+    "author": "J.R.R. Tolkien",
+    "year": 1954,
+    "form": "novel",
+    "series_id": 1,
+    "series_position": 3,
+    "tagline": "The broken Fellowship fights for Rohan while Frodo nears Mordor.",
+    "primary": [
+      "epic_high_fantasy",
+      "adventure"
+    ],
+    "influence": [
+      "mythic_fantasy"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 60,
+      "structural_complexity": 45,
+      "abstraction": 25,
+      "interiority": 35,
+      "tone": 55,
+      "emotional_intensity": 60,
+      "humor": 15,
+      "scope": 85,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Civilizational stakes; split into two separate narrative halves; clear good versus evil."
+  },
+  {
+    "id": 207,
+    "slug": "outlander__diana_gabaldon",
+    "title": "Outlander",
+    "author": "Diana Gabaldon",
+    "year": 1991,
+    "form": "novel",
+    "series_id": 48,
+    "series_position": 1,
+    "tagline": "A WWII nurse falls through time into eighteenth-century Scotland.",
+    "primary": [
+      "historical_romance",
+      "time_travel"
+    ],
+    "influence": [
+      "historical_fiction",
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 35,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 70,
+      "tone": 50,
+      "emotional_intensity": 70,
+      "humor": 40,
+      "scope": 40,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wry first-person voice; violent, intense episodes raise emotional intensity."
+  },
+  {
+    "id": 208,
+    "slug": "the_wicked_king__holly_black",
+    "title": "The Wicked King",
+    "author": "Holly Black",
+    "year": 2019,
+    "form": "novel",
+    "series_id": 26,
+    "series_position": 2,
+    "tagline": "A mortal girl secretly rules Faerie through a king she controls.",
+    "primary": [
+      "young_adult",
+      "romantasy"
+    ],
+    "influence": [
+      "dark_fantasy",
+      "political_thriller"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 70,
+      "tone": 55,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 35,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Court betrayals and a ruthless heroine make moral lines murky."
+  },
+  {
+    "id": 209,
+    "slug": "crime_and_punishment__fyodor_dostoevsky",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "year": 1866,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A destitute student murders a pawnbroker and is consumed by guilt.",
+    "primary": [
+      "psychological_fiction",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "crime"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 30,
+      "abstraction": 60,
+      "interiority": 95,
+      "tone": 70,
+      "emotional_intensity": 85,
+      "humor": 15,
+      "scope": 35,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 90,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor scores; feverish interiority and an argued rejection of the extraordinary-man theory."
+  },
+  {
+    "id": 210,
+    "slug": "twisted_games__ana_huang",
+    "title": "Twisted Games",
+    "author": "Ana Huang",
+    "year": 2022,
+    "form": "novel",
+    "series_id": 29,
+    "series_position": 2,
+    "tagline": "A princess falls for her stoic bodyguard as duty pulls her away.",
+    "primary": [
+      "contemporary_romance"
+    ],
+    "influence": [
+      "erotica"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 5,
+      "interiority": 65,
+      "tone": 25,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 15,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Relationship-centred, plain prose; nearly no abstraction."
+  },
+  {
+    "id": 211,
+    "slug": "harry_potter_and_the_cursed_child__jack_thorne",
+    "title": "Harry Potter and the Cursed Child",
+    "author": "Jack Thorne",
+    "year": 2016,
+    "form": "play",
+    "series_id": 3,
+    "series_position": 8,
+    "tagline": "Harry's estranged son meddles with time and unravels history.",
+    "primary": [
+      "portal_and_school_fantasy",
+      "time_travel"
+    ],
+    "influence": [
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 10,
+      "structural_complexity": 50,
+      "abstraction": 15,
+      "interiority": 35,
+      "tone": 35,
+      "emotional_intensity": 50,
+      "humor": 35,
+      "scope": 35,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Script format keeps prose minimal; alternate timelines raise structural complexity."
+  },
+  {
+    "id": 212,
+    "slug": "the_inheritance_games__jennifer_lynn_barnes",
+    "title": "The Inheritance Games",
+    "author": "Jennifer Lynn Barnes",
+    "year": 2020,
+    "form": "novel",
+    "series_id": 49,
+    "series_position": 1,
+    "tagline": "A broke teen inherits a billionaire's fortune and his puzzles.",
+    "primary": [
+      "young_adult",
+      "mystery"
+    ],
+    "influence": [
+      "contemporary_romance"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 15,
+      "structural_complexity": 20,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 25,
+      "emotional_intensity": 40,
+      "humor": 35,
+      "scope": 15,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Puzzle-driven pace, simple prose, light and hopeful."
+  },
+  {
+    "id": 213,
+    "slug": "allegiant__veronica_roth",
+    "title": "Allegiant",
+    "author": "Veronica Roth",
+    "year": 2013,
+    "form": "novel",
+    "series_id": 10,
+    "series_position": 3,
+    "tagline": "Tris and Four leave the fenced city and learn what lies beyond.",
+    "primary": [
+      "dystopian",
+      "young_adult"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 15,
+      "structural_complexity": 30,
+      "abstraction": 30,
+      "interiority": 60,
+      "tone": 65,
+      "emotional_intensity": 70,
+      "humor": 10,
+      "scope": 50,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 60,
+      "prescriptiveness": 40,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Dual POV and a tragic ending; critique of genetic essentialism is fairly explicit."
+  },
+  {
+    "id": 214,
+    "slug": "big_little_lies__liane_moriarty",
+    "title": "Big Little Lies",
+    "author": "Liane Moriarty",
+    "year": 2014,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Three mothers' secrets build toward a death at a school trivia night.",
+    "primary": [
+      "domestic_thriller",
+      "book_club_fiction"
+    ],
+    "influence": [
+      "satire",
+      "mystery"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 55,
+      "abstraction": 15,
+      "interiority": 60,
+      "tone": 45,
+      "emotional_intensity": 60,
+      "humor": 55,
+      "scope": 20,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Countdown structure with interview fragments; comic suburban satire around darker abuse."
+  },
+  {
+    "id": 215,
+    "slug": "anne_of_green_gables__l_m_montgomery",
+    "title": "Anne of Green Gables",
+    "author": "L.M. Montgomery",
+    "year": 1908,
+    "form": "novel",
+    "series_id": 50,
+    "series_position": 1,
+    "tagline": "An imaginative orphan wins over the siblings who adopted her by mistake.",
+    "primary": [
+      "coming_of_age",
+      "pastoral_and_rural",
+      "children_s"
+    ],
+    "influence": [
+      "slice_of_life"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 40,
+      "structural_complexity": 10,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 10,
+      "emotional_intensity": 45,
+      "humor": 65,
+      "scope": 15,
+      "plot_vs_character": 20,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, episodic and funny; simple moral world."
+  },
+  {
+    "id": 216,
+    "slug": "one_hundred_years_of_solitude__gabriel_garc_a_m_rquez",
+    "title": "One Hundred Years of Solitude",
+    "author": "Gabriel García Márquez",
+    "year": 1967,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Seven generations of the Buendía family rise and fall in Macondo.",
+    "primary": [
+      "magical_realism",
+      "domestic_and_family_saga"
+    ],
+    "influence": [
+      "political_and_social_fiction",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 60,
+      "structural_complexity": 70,
+      "abstraction": 35,
+      "interiority": 40,
+      "tone": 60,
+      "emotional_intensity": 60,
+      "humor": 55,
+      "scope": 85,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor scores; cyclical multigenerational structure and century-spanning scope."
+  },
+  {
+    "id": 217,
+    "slug": "shadow_and_bone__leigh_bardugo",
+    "title": "Shadow and Bone",
+    "author": "Leigh Bardugo",
+    "year": 2012,
+    "form": "novel",
+    "series_id": 51,
+    "series_position": 1,
+    "tagline": "An orphan mapmaker discovers a power that could free her war-torn country.",
+    "primary": [
+      "young_adult",
+      "epic_high_fantasy"
+    ],
+    "influence": [
+      "romantasy",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 25,
+      "structural_complexity": 10,
+      "abstraction": 15,
+      "interiority": 60,
+      "tone": 45,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 50,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Single linear first-person thread; chosen-one plot with a love triangle."
+  },
+  {
+    "id": 218,
+    "slug": "matilda__roald_dahl",
+    "title": "Matilda",
+    "author": "Roald Dahl",
+    "year": 1988,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A brilliant girl uses hidden powers against her awful parents and headmistress.",
+    "primary": [
+      "children_s"
+    ],
+    "influence": [
+      "black_comedy",
+      "school_story"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 15,
+      "structural_complexity": 10,
+      "abstraction": 10,
+      "interiority": 35,
+      "tone": 20,
+      "emotional_intensity": 40,
+      "humor": 85,
+      "scope": 15,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 10,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive grotesque humor; villains and heroes sharply drawn."
+  },
+  {
+    "id": 219,
+    "slug": "the_night_circus__erin_morgenstern",
+    "title": "The Night Circus",
+    "author": "Erin Morgenstern",
+    "year": 2011,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two young magicians are bound to a duel staged inside a magical circus.",
+    "primary": [
+      "low_fantasy",
+      "historical_fiction"
+    ],
+    "influence": [
+      "historical_romance"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 70,
+      "structural_complexity": 70,
+      "abstraction": 35,
+      "interiority": 45,
+      "tone": 30,
+      "emotional_intensity": 35,
+      "humor": 20,
+      "scope": 30,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Lush, slow, atmospheric; nonlinear timelines and second-person interludes."
+  },
+  {
+    "id": 220,
+    "slug": "the_house_in_the_cerulean_sea__t_j_klune",
+    "title": "The House in the Cerulean Sea",
+    "author": "T.J. Klune",
+    "year": 2020,
+    "form": "novel",
+    "series_id": 52,
+    "series_position": 1,
+    "tagline": "A lonely caseworker inspects an island orphanage for magical children.",
+    "primary": [
+      "low_fantasy"
+    ],
+    "influence": [
+      "contemporary_romance",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 25,
+      "structural_complexity": 10,
+      "abstraction": 25,
+      "interiority": 60,
+      "tone": 5,
+      "emotional_intensity": 45,
+      "humor": 65,
+      "scope": 20,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 70,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Among the warmest tones; openly argues for acceptance over prejudice."
+  },
+  {
+    "id": 221,
+    "slug": "house_of_sky_and_breath__sarah_j_maas",
+    "title": "House of Sky and Breath",
+    "author": "Sarah J. Maas",
+    "year": 2022,
+    "form": "novel",
+    "series_id": 36,
+    "series_position": 2,
+    "tagline": "Bryce and Hunt are drawn into a rebellion against Midgard's ruling Asteri.",
+    "primary": [
+      "urban_fantasy",
+      "romantasy"
+    ],
+    "influence": [
+      "erotica"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 25,
+      "structural_complexity": 45,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 45,
+      "emotional_intensity": 70,
+      "humor": 40,
+      "scope": 65,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Multiple POV threads raise complexity; world-shaking stakes widen scope."
+  },
+  {
+    "id": 222,
+    "slug": "red_rising__pierce_brown",
+    "title": "Red Rising",
+    "author": "Pierce Brown",
+    "year": 2014,
+    "form": "novel",
+    "series_id": 53,
+    "series_position": 1,
+    "tagline": "A low-caste Martian miner infiltrates the ruling Golds to destroy them from within.",
+    "primary": [
+      "dystopian",
+      "military_sf"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 90,
+      "prose_density": 30,
+      "structural_complexity": 15,
+      "abstraction": 20,
+      "interiority": 50,
+      "tone": 70,
+      "emotional_intensity": 70,
+      "humor": 15,
+      "scope": 70,
+      "plot_vs_character": 75,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Hunger Games-level drive; brutal Institute war games keep tone dark."
+  },
+  {
+    "id": 223,
+    "slug": "bridget_joness_diary__helen_fielding",
+    "title": "Bridget Jones's Diary",
+    "author": "Helen Fielding",
+    "year": 1996,
+    "form": "novel",
+    "series_id": 54,
+    "series_position": 1,
+    "tagline": "A thirtysomething Londoner logs calories, cigarettes and romantic blunders across a year.",
+    "primary": [
+      "romantic_comedy"
+    ],
+    "influence": [
+      "comedy_of_manners"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 10,
+      "interiority": 75,
+      "tone": 15,
+      "emotional_intensity": 30,
+      "humor": 90,
+      "scope": 15,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive comic voice in plain diary prose; tiny, personal scope."
+  },
+  {
+    "id": 224,
+    "slug": "quicksilver__callie_hart",
+    "title": "Quicksilver",
+    "author": "Callie Hart",
+    "year": 2024,
+    "form": "novel",
+    "series_id": 55,
+    "series_position": 1,
+    "tagline": "A desert thief is dragged through quicksilver into a brooding fae warrior's war.",
+    "primary": [
+      "romantasy"
+    ],
+    "influence": [
+      "erotica",
+      "portal_and_school_fantasy"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 15,
+      "abstraction": 10,
+      "interiority": 60,
+      "tone": 50,
+      "emotional_intensity": 60,
+      "humor": 50,
+      "scope": 40,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Banter-heavy first-person romance; single linear thread."
+  },
+  {
+    "id": 225,
+    "slug": "cinder__marissa_meyer",
+    "title": "Cinder",
+    "author": "Marissa Meyer",
+    "year": 2012,
+    "form": "novel",
+    "series_id": 56,
+    "series_position": 1,
+    "tagline": "A cyborg mechanic in plague-hit New Beijing catches a prince's eye.",
+    "primary": [
+      "young_adult",
+      "fairy_tale"
+    ],
+    "influence": [
+      "cyberpunk",
+      "dystopian"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 20,
+      "structural_complexity": 25,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 40,
+      "emotional_intensity": 50,
+      "humor": 30,
+      "scope": 55,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brisk, plain YA retelling; interplanetary politics lift scope."
+  },
+  {
+    "id": 226,
+    "slug": "a_tale_of_two_cities__charles_dickens",
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "year": 1859,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Lives in London and Paris converge as the French Revolution turns to terror.",
+    "primary": [
+      "historical_fiction"
+    ],
+    "influence": [
+      "melodrama",
+      "political_and_social_fiction"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 70,
+      "structural_complexity": 45,
+      "abstraction": 35,
+      "interiority": 35,
+      "tone": 60,
+      "emotional_intensity": 70,
+      "humor": 30,
+      "scope": 70,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 50,
+      "prescriptiveness": 45,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Rhetorical Victorian prose; revolution-wide scope; warns against oppression and terror alike."
+  },
+  {
+    "id": 227,
+    "slug": "thirteen_reasons_why__jay_asher",
+    "title": "Thirteen Reasons Why",
+    "author": "Jay Asher",
+    "year": 2007,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A teenager listens to tapes a classmate recorded explaining why she died.",
+    "primary": [
+      "young_adult",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "mystery",
+      "school_story"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 20,
+      "structural_complexity": 45,
+      "abstraction": 15,
+      "interiority": 70,
+      "tone": 80,
+      "emotional_intensity": 75,
+      "humor": 5,
+      "scope": 15,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 45,
+      "prescriptiveness": 50,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, near-humorless; interleaved dual narration across one night."
+  },
+  {
+    "id": 228,
+    "slug": "the_correspondent__virginia_evans",
+    "title": "The Correspondent",
+    "author": "Virginia Evans",
+    "year": 2025,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A retired lawyer's lifelong letters reveal the grief she has never spoken aloud.",
+    "primary": [
+      "book_club_fiction"
+    ],
+    "influence": [
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 35,
+      "structural_complexity": 40,
+      "abstraction": 25,
+      "interiority": 80,
+      "tone": 35,
+      "emotional_intensity": 60,
+      "humor": 35,
+      "scope": 15,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "low",
+    "note": "Epistolary and deeply interior; quiet momentum, intimate scope."
+  },
+  {
+    "id": 229,
+    "slug": "the_grapes_of_wrath__john_steinbeck",
+    "title": "The Grapes of Wrath",
+    "author": "John Steinbeck",
+    "year": 1939,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Dust Bowl Okies trek to California and find exploitation instead of promise.",
+    "primary": [
+      "social_realism",
+      "road_novel"
+    ],
+    "influence": [
+      "political_and_social_fiction",
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 50,
+      "structural_complexity": 35,
+      "abstraction": 45,
+      "interiority": 30,
+      "tone": 80,
+      "emotional_intensity": 80,
+      "humor": 15,
+      "scope": 70,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 35,
+      "prescriptiveness": 70,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Intercalary chapters widen scope to a nation; openly argues for solidarity."
+  },
+  {
+    "id": 230,
+    "slug": "emma__jane_austen",
+    "title": "Emma",
+    "author": "Jane Austen",
+    "year": 1815,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A rich, meddling young woman matchmakes her village and misreads every heart, including hers.",
+    "primary": [
+      "comedy_of_manners"
+    ],
+    "influence": [
+      "romantic_comedy",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 45,
+      "structural_complexity": 10,
+      "abstraction": 20,
+      "interiority": 65,
+      "tone": 10,
+      "emotional_intensity": 30,
+      "humor": 75,
+      "scope": 15,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warmest tone; slower and more village-bound than Pride and Prejudice."
+  },
+  {
+    "id": 231,
+    "slug": "city_of_glass__cassandra_clare",
+    "title": "City of Glass",
+    "author": "Cassandra Clare",
+    "year": 2009,
+    "form": "novel",
+    "series_id": 22,
+    "series_position": 3,
+    "tagline": "Clary travels to Idris as Valentine's army threatens the whole Shadowhunter world.",
+    "primary": [
+      "urban_fantasy",
+      "young_adult"
+    ],
+    "influence": [
+      "paranormal_romance"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 30,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 45,
+      "emotional_intensity": 65,
+      "humor": 40,
+      "scope": 50,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, quippy YA climax; war stakes broaden scope over earlier books."
+  },
+  {
+    "id": 232,
+    "slug": "a_little_life__hanya_yanagihara",
+    "title": "A Little Life",
+    "author": "Hanya Yanagihara",
+    "year": 2015,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Four college friends in New York, and one man's unhealable past.",
+    "primary": [
+      "psychological_fiction",
+      "tragedy"
+    ],
+    "influence": [
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 30,
+      "prose_density": 45,
+      "structural_complexity": 50,
+      "abstraction": 25,
+      "interiority": 85,
+      "tone": 95,
+      "emotional_intensity": 100,
+      "humor": 15,
+      "scope": 20,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Maximal emotional intensity and Road-level bleakness from sustained suffering."
+  },
+  {
+    "id": 233,
+    "slug": "unbroken__laura_hillenbrand",
+    "title": "Unbroken",
+    "author": "Laura Hillenbrand",
+    "year": 2010,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An Olympic runner survives a crash, weeks adrift, and Japanese POW camps.",
+    "primary": [
+      "biography",
+      "military_history"
+    ],
+    "influence": [
+      "survival"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 15,
+      "interiority": 35,
+      "tone": 50,
+      "emotional_intensity": 80,
+      "humor": 15,
+      "scope": 40,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": 75
+    },
+    "confidence": "high",
+    "note": "Thriller-paced, heavily researched nonfiction; harrowing but ends redemptive."
+  },
+  {
+    "id": 234,
+    "slug": "part_of_your_world__abby_jimenez",
+    "title": "Part of Your World",
+    "author": "Abby Jimenez",
+    "year": 2022,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A city ER doctor falls for a younger small-town carpenter.",
+    "primary": [
+      "contemporary_romance"
+    ],
+    "influence": [
+      "romantic_comedy"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 15,
+      "structural_complexity": 15,
+      "abstraction": 10,
+      "interiority": 60,
+      "tone": 25,
+      "emotional_intensity": 55,
+      "humor": 55,
+      "scope": 15,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plain, warm, funny dual-POV romance; intimate scope."
+  },
+  {
+    "id": 235,
+    "slug": "city_of_ashes__cassandra_clare",
+    "title": "City of Ashes",
+    "author": "Cassandra Clare",
+    "year": 2008,
+    "form": "novel",
+    "series_id": 22,
+    "series_position": 2,
+    "tagline": "Clary and Jace reel from a family revelation as Valentine hunts the Mortal Instruments.",
+    "primary": [
+      "urban_fantasy",
+      "young_adult"
+    ],
+    "influence": [
+      "paranormal_romance"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 30,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 45,
+      "emotional_intensity": 60,
+      "humor": 40,
+      "scope": 40,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Brisk, banter-laced YA; stakes still mostly city-sized."
+  },
+  {
+    "id": 236,
+    "slug": "the_boy_in_the_striped_pajamas__john_boyne",
+    "title": "The Boy in the Striped Pajamas",
+    "author": "John Boyne",
+    "year": 2006,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Nazi commandant's young son befriends a boy behind the camp fence.",
+    "primary": [
+      "holocaust_literature"
+    ],
+    "influence": [
+      "middle_grade",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 10,
+      "structural_complexity": 10,
+      "abstraction": 25,
+      "interiority": 45,
+      "tone": 80,
+      "emotional_intensity": 75,
+      "humor": 10,
+      "scope": 30,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 25,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simplest prose and structure; fable-like moral, devastating ending."
+  },
+  {
+    "id": 237,
+    "slug": "regretting_you__colleen_hoover",
+    "title": "Regretting You",
+    "author": "Colleen Hoover",
+    "year": 2019,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A mother and teenage daughter fracture after a crash exposes a double betrayal.",
+    "primary": [
+      "contemporary_romance",
+      "domestic_and_family_saga"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 10,
+      "structural_complexity": 20,
+      "abstraction": 10,
+      "interiority": 60,
+      "tone": 45,
+      "emotional_intensity": 70,
+      "humor": 25,
+      "scope": 15,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose; high melodramatic intensity in a single family."
+  },
+  {
+    "id": 238,
+    "slug": "the_girl_who_played_with_fire__stieg_larsson",
+    "title": "The Girl Who Played with Fire",
+    "author": "Stieg Larsson",
+    "year": 2006,
+    "form": "novel",
+    "series_id": 14,
+    "series_position": 2,
+    "tagline": "Accused of a double murder, Lisbeth Salander goes underground as Blomkvist digs.",
+    "primary": [
+      "nordic_noir",
+      "conspiracy_thriller"
+    ],
+    "influence": [
+      "political_thriller"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 25,
+      "structural_complexity": 50,
+      "abstraction": 20,
+      "interiority": 35,
+      "tone": 65,
+      "emotional_intensity": 55,
+      "humor": 10,
+      "scope": 45,
+      "plot_vs_character": 75,
+      "moral_ambiguity": 55,
+      "prescriptiveness": 40,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slow opening then relentless; many POV threads; plot-driven."
+  },
+  {
+    "id": 239,
+    "slug": "american_gods__neil_gaiman",
+    "title": "American Gods",
+    "author": "Neil Gaiman",
+    "year": 2001,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An ex-con becomes bodyguard to an old god rallying forgotten deities for war.",
+    "primary": [
+      "mythic_fantasy",
+      "road_novel"
+    ],
+    "influence": [
+      "urban_fantasy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 45,
+      "structural_complexity": 50,
+      "abstraction": 50,
+      "interiority": 40,
+      "tone": 50,
+      "emotional_intensity": 40,
+      "humor": 45,
+      "scope": 75,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Interludes and mythic sweep widen scope; tricksters blur morality."
+  },
+  {
+    "id": 240,
+    "slug": "haunting_adeline__h_d_carlton",
+    "title": "Haunting Adeline",
+    "author": "H.D. Carlton",
+    "year": 2021,
+    "form": "novel",
+    "series_id": 57,
+    "series_position": 1,
+    "tagline": "A writer in her grandmother's old manor is stalked by an obsessive masked man.",
+    "primary": [
+      "dark_romance"
+    ],
+    "influence": [
+      "erotica",
+      "psychological_thriller"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 20,
+      "structural_complexity": 30,
+      "abstraction": 5,
+      "interiority": 55,
+      "tone": 65,
+      "emotional_intensity": 70,
+      "humor": 20,
+      "scope": 15,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "low",
+    "note": "Romanticized stalker hero drives high moral ambiguity; plain prose."
+  },
+  {
+    "id": 241,
+    "slug": "caraval__stephanie_garber",
+    "title": "Caraval",
+    "author": "Stephanie Garber",
+    "year": 2017,
+    "form": "novel",
+    "series_id": 58,
+    "series_position": 1,
+    "tagline": "Scarlett enters a magical, deceptive game to find her kidnapped sister.",
+    "primary": [
+      "young_adult",
+      "fairy_tale"
+    ],
+    "influence": [
+      "mystery",
+      "romantasy"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 45,
+      "structural_complexity": 25,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 30,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 20,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Lush, synesthetic prose for YA; twisty game keeps momentum up."
+  },
+  {
+    "id": 242,
+    "slug": "moby_dick__herman_melville",
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "year": 1851,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Ishmael ships aboard the Pequod as Ahab hunts the white whale that maimed him.",
+    "primary": [
+      "maritime",
+      "philosophical_fiction",
+      "tragedy"
+    ],
+    "influence": [
+      "adventure"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 85,
+      "structural_complexity": 75,
+      "abstraction": 65,
+      "interiority": 55,
+      "tone": 65,
+      "emotional_intensity": 55,
+      "humor": 50,
+      "scope": 70,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cetology digressions stall momentum; dense, protean prose and forms."
+  },
+  {
+    "id": 243,
+    "slug": "the_brothers_karamazov__fyodor_dostoevsky",
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky",
+    "year": 1880,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Three brothers, a debauched father, a murder, and the question of God.",
+    "primary": [
+      "philosophical_fiction",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "mystery",
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 60,
+      "structural_complexity": 50,
+      "abstraction": 75,
+      "interiority": 85,
+      "tone": 55,
+      "emotional_intensity": 80,
+      "humor": 30,
+      "scope": 50,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 80,
+      "prescriptiveness": 50,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "More abstract than Crime and Punishment; argues faith while voicing Ivan powerfully."
+  },
+  {
+    "id": 244,
+    "slug": "lolita__vladimir_nabokov",
+    "title": "Lolita",
+    "author": "Vladimir Nabokov",
+    "year": 1955,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A predatory, unreliable narrator recounts abducting a girl across America.",
+    "primary": [
+      "psychological_fiction",
+      "road_novel"
+    ],
+    "influence": [
+      "black_comedy",
+      "metafiction",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 95,
+      "structural_complexity": 35,
+      "abstraction": 30,
+      "interiority": 90,
+      "tone": 75,
+      "emotional_intensity": 55,
+      "humor": 60,
+      "scope": 15,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 35,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ulysses-level ornate prose; narrator's wit masks clear atrocity."
+  },
+  {
+    "id": 245,
+    "slug": "ulysses__james_joyce",
+    "title": "Ulysses",
+    "author": "James Joyce",
+    "year": 1922,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "One Dublin day, 16 June 1904, through Bloom, Stephen and Molly.",
+    "primary": [
+      "modernism",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "parody"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 95,
+      "structural_complexity": 95,
+      "abstraction": 50,
+      "interiority": 90,
+      "tone": 35,
+      "emotional_intensity": 45,
+      "humor": 60,
+      "scope": 30,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Anchor book: scores fixed; maximal density and complexity, minimal plot."
+  },
+  {
+    "id": 246,
+    "slug": "things_we_never_got_over__lucy_score",
+    "title": "Things We Never Got Over",
+    "author": "Lucy Score",
+    "year": 2022,
+    "form": "novel",
+    "series_id": 59,
+    "series_position": 1,
+    "tagline": "A runaway bride lands in a small town and clashes with its grumpy barber.",
+    "primary": [
+      "contemporary_romance"
+    ],
+    "influence": [
+      "romantic_comedy",
+      "crime"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 15,
+      "structural_complexity": 20,
+      "abstraction": 10,
+      "interiority": 55,
+      "tone": 25,
+      "emotional_intensity": 55,
+      "humor": 55,
+      "scope": 15,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose and tight small-town focus; banter-heavy and warm despite a crime subplot."
+  },
+  {
+    "id": 247,
+    "slug": "the_name_of_the_wind__patrick_rothfuss",
+    "title": "The Name of the Wind",
+    "author": "Patrick Rothfuss",
+    "year": 2007,
+    "form": "novel",
+    "series_id": 60,
+    "series_position": 1,
+    "tagline": "A legendary innkeeper recounts his gifted, hungry youth and years at the University.",
+    "primary": [
+      "epic_high_fantasy",
+      "coming_of_age"
+    ],
+    "influence": [
+      "portal_and_school_fantasy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 50,
+      "structural_complexity": 35,
+      "abstraction": 25,
+      "interiority": 60,
+      "tone": 40,
+      "emotional_intensity": 50,
+      "humor": 35,
+      "scope": 40,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Frame narrative adds some structure; lyrical but readable, leisurely pacing through school life."
+  },
+  {
+    "id": 248,
+    "slug": "powerless__lauren_roberts",
+    "title": "Powerless",
+    "author": "Lauren Roberts",
+    "year": 2023,
+    "form": "novel",
+    "series_id": 61,
+    "series_position": 1,
+    "tagline": "A powerless thief hides among the gifted elite in deadly royal trials.",
+    "primary": [
+      "romantasy",
+      "young_adult"
+    ],
+    "influence": [
+      "dystopian"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 20,
+      "structural_complexity": 20,
+      "abstraction": 15,
+      "interiority": 50,
+      "tone": 50,
+      "emotional_intensity": 55,
+      "humor": 30,
+      "scope": 40,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 35,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast trial-driven plot in simple prose; enemies-to-lovers banter gives moderate humor."
+  },
+  {
+    "id": 249,
+    "slug": "one_of_us_is_lying__karen_m_mcmanus",
+    "title": "One of Us Is Lying",
+    "author": "Karen M. McManus",
+    "year": 2017,
+    "form": "novel",
+    "series_id": 62,
+    "series_position": 1,
+    "tagline": "Four students become suspects when a classmate dies during detention.",
+    "primary": [
+      "whodunit",
+      "young_adult"
+    ],
+    "influence": [
+      "school_story"
+    ],
+    "metrics": {
+      "momentum": 80,
+      "prose_density": 15,
+      "structural_complexity": 40,
+      "abstraction": 10,
+      "interiority": 50,
+      "tone": 45,
+      "emotional_intensity": 50,
+      "humor": 25,
+      "scope": 15,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short-chapter rotating four-narrator mystery; very plain prose and a single high-school setting."
+  },
+  {
+    "id": 250,
+    "slug": "the_four_winds__kristin_hannah",
+    "title": "The Four Winds",
+    "author": "Kristin Hannah",
+    "year": 2021,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A mother flees the Dust Bowl for California and finds only exploitation.",
+    "primary": [
+      "historical_fiction",
+      "domestic_and_family_saga"
+    ],
+    "influence": [
+      "social_realism"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 30,
+      "structural_complexity": 15,
+      "abstraction": 25,
+      "interiority": 55,
+      "tone": 70,
+      "emotional_intensity": 80,
+      "humor": 5,
+      "scope": 45,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 30,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless hardship drives high intensity and bleakness; openly sides with migrant workers' organizing."
+  },
+  {
+    "id": 251,
+    "slug": "then_she_was_gone__lisa_jewell",
+    "title": "Then She Was Gone",
+    "author": "Lisa Jewell",
+    "year": 2017,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Years after her daughter vanished, a mother meets a man with unsettling connections.",
+    "primary": [
+      "psychological_thriller",
+      "domestic_thriller"
+    ],
+    "influence": [
+      "mystery"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 20,
+      "structural_complexity": 45,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 70,
+      "emotional_intensity": 65,
+      "humor": 10,
+      "scope": 15,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Shifting viewpoints and timelines build a dark, page-turning domestic mystery."
+  },
+  {
+    "id": 252,
+    "slug": "to_all_the_boys_ive_loved_before__jenny_han",
+    "title": "To All the Boys I've Loved Before",
+    "author": "Jenny Han",
+    "year": 2014,
+    "form": "novel",
+    "series_id": 63,
+    "series_position": 1,
+    "tagline": "A shy teen's secret love letters are mailed to every boy she crushed on.",
+    "primary": [
+      "romantic_comedy",
+      "young_adult"
+    ],
+    "influence": [
+      "coming_of_age",
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 15,
+      "structural_complexity": 10,
+      "abstraction": 10,
+      "interiority": 65,
+      "tone": 15,
+      "emotional_intensity": 40,
+      "humor": 55,
+      "scope": 10,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 15,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, intimate first-person sister story; plain prose, single linear thread."
+  },
+  {
+    "id": 253,
+    "slug": "jurassic_park__michael_crichton",
+    "title": "Jurassic Park",
+    "author": "Michael Crichton",
+    "year": 1990,
+    "form": "novel",
+    "series_id": 64,
+    "series_position": 1,
+    "tagline": "A theme park of cloned dinosaurs breaks down on a remote island.",
+    "primary": [
+      "techno_thriller",
+      "hard_sf"
+    ],
+    "influence": [
+      "survival"
+    ],
+    "metrics": {
+      "momentum": 85,
+      "prose_density": 30,
+      "structural_complexity": 40,
+      "abstraction": 40,
+      "interiority": 20,
+      "tone": 60,
+      "emotional_intensity": 55,
+      "humor": 20,
+      "scope": 40,
+      "plot_vs_character": 85,
+      "moral_ambiguity": 50,
+      "prescriptiveness": 65,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Event-driven chase with thin interiority; Malcolm's chaos-theory sermons push a clear anti-hubris message."
+  },
+  {
+    "id": 254,
+    "slug": "mistborn_the_final_empire__brandon_sanderson",
+    "title": "Mistborn: The Final Empire",
+    "author": "Brandon Sanderson",
+    "year": 2006,
+    "form": "novel",
+    "series_id": 65,
+    "series_position": 1,
+    "tagline": "A street thief joins a crew plotting to overthrow an immortal tyrant.",
+    "primary": [
+      "epic_high_fantasy",
+      "heist"
+    ],
+    "influence": [
+      "dystopian",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 25,
+      "structural_complexity": 30,
+      "abstraction": 25,
+      "interiority": 45,
+      "tone": 55,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 60,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plot-driven heist with systematic magic; plain functional prose, empire-wide stakes."
+  },
+  {
+    "id": 255,
+    "slug": "every_summer_after__carley_fortune",
+    "title": "Every Summer After",
+    "author": "Carley Fortune",
+    "year": 2022,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A woman returns to a lake town and the boy she left behind.",
+    "primary": [
+      "contemporary_romance",
+      "coming_of_age"
+    ],
+    "influence": [
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 25,
+      "structural_complexity": 35,
+      "abstraction": 10,
+      "interiority": 70,
+      "tone": 35,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 10,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Then/now dual timeline; nostalgic, interior and tightly focused on one relationship and place."
+  },
+  {
+    "id": 256,
+    "slug": "the_road__cormac_mccarthy",
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "year": 2006,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A father and his son cross a dead America toward the sea.",
+    "primary": [
+      "post_apocalyptic",
+      "survival"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 35,
+      "structural_complexity": 10,
+      "abstraction": 40,
+      "interiority": 60,
+      "tone": 95,
+      "emotional_intensity": 85,
+      "humor": 5,
+      "scope": 35,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleakest tone and lowest humor; plain sentences but intense."
+  },
+  {
+    "id": 257,
+    "slug": "atmosphere__taylor_jenkins_reid",
+    "title": "Atmosphere",
+    "author": "Taylor Jenkins Reid",
+    "year": 2025,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "In the 1980s space program, two astronaut trainees fall in love.",
+    "primary": [
+      "historical_fiction",
+      "historical_romance"
+    ],
+    "influence": [
+      "book_club_fiction"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 25,
+      "structural_complexity": 40,
+      "abstraction": 20,
+      "interiority": 60,
+      "tone": 35,
+      "emotional_intensity": 65,
+      "humor": 15,
+      "scope": 30,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "low",
+    "note": "Recent release known only in outline; scored as an accessible, emotional dual-timeline love story."
+  },
+  {
+    "id": 258,
+    "slug": "the_return_of_the_king__j_r_r_tolkien",
+    "title": "The Return of the King",
+    "author": "J.R.R. Tolkien",
+    "year": 1955,
+    "form": "novel",
+    "series_id": 1,
+    "series_position": 4,
+    "tagline": "The war for Middle-earth peaks as two hobbits carry the Ring to Mordor.",
+    "primary": [
+      "epic_high_fantasy",
+      "adventure"
+    ],
+    "influence": [
+      "epic"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 55,
+      "structural_complexity": 50,
+      "abstraction": 30,
+      "interiority": 30,
+      "tone": 45,
+      "emotional_intensity": 70,
+      "humor": 10,
+      "scope": 90,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 20,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Civilizational scope and clear good versus evil; interlaced threads plus appendices."
+  },
+  {
+    "id": 259,
+    "slug": "the_count_of_monte_cristo__alexandre_dumas",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "year": 1844,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A wrongly imprisoned sailor escapes, gets rich, and engineers elaborate revenge.",
+    "primary": [
+      "adventure",
+      "melodrama"
+    ],
+    "influence": [
+      "prison_fiction",
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 45,
+      "structural_complexity": 55,
+      "abstraction": 30,
+      "interiority": 45,
+      "tone": 45,
+      "emotional_intensity": 70,
+      "humor": 20,
+      "scope": 50,
+      "plot_vs_character": 75,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Sprawling interlocking subplots driven by plot; revenge's justice grows morally murky."
+  },
+  {
+    "id": 260,
+    "slug": "hamlet__william_shakespeare",
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "year": 1603,
+    "form": "play",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Danish prince wavers over avenging his father's murder.",
+    "primary": [
+      "tragedy"
+    ],
+    "influence": [
+      "psychological_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 85,
+      "structural_complexity": 35,
+      "abstraction": 60,
+      "interiority": 90,
+      "tone": 80,
+      "emotional_intensity": 80,
+      "humor": 40,
+      "scope": 35,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 80,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Soliloquies give near-maximal interiority; dense verse, real wit, deep moral uncertainty."
+  },
+  {
+    "id": 261,
+    "slug": "the_goldfinch__donna_tartt",
+    "title": "The Goldfinch",
+    "author": "Donna Tartt",
+    "year": 2013,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A boy who survives a museum bombing secretly keeps a priceless painting.",
+    "primary": [
+      "coming_of_age",
+      "book_club_fiction"
+    ],
+    "influence": [
+      "picaresque",
+      "crime"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 65,
+      "structural_complexity": 30,
+      "abstraction": 40,
+      "interiority": 80,
+      "tone": 65,
+      "emotional_intensity": 70,
+      "humor": 30,
+      "scope": 30,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Long, digressive, grief-soaked first-person narration; ornate prose and blurred morality."
+  },
+  {
+    "id": 262,
+    "slug": "where_the_wild_things_are__maurice_sendak",
+    "title": "Where the Wild Things Are",
+    "author": "Maurice Sendak",
+    "year": 1963,
+    "form": "picture_book",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Sent to bed without supper, Max sails off to rule wild monsters.",
+    "primary": [
+      "children_s"
+    ],
+    "influence": [
+      "fairy_tale"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 15,
+      "structural_complexity": 5,
+      "abstraction": 20,
+      "interiority": 45,
+      "tone": 15,
+      "emotional_intensity": 30,
+      "humor": 35,
+      "scope": 5,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 25,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Minimal text, single thread, one child's imagination; warm ending."
+  },
+  {
+    "id": 263,
+    "slug": "the_god_of_the_woods__liz_moore",
+    "title": "The God of the Woods",
+    "author": "Liz Moore",
+    "year": 2024,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A wealthy family's daughter vanishes from an Adirondack summer camp.",
+    "primary": [
+      "mystery",
+      "book_club_fiction"
+    ],
+    "influence": [
+      "historical_fiction",
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 40,
+      "structural_complexity": 75,
+      "abstraction": 20,
+      "interiority": 55,
+      "tone": 60,
+      "emotional_intensity": 55,
+      "humor": 10,
+      "scope": 30,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Many narrators and interleaved timelines make it structurally complex for a mystery."
+  },
+  {
+    "id": 264,
+    "slug": "bossypants__tina_fey",
+    "title": "Bossypants",
+    "author": "Tina Fey",
+    "year": 2011,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A comedy writer's funny account of growing up and running a TV show.",
+    "primary": [
+      "memoir_and_autobiography"
+    ],
+    "influence": [
+      "essay",
+      "art_music_and_film"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 25,
+      "structural_complexity": 30,
+      "abstraction": 25,
+      "interiority": 50,
+      "tone": 15,
+      "emotional_intensity": 20,
+      "humor": 95,
+      "scope": 20,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 30,
+      "prescriptiveness": 35,
+      "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Joke-dense throughout, emotionally light; anecdotal, not systematic."
+  },
+  {
+    "id": 265,
+    "slug": "the_queen_of_nothing__holly_black",
+    "title": "The Queen of Nothing",
+    "author": "Holly Black",
+    "year": 2019,
+    "form": "novel",
+    "series_id": 26,
+    "series_position": 3,
+    "tagline": "An exiled mortal queen returns to Faerie as war threatens her throne.",
+    "primary": [
+      "romantasy",
+      "young_adult"
+    ],
+    "influence": [
+      "dark_fantasy"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 30,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 55,
+      "tone": 45,
+      "emotional_intensity": 55,
+      "humor": 30,
+      "scope": 35,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brisk courtly scheming; morally grey faerie politics, single first-person thread."
+  },
+  {
+    "id": 266,
+    "slug": "macbeth__william_shakespeare",
+    "title": "Macbeth",
+    "author": "William Shakespeare",
+    "year": 1623,
+    "form": "play",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A prophecy drives a Scottish general and his wife to murder for the crown.",
+    "primary": [
+      "tragedy"
+    ],
+    "influence": [
+      "psychological_fiction",
+      "supernatural_horror"
+    ],
+    "metrics": {
+      "momentum": 75,
+      "prose_density": 80,
+      "structural_complexity": 20,
+      "abstraction": 45,
+      "interiority": 75,
+      "tone": 90,
+      "emotional_intensity": 80,
+      "humor": 10,
+      "scope": 40,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Shortest, fastest tragedy; very bleak, dense verse, guilt-haunted interiority."
+  },
+  {
+    "id": 267,
+    "slug": "the_host__stephenie_meyer",
+    "title": "The Host",
+    "author": "Stephenie Meyer",
+    "year": 2008,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An alien soul inhabits a human body whose owner refuses to disappear.",
+    "primary": [
+      "social_sf",
+      "melodrama"
+    ],
+    "influence": [
+      "survival",
+      "post_apocalyptic"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 35,
+      "interiority": 75,
+      "tone": 40,
+      "emotional_intensity": 60,
+      "humor": 15,
+      "scope": 55,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Slow, introspective love-triangle story inside one shared mind; occupiers aren't simple villains."
+  },
+  {
+    "id": 268,
+    "slug": "a_clash_of_kings__george_r_r_martin",
+    "title": "A Clash of Kings",
+    "author": "George R.R. Martin",
+    "year": 1998,
+    "form": "novel",
+    "series_id": 2,
+    "series_position": 2,
+    "tagline": "Rival kings tear Westeros apart while threats gather beyond the Wall.",
+    "primary": [
+      "epic_high_fantasy",
+      "grimdark"
+    ],
+    "influence": [
+      "political_thriller"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 45,
+      "structural_complexity": 80,
+      "abstraction": 30,
+      "interiority": 55,
+      "tone": 75,
+      "emotional_intensity": 65,
+      "humor": 30,
+      "scope": 80,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 85,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Many POV threads across a continent; near-total moral greyness and grim tone."
+  },
+  {
+    "id": 269,
+    "slug": "the_adventures_of_tom_sawyer__mark_twain",
+    "title": "The Adventures of Tom Sawyer",
+    "author": "Mark Twain",
+    "year": 1876,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A mischievous Missouri boy hunts treasure and witnesses a murder.",
+    "primary": [
+      "adventure",
+      "coming_of_age"
+    ],
+    "influence": [
+      "regional_fiction",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 35,
+      "structural_complexity": 25,
+      "abstraction": 15,
+      "interiority": 35,
+      "tone": 20,
+      "emotional_intensity": 35,
+      "humor": 75,
+      "scope": 20,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Episodic, sunny and comic boyhood in one river town."
+  },
+  {
+    "id": 270,
+    "slug": "the_hate_u_give__angie_thomas",
+    "title": "The Hate U Give",
+    "author": "Angie Thomas",
+    "year": 2017,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A teen witnesses police kill her friend and must decide whether to speak.",
+    "primary": [
+      "young_adult",
+      "political_and_social_fiction"
+    ],
+    "influence": [
+      "urban_fiction",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 20,
+      "structural_complexity": 10,
+      "abstraction": 25,
+      "interiority": 65,
+      "tone": 55,
+      "emotional_intensity": 80,
+      "humor": 35,
+      "scope": 30,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 35,
+      "prescriptiveness": 75,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching yet funny family voice; clearly argues against police violence and for speaking out."
+  },
+  {
+    "id": 271,
+    "slug": "don_quixote__miguel_de_cervantes",
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes",
+    "year": 1605,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An aging gentleman, maddened by chivalric romances, rides out to be a knight.",
+    "primary": [
+      "parody",
+      "picaresque"
+    ],
+    "influence": [
+      "metafiction",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 45,
+      "structural_complexity": 55,
+      "abstraction": 35,
+      "interiority": 35,
+      "tone": 35,
+      "emotional_intensity": 35,
+      "humor": 85,
+      "scope": 45,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive humor; interpolated tales and Part II's self-awareness raise complexity."
+  },
+  {
+    "id": 272,
+    "slug": "gravitys_rainbow__thomas_pynchon",
+    "title": "Gravity's Rainbow",
+    "author": "Thomas Pynchon",
+    "year": 1973,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A rocket, a vast conspiracy and a dissolving soldier in WWII's final chaos.",
+    "primary": [
+      "postmodernism",
+      "black_comedy"
+    ],
+    "influence": [
+      "anti_war",
+      "conspiracy_thriller"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 95,
+      "structural_complexity": 100,
+      "abstraction": 60,
+      "interiority": 55,
+      "tone": 70,
+      "emotional_intensity": 50,
+      "humor": 80,
+      "scope": 85,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 85,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Hundreds of characters and threads; maximal complexity, dense prose, manic humor."
+  },
+  {
+    "id": 273,
+    "slug": "holy_bible__various_authors",
+    "title": "Holy Bible",
+    "author": "Various Authors",
+    "year": 100,
+    "form": "scripture",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Hebrew and Christian scripture: creation, law, prophecy, Gospels and apocalypse.",
+    "primary": [
+      "scripture_and_sacred_texts"
+    ],
+    "influence": [
+      "mythology",
+      "epic"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 50,
+      "structural_complexity": 85,
+      "abstraction": 55,
+      "interiority": 35,
+      "tone": 40,
+      "emotional_intensity": 65,
+      "humor": 5,
+      "scope": 100,
+      "plot_vs_character": 60,
+      "moral_ambiguity": 25,
+      "prescriptiveness": 95,
+      "rigor": 5
+    },
+    "confidence": "medium",
+    "note": "Creation to apocalypse: maximal scope; many books and genres; highly prescriptive. Year approximate."
+  },
+  {
+    "id": 274,
+    "slug": "stoner__john_williams",
+    "title": "Stoner",
+    "author": "John Williams",
+    "year": 1965,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A farm boy becomes a quiet professor and endures a disappointing life.",
+    "primary": [
+      "campus_and_academic_fiction",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "domestic_and_family_saga",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 35,
+      "structural_complexity": 10,
+      "abstraction": 25,
+      "interiority": 75,
+      "tone": 70,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 15,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "One linear life, intimate scope; plain restrained prose with quiet devastation."
+  },
+  {
+    "id": 275,
+    "slug": "the_divine_comedy__dante_alighieri",
+    "title": "The Divine Comedy",
+    "author": "Dante Alighieri",
+    "year": 1320,
+    "form": "poetry",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Dante travels through Hell, Purgatory and Paradise toward the vision of God.",
+    "primary": [
+      "epic",
+      "theology_and_mysticism"
+    ],
+    "influence": [
+      "political_satire",
+      "mythology"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 85,
+      "structural_complexity": 50,
+      "abstraction": 65,
+      "interiority": 50,
+      "tone": 35,
+      "emotional_intensity": 65,
+      "humor": 10,
+      "scope": 95,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 15,
+      "prescriptiveness": 85,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic scope and a rigid moral order; dense allusive terza rima."
+  },
+  {
+    "id": 276,
+    "slug": "anna_karenina__leo_tolstoy",
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "year": 1878,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A married woman's ruinous affair runs alongside a landowner's search for meaning.",
+    "primary": [
+      "psychological_fiction",
+      "domestic_and_family_saga",
+      "tragedy"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "pastoral_and_rural"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 45,
+      "structural_complexity": 40,
+      "abstraction": 35,
+      "interiority": 85,
+      "tone": 60,
+      "emotional_intensity": 75,
+      "humor": 20,
+      "scope": 45,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deep interiority across two parallel plots; clear prose, strong emotional build."
+  },
+  {
+    "id": 277,
+    "slug": "the_iliad__homer",
+    "title": "The Iliad",
+    "author": "Homer",
+    "year": -750,
+    "form": "poetry",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Achilles' wrath and grief during the tenth year of the Trojan War.",
+    "primary": [
+      "epic",
+      "mythology"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 60,
+      "structural_complexity": 25,
+      "abstraction": 15,
+      "interiority": 40,
+      "tone": 75,
+      "emotional_intensity": 80,
+      "humor": 5,
+      "scope": 60,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Concrete, violent particulars; grief-heavy and bleak, nearly humorless."
+  },
+  {
+    "id": 278,
+    "slug": "war_and_peace__leo_tolstoy",
+    "title": "War and Peace",
+    "author": "Leo Tolstoy",
+    "year": 1869,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Russian aristocratic families live, love and fight through Napoleon's invasion.",
+    "primary": [
+      "historical_fiction",
+      "domestic_and_family_saga"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "anti_war"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 45,
+      "structural_complexity": 60,
+      "abstraction": 50,
+      "interiority": 75,
+      "tone": 35,
+      "emotional_intensity": 65,
+      "humor": 30,
+      "scope": 90,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 55,
+      "prescriptiveness": 60,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "National, epochal scope; essays on history argue a clear thesis."
+  },
+  {
+    "id": 279,
+    "slug": "swanns_way__marcel_proust",
+    "title": "Swann's Way",
+    "author": "Marcel Proust",
+    "year": 1913,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 1,
+    "tagline": "Childhood memories of Combray, then Swann's jealous obsession with Odette.",
+    "primary": [
+      "modernism",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 95,
+      "structural_complexity": 55,
+      "abstraction": 50,
+      "interiority": 95,
+      "tone": 35,
+      "emotional_intensity": 50,
+      "humor": 35,
+      "scope": 30,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Famously long sentences and pure memory-driven interiority; almost no forward drive."
+  },
+  {
+    "id": 280,
+    "slug": "in_the_shadow_of_young_girls_in_flower__marcel_proust",
+    "title": "In the Shadow of Young Girls in Flower",
+    "author": "Marcel Proust",
+    "year": 1919,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 2,
+    "tagline": "Adolescent love for Gilberte, then seaside Balbec and Albertine's band of girls.",
+    "primary": [
+      "modernism",
+      "coming_of_age"
+    ],
+    "influence": [
+      "comedy_of_manners",
+      "psychological_fiction"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 90,
+      "structural_complexity": 45,
+      "abstraction": 45,
+      "interiority": 90,
+      "tone": 20,
+      "emotional_intensity": 40,
+      "humor": 45,
+      "scope": 30,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Sunniest volume of the cycle; dense, meandering, desire-focused interiority."
+  },
+  {
+    "id": 281,
+    "slug": "the_guermantes_way__marcel_proust",
+    "title": "The Guermantes Way",
+    "author": "Marcel Proust",
+    "year": 1920,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 3,
+    "tagline": "The narrator enters aristocratic salons while his grandmother slowly dies.",
+    "primary": [
+      "modernism",
+      "comedy_of_manners"
+    ],
+    "influence": [
+      "satire",
+      "psychological_fiction"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 90,
+      "structural_complexity": 45,
+      "abstraction": 45,
+      "interiority": 75,
+      "tone": 45,
+      "emotional_intensity": 45,
+      "humor": 60,
+      "scope": 40,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Endless salon scenes slow momentum to a crawl; sharp social comedy."
+  },
+  {
+    "id": 282,
+    "slug": "sodom_and_gomorrah__marcel_proust",
+    "title": "Sodom and Gomorrah",
+    "author": "Marcel Proust",
+    "year": 1921,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 4,
+    "tagline": "Society's hidden homosexuality surfaces through Charlus as suspicion of Albertine grows.",
+    "primary": [
+      "modernism",
+      "comedy_of_manners"
+    ],
+    "influence": [
+      "psychological_fiction",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 90,
+      "structural_complexity": 45,
+      "abstraction": 55,
+      "interiority": 80,
+      "tone": 50,
+      "emotional_intensity": 50,
+      "humor": 55,
+      "scope": 40,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Essayistic theorizing on desire raises abstraction; Verdurin satire keeps humor high."
+  },
+  {
+    "id": 283,
+    "slug": "the_prisoner__marcel_proust",
+    "title": "The Prisoner",
+    "author": "Marcel Proust",
+    "year": 1923,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 5,
+    "tagline": "The narrator keeps Albertine confined in Paris, consumed by jealousy.",
+    "primary": [
+      "psychological_fiction",
+      "modernism"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 95,
+      "structural_complexity": 35,
+      "abstraction": 55,
+      "interiority": 95,
+      "tone": 65,
+      "emotional_intensity": 60,
+      "humor": 30,
+      "scope": 15,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Claustrophobic, almost all jealous rumination; intimate scope, minimal movement."
+  },
+  {
+    "id": 284,
+    "slug": "the_fugitive__marcel_proust",
+    "title": "The Fugitive",
+    "author": "Marcel Proust",
+    "year": 1925,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 6,
+    "tagline": "Albertine flees and dies; the narrator dissects grief and forgetting.",
+    "primary": [
+      "psychological_fiction",
+      "modernism"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 90,
+      "structural_complexity": 40,
+      "abstraction": 60,
+      "interiority": 95,
+      "tone": 65,
+      "emotional_intensity": 70,
+      "humor": 15,
+      "scope": 15,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Extended anatomy of mourning: maximal interiority, the cycle's most wrenching volume."
+  },
+  {
+    "id": 285,
+    "slug": "time_regained__marcel_proust",
+    "title": "Time Regained",
+    "author": "Marcel Proust",
+    "year": 1927,
+    "form": "novel",
+    "series_id": 66,
+    "series_position": 7,
+    "tagline": "Wartime Paris, a final party of aged faces, and the vocation to write.",
+    "primary": [
+      "modernism",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "metafiction"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 90,
+      "structural_complexity": 60,
+      "abstraction": 75,
+      "interiority": 90,
+      "tone": 45,
+      "emotional_intensity": 65,
+      "humor": 35,
+      "scope": 45,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Aesthetic theory of time and memory peaks; ties the whole cycle together."
+  },
+  {
+    "id": 286,
+    "slug": "2666__roberto_bola_o",
+    "title": "2666",
+    "author": "Roberto Bolaño",
+    "year": 2004,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Five linked books circle serial murders of women in a Mexican border city.",
+    "primary": [
+      "postmodernism",
+      "crime"
+    ],
+    "influence": [
+      "noir",
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 55,
+      "structural_complexity": 85,
+      "abstraction": 35,
+      "interiority": 50,
+      "tone": 90,
+      "emotional_intensity": 60,
+      "humor": 25,
+      "scope": 75,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless forensic catalog of killings makes it near-maximally bleak; five-part structure."
+  },
+  {
+    "id": 287,
+    "slug": "faust__johann_wolfgang_von_goethe",
+    "title": "Faust",
+    "author": "Johann Wolfgang von Goethe",
+    "year": 1808,
+    "form": "play",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A restless scholar wagers his soul with Mephistopheles for fulfilled experience.",
+    "primary": [
+      "tragedy",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "theology_and_mysticism",
+      "folklore"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 75,
+      "structural_complexity": 45,
+      "abstraction": 70,
+      "interiority": 60,
+      "tone": 50,
+      "emotional_intensity": 65,
+      "humor": 45,
+      "scope": 60,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Scored mainly as Part One; Part Two would raise complexity, abstraction, scope."
+  },
+  {
+    "id": 288,
+    "slug": "the_shadow_of_the_torturer__gene_wolfe",
+    "title": "The Shadow of the Torturer",
+    "author": "Gene Wolfe",
+    "year": 1980,
+    "form": "novel",
+    "series_id": 67,
+    "series_position": 1,
+    "tagline": "An exiled apprentice torturer sets out across a dying far-future Earth.",
+    "primary": [
+      "dark_fantasy",
+      "picaresque"
+    ],
+    "influence": [
+      "coming_of_age",
+      "mythic_fantasy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 80,
+      "structural_complexity": 50,
+      "abstraction": 40,
+      "interiority": 65,
+      "tone": 60,
+      "emotional_intensity": 40,
+      "humor": 15,
+      "scope": 50,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Archaic vocabulary and unreliable memoir narration; emotionally cool narrator."
+  },
+  {
+    "id": 289,
+    "slug": "the_claw_of_the_conciliator__gene_wolfe",
+    "title": "The Claw of the Conciliator",
+    "author": "Gene Wolfe",
+    "year": 1981,
+    "form": "novel",
+    "series_id": 67,
+    "series_position": 2,
+    "tagline": "Severian carries a miraculous relic through mines, ruins and a strange play.",
+    "primary": [
+      "dark_fantasy",
+      "picaresque"
+    ],
+    "influence": [
+      "mythic_fantasy",
+      "metafiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 80,
+      "structural_complexity": 60,
+      "abstraction": 45,
+      "interiority": 65,
+      "tone": 55,
+      "emotional_intensity": 40,
+      "humor": 15,
+      "scope": 55,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Embedded tales and play-within-a-novel raise complexity; dense, elusive prose."
+  },
+  {
+    "id": 290,
+    "slug": "the_sword_of_the_lictor__gene_wolfe",
+    "title": "The Sword of the Lictor",
+    "author": "Gene Wolfe",
+    "year": 1982,
+    "form": "novel",
+    "series_id": 67,
+    "series_position": 3,
+    "tagline": "Severian serves as executioner in a distant city, then flees into the mountains.",
+    "primary": [
+      "dark_fantasy",
+      "picaresque"
+    ],
+    "influence": [
+      "mythic_fantasy"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 80,
+      "structural_complexity": 50,
+      "abstraction": 45,
+      "interiority": 65,
+      "tone": 60,
+      "emotional_intensity": 45,
+      "humor": 10,
+      "scope": 55,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Most propulsive volume of the tetralogy; still dense and morally murky."
+  },
+  {
+    "id": 291,
+    "slug": "the_citadel_of_the_autarch__gene_wolfe",
+    "title": "The Citadel of the Autarch",
+    "author": "Gene Wolfe",
+    "year": 1983,
+    "form": "novel",
+    "series_id": 67,
+    "series_position": 4,
+    "tagline": "Severian reaches the front of a vast war and learns his destiny.",
+    "primary": [
+      "dark_fantasy",
+      "picaresque"
+    ],
+    "influence": [
+      "mythic_fantasy",
+      "anti_war"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 80,
+      "structural_complexity": 65,
+      "abstraction": 60,
+      "interiority": 65,
+      "tone": 50,
+      "emotional_intensity": 50,
+      "humor": 10,
+      "scope": 85,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Storytelling contest and cosmic revelations widen scope and complexity."
+  },
+  {
+    "id": 292,
+    "slug": "dubliners__james_joyce",
+    "title": "Dubliners",
+    "author": "James Joyce",
+    "year": 1914,
+    "form": "short_stories",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Fifteen stories of paralysis and small epiphanies in ordinary Dublin lives.",
+    "primary": [
+      "social_realism",
+      "modernism"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 35,
+      "structural_complexity": 35,
+      "abstraction": 20,
+      "interiority": 65,
+      "tone": 70,
+      "emotional_intensity": 45,
+      "humor": 20,
+      "scope": 30,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Scrupulously plain, concrete prose; quietly bleak sense of entrapment."
+  },
+  {
+    "id": 293,
+    "slug": "journey_to_the_end_of_the_night__louis_ferdinand_c_line",
+    "title": "Journey to the End of the Night",
+    "author": "Louis-Ferdinand Céline",
+    "year": 1932,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Bardamu drifts through war, colonial Africa, Detroit and Paris slums in disgust.",
+    "primary": [
+      "picaresque",
+      "black_comedy"
+    ],
+    "influence": [
+      "anti_war",
+      "existentialist_fiction"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 60,
+      "structural_complexity": 25,
+      "abstraction": 45,
+      "interiority": 70,
+      "tone": 95,
+      "emotional_intensity": 60,
+      "humor": 60,
+      "scope": 55,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 80,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Misanthropic to the core, near-maximal bleakness, yet savagely funny."
+  },
+  {
+    "id": 294,
+    "slug": "book_of_disquiet__fernando_pessoa",
+    "title": "Book of Disquiet",
+    "author": "Fernando Pessoa",
+    "year": 1982,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Fragmentary reveries of a Lisbon bookkeeper who dreams rather than lives.",
+    "primary": [
+      "modernism"
+    ],
+    "influence": [
+      "diaries_and_letters",
+      "existentialist_fiction"
+    ],
+    "metrics": {
+      "momentum": 5,
+      "prose_density": 75,
+      "structural_complexity": 40,
+      "abstraction": 85,
+      "interiority": 100,
+      "tone": 75,
+      "emotional_intensity": 40,
+      "humor": 10,
+      "scope": 15,
+      "plot_vs_character": null,
+      "moral_ambiguity": null,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pure inner monologue in fragments, no plot or moral choices; static, melancholic."
+  },
+  {
+    "id": 295,
+    "slug": "the_sound_and_the_fury__william_faulkner",
+    "title": "The Sound and the Fury",
+    "author": "William Faulkner",
+    "year": 1929,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Four tellings of the Compson family's decline, starting inside Benjy's mind.",
+    "primary": [
+      "modernism",
+      "southern_gothic"
+    ],
+    "influence": [
+      "domestic_and_family_saga",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 30,
+      "prose_density": 85,
+      "structural_complexity": 90,
+      "abstraction": 30,
+      "interiority": 95,
+      "tone": 85,
+      "emotional_intensity": 75,
+      "humor": 10,
+      "scope": 25,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fractured time, four narrators, stream of consciousness; bleak family collapse."
+  },
+  {
+    "id": 296,
+    "slug": "the_master_and_margarita__mikhail_bulgakov",
+    "title": "The Master and Margarita",
+    "author": "Mikhail Bulgakov",
+    "year": 1967,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "The Devil visits Soviet Moscow while a novel about Pilate unfolds.",
+    "primary": [
+      "political_satire",
+      "magical_realism"
+    ],
+    "influence": [
+      "ancient_world_setting",
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 50,
+      "structural_complexity": 70,
+      "abstraction": 45,
+      "interiority": 40,
+      "tone": 45,
+      "emotional_intensity": 50,
+      "humor": 75,
+      "scope": 60,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive comic satire; interwoven Moscow and Jerusalem strands raise structural complexity."
+  },
+  {
+    "id": 297,
+    "slug": "a_portrait_of_the_artist_as_a_young_man__james_joyce",
+    "title": "A Portrait of the Artist as a Young Man",
+    "author": "James Joyce",
+    "year": 1916,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An Irish boy breaks from family, church and nation to become an artist.",
+    "primary": [
+      "coming_of_age",
+      "modernism",
+      "autofiction"
+    ],
+    "influence": [
+      "philosophical_fiction"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 70,
+      "structural_complexity": 40,
+      "abstraction": 50,
+      "interiority": 90,
+      "tone": 40,
+      "emotional_intensity": 55,
+      "humor": 15,
+      "scope": 20,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Consciousness-driven prose that matures with Stephen; intimate focus, little plot."
+  },
+  {
+    "id": 298,
+    "slug": "thus_spoke_zarathustra__friedrich_nietzsche",
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche",
+    "year": 1883,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A prophet descends from the mountains to preach the Übermensch.",
+    "primary": [
+      "modern",
+      "existentialism"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "secularism_and_atheism"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 75,
+      "structural_complexity": 35,
+      "abstraction": 90,
+      "interiority": 60,
+      "tone": 40,
+      "emotional_intensity": 55,
+      "humor": 25,
+      "scope": 85,
+      "plot_vs_character": 20,
+      "moral_ambiguity": 60,
+      "prescriptiveness": 85,
+      "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Prophetic, highly abstract and prescriptive; poetic aphorisms rather than systematic argument."
+  },
+  {
+    "id": 299,
+    "slug": "the_idiot__fyodor_dostoevsky",
+    "title": "The Idiot",
+    "author": "Fyodor Dostoevsky",
+    "year": 1869,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A purely good prince is destroyed by Petersburg society's passions.",
+    "primary": [
+      "psychological_fiction",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "tragedy",
+      "melodrama"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 40,
+      "abstraction": 55,
+      "interiority": 80,
+      "tone": 75,
+      "emotional_intensity": 85,
+      "humor": 25,
+      "scope": 35,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Feverish scenes and a crushing ending drive intensity; goodness itself proves ambiguous."
+  },
+  {
+    "id": 300,
+    "slug": "paradise_lost__john_milton",
+    "title": "Paradise Lost",
+    "author": "John Milton",
+    "year": 1667,
+    "form": "poetry",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Satan's rebellion and humanity's fall from Eden, in epic blank verse.",
+    "primary": [
+      "epic"
+    ],
+    "influence": [
+      "theology_and_mysticism",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 95,
+      "structural_complexity": 55,
+      "abstraction": 60,
+      "interiority": 60,
+      "tone": 55,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 100,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 45,
+      "prescriptiveness": 70,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic scope and Latinate density; argues to justify God, though Satan complicates it."
+  },
+  {
+    "id": 301,
+    "slug": "east_of_eden__john_steinbeck",
+    "title": "East of Eden",
+    "author": "John Steinbeck",
+    "year": 1952,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two Salinas Valley families replay Cain and Abel across generations.",
+    "primary": [
+      "domestic_and_family_saga",
+      "pastoral_and_rural"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 40,
+      "structural_complexity": 45,
+      "abstraction": 45,
+      "interiority": 60,
+      "tone": 50,
+      "emotional_intensity": 75,
+      "humor": 20,
+      "scope": 55,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 55,
+      "prescriptiveness": 45,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Emotionally heavy family conflict; openly argues for free will (timshel), moderately prescriptive."
+  },
+  {
+    "id": 302,
+    "slug": "mason_and_dixon__thomas_pynchon",
+    "title": "Mason & Dixon",
+    "author": "Thomas Pynchon",
+    "year": 1997,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two surveyors draw a line across pre-revolutionary America, retold by a fabulist.",
+    "primary": [
+      "historical_fiction",
+      "postmodernism",
+      "picaresque"
+    ],
+    "influence": [
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 95,
+      "structural_complexity": 85,
+      "abstraction": 55,
+      "interiority": 45,
+      "tone": 45,
+      "emotional_intensity": 45,
+      "humor": 70,
+      "scope": 75,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Dense 18th-century pastiche, endless digressions and framed tales; consistently comic."
+  },
+  {
+    "id": 303,
+    "slug": "pale_fire__vladimir_nabokov",
+    "title": "Pale Fire",
+    "author": "Vladimir Nabokov",
+    "year": 1962,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A deranged scholar's commentary hijacks a dead poet's final poem.",
+    "primary": [
+      "metafiction",
+      "postmodernism"
+    ],
+    "influence": [
+      "black_comedy",
+      "psychological_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 80,
+      "structural_complexity": 95,
+      "abstraction": 40,
+      "interiority": 75,
+      "tone": 45,
+      "emotional_intensity": 40,
+      "humor": 70,
+      "scope": 25,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Poem, commentary and index cross-reference each other; near-maximal structure, sly humor."
+  },
+  {
+    "id": 304,
+    "slug": "a_confederacy_of_dunces__john_kennedy_toole",
+    "title": "A Confederacy of Dunces",
+    "author": "John Kennedy Toole",
+    "year": 1980,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A pompous medievalist blunders through jobs and chaos in New Orleans.",
+    "primary": [
+      "picaresque",
+      "absurdist_comedy"
+    ],
+    "influence": [
+      "satire",
+      "regional_fiction"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 45,
+      "structural_complexity": 45,
+      "abstraction": 20,
+      "interiority": 40,
+      "tone": 25,
+      "emotional_intensity": 25,
+      "humor": 95,
+      "scope": 30,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-constant comedy; light emotional stakes and concrete, eccentric New Orleans characters."
+  },
+  {
+    "id": 305,
+    "slug": "siddhartha__hermann_hesse",
+    "title": "Siddhartha",
+    "author": "Hermann Hesse",
+    "year": 1922,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A young Brahmin seeks enlightenment through asceticism, pleasure and a river.",
+    "primary": [
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "eastern",
+      "coming_of_age",
+      "theology_and_mysticism"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 35,
+      "structural_complexity": 15,
+      "abstraction": 70,
+      "interiority": 75,
+      "tone": 20,
+      "emotional_intensity": 40,
+      "humor": 5,
+      "scope": 30,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 40,
+      "prescriptiveness": 50,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple, linear parable; serene and hopeful, with spiritual ideas over concrete events."
+  },
+  {
+    "id": 306,
+    "slug": "hunger__knut_hamsun",
+    "title": "Hunger",
+    "author": "Knut Hamsun",
+    "year": 1890,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A starving writer's mind unravels on the streets of Kristiania.",
+    "primary": [
+      "psychological_fiction"
+    ],
+    "influence": [
+      "modernism",
+      "existentialist_fiction"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 40,
+      "structural_complexity": 15,
+      "abstraction": 30,
+      "interiority": 95,
+      "tone": 75,
+      "emotional_intensity": 70,
+      "humor": 30,
+      "scope": 10,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Almost entirely inside one starving mind; tiny scope, bleak but oddly comic."
+  },
+  {
+    "id": 307,
+    "slug": "the_magic_mountain__thomas_mann",
+    "title": "The Magic Mountain",
+    "author": "Thomas Mann",
+    "year": 1924,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A visit to a Swiss sanatorium stretches into seven years of ideas.",
+    "primary": [
+      "philosophical_fiction",
+      "modernism"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 80,
+      "structural_complexity": 40,
+      "abstraction": 75,
+      "interiority": 65,
+      "tone": 55,
+      "emotional_intensity": 35,
+      "humor": 45,
+      "scope": 65,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slow, digressive debates on time and ideology; ironic distance keeps emotion cool."
+  },
+  {
+    "id": 308,
+    "slug": "heart_of_darkness__joseph_conrad",
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "year": 1899,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A steamboat captain travels up the Congo in search of Kurtz.",
+    "primary": [
+      "psychological_fiction",
+      "maritime"
+    ],
+    "influence": [
+      "modernism",
+      "political_and_social_fiction"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 75,
+      "structural_complexity": 40,
+      "abstraction": 55,
+      "interiority": 65,
+      "tone": 85,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 50,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Brooding, murky frame narration; bleak about colonial horror and human nature."
+  },
+  {
+    "id": 309,
+    "slug": "no_longer_human__osamu_dazai",
+    "title": "No Longer Human",
+    "author": "Osamu Dazai",
+    "year": 1948,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A man who cannot understand people records his slide into ruin.",
+    "primary": [
+      "psychological_fiction",
+      "autofiction"
+    ],
+    "influence": [
+      "existentialist_fiction",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 30,
+      "structural_complexity": 25,
+      "abstraction": 35,
+      "interiority": 95,
+      "tone": 90,
+      "emotional_intensity": 75,
+      "humor": 15,
+      "scope": 15,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Confessional, deeply bleak inner life in plain prose; tightly focused on one man."
+  },
+  {
+    "id": 310,
+    "slug": "les_mis_rables__victor_hugo",
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "year": 1862,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A pardoned convict seeks redemption while an inspector hunts him.",
+    "primary": [
+      "historical_fiction",
+      "political_and_social_fiction"
+    ],
+    "influence": [
+      "melodrama",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 55,
+      "structural_complexity": 60,
+      "abstraction": 55,
+      "interiority": 60,
+      "tone": 50,
+      "emotional_intensity": 85,
+      "humor": 15,
+      "scope": 75,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 40,
+      "prescriptiveness": 70,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching melodrama and wide social scope; long essays openly advocate compassion and reform."
+  },
+  {
+    "id": 311,
+    "slug": "steppenwolf__hermann_hesse",
+    "title": "Steppenwolf",
+    "author": "Hermann Hesse",
+    "year": 1927,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A lonely intellectual torn between man and wolf enters the Magic Theatre.",
+    "primary": [
+      "philosophical_fiction",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "surrealist_fiction",
+      "modernism"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 50,
+      "structural_complexity": 55,
+      "abstraction": 70,
+      "interiority": 95,
+      "tone": 55,
+      "emotional_intensity": 60,
+      "humor": 30,
+      "scope": 30,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 55,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Inner crisis dominates; frame, embedded treatise and surreal finale add structure."
+  },
+  {
+    "id": 312,
+    "slug": "american_psycho__bret_easton_ellis",
+    "title": "American Psycho",
+    "author": "Bret Easton Ellis",
+    "year": 1991,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Wall Street banker narrates brand names, business cards and murders.",
+    "primary": [
+      "satire",
+      "black_comedy"
+    ],
+    "influence": [
+      "extreme_horror",
+      "psychological_thriller"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 25,
+      "interiority": 70,
+      "tone": 85,
+      "emotional_intensity": 35,
+      "humor": 60,
+      "scope": 40,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak and violent but flatly detached narration; repetitive consumer catalogues slow momentum."
+  },
+  {
+    "id": 313,
+    "slug": "to_the_lighthouse__virginia_woolf",
+    "title": "To the Lighthouse",
+    "author": "Virginia Woolf",
+    "year": 1927,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A family's summer house, a promised trip, and a decade's passing.",
+    "primary": [
+      "modernism",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "domestic_and_family_saga"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 75,
+      "structural_complexity": 55,
+      "abstraction": 45,
+      "interiority": 95,
+      "tone": 45,
+      "emotional_intensity": 55,
+      "humor": 10,
+      "scope": 20,
+      "plot_vs_character": 5,
+      "moral_ambiguity": null,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nearly all consciousness with minimal event; shifting viewpoints and a time-collapsing middle."
+  },
+  {
+    "id": 314,
+    "slug": "republic__plato",
+    "title": "Republic",
+    "author": "Plato",
+    "year": -375,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Socrates builds an ideal city to define justice in the soul.",
+    "primary": [
+      "ancient_and_classical",
+      "political_and_social_theory"
+    ],
+    "influence": [
+      "utopian"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 45,
+      "structural_complexity": 35,
+      "abstraction": 90,
+      "interiority": 25,
+      "tone": 30,
+      "emotional_intensity": 15,
+      "humor": 15,
+      "scope": 85,
+      "plot_vs_character": null,
+      "moral_ambiguity": 25,
+      "prescriptiveness": 90,
+      "rigor": 55
+    },
+    "confidence": "high",
+    "note": "Highly abstract and prescriptive blueprint; systematic dialectic but not evidence-based."
+  },
+  {
+    "id": 315,
+    "slug": "the_recognitions__william_gaddis",
+    "title": "The Recognitions",
+    "author": "William Gaddis",
+    "year": 1955,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A painter forges Old Masters amid a world of counterfeits and frauds.",
+    "primary": [
+      "postmodernism",
+      "satire"
+    ],
+    "influence": [
+      "philosophical_fiction",
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 20,
+      "prose_density": 90,
+      "structural_complexity": 85,
+      "abstraction": 65,
+      "interiority": 50,
+      "tone": 55,
+      "emotional_intensity": 40,
+      "humor": 60,
+      "scope": 55,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Erudite, allusive density and sprawling cast; slow, satirical treatment of authenticity."
+  },
+  {
+    "id": 316,
+    "slug": "v__thomas_pynchon",
+    "title": "V.",
+    "author": "Thomas Pynchon",
+    "year": 1963,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A drifter and an obsessive chase an elusive woman through modern history.",
+    "primary": [
+      "postmodernism"
+    ],
+    "influence": [
+      "black_comedy",
+      "spy",
+      "historical_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 80,
+      "structural_complexity": 85,
+      "abstraction": 50,
+      "interiority": 35,
+      "tone": 55,
+      "emotional_intensity": 35,
+      "humor": 65,
+      "scope": 70,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Two alternating plotlines spanning decades and continents; zany humor, cool emotional register."
+  },
+  {
+    "id": 317,
+    "slug": "the_sailor_who_fell_from_grace_with_the_sea__yukio_mishima",
+    "title": "The Sailor Who Fell from Grace with the Sea",
+    "author": "Yukio Mishima",
+    "year": 1963,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A boy's nihilist gang turns on the sailor courting his mother.",
+    "primary": [
+      "psychological_fiction",
+      "coming_of_age"
+    ],
+    "influence": [
+      "tragedy",
+      "existentialist_fiction"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 55,
+      "structural_complexity": 25,
+      "abstraction": 40,
+      "interiority": 75,
+      "tone": 85,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 15,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Cold, chilling nihilism in an intimate household; almost no humor."
+  },
+  {
+    "id": 318,
+    "slug": "demons__fyodor_dostoevsky",
+    "title": "Demons",
+    "author": "Fyodor Dostoevsky",
+    "year": 1872,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Radicals and nihilists bring chaos and murder to a provincial town.",
+    "primary": [
+      "political_and_social_fiction",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "political_satire",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 50,
+      "abstraction": 70,
+      "interiority": 70,
+      "tone": 85,
+      "emotional_intensity": 80,
+      "humor": 35,
+      "scope": 55,
+      "plot_vs_character": 50,
+      "moral_ambiguity": 70,
+      "prescriptiveness": 65,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, violent and ideas-heavy; clearly warns against revolutionary nihilism."
+  },
+  {
+    "id": 319,
+    "slug": "meditations__marcus_aurelius",
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "year": 180,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Roman emperor's private notes on Stoic self-discipline.",
+    "primary": [
+      "ancient_and_classical"
+    ],
+    "influence": [
+      "self_help_and_productivity",
+      "diaries_and_letters"
+    ],
+    "metrics": {
+      "momentum": 20,
+      "prose_density": 40,
+      "structural_complexity": 20,
+      "abstraction": 85,
+      "interiority": 90,
+      "tone": 40,
+      "emotional_intensity": 25,
+      "humor": 5,
+      "scope": 50,
+      "plot_vs_character": null,
+      "moral_ambiguity": 20,
+      "prescriptiveness": 90,
+      "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Anchor book: abstract, introspective and strongly prescriptive; repetitive personal maxims."
+  },
+  {
+    "id": 320,
+    "slug": "absalom_absalom__william_faulkner",
+    "title": "Absalom, Absalom!",
+    "author": "William Faulkner",
+    "year": 1936,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Narrators reconstruct the rise and ruin of Thomas Sutpen's dynasty.",
+    "primary": [
+      "southern_gothic",
+      "modernism"
+    ],
+    "influence": [
+      "historical_fiction",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 20,
+      "prose_density": 95,
+      "structural_complexity": 95,
+      "abstraction": 40,
+      "interiority": 75,
+      "tone": 85,
+      "emotional_intensity": 70,
+      "humor": 5,
+      "scope": 50,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Endless sentences and layered, unreliable retellings; bleak saga of racial and family sin."
+  },
+  {
+    "id": 321,
+    "slug": "the_man_without_qualities__robert_musil",
+    "title": "The Man Without Qualities",
+    "author": "Robert Musil",
+    "year": 1930,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "In prewar Vienna, a detached mathematician drifts through a doomed patriotic campaign.",
+    "primary": [
+      "philosophical_fiction",
+      "modernism"
+    ],
+    "influence": [
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 75,
+      "structural_complexity": 60,
+      "abstraction": 85,
+      "interiority": 80,
+      "tone": 45,
+      "emotional_intensity": 25,
+      "humor": 55,
+      "scope": 65,
+      "plot_vs_character": 10,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Essayistic, near-plotless novel of ideas: minimal momentum, very high abstraction, cool ironic distance."
+  },
+  {
+    "id": 322,
+    "slug": "confessions__augustine_of_hippo",
+    "title": "Confessions",
+    "author": "Augustine of Hippo",
+    "year": 400,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A bishop recounts his restless youth and conversion, addressed as prayer to God.",
+    "primary": [
+      "memoir_and_autobiography",
+      "theology_and_mysticism"
+    ],
+    "influence": [
+      "ancient_and_classical"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 60,
+      "structural_complexity": 30,
+      "abstraction": 70,
+      "interiority": 95,
+      "tone": 30,
+      "emotional_intensity": 70,
+      "humor": 5,
+      "scope": 35,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 20,
+      "prescriptiveness": 80,
+      "rigor": 30
+    },
+    "confidence": "high",
+    "note": "Intensely inward self-examination; clear moral frame of sin and grace; strongly prescriptive."
+  },
+  {
+    "id": 323,
+    "slug": "the_savage_detectives__roberto_bola_o",
+    "title": "The Savage Detectives",
+    "author": "Roberto Bolaño",
+    "year": 1998,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two vagabond poets vanish across two decades, recalled by dozens of witnesses.",
+    "primary": [
+      "postmodernism",
+      "road_novel"
+    ],
+    "influence": [
+      "coming_of_age",
+      "picaresque"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 40,
+      "structural_complexity": 85,
+      "abstraction": 30,
+      "interiority": 55,
+      "tone": 55,
+      "emotional_intensity": 45,
+      "humor": 50,
+      "scope": 55,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Diary frame around a vast chorus of narrators spanning twenty years drives structural complexity."
+  },
+  {
+    "id": 324,
+    "slug": "finnegans_wake__james_joyce",
+    "title": "Finnegans Wake",
+    "author": "James Joyce",
+    "year": 1939,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Dublin publican's family dissolves into a cyclical dream of all history and language.",
+    "primary": [
+      "modernism"
+    ],
+    "influence": [
+      "mythology",
+      "parody"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 100,
+      "structural_complexity": 100,
+      "abstraction": 70,
+      "interiority": 75,
+      "tone": 30,
+      "emotional_intensity": 30,
+      "humor": 70,
+      "scope": 95,
+      "plot_vs_character": 20,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Maximal density and complexity: multilingual punning, cyclical structure, all of human history."
+  },
+  {
+    "id": 325,
+    "slug": "the_crying_of_lot_49__thomas_pynchon",
+    "title": "The Crying of Lot 49",
+    "author": "Thomas Pynchon",
+    "year": 1966,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A California housewife executing a will stumbles onto a secret underground postal system.",
+    "primary": [
+      "postmodernism",
+      "satire"
+    ],
+    "influence": [
+      "conspiracy_thriller",
+      "mystery"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 70,
+      "structural_complexity": 50,
+      "abstraction": 55,
+      "interiority": 55,
+      "tone": 45,
+      "emotional_intensity": 30,
+      "humor": 75,
+      "scope": 50,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short and quick but allusive; pervasive goofy humor around an unresolved paranoid quest."
+  },
+  {
+    "id": 326,
+    "slug": "madame_bovary__gustave_flaubert",
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "year": 1857,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A provincial doctor's wife chases romantic fantasies into debt and despair.",
+    "primary": [
+      "psychological_fiction",
+      "social_realism"
+    ],
+    "influence": [
+      "tragedy",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 20,
+      "abstraction": 20,
+      "interiority": 75,
+      "tone": 75,
+      "emotional_intensity": 55,
+      "humor": 30,
+      "scope": 25,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, concrete provincial realism; free indirect style gives deep interiority with cool narration."
+  },
+  {
+    "id": 327,
+    "slug": "the_sun_also_rises__ernest_hemingway",
+    "title": "The Sun Also Rises",
+    "author": "Ernest Hemingway",
+    "year": 1926,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Expatriate drinkers drift from Paris cafés to the bullfights of Pamplona.",
+    "primary": [
+      "modernism"
+    ],
+    "influence": [
+      "slice_of_life",
+      "existentialist_fiction"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 10,
+      "structural_complexity": 10,
+      "abstraction": 15,
+      "interiority": 45,
+      "tone": 60,
+      "emotional_intensity": 35,
+      "humor": 35,
+      "scope": 25,
+      "plot_vs_character": 25,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plainest prose and simplest structure here; emotion stays under the surface."
+  },
+  {
+    "id": 328,
+    "slug": "the_waves__virginia_woolf",
+    "title": "The Waves",
+    "author": "Virginia Woolf",
+    "year": 1931,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Six friends' soliloquies trace their inner lives from childhood to old age.",
+    "primary": [
+      "modernism",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 90,
+      "structural_complexity": 70,
+      "abstraction": 55,
+      "interiority": 100,
+      "tone": 50,
+      "emotional_intensity": 50,
+      "humor": 5,
+      "scope": 30,
+      "plot_vs_character": 5,
+      "moral_ambiguity": null,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pure interiority in lyrical prose; almost no external event, so momentum is minimal."
+  },
+  {
+    "id": 329,
+    "slug": "invisible_cities__italo_calvino",
+    "title": "Invisible Cities",
+    "author": "Italo Calvino",
+    "year": 1972,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Marco Polo describes fifty-five imagined cities to an aging Kublai Khan.",
+    "primary": [
+      "postmodernism",
+      "philosophical_fiction"
+    ],
+    "influence": [
+      "metafiction"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 65,
+      "structural_complexity": 65,
+      "abstraction": 85,
+      "interiority": 40,
+      "tone": 40,
+      "emotional_intensity": 15,
+      "humor": 20,
+      "scope": 80,
+      "plot_vs_character": 10,
+      "moral_ambiguity": null,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cities stand for ideas; mathematical frame structure, cool and contemplative, barely any plot."
+  },
+  {
+    "id": 330,
+    "slug": "the_life_and_opinions_of_tristram_shandy_gentleman__laurence_sterne",
+    "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+    "author": "Laurence Sterne",
+    "year": 1759,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A narrator tries to tell his life but keeps digressing before his own birth.",
+    "primary": [
+      "metafiction",
+      "parody"
+    ],
+    "influence": [
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 70,
+      "structural_complexity": 90,
+      "abstraction": 45,
+      "interiority": 65,
+      "tone": 15,
+      "emotional_intensity": 25,
+      "humor": 95,
+      "scope": 25,
+      "plot_vs_character": 15,
+      "moral_ambiguity": 30,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Digression is the method: near-maximal humor and structural play, little forward progress."
+  },
+  {
+    "id": 331,
+    "slug": "if_on_a_winters_night_a_traveler__italo_calvino",
+    "title": "If on a Winter's Night a Traveler",
+    "author": "Italo Calvino",
+    "year": 1979,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "You, the Reader, chase a novel that keeps breaking off into ten others.",
+    "primary": [
+      "metafiction"
+    ],
+    "influence": [
+      "parody",
+      "romantic_comedy"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 50,
+      "structural_complexity": 90,
+      "abstraction": 65,
+      "interiority": 45,
+      "tone": 20,
+      "emotional_intensity": 20,
+      "humor": 60,
+      "scope": 40,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 40,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ten interrupted novel openings inside a second-person frame; playful, warm and cerebral."
+  },
+  {
+    "id": 332,
+    "slug": "a_hero_of_our_time__mikhail_lermontov",
+    "title": "A Hero of Our Time",
+    "author": "Mikhail Lermontov",
+    "year": 1840,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Linked tales portray Pechorin, a bored, charming Caucasus officer who ruins lives.",
+    "primary": [
+      "psychological_fiction"
+    ],
+    "influence": [
+      "adventure",
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 60,
+      "prose_density": 40,
+      "structural_complexity": 50,
+      "abstraction": 35,
+      "interiority": 70,
+      "tone": 60,
+      "emotional_intensity": 45,
+      "humor": 25,
+      "scope": 25,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 75,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nested narrators out of chronological order; a protagonist who is neither condemned nor excused."
+  },
+  {
+    "id": 333,
+    "slug": "as_i_lay_dying__william_faulkner",
+    "title": "As I Lay Dying",
+    "author": "William Faulkner",
+    "year": 1930,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A poor Mississippi family hauls their mother's coffin through flood and fire.",
+    "primary": [
+      "southern_gothic",
+      "modernism"
+    ],
+    "influence": [
+      "black_comedy",
+      "road_novel"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 60,
+      "structural_complexity": 75,
+      "abstraction": 20,
+      "interiority": 85,
+      "tone": 70,
+      "emotional_intensity": 65,
+      "humor": 40,
+      "scope": 20,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 65,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fifteen narrators in fifty-nine sections; intimate scope, grim journey with dark comedy."
+  },
+  {
+    "id": 334,
+    "slug": "dead_souls__nikolai_gogol",
+    "title": "Dead Souls",
+    "author": "Nikolai Gogol",
+    "year": 1842,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A smooth swindler tours provincial Russia buying up dead serfs.",
+    "primary": [
+      "satire",
+      "picaresque"
+    ],
+    "influence": [
+      "road_novel",
+      "absurdist_comedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 30,
+      "abstraction": 30,
+      "interiority": 30,
+      "tone": 40,
+      "emotional_intensity": 25,
+      "humor": 85,
+      "scope": 60,
+      "plot_vs_character": 45,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive grotesque comedy; a gallery of landowners stands in for all of Russia."
+  },
+  {
+    "id": 335,
+    "slug": "naked_lunch__william_s_burroughs",
+    "title": "Naked Lunch",
+    "author": "William S. Burroughs",
+    "year": 1959,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A junkie's hallucinatory routines sprawl across Interzone in fragments of addiction and control.",
+    "primary": [
+      "postmodernism",
+      "black_comedy"
+    ],
+    "influence": [
+      "surrealist_fiction",
+      "body_horror",
+      "satire"
+    ],
+    "metrics": {
+      "momentum": 40,
+      "prose_density": 70,
+      "structural_complexity": 85,
+      "abstraction": 50,
+      "interiority": 60,
+      "tone": 85,
+      "emotional_intensity": 60,
+      "humor": 55,
+      "scope": 50,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 80,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Non-linear vignettes meant to be read in any order; very bleak, obscene, darkly funny."
+  },
+  {
+    "id": 336,
+    "slug": "alices_adventures_in_wonderland__lewis_carroll",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "year": 1865,
+    "form": "novel",
+    "series_id": 68,
+    "series_position": 1,
+    "tagline": "A girl falls down a rabbit hole into a world of riddles and tyrants.",
+    "primary": [
+      "children_s",
+      "absurdist_comedy"
+    ],
+    "influence": [
+      "portal_and_school_fantasy",
+      "parody"
+    ],
+    "metrics": {
+      "momentum": 70,
+      "prose_density": 30,
+      "structural_complexity": 20,
+      "abstraction": 35,
+      "interiority": 30,
+      "tone": 15,
+      "emotional_intensity": 15,
+      "humor": 90,
+      "scope": 15,
+      "plot_vs_character": 55,
+      "moral_ambiguity": null,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nonsense humor throughout; light, episodic and brisk, with nearly no emotional weight."
+  },
+  {
+    "id": 337,
+    "slug": "the_name_of_the_rose__umberto_eco",
+    "title": "The Name of the Rose",
+    "author": "Umberto Eco",
+    "year": 1980,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Franciscan friar investigates murders in a medieval abbey with a forbidden library.",
+    "primary": [
+      "whodunit",
+      "medieval_setting"
+    ],
+    "influence": [
+      "postmodernism",
+      "philosophical_fiction"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 70,
+      "structural_complexity": 50,
+      "abstraction": 60,
+      "interiority": 40,
+      "tone": 55,
+      "emotional_intensity": 40,
+      "humor": 30,
+      "scope": 55,
+      "plot_vs_character": 65,
+      "moral_ambiguity": 50,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Detective plot slowed by long theological and semiotic digressions; dense, Latin-laden prose."
+  },
+  {
+    "id": 338,
+    "slug": "das_kapital__karl_marx",
+    "title": "Das Kapital",
+    "author": "Karl Marx",
+    "year": 1867,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A systematic critique of capitalism tracing profit to the exploitation of labor.",
+    "primary": [
+      "economics",
+      "political_and_social_theory"
+    ],
+    "influence": [
+      "modern_history"
+    ],
+    "metrics": {
+      "momentum": 20,
+      "prose_density": 80,
+      "structural_complexity": 45,
+      "abstraction": 85,
+      "interiority": 5,
+      "tone": 75,
+      "emotional_intensity": 30,
+      "humor": 20,
+      "scope": 90,
+      "plot_vs_character": null,
+      "moral_ambiguity": 25,
+      "prescriptiveness": 70,
+      "rigor": 75
+    },
+    "confidence": "medium",
+    "note": "Abstract, demanding economic analysis on a civilizational scale, backed by factory reports; sardonic in places."
+  },
+  {
+    "id": 339,
+    "slug": "white_noise__don_delillo",
+    "title": "White Noise",
+    "author": "Don DeLillo",
+    "year": 1985,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A Hitler-studies professor's family flees a toxic cloud and the fear of death.",
+    "primary": [
+      "postmodernism",
+      "satire"
+    ],
+    "influence": [
+      "campus_and_academic_fiction",
+      "black_comedy",
+      "disaster"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 55,
+      "structural_complexity": 30,
+      "abstraction": 60,
+      "interiority": 65,
+      "tone": 55,
+      "emotional_intensity": 35,
+      "humor": 70,
+      "scope": 50,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deadpan satire of consumerism and death anxiety; ideas-heavy, emotionally cool."
+  },
+  {
+    "id": 340,
+    "slug": "pedro_p_ramo__juan_rulfo",
+    "title": "Pedro Páramo",
+    "author": "Juan Rulfo",
+    "year": 1955,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A man seeks his father in a ghost town where the dead keep whispering.",
+    "primary": [
+      "magical_realism",
+      "modernism"
+    ],
+    "influence": [
+      "tragedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 40,
+      "structural_complexity": 80,
+      "abstraction": 30,
+      "interiority": 60,
+      "tone": 85,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 35,
+      "plot_vs_character": 40,
+      "moral_ambiguity": 45,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short, plain sentences but fragmented timelines and dead narrators; desolate, humorless tone."
+  },
+  {
+    "id": 341,
+    "slug": "kokoro__natsume_s_seki",
+    "title": "Kokoro",
+    "author": "Natsume Sōseki",
+    "year": 1914,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A student befriends an aloof older man whose final letter reveals long-buried guilt.",
+    "primary": [
+      "psychological_fiction"
+    ],
+    "influence": [
+      "tragedy",
+      "coming_of_age"
+    ],
+    "metrics": {
+      "momentum": 35,
+      "prose_density": 35,
+      "structural_complexity": 30,
+      "abstraction": 45,
+      "interiority": 85,
+      "tone": 75,
+      "emotional_intensity": 60,
+      "humor": 5,
+      "scope": 30,
+      "plot_vs_character": 20,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Quiet, restrained prose carrying deep guilt and loneliness; inward and melancholy."
+  },
+  {
+    "id": 342,
+    "slug": "phenomenology_of_spirit__g_w_f_hegel",
+    "title": "Phenomenology of Spirit",
+    "author": "G.W.F. Hegel",
+    "year": 1807,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Consciousness works through its own contradictions toward absolute knowing.",
+    "primary": [
+      "modern"
+    ],
+    "influence": [
+      "theology_and_mysticism",
+      "political_and_social_theory"
+    ],
+    "metrics": {
+      "momentum": 30,
+      "prose_density": 100,
+      "structural_complexity": 70,
+      "abstraction": 100,
+      "interiority": 45,
+      "tone": 40,
+      "emotional_intensity": 15,
+      "humor": 0,
+      "scope": 95,
+      "plot_vs_character": null,
+      "moral_ambiguity": 55,
+      "prescriptiveness": 60,
+      "rigor": 50
+    },
+    "confidence": "medium",
+    "note": "Maximal abstraction and density; spirit's history at world scale; systematic but speculative."
+  },
+  {
+    "id": 343,
+    "slug": "storm_of_steel__ernst_j_nger",
+    "title": "Storm of Steel",
+    "author": "Ernst Jünger",
+    "year": 1920,
+    "form": "life_writing",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A German stormtrooper's coolly detailed account of four years on the Western Front.",
+    "primary": [
+      "memoir_and_autobiography",
+      "military_history"
+    ],
+    "influence": [
+      "diaries_and_letters"
+    ],
+    "metrics": {
+      "momentum": 65,
+      "prose_density": 40,
+      "structural_complexity": 15,
+      "abstraction": 15,
+      "interiority": 35,
+      "tone": 60,
+      "emotional_intensity": 40,
+      "humor": 10,
+      "scope": 40,
+      "plot_vs_character": 70,
+      "moral_ambiguity": 35,
+      "prescriptiveness": null,
+      "rigor": 40
+    },
+    "confidence": "high",
+    "note": "Concrete, episodic combat narrative told with striking detachment rather than anguish."
+  },
+  {
+    "id": 344,
+    "slug": "the_tunnel__william_h_gass",
+    "title": "The Tunnel",
+    "author": "William H. Gass",
+    "year": 1995,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A historian of Nazi Germany secretly digs a tunnel while confessing his hatreds.",
+    "primary": [
+      "postmodernism",
+      "psychological_fiction"
+    ],
+    "influence": [
+      "metafiction",
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 10,
+      "prose_density": 95,
+      "structural_complexity": 70,
+      "abstraction": 55,
+      "interiority": 95,
+      "tone": 90,
+      "emotional_intensity": 55,
+      "humor": 40,
+      "scope": 35,
+      "plot_vs_character": 5,
+      "moral_ambiguity": 70,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Vast, ornate monologue of a bitter, hateful mind; almost no plot, extremely bleak."
+  },
+  {
+    "id": 345,
+    "slug": "jr__william_gaddis",
+    "title": "JR",
+    "author": "William Gaddis",
+    "year": 1975,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "An eleven-year-old builds a paper financial empire from a school pay phone.",
+    "primary": [
+      "satire",
+      "postmodernism"
+    ],
+    "influence": [
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 50,
+      "prose_density": 75,
+      "structural_complexity": 85,
+      "abstraction": 35,
+      "interiority": 15,
+      "tone": 55,
+      "emotional_intensity": 30,
+      "humor": 80,
+      "scope": 60,
+      "plot_vs_character": 55,
+      "moral_ambiguity": 60,
+      "prescriptiveness": null,
+      "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Nearly all unattributed overlapping dialogue: very low interiority, high complexity, biting comedy."
+  },
+  {
+    "id": 346,
+    "slug": "bhagavad_gita__vyasa",
+    "title": "Bhagavad Gita",
+    "author": "Vyasa",
+    "year": -200,
+    "form": "scripture",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "On a battlefield, Krishna teaches a hesitant warrior duty, devotion and detachment.",
+    "primary": [
+      "scripture_and_sacred_texts",
+      "eastern",
+      "theology_and_mysticism"
+    ],
+    "influence": [
+      "epic",
+      "mythology"
+    ],
+    "metrics": {
+      "momentum": 25,
+      "prose_density": 50,
+      "structural_complexity": 20,
+      "abstraction": 90,
+      "interiority": 65,
+      "tone": 30,
+      "emotional_intensity": 45,
+      "humor": 0,
+      "scope": 85,
+      "plot_vs_character": 35,
+      "moral_ambiguity": 45,
+      "prescriptiveness": 90,
+      "rigor": 15
+    },
+    "confidence": "high",
+    "note": "Almost pure doctrine with cosmic scope; the battle frame barely moves, and there is no humor."
+  },
+  {
+    "id": 347,
+    "slug": "industrial_society_and_its_future__theodore_kaczynski",
+    "title": "Industrial Society and Its Future",
+    "author": "Theodore Kaczynski",
+    "year": 1995,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "A numbered manifesto claiming industrial technology destroys human autonomy and must collapse.",
+    "primary": [
+      "political_and_social_theory"
+    ],
+    "influence": [
+      "psychology",
+      "sociology_and_anthropology",
+      "nature_and_environment"
+    ],
+    "metrics": {
+      "momentum": 55,
+      "prose_density": 25,
+      "structural_complexity": 30,
+      "abstraction": 80,
+      "interiority": 15,
+      "tone": 80,
+      "emotional_intensity": 35,
+      "humor": 0,
+      "scope": 95,
+      "plot_vs_character": null,
+      "moral_ambiguity": 20,
+      "prescriptiveness": 95,
+      "rigor": 30
+    },
+    "confidence": "medium",
+    "note": "Maximally prescriptive, civilizational scope; plain, flat prose; systematic form but thin evidence."
+  },
+  {
+    "id": 348,
+    "slug": "critique_of_pure_reason__immanuel_kant",
+    "title": "Critique of Pure Reason",
+    "author": "Immanuel Kant",
+    "year": 1781,
+    "form": "treatise",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Kant maps what reason can know and where metaphysics overreaches.",
+    "primary": [
+      "modern"
+    ],
+    "influence": [],
+    "metrics": {
+      "momentum": 15,
+      "prose_density": 95,
+      "structural_complexity": 80,
+      "abstraction": 100,
+      "interiority": 35,
+      "tone": 40,
+      "emotional_intensity": 5,
+      "humor": 0,
+      "scope": 70,
+      "plot_vs_character": null,
+      "moral_ambiguity": null,
+      "prescriptiveness": 65,
+      "rigor": 85
+    },
+    "confidence": "high",
+    "note": "Peak abstraction and density, with a layered architectonic structure; emotionally cold and humorless."
+  },
+  {
+    "id": 349,
+    "slug": "the_elementary_particles__michel_houellebecq",
+    "title": "The Elementary Particles",
+    "author": "Michel Houellebecq",
+    "year": 1998,
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
+    "tagline": "Two half-brothers, one lustful and one loveless, embody a dying Western individualism.",
+    "primary": [
+      "philosophical_fiction",
+      "satire"
+    ],
+    "influence": [
+      "social_sf",
+      "domestic_and_family_saga",
+      "black_comedy"
+    ],
+    "metrics": {
+      "momentum": 45,
+      "prose_density": 50,
+      "structural_complexity": 50,
+      "abstraction": 60,
+      "interiority": 65,
+      "tone": 90,
+      "emotional_intensity": 60,
+      "humor": 40,
+      "scope": 75,
+      "plot_vs_character": 30,
+      "moral_ambiguity": 70,
+      "prescriptiveness": 55,
+      "rigor": null
+    },
+    "confidence": "high",
+    "note": "Near-total bleakness and civilizational reach; essayistic digressions and a future-narrator frame lift complexity."
   }
 ]

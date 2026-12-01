@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "title": "Ten 1990s classics you need to read",
+    "description": "A decade that gave us doorstoppers, dark academia and the boy who lived.",
+    "books": [
+      "jurassic_park__michael_crichton",
+      "the_secret_history__donna_tartt",
+      "the_giver__lois_lowry",
+      "infinite_jest__david_foster_wallace",
+      "a_game_of_thrones__george_r_r_martin",
+      "into_the_wild__jon_krakauer",
+      "harry_potter_and_the_philosophers_stone__j_k_rowling",
+      "memoirs_of_a_geisha__arthur_golden",
+      "holes__louis_sachar",
+      "the_perks_of_being_a_wallflower__stephen_chbosky"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Best of the 21st century (so far)",
+    "description": "Ten books from the last quarter-century that already feel like they'll last.",
+    "books": [
+      "life_of_pi__yann_martel",
+      "the_kite_runner__khaled_hosseini",
+      "the_book_thief__markus_zusak",
+      "the_road__cormac_mccarthy",
+      "the_night_circus__erin_morgenstern",
+      "gone_girl__gillian_flynn",
+      "circe__madeline_miller",
+      "normal_people__sally_rooney",
+      "project_hail_mary__andy_weir",
+      "tomorrow_and_tomorrow_and_tomorrow__gabrielle_zevin"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "An introduction to nonfiction",
+    "description": "Not sure where to start with true stories? Memoirs, big ideas and one very practical book.",
+    "books": [
+      "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
+      "educated__tara_westover",
+      "night__elie_wiesel",
+      "the_glass_castle__jeannette_walls",
+      "into_the_wild__jon_krakauer",
+      "unbroken__laura_hillenbrand",
+      "steve_jobs__walter_isaacson",
+      "tuesdays_with_morrie__mitch_albom",
+      "meditations__marcus_aurelius",
+      "atomic_habits__james_clear"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Novels that think",
+    "description": "Fiction that doubles as philosophy, plus the philosophy it leads to.",
+    "books": [
+      "notes_from_underground__fyodor_dostoevsky",
+      "crime_and_punishment__fyodor_dostoevsky",
+      "the_trial__franz_kafka",
+      "the_stranger__albert_camus",
+      "the_myth_of_sisyphus__albert_camus",
+      "steppenwolf__hermann_hesse",
+      "siddhartha__hermann_hesse",
+      "no_longer_human__osamu_dazai",
+      "thus_spoke_zarathustra__friedrich_nietzsche",
+      "beyond_good_and_evil__friedrich_nietzsche"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Doorstoppers worth every page",
+    "description": "Long, yes. But you'll miss them when they're over.",
+    "books": [
+      "don_quixote__miguel_de_cervantes",
+      "les_mis_rables__victor_hugo",
+      "the_count_of_monte_cristo__alexandre_dumas",
+      "moby_dick__herman_melville",
+      "war_and_peace__leo_tolstoy",
+      "the_brothers_karamazov__fyodor_dostoevsky",
+      "the_man_without_qualities__robert_musil",
+      "gravitys_rainbow__thomas_pynchon",
+      "infinite_jest__david_foster_wallace",
+      "2666__roberto_bola_o"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Thrillers to finish in a weekend",
+    "description": "Short chapters, unreliable narrators, and at least one twist you won't see coming.",
+    "books": [
+      "and_then_there_were_none__agatha_christie",
+      "gone_girl__gillian_flynn",
+      "the_girl_with_the_dragon_tattoo__stieg_larsson",
+      "sharp_objects__gillian_flynn",
+      "the_girl_on_the_train__paula_hawkins",
+      "the_silent_patient__alex_michaelides",
+      "verity__colleen_hoover",
+      "the_guest_list__lucy_foley",
+      "the_housemaid__freida_mcfadden",
+      "the_last_thing_he_told_me__laura_dave"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Romantasy starter pack",
+    "description": "Fae courts, dragon riders and enemies who might not stay enemies. All first volumes.",
+    "books": [
+      "throne_of_glass__sarah_j_maas",
+      "a_court_of_thorns_and_roses__sarah_j_maas",
+      "the_cruel_prince__holly_black",
+      "caraval__stephanie_garber",
+      "house_of_earth_and_blood__sarah_j_maas",
+      "fourth_wing__rebecca_yarros",
+      "powerless__lauren_roberts",
+      "quicksilver__callie_hart"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Dystopias, old and new",
+    "description": "From the originals to the ones that turned the genre into a YA phenomenon.",
+    "books": [
+      "brave_new_world__aldous_huxley",
+      "1984__george_orwell",
+      "fahrenheit_451__ray_bradbury",
+      "the_handmaids_tale__margaret_atwood",
+      "the_giver__lois_lowry",
+      "the_road__cormac_mccarthy",
+      "the_hunger_games__suzanne_collins",
+      "the_maze_runner__james_dashner",
+      "divergent__veronica_roth",
+      "red_rising__pierce_brown"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Short books, big impact",
+    "description": "All readable in an afternoon or two. None of them leave quickly.",
+    "books": [
+      "the_metamorphosis__franz_kafka",
+      "heart_of_darkness__joseph_conrad",
+      "siddhartha__hermann_hesse",
+      "the_great_gatsby__f_scott_fitzgerald",
+      "of_mice_and_men__john_steinbeck",
+      "the_stranger__albert_camus",
+      "the_little_prince__antoine_de_saint_exup_ry",
+      "animal_farm__george_orwell",
+      "night__elie_wiesel",
+      "the_old_man_and_the_sea__ernest_hemingway"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "The 19th-century canon",
+    "description": "Ten novels everyone references and fewer people have read.",
+    "books": [
+      "pride_and_prejudice__jane_austen",
+      "frankenstein__mary_shelley",
+      "jane_eyre__charlotte_bront",
+      "wuthering_heights__emily_bront",
+      "moby_dick__herman_melville",
+      "madame_bovary__gustave_flaubert",
+      "crime_and_punishment__fyodor_dostoevsky",
+      "anna_karenina__leo_tolstoy",
+      "the_brothers_karamazov__fyodor_dostoevsky",
+      "dracula__bram_stoker"
+    ]
+  }
+]

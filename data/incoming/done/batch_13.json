@@ -1,0 +1,452 @@
+[
+  {
+    "title": "The Man Without Qualities",
+    "author": "Robert Musil",
+    "year": 1930,
+    "form": "novel",
+    "tagline": "In prewar Vienna, a detached mathematician drifts through a doomed patriotic campaign.",
+    "primary": ["philosophical_fiction", "modernism"],
+    "influence": ["satire"],
+    "metrics": {
+      "momentum": 10, "prose_density": 75, "structural_complexity": 60,
+      "abstraction": 85, "interiority": 80, "tone": 45,
+      "emotional_intensity": 25, "humor": 55, "scope": 65,
+      "plot_vs_character": 10, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Essayistic, near-plotless novel of ideas: minimal momentum, very high abstraction, cool ironic distance."
+  },
+  {
+    "title": "Confessions",
+    "author": "Augustine of Hippo",
+    "year": 400,
+    "form": "life_writing",
+    "tagline": "A bishop recounts his restless youth and conversion, addressed as prayer to God.",
+    "primary": ["memoir_and_autobiography", "theology_and_mysticism"],
+    "influence": ["ancient_and_classical"],
+    "metrics": {
+      "momentum": 25, "prose_density": 60, "structural_complexity": 30,
+      "abstraction": 70, "interiority": 95, "tone": 30,
+      "emotional_intensity": 70, "humor": 5, "scope": 35,
+      "plot_vs_character": 15, "moral_ambiguity": 20,
+      "prescriptiveness": 80, "rigor": 30
+    },
+    "confidence": "high",
+    "note": "Intensely inward self-examination; clear moral frame of sin and grace; strongly prescriptive."
+  },
+  {
+    "title": "The Savage Detectives",
+    "author": "Roberto Bolaño",
+    "year": 1998,
+    "form": "novel",
+    "tagline": "Two vagabond poets vanish across two decades, recalled by dozens of witnesses.",
+    "primary": ["postmodernism", "road_novel"],
+    "influence": ["coming_of_age", "picaresque"],
+    "metrics": {
+      "momentum": 50, "prose_density": 40, "structural_complexity": 85,
+      "abstraction": 30, "interiority": 55, "tone": 55,
+      "emotional_intensity": 45, "humor": 50, "scope": 55,
+      "plot_vs_character": 35, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Diary frame around a vast chorus of narrators spanning twenty years drives structural complexity."
+  },
+  {
+    "title": "Finnegans Wake",
+    "author": "James Joyce",
+    "year": 1939,
+    "form": "novel",
+    "tagline": "A Dublin publican's family dissolves into a cyclical dream of all history and language.",
+    "primary": ["modernism"],
+    "influence": ["mythology", "parody"],
+    "metrics": {
+      "momentum": 10, "prose_density": 100, "structural_complexity": 100,
+      "abstraction": 70, "interiority": 75, "tone": 30,
+      "emotional_intensity": 30, "humor": 70, "scope": 95,
+      "plot_vs_character": 20, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Maximal density and complexity: multilingual punning, cyclical structure, all of human history."
+  },
+  {
+    "title": "The Crying of Lot 49",
+    "author": "Thomas Pynchon",
+    "year": 1966,
+    "form": "novel",
+    "tagline": "A California housewife executing a will stumbles onto a secret underground postal system.",
+    "primary": ["postmodernism", "satire"],
+    "influence": ["conspiracy_thriller", "mystery"],
+    "metrics": {
+      "momentum": 60, "prose_density": 70, "structural_complexity": 50,
+      "abstraction": 55, "interiority": 55, "tone": 45,
+      "emotional_intensity": 30, "humor": 75, "scope": 50,
+      "plot_vs_character": 55, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short and quick but allusive; pervasive goofy humor around an unresolved paranoid quest."
+  },
+  {
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "year": 1857,
+    "form": "novel",
+    "tagline": "A provincial doctor's wife chases romantic fantasies into debt and despair.",
+    "primary": ["psychological_fiction", "social_realism"],
+    "influence": ["tragedy", "satire"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 20,
+      "abstraction": 20, "interiority": 75, "tone": 75,
+      "emotional_intensity": 55, "humor": 30, "scope": 25,
+      "plot_vs_character": 30, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak, concrete provincial realism; free indirect style gives deep interiority with cool narration."
+  },
+  {
+    "title": "The Sun Also Rises",
+    "author": "Ernest Hemingway",
+    "year": 1926,
+    "form": "novel",
+    "tagline": "Expatriate drinkers drift from Paris cafés to the bullfights of Pamplona.",
+    "primary": ["modernism"],
+    "influence": ["slice_of_life", "existentialist_fiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 10, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 45, "tone": 60,
+      "emotional_intensity": 35, "humor": 35, "scope": 25,
+      "plot_vs_character": 25, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plainest prose and simplest structure here; emotion stays under the surface."
+  },
+  {
+    "title": "The Waves",
+    "author": "Virginia Woolf",
+    "year": 1931,
+    "form": "novel",
+    "tagline": "Six friends' soliloquies trace their inner lives from childhood to old age.",
+    "primary": ["modernism", "psychological_fiction"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 10, "prose_density": 90, "structural_complexity": 70,
+      "abstraction": 55, "interiority": 100, "tone": 50,
+      "emotional_intensity": 50, "humor": 5, "scope": 30,
+      "plot_vs_character": 5, "moral_ambiguity": null,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pure interiority in lyrical prose; almost no external event, so momentum is minimal."
+  },
+  {
+    "title": "Invisible Cities",
+    "author": "Italo Calvino",
+    "year": 1972,
+    "form": "novel",
+    "tagline": "Marco Polo describes fifty-five imagined cities to an aging Kublai Khan.",
+    "primary": ["postmodernism", "philosophical_fiction"],
+    "influence": ["metafiction"],
+    "metrics": {
+      "momentum": 25, "prose_density": 65, "structural_complexity": 65,
+      "abstraction": 85, "interiority": 40, "tone": 40,
+      "emotional_intensity": 15, "humor": 20, "scope": 80,
+      "plot_vs_character": 10, "moral_ambiguity": null,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cities stand for ideas; mathematical frame structure, cool and contemplative, barely any plot."
+  },
+  {
+    "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+    "author": "Laurence Sterne",
+    "year": 1759,
+    "form": "novel",
+    "tagline": "A narrator tries to tell his life but keeps digressing before his own birth.",
+    "primary": ["metafiction", "parody"],
+    "influence": ["satire"],
+    "metrics": {
+      "momentum": 15, "prose_density": 70, "structural_complexity": 90,
+      "abstraction": 45, "interiority": 65, "tone": 15,
+      "emotional_intensity": 25, "humor": 95, "scope": 25,
+      "plot_vs_character": 15, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Digression is the method: near-maximal humor and structural play, little forward progress."
+  },
+  {
+    "title": "If on a Winter's Night a Traveler",
+    "author": "Italo Calvino",
+    "year": 1979,
+    "form": "novel",
+    "tagline": "You, the Reader, chase a novel that keeps breaking off into ten others.",
+    "primary": ["metafiction"],
+    "influence": ["parody", "romantic_comedy"],
+    "metrics": {
+      "momentum": 65, "prose_density": 50, "structural_complexity": 90,
+      "abstraction": 65, "interiority": 45, "tone": 20,
+      "emotional_intensity": 20, "humor": 60, "scope": 40,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ten interrupted novel openings inside a second-person frame; playful, warm and cerebral."
+  },
+  {
+    "title": "A Hero of Our Time",
+    "author": "Mikhail Lermontov",
+    "year": 1840,
+    "form": "novel",
+    "tagline": "Linked tales portray Pechorin, a bored, charming Caucasus officer who ruins lives.",
+    "primary": ["psychological_fiction"],
+    "influence": ["adventure", "tragedy"],
+    "metrics": {
+      "momentum": 60, "prose_density": 40, "structural_complexity": 50,
+      "abstraction": 35, "interiority": 70, "tone": 60,
+      "emotional_intensity": 45, "humor": 25, "scope": 25,
+      "plot_vs_character": 45, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nested narrators out of chronological order; a protagonist who is neither condemned nor excused."
+  },
+  {
+    "title": "As I Lay Dying",
+    "author": "William Faulkner",
+    "year": 1930,
+    "form": "novel",
+    "tagline": "A poor Mississippi family hauls their mother's coffin through flood and fire.",
+    "primary": ["southern_gothic", "modernism"],
+    "influence": ["black_comedy", "road_novel"],
+    "metrics": {
+      "momentum": 55, "prose_density": 60, "structural_complexity": 75,
+      "abstraction": 20, "interiority": 85, "tone": 70,
+      "emotional_intensity": 65, "humor": 40, "scope": 20,
+      "plot_vs_character": 40, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fifteen narrators in fifty-nine sections; intimate scope, grim journey with dark comedy."
+  },
+  {
+    "title": "Dead Souls",
+    "author": "Nikolai Gogol",
+    "year": 1842,
+    "form": "novel",
+    "tagline": "A smooth swindler tours provincial Russia buying up dead serfs.",
+    "primary": ["satire", "picaresque"],
+    "influence": ["road_novel", "absurdist_comedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 30,
+      "abstraction": 30, "interiority": 30, "tone": 40,
+      "emotional_intensity": 25, "humor": 85, "scope": 60,
+      "plot_vs_character": 45, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive grotesque comedy; a gallery of landowners stands in for all of Russia."
+  },
+  {
+    "title": "Naked Lunch",
+    "author": "William S. Burroughs",
+    "year": 1959,
+    "form": "novel",
+    "tagline": "A junkie's hallucinatory routines sprawl across Interzone in fragments of addiction and control.",
+    "primary": ["postmodernism", "black_comedy"],
+    "influence": ["surrealist_fiction", "body_horror", "satire"],
+    "metrics": {
+      "momentum": 40, "prose_density": 70, "structural_complexity": 85,
+      "abstraction": 50, "interiority": 60, "tone": 85,
+      "emotional_intensity": 60, "humor": 55, "scope": 50,
+      "plot_vs_character": 30, "moral_ambiguity": 80,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Non-linear vignettes meant to be read in any order; very bleak, obscene, darkly funny."
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "year": 1865,
+    "form": "novel",
+    "tagline": "A girl falls down a rabbit hole into a world of riddles and tyrants.",
+    "primary": ["children_s", "absurdist_comedy"],
+    "influence": ["portal_and_school_fantasy", "parody"],
+    "metrics": {
+      "momentum": 70, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 35, "interiority": 30, "tone": 15,
+      "emotional_intensity": 15, "humor": 90, "scope": 15,
+      "plot_vs_character": 55, "moral_ambiguity": null,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nonsense humor throughout; light, episodic and brisk, with nearly no emotional weight."
+  },
+  {
+    "title": "The Name of the Rose",
+    "author": "Umberto Eco",
+    "year": 1980,
+    "form": "novel",
+    "tagline": "A Franciscan friar investigates murders in a medieval abbey with a forbidden library.",
+    "primary": ["whodunit", "medieval_setting"],
+    "influence": ["postmodernism", "philosophical_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 70, "structural_complexity": 50,
+      "abstraction": 60, "interiority": 40, "tone": 55,
+      "emotional_intensity": 40, "humor": 30, "scope": 55,
+      "plot_vs_character": 65, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Detective plot slowed by long theological and semiotic digressions; dense, Latin-laden prose."
+  },
+  {
+    "title": "Das Kapital",
+    "author": "Karl Marx",
+    "year": 1867,
+    "form": "treatise",
+    "tagline": "A systematic critique of capitalism tracing profit to the exploitation of labor.",
+    "primary": ["economics", "political_and_social_theory"],
+    "influence": ["modern_history"],
+    "metrics": {
+      "momentum": 20, "prose_density": 80, "structural_complexity": 45,
+      "abstraction": 85, "interiority": 5, "tone": 75,
+      "emotional_intensity": 30, "humor": 20, "scope": 90,
+      "plot_vs_character": null, "moral_ambiguity": 25,
+      "prescriptiveness": 70, "rigor": 75
+    },
+    "confidence": "medium",
+    "note": "Abstract, demanding economic analysis on a civilizational scale, backed by factory reports; sardonic in places."
+  },
+  {
+    "title": "White Noise",
+    "author": "Don DeLillo",
+    "year": 1985,
+    "form": "novel",
+    "tagline": "A Hitler-studies professor's family flees a toxic cloud and the fear of death.",
+    "primary": ["postmodernism", "satire"],
+    "influence": ["campus_and_academic_fiction", "black_comedy", "disaster"],
+    "metrics": {
+      "momentum": 45, "prose_density": 55, "structural_complexity": 30,
+      "abstraction": 60, "interiority": 65, "tone": 55,
+      "emotional_intensity": 35, "humor": 70, "scope": 50,
+      "plot_vs_character": 30, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deadpan satire of consumerism and death anxiety; ideas-heavy, emotionally cool."
+  },
+  {
+    "title": "Pedro Páramo",
+    "author": "Juan Rulfo",
+    "year": 1955,
+    "form": "novel",
+    "tagline": "A man seeks his father in a ghost town where the dead keep whispering.",
+    "primary": ["magical_realism", "modernism"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 40, "structural_complexity": 80,
+      "abstraction": 30, "interiority": 60, "tone": 85,
+      "emotional_intensity": 60, "humor": 5, "scope": 35,
+      "plot_vs_character": 40, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short, plain sentences but fragmented timelines and dead narrators; desolate, humorless tone."
+  },
+  {
+    "title": "Kokoro",
+    "author": "Natsume Sōseki",
+    "year": 1914,
+    "form": "novel",
+    "tagline": "A student befriends an aloof older man whose final letter reveals long-buried guilt.",
+    "primary": ["psychological_fiction"],
+    "influence": ["tragedy", "coming_of_age"],
+    "metrics": {
+      "momentum": 35, "prose_density": 35, "structural_complexity": 30,
+      "abstraction": 45, "interiority": 85, "tone": 75,
+      "emotional_intensity": 60, "humor": 5, "scope": 30,
+      "plot_vs_character": 20, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Quiet, restrained prose carrying deep guilt and loneliness; inward and melancholy."
+  },
+  {
+    "title": "Phenomenology of Spirit",
+    "author": "G.W.F. Hegel",
+    "year": 1807,
+    "form": "treatise",
+    "tagline": "Consciousness works through its own contradictions toward absolute knowing.",
+    "primary": ["modern"],
+    "influence": ["theology_and_mysticism", "political_and_social_theory"],
+    "metrics": {
+      "momentum": 30, "prose_density": 100, "structural_complexity": 70,
+      "abstraction": 100, "interiority": 45, "tone": 40,
+      "emotional_intensity": 15, "humor": 0, "scope": 95,
+      "plot_vs_character": null, "moral_ambiguity": 55,
+      "prescriptiveness": 60, "rigor": 50
+    },
+    "confidence": "medium",
+    "note": "Maximal abstraction and density; spirit's history at world scale; systematic but speculative."
+  },
+  {
+    "title": "Storm of Steel",
+    "author": "Ernst Jünger",
+    "year": 1920,
+    "form": "life_writing",
+    "tagline": "A German stormtrooper's coolly detailed account of four years on the Western Front.",
+    "primary": ["memoir_and_autobiography", "military_history"],
+    "influence": ["diaries_and_letters"],
+    "metrics": {
+      "momentum": 65, "prose_density": 40, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 35, "tone": 60,
+      "emotional_intensity": 40, "humor": 10, "scope": 40,
+      "plot_vs_character": 70, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": 40
+    },
+    "confidence": "high",
+    "note": "Concrete, episodic combat narrative told with striking detachment rather than anguish."
+  },
+  {
+    "title": "The Tunnel",
+    "author": "William H. Gass",
+    "year": 1995,
+    "form": "novel",
+    "tagline": "A historian of Nazi Germany secretly digs a tunnel while confessing his hatreds.",
+    "primary": ["postmodernism", "psychological_fiction"],
+    "influence": ["metafiction", "black_comedy"],
+    "metrics": {
+      "momentum": 10, "prose_density": 95, "structural_complexity": 70,
+      "abstraction": 55, "interiority": 95, "tone": 90,
+      "emotional_intensity": 55, "humor": 40, "scope": 35,
+      "plot_vs_character": 5, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Vast, ornate monologue of a bitter, hateful mind; almost no plot, extremely bleak."
+  },
+  {
+    "title": "JR",
+    "author": "William Gaddis",
+    "year": 1975,
+    "form": "novel",
+    "tagline": "An eleven-year-old builds a paper financial empire from a school pay phone.",
+    "primary": ["satire", "postmodernism"],
+    "influence": ["black_comedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 75, "structural_complexity": 85,
+      "abstraction": 35, "interiority": 15, "tone": 55,
+      "emotional_intensity": 30, "humor": 80, "scope": 60,
+      "plot_vs_character": 55, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Nearly all unattributed overlapping dialogue: very low interiority, high complexity, biting comedy."
+  }
+]

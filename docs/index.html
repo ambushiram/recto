@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">Recto</a>
+    <nav>
+      <a href="browse.html">Browse</a>
+      <a href="recommend.html">Recommend</a>
+      <a href="lists.html">Lists</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Welcome to Recto</h1>
+    <p class="mood">In the mood for…</p>
+    <ul class="mood-links">
+      <li><a href="browse.html">…browsing books?</a></li>
+      <li><a href="recommend.html">…getting personalized recommendations?</a></li>
+      <li><a href="lists.html">…checking out some lists?</a></li>
+    </ul>
+  </section>
+
+  <h2>From the shelves</h2>
+  <div id="featured"></div>
+</main>
+<script type="module">
+import { loadData } from "./js/data.js";
+import { ALL_METRICS, METRIC_TERMS } from "./js/engine.js";
+import { esc, cover, bookUrl, termList, formatYear, showError } from "./js/ui.js";
+
+const box = document.getElementById("featured");
+
+// the three metrics furthest from the middle of the scale, as "High momentum" / "Low rigor"
+function strongestTraits(book) {
+  return ALL_METRICS
+    .filter(key => book.metrics[key] != null)
+    .map(key => ({ key, value: book.metrics[key] }))
+    .sort((a, b) => Math.abs(b.value - 50) - Math.abs(a.value - 50))
+    .slice(0, 3)
+    .map(m => METRIC_TERMS[m.key][m.value >= 50 ? "high" : "low"]);
+}
+
+try {
+  const db = await loadData();
+  box.innerHTML = db.featured.map(({ book, reviewer, review }) => `
+    <article class="feature">
+      <a href="${bookUrl(book)}">${cover(book, "m")}</a>
+      <div class="feature-text">
+        <a class="book-title" href="${bookUrl(book)}">${esc(book.title)}</a>
+        <div class="book-meta">${esc(book.author)} · ${formatYear(book.year)}</div>
+        <div class="genres">${book.primary.map(id => `<span class="genre">${esc(db.genreById[id].name)}</span>`).join("")}</div>
+        ${termList(strongestTraits(book))}
+        <blockquote class="review">
+          <p>${esc(review)}</p>
+          <footer>${esc(reviewer)}</footer>
+        </blockquote>
+      </div>
+    </article>`).join("");
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

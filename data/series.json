@@ -13,6 +13,16 @@
         "book_id": 54,
         "position": 2,
         "title": "The Fellowship of the Ring"
+      },
+      {
+        "book_id": 206,
+        "position": 3,
+        "title": "The Two Towers"
+      },
+      {
+        "book_id": 258,
+        "position": 4,
+        "title": "The Return of the King"
       }
     ]
   },
@@ -25,6 +35,11 @@
         "book_id": 9,
         "position": 1,
         "title": "A Game of Thrones"
+      },
+      {
+        "book_id": 268,
+        "position": 2,
+        "title": "A Clash of Kings"
       }
     ]
   },
@@ -67,6 +82,11 @@
         "book_id": 37,
         "position": 7,
         "title": "Harry Potter and the Deathly Hallows"
+      },
+      {
+        "book_id": 211,
+        "position": 8,
+        "title": "Harry Potter and the Cursed Child"
       }
     ]
   },
@@ -113,6 +133,11 @@
         "book_id": 42,
         "position": 3,
         "title": "Mockingjay"
+      },
+      {
+        "book_id": 167,
+        "position": 4,
+        "title": "The Ballad of Songbirds and Snakes"
       },
       {
         "book_id": 143,
@@ -211,6 +236,11 @@
         "book_id": 123,
         "position": 2,
         "title": "Insurgent"
+      },
+      {
+        "book_id": 213,
+        "position": 3,
+        "title": "Allegiant"
       }
     ]
   },
@@ -250,6 +280,11 @@
         "book_id": 90,
         "position": 2,
         "title": "The Housemaid's Secret"
+      },
+      {
+        "book_id": 191,
+        "position": 3,
+        "title": "The Housemaid Is Watching"
       }
     ]
   },
@@ -262,6 +297,26 @@
         "book_id": 48,
         "position": 1,
         "title": "The Lightning Thief"
+      },
+      {
+        "book_id": 147,
+        "position": 2,
+        "title": "The Sea of Monsters"
+      },
+      {
+        "book_id": 182,
+        "position": 3,
+        "title": "The Titan's Curse"
+      },
+      {
+        "book_id": 185,
+        "position": 4,
+        "title": "The Battle of the Labyrinth"
+      },
+      {
+        "book_id": 201,
+        "position": 5,
+        "title": "The Last Olympian"
       }
     ]
   },
@@ -274,6 +329,11 @@
         "book_id": 50,
         "position": 1,
         "title": "The Girl with the Dragon Tattoo"
+      },
+      {
+        "book_id": 238,
+        "position": 2,
+        "title": "The Girl Who Played with Fire"
       }
     ]
   },
@@ -336,6 +396,11 @@
     "name": "Throne of Glass",
     "volumes": [
       {
+        "book_id": 152,
+        "position": 0,
+        "title": "The Assassin's Blade"
+      },
+      {
         "book_id": 65,
         "position": 1,
         "title": "Throne of Glass"
@@ -359,6 +424,16 @@
         "book_id": 145,
         "position": 5,
         "title": "Empire of Storms"
+      },
+      {
+        "book_id": 183,
+        "position": 6,
+        "title": "Tower of Dawn"
+      },
+      {
+        "book_id": 174,
+        "position": 7,
+        "title": "Kingdom of Ash"
       }
     ]
   },
@@ -395,6 +470,16 @@
         "book_id": 80,
         "position": 1,
         "title": "City of Bones"
+      },
+      {
+        "book_id": 235,
+        "position": 2,
+        "title": "City of Ashes"
+      },
+      {
+        "book_id": 231,
+        "position": 3,
+        "title": "City of Glass"
       }
     ]
   },
@@ -443,6 +528,16 @@
         "book_id": 103,
         "position": 1,
         "title": "The Cruel Prince"
+      },
+      {
+        "book_id": 208,
+        "position": 2,
+        "title": "The Wicked King"
+      },
+      {
+        "book_id": 265,
+        "position": 3,
+        "title": "The Queen of Nothing"
       }
     ]
   },
@@ -479,6 +574,11 @@
         "book_id": 114,
         "position": 1,
         "title": "Twisted Love"
+      },
+      {
+        "book_id": 210,
+        "position": 2,
+        "title": "Twisted Games"
       }
     ]
   },
@@ -551,6 +651,452 @@
         "book_id": 141,
         "position": 1,
         "title": "We Were Liars"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "crescent_city",
+    "name": "Crescent City",
+    "volumes": [
+      {
+        "book_id": 149,
+        "position": 1,
+        "title": "House of Earth and Blood"
+      },
+      {
+        "book_id": 221,
+        "position": 2,
+        "title": "House of Sky and Breath"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "maple_hills",
+    "name": "Maple Hills",
+    "volumes": [
+      {
+        "book_id": 150,
+        "position": 1,
+        "title": "Icebreaker"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "holes",
+    "name": "Holes",
+    "volumes": [
+      {
+        "book_id": 153,
+        "position": 1,
+        "title": "Holes"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "miss_peregrines_peculiar_children",
+    "name": "Miss Peregrine's Peculiar Children",
+    "volumes": [
+      {
+        "book_id": 160,
+        "position": 1,
+        "title": "Miss Peregrine's Home for Peculiar Children"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "ready_player_one",
+    "name": "Ready Player One",
+    "volumes": [
+      {
+        "book_id": 166,
+        "position": 1,
+        "title": "Ready Player One"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "shatter_me",
+    "name": "Shatter Me",
+    "volumes": [
+      {
+        "book_id": 169,
+        "position": 1,
+        "title": "Shatter Me"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "time_quintet",
+    "name": "Time Quintet",
+    "volumes": [
+      {
+        "book_id": 173,
+        "position": 1,
+        "title": "A Wrinkle in Time"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "red_queen",
+    "name": "Red Queen",
+    "volumes": [
+      {
+        "book_id": 192,
+        "position": 1,
+        "title": "Red Queen"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "wonder",
+    "name": "Wonder",
+    "volumes": [
+      {
+        "book_id": 194,
+        "position": 1,
+        "title": "Wonder"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "the_tattooist_of_auschwitz",
+    "name": "The Tattooist of Auschwitz",
+    "volumes": [
+      {
+        "book_id": 195,
+        "position": 1,
+        "title": "The Tattooist of Auschwitz"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "six_of_crows",
+    "name": "Six of Crows",
+    "volumes": [
+      {
+        "book_id": 196,
+        "position": 1,
+        "title": "Six of Crows"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "summer",
+    "name": "Summer",
+    "volumes": [
+      {
+        "book_id": 199,
+        "position": 1,
+        "title": "The Summer I Turned Pretty"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "outlander",
+    "name": "Outlander",
+    "volumes": [
+      {
+        "book_id": 207,
+        "position": 1,
+        "title": "Outlander"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "the_inheritance_games",
+    "name": "The Inheritance Games",
+    "volumes": [
+      {
+        "book_id": 212,
+        "position": 1,
+        "title": "The Inheritance Games"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "anne_of_green_gables",
+    "name": "Anne of Green Gables",
+    "volumes": [
+      {
+        "book_id": 215,
+        "position": 1,
+        "title": "Anne of Green Gables"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "shadow_and_bone",
+    "name": "Shadow and Bone",
+    "volumes": [
+      {
+        "book_id": 217,
+        "position": 1,
+        "title": "Shadow and Bone"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "cerulean_chronicles",
+    "name": "Cerulean Chronicles",
+    "volumes": [
+      {
+        "book_id": 220,
+        "position": 1,
+        "title": "The House in the Cerulean Sea"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "red_rising_saga",
+    "name": "Red Rising Saga",
+    "volumes": [
+      {
+        "book_id": 222,
+        "position": 1,
+        "title": "Red Rising"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "bridget_jones",
+    "name": "Bridget Jones",
+    "volumes": [
+      {
+        "book_id": 223,
+        "position": 1,
+        "title": "Bridget Jones's Diary"
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "fae_and_alchemy",
+    "name": "Fae & Alchemy",
+    "volumes": [
+      {
+        "book_id": 224,
+        "position": 1,
+        "title": "Quicksilver"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "the_lunar_chronicles",
+    "name": "The Lunar Chronicles",
+    "volumes": [
+      {
+        "book_id": 225,
+        "position": 1,
+        "title": "Cinder"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "cat_and_mouse",
+    "name": "Cat and Mouse",
+    "volumes": [
+      {
+        "book_id": 240,
+        "position": 1,
+        "title": "Haunting Adeline"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "caraval",
+    "name": "Caraval",
+    "volumes": [
+      {
+        "book_id": 241,
+        "position": 1,
+        "title": "Caraval"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "knockemout",
+    "name": "Knockemout",
+    "volumes": [
+      {
+        "book_id": 246,
+        "position": 1,
+        "title": "Things We Never Got Over"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "the_kingkiller_chronicle",
+    "name": "The Kingkiller Chronicle",
+    "volumes": [
+      {
+        "book_id": 247,
+        "position": 1,
+        "title": "The Name of the Wind"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "the_powerless_trilogy",
+    "name": "The Powerless Trilogy",
+    "volumes": [
+      {
+        "book_id": 248,
+        "position": 1,
+        "title": "Powerless"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "one_of_us_is_lying",
+    "name": "One of Us Is Lying",
+    "volumes": [
+      {
+        "book_id": 249,
+        "position": 1,
+        "title": "One of Us Is Lying"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "to_all_the_boys_ive_loved_before",
+    "name": "To All the Boys I've Loved Before",
+    "volumes": [
+      {
+        "book_id": 252,
+        "position": 1,
+        "title": "To All the Boys I've Loved Before"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "jurassic_park",
+    "name": "Jurassic Park",
+    "volumes": [
+      {
+        "book_id": 253,
+        "position": 1,
+        "title": "Jurassic Park"
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "mistborn",
+    "name": "Mistborn",
+    "volumes": [
+      {
+        "book_id": 254,
+        "position": 1,
+        "title": "Mistborn: The Final Empire"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "in_search_of_lost_time",
+    "name": "In Search of Lost Time",
+    "volumes": [
+      {
+        "book_id": 279,
+        "position": 1,
+        "title": "Swann's Way"
+      },
+      {
+        "book_id": 280,
+        "position": 2,
+        "title": "In the Shadow of Young Girls in Flower"
+      },
+      {
+        "book_id": 281,
+        "position": 3,
+        "title": "The Guermantes Way"
+      },
+      {
+        "book_id": 282,
+        "position": 4,
+        "title": "Sodom and Gomorrah"
+      },
+      {
+        "book_id": 283,
+        "position": 5,
+        "title": "The Prisoner"
+      },
+      {
+        "book_id": 284,
+        "position": 6,
+        "title": "The Fugitive"
+      },
+      {
+        "book_id": 285,
+        "position": 7,
+        "title": "Time Regained"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "the_book_of_the_new_sun",
+    "name": "The Book of the New Sun",
+    "volumes": [
+      {
+        "book_id": 288,
+        "position": 1,
+        "title": "The Shadow of the Torturer"
+      },
+      {
+        "book_id": 289,
+        "position": 2,
+        "title": "The Claw of the Conciliator"
+      },
+      {
+        "book_id": 290,
+        "position": 3,
+        "title": "The Sword of the Lictor"
+      },
+      {
+        "book_id": 291,
+        "position": 4,
+        "title": "The Citadel of the Autarch"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "alice",
+    "name": "Alice",
+    "volumes": [
+      {
+        "book_id": 336,
+        "position": 1,
+        "title": "Alice's Adventures in Wonderland"
       }
     ]
   }

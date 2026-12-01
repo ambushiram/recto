@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes",
+    "year": 1605,
+    "form": "novel",
+    "tagline": "An aging gentleman, maddened by chivalric romances, rides out to be a knight.",
+    "primary": ["parody", "picaresque"],
+    "influence": ["metafiction", "satire"],
+    "metrics": {
+      "momentum": 45, "prose_density": 45, "structural_complexity": 55,
+      "abstraction": 35, "interiority": 35, "tone": 35,
+      "emotional_intensity": 35, "humor": 85, "scope": 45,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pervasive humor; interpolated tales and Part II's self-awareness raise complexity."
+  },
+  {
+    "title": "Gravity's Rainbow",
+    "author": "Thomas Pynchon",
+    "year": 1973,
+    "form": "novel",
+    "tagline": "A rocket, a vast conspiracy and a dissolving soldier in WWII's final chaos.",
+    "primary": ["postmodernism", "black_comedy"],
+    "influence": ["anti_war", "conspiracy_thriller"],
+    "metrics": {
+      "momentum": 35, "prose_density": 95, "structural_complexity": 100,
+      "abstraction": 60, "interiority": 55, "tone": 70,
+      "emotional_intensity": 50, "humor": 80, "scope": 85,
+      "plot_vs_character": 50, "moral_ambiguity": 85,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Hundreds of characters and threads; maximal complexity, dense prose, manic humor."
+  },
+  {
+    "title": "Holy Bible",
+    "author": "Various Authors",
+    "year": 100,
+    "form": "scripture",
+    "tagline": "Hebrew and Christian scripture: creation, law, prophecy, Gospels and apocalypse.",
+    "primary": ["scripture_and_sacred_texts"],
+    "influence": ["mythology", "epic"],
+    "metrics": {
+      "momentum": 40, "prose_density": 50, "structural_complexity": 85,
+      "abstraction": 55, "interiority": 35, "tone": 40,
+      "emotional_intensity": 65, "humor": 5, "scope": 100,
+      "plot_vs_character": 60, "moral_ambiguity": 25,
+      "prescriptiveness": 95, "rigor": 5
+    },
+    "confidence": "medium",
+    "note": "Creation to apocalypse: maximal scope; many books and genres; highly prescriptive. Year approximate."
+  },
+  {
+    "title": "Stoner",
+    "author": "John Williams",
+    "year": 1965,
+    "form": "novel",
+    "tagline": "A farm boy becomes a quiet professor and endures a disappointing life.",
+    "primary": ["campus_and_academic_fiction", "psychological_fiction"],
+    "influence": ["domestic_and_family_saga", "tragedy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 35, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 75, "tone": 70,
+      "emotional_intensity": 60, "humor": 5, "scope": 15,
+      "plot_vs_character": 10, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "One linear life, intimate scope; plain restrained prose with quiet devastation."
+  },
+  {
+    "title": "The Divine Comedy",
+    "author": "Dante Alighieri",
+    "year": 1320,
+    "form": "poetry",
+    "tagline": "Dante travels through Hell, Purgatory and Paradise toward the vision of God.",
+    "primary": ["epic", "theology_and_mysticism"],
+    "influence": ["political_satire", "mythology"],
+    "metrics": {
+      "momentum": 50, "prose_density": 85, "structural_complexity": 50,
+      "abstraction": 65, "interiority": 50, "tone": 35,
+      "emotional_intensity": 65, "humor": 10, "scope": 95,
+      "plot_vs_character": 45, "moral_ambiguity": 15,
+      "prescriptiveness": 85, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cosmic scope and a rigid moral order; dense allusive terza rima."
+  },
+  {
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "year": 1878,
+    "form": "novel",
+    "tagline": "A married woman's ruinous affair runs alongside a landowner's search for meaning.",
+    "primary": ["psychological_fiction", "domestic_and_family_saga", "tragedy"],
+    "influence": ["philosophical_fiction", "pastoral_and_rural"],
+    "metrics": {
+      "momentum": 50, "prose_density": 45, "structural_complexity": 40,
+      "abstraction": 35, "interiority": 85, "tone": 60,
+      "emotional_intensity": 75, "humor": 20, "scope": 45,
+      "plot_vs_character": 25, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deep interiority across two parallel plots; clear prose, strong emotional build."
+  },
+  {
+    "title": "The Iliad",
+    "author": "Homer",
+    "year": -750,
+    "form": "poetry",
+    "tagline": "Achilles' wrath and grief during the tenth year of the Trojan War.",
+    "primary": ["epic", "mythology"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 60, "prose_density": 60, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 40, "tone": 75,
+      "emotional_intensity": 80, "humor": 5, "scope": 60,
+      "plot_vs_character": 70, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Concrete, violent particulars; grief-heavy and bleak, nearly humorless."
+  },
+  {
+    "title": "War and Peace",
+    "author": "Leo Tolstoy",
+    "year": 1869,
+    "form": "novel",
+    "tagline": "Russian aristocratic families live, love and fight through Napoleon's invasion.",
+    "primary": ["historical_fiction", "domestic_and_family_saga"],
+    "influence": ["philosophical_fiction", "anti_war"],
+    "metrics": {
+      "momentum": 50, "prose_density": 45, "structural_complexity": 60,
+      "abstraction": 50, "interiority": 75, "tone": 35,
+      "emotional_intensity": 65, "humor": 30, "scope": 90,
+      "plot_vs_character": 45, "moral_ambiguity": 55,
+      "prescriptiveness": 60, "rigor": null
+    },
+    "confidence": "high",
+    "note": "National, epochal scope; essays on history argue a clear thesis."
+  },
+  {
+    "title": "Swann's Way",
+    "author": "Marcel Proust",
+    "year": 1913,
+    "form": "novel",
+    "tagline": "Childhood memories of Combray, then Swann's jealous obsession with Odette.",
+    "primary": ["modernism", "psychological_fiction"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 10, "prose_density": 95, "structural_complexity": 55,
+      "abstraction": 50, "interiority": 95, "tone": 35,
+      "emotional_intensity": 50, "humor": 35, "scope": 30,
+      "plot_vs_character": 5, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Famously long sentences and pure memory-driven interiority; almost no forward drive."
+  },
+  {
+    "title": "In the Shadow of Young Girls in Flower",
+    "author": "Marcel Proust",
+    "year": 1919,
+    "form": "novel",
+    "tagline": "Adolescent love for Gilberte, then seaside Balbec and Albertine's band of girls.",
+    "primary": ["modernism", "coming_of_age"],
+    "influence": ["comedy_of_manners", "psychological_fiction"],
+    "metrics": {
+      "momentum": 15, "prose_density": 90, "structural_complexity": 45,
+      "abstraction": 45, "interiority": 90, "tone": 20,
+      "emotional_intensity": 40, "humor": 45, "scope": 30,
+      "plot_vs_character": 5, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Sunniest volume of the cycle; dense, meandering, desire-focused interiority."
+  },
+  {
+    "title": "The Guermantes Way",
+    "author": "Marcel Proust",
+    "year": 1920,
+    "form": "novel",
+    "tagline": "The narrator enters aristocratic salons while his grandmother slowly dies.",
+    "primary": ["modernism", "comedy_of_manners"],
+    "influence": ["satire", "psychological_fiction"],
+    "metrics": {
+      "momentum": 10, "prose_density": 90, "structural_complexity": 45,
+      "abstraction": 45, "interiority": 75, "tone": 45,
+      "emotional_intensity": 45, "humor": 60, "scope": 40,
+      "plot_vs_character": 5, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Endless salon scenes slow momentum to a crawl; sharp social comedy."
+  },
+  {
+    "title": "Sodom and Gomorrah",
+    "author": "Marcel Proust",
+    "year": 1921,
+    "form": "novel",
+    "tagline": "Society's hidden homosexuality surfaces through Charlus as suspicion of Albertine grows.",
+    "primary": ["modernism", "comedy_of_manners"],
+    "influence": ["psychological_fiction", "satire"],
+    "metrics": {
+      "momentum": 15, "prose_density": 90, "structural_complexity": 45,
+      "abstraction": 55, "interiority": 80, "tone": 50,
+      "emotional_intensity": 50, "humor": 55, "scope": 40,
+      "plot_vs_character": 10, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Essayistic theorizing on desire raises abstraction; Verdurin satire keeps humor high."
+  },
+  {
+    "title": "The Prisoner",
+    "author": "Marcel Proust",
+    "year": 1923,
+    "form": "novel",
+    "tagline": "The narrator keeps Albertine confined in Paris, consumed by jealousy.",
+    "primary": ["psychological_fiction", "modernism"],
+    "influence": [],
+    "metrics": {
+      "momentum": 10, "prose_density": 95, "structural_complexity": 35,
+      "abstraction": 55, "interiority": 95, "tone": 65,
+      "emotional_intensity": 60, "humor": 30, "scope": 15,
+      "plot_vs_character": 5, "moral_ambiguity": 65,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Claustrophobic, almost all jealous rumination; intimate scope, minimal movement."
+  },
+  {
+    "title": "The Fugitive",
+    "author": "Marcel Proust",
+    "year": 1925,
+    "form": "novel",
+    "tagline": "Albertine flees and dies; the narrator dissects grief and forgetting.",
+    "primary": ["psychological_fiction", "modernism"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 15, "prose_density": 90, "structural_complexity": 40,
+      "abstraction": 60, "interiority": 95, "tone": 65,
+      "emotional_intensity": 70, "humor": 15, "scope": 15,
+      "plot_vs_character": 5, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Extended anatomy of mourning: maximal interiority, the cycle's most wrenching volume."
+  },
+  {
+    "title": "Time Regained",
+    "author": "Marcel Proust",
+    "year": 1927,
+    "form": "novel",
+    "tagline": "Wartime Paris, a final party of aged faces, and the vocation to write.",
+    "primary": ["modernism", "philosophical_fiction"],
+    "influence": ["metafiction"],
+    "metrics": {
+      "momentum": 25, "prose_density": 90, "structural_complexity": 60,
+      "abstraction": 75, "interiority": 90, "tone": 45,
+      "emotional_intensity": 65, "humor": 35, "scope": 45,
+      "plot_vs_character": 10, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Aesthetic theory of time and memory peaks; ties the whole cycle together."
+  },
+  {
+    "title": "2666",
+    "author": "Roberto Bolaño",
+    "year": 2004,
+    "form": "novel",
+    "tagline": "Five linked books circle serial murders of women in a Mexican border city.",
+    "primary": ["postmodernism", "crime"],
+    "influence": ["noir", "historical_fiction"],
+    "metrics": {
+      "momentum": 40, "prose_density": 55, "structural_complexity": 85,
+      "abstraction": 35, "interiority": 50, "tone": 90,
+      "emotional_intensity": 60, "humor": 25, "scope": 75,
+      "plot_vs_character": 40, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Relentless forensic catalog of killings makes it near-maximally bleak; five-part structure."
+  },
+  {
+    "title": "Faust",
+    "author": "Johann Wolfgang von Goethe",
+    "year": 1808,
+    "form": "play",
+    "tagline": "A restless scholar wagers his soul with Mephistopheles for fulfilled experience.",
+    "primary": ["tragedy", "philosophical_fiction"],
+    "influence": ["theology_and_mysticism", "folklore"],
+    "metrics": {
+      "momentum": 45, "prose_density": 75, "structural_complexity": 45,
+      "abstraction": 70, "interiority": 60, "tone": 50,
+      "emotional_intensity": 65, "humor": 45, "scope": 60,
+      "plot_vs_character": 40, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Scored mainly as Part One; Part Two would raise complexity, abstraction, scope."
+  },
+  {
+    "title": "The Shadow of the Torturer",
+    "author": "Gene Wolfe",
+    "year": 1980,
+    "form": "novel",
+    "tagline": "An exiled apprentice torturer sets out across a dying far-future Earth.",
+    "primary": ["dark_fantasy", "picaresque"],
+    "influence": ["coming_of_age", "mythic_fantasy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 80, "structural_complexity": 50,
+      "abstraction": 40, "interiority": 65, "tone": 60,
+      "emotional_intensity": 40, "humor": 15, "scope": 50,
+      "plot_vs_character": 50, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Archaic vocabulary and unreliable memoir narration; emotionally cool narrator."
+  },
+  {
+    "title": "The Claw of the Conciliator",
+    "author": "Gene Wolfe",
+    "year": 1981,
+    "form": "novel",
+    "tagline": "Severian carries a miraculous relic through mines, ruins and a strange play.",
+    "primary": ["dark_fantasy", "picaresque"],
+    "influence": ["mythic_fantasy", "metafiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 80, "structural_complexity": 60,
+      "abstraction": 45, "interiority": 65, "tone": 55,
+      "emotional_intensity": 40, "humor": 15, "scope": 55,
+      "plot_vs_character": 50, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Embedded tales and play-within-a-novel raise complexity; dense, elusive prose."
+  },
+  {
+    "title": "The Sword of the Lictor",
+    "author": "Gene Wolfe",
+    "year": 1982,
+    "form": "novel",
+    "tagline": "Severian serves as executioner in a distant city, then flees into the mountains.",
+    "primary": ["dark_fantasy", "picaresque"],
+    "influence": ["mythic_fantasy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 80, "structural_complexity": 50,
+      "abstraction": 45, "interiority": 65, "tone": 60,
+      "emotional_intensity": 45, "humor": 10, "scope": 55,
+      "plot_vs_character": 55, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Most propulsive volume of the tetralogy; still dense and morally murky."
+  },
+  {
+    "title": "The Citadel of the Autarch",
+    "author": "Gene Wolfe",
+    "year": 1983,
+    "form": "novel",
+    "tagline": "Severian reaches the front of a vast war and learns his destiny.",
+    "primary": ["dark_fantasy", "picaresque"],
+    "influence": ["mythic_fantasy", "anti_war"],
+    "metrics": {
+      "momentum": 45, "prose_density": 80, "structural_complexity": 65,
+      "abstraction": 60, "interiority": 65, "tone": 50,
+      "emotional_intensity": 50, "humor": 10, "scope": 85,
+      "plot_vs_character": 45, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Storytelling contest and cosmic revelations widen scope and complexity."
+  },
+  {
+    "title": "Dubliners",
+    "author": "James Joyce",
+    "year": 1914,
+    "form": "short_stories",
+    "tagline": "Fifteen stories of paralysis and small epiphanies in ordinary Dublin lives.",
+    "primary": ["social_realism", "modernism"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 35, "prose_density": 35, "structural_complexity": 35,
+      "abstraction": 20, "interiority": 65, "tone": 70,
+      "emotional_intensity": 45, "humor": 20, "scope": 30,
+      "plot_vs_character": 15, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Scrupulously plain, concrete prose; quietly bleak sense of entrapment."
+  },
+  {
+    "title": "Journey to the End of the Night",
+    "author": "Louis-Ferdinand Céline",
+    "year": 1932,
+    "form": "novel",
+    "tagline": "Bardamu drifts through war, colonial Africa, Detroit and Paris slums in disgust.",
+    "primary": ["picaresque", "black_comedy"],
+    "influence": ["anti_war", "existentialist_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 60, "structural_complexity": 25,
+      "abstraction": 45, "interiority": 70, "tone": 95,
+      "emotional_intensity": 60, "humor": 60, "scope": 55,
+      "plot_vs_character": 40, "moral_ambiguity": 80,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Misanthropic to the core, near-maximal bleakness, yet savagely funny."
+  },
+  {
+    "title": "Book of Disquiet",
+    "author": "Fernando Pessoa",
+    "year": 1982,
+    "form": "novel",
+    "tagline": "Fragmentary reveries of a Lisbon bookkeeper who dreams rather than lives.",
+    "primary": ["modernism", "philosophical_fiction"],
+    "influence": ["diaries_and_letters", "existentialist_fiction"],
+    "metrics": {
+      "momentum": 5, "prose_density": 75, "structural_complexity": 40,
+      "abstraction": 85, "interiority": 100, "tone": 75,
+      "emotional_intensity": 40, "humor": 10, "scope": 15,
+      "plot_vs_character": null, "moral_ambiguity": null,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Pure inner monologue in fragments, no plot or moral choices; static, melancholic."
+  },
+  {
+    "title": "The Sound and the Fury",
+    "author": "William Faulkner",
+    "year": 1929,
+    "form": "novel",
+    "tagline": "Four tellings of the Compson family's decline, starting inside Benjy's mind.",
+    "primary": ["modernism", "southern_gothic"],
+    "influence": ["domestic_and_family_saga", "tragedy"],
+    "metrics": {
+      "momentum": 30, "prose_density": 85, "structural_complexity": 90,
+      "abstraction": 30, "interiority": 95, "tone": 85,
+      "emotional_intensity": 75, "humor": 10, "scope": 25,
+      "plot_vs_character": 15, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fractured time, four narrators, stream of consciousness; bleak family collapse."
+  }
+]

@@ -18,8 +18,9 @@ If there are no errors, it saves books.json and rebuilds series.json.
 """
 
 import difflib
+import shutil
 
-from common import book_slug, load_catalog, load_json, make_slug, parse_position, save_json
+from common import DATA, book_slug, load_catalog, load_json, make_slug, parse_position, save_json
 
 CORE_METRICS = [
     "momentum", "prose_density", "structural_complexity", "abstraction",
@@ -201,7 +202,25 @@ def main():
     books = [{key: book.get(key) for key in FIELD_ORDER} for book in books]  # tidy field order
     save_json("books.json", books)
     save_json("series.json", series)
-    print(f"No errors. Saved books.json and series.json ({len(series)} series).")
+
+    # the website only sees the docs/ folder, so give it a copy of the data
+    site_data = DATA.parent / "docs" / "data"
+    site_data.mkdir(parents=True, exist_ok=True)
+    for name in ["books.json", "series.json", "genres.json", "covers.json", "lists.json", "featured.json"]:
+        if (DATA / name).exists():
+            shutil.copy(DATA / name, site_data / name)
+
+    print(f"No errors. Saved books.json and series.json ({len(series)} series), copied data to docs/data/.")
+
+    # lists and front-page books point to books by slug; warn if one isn't scored (yet)
+    scored = {book["slug"] for book in books}
+    for lst in load_json("lists.json", default=[]):
+        for slug in lst["books"]:
+            if slug not in scored:
+                print(f"  ! list '{lst['title']}': '{slug}' is not in books.json, it will be skipped")
+    for item in load_json("featured.json", default=[]):
+        if item["book"] not in scored:
+            print(f"  ! front page: '{item['book']}' is not in books.json, it will be skipped")
 
 
 if __name__ == "__main__":
