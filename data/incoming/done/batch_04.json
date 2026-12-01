@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Educated",
+    "author": "Tara Westover",
+    "year": 2018,
+    "form": "life_writing",
+    "tagline": "A girl from a survivalist Idaho family teaches herself into Cambridge.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 65, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 20, "interiority": 70, "tone": 55,
+      "emotional_intensity": 75, "humor": 10, "scope": 15,
+      "plot_vs_character": 45, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": 25
+    },
+    "confidence": "high",
+    "note": "Intimate family scope and intense abuse scenes; personal memory, not systematic, so low rigor."
+  },
+  {
+    "title": "Eragon",
+    "author": "Christopher Paolini",
+    "year": 2002,
+    "form": "novel",
+    "tagline": "A farm boy finds a dragon egg and joins a rebellion against a tyrant.",
+    "primary": ["epic_high_fantasy"],
+    "influence": ["coming_of_age", "young_adult"],
+    "metrics": {
+      "momentum": 70, "prose_density": 35, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 35, "tone": 35,
+      "emotional_intensity": 45, "humor": 15, "scope": 65,
+      "plot_vs_character": 75, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Clear good versus evil quest; event-driven with a kingdom-wide stage."
+  },
+  {
+    "title": "Daisy Jones & The Six",
+    "author": "Taylor Jenkins Reid",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "An oral history of a 1970s rock band's rise and sudden breakup.",
+    "primary": ["book_club_fiction", "historical_fiction"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 75, "prose_density": 15, "structural_complexity": 60,
+      "abstraction": 15, "interiority": 55, "tone": 40,
+      "emotional_intensity": 55, "humor": 30, "scope": 25,
+      "plot_vs_character": 40, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Interview-transcript format: very plain prose, but many conflicting narrators to juggle."
+  },
+  {
+    "title": "A Good Girl's Guide to Murder",
+    "author": "Holly Jackson",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "A student's school project reopens a closed local murder case.",
+    "primary": ["whodunit", "young_adult"],
+    "influence": ["thriller"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 40,
+      "abstraction": 10, "interiority": 40, "tone": 45,
+      "emotional_intensity": 50, "humor": 20, "scope": 15,
+      "plot_vs_character": 80, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Clue-driven page-turner; project logs and transcripts add mild structural layering."
+  },
+  {
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "An amnesiac science teacher wakes alone on a mission to save Earth.",
+    "primary": ["hard_sf", "first_contact"],
+    "influence": ["survival"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 40,
+      "abstraction": 35, "interiority": 50, "tone": 20,
+      "emotional_intensity": 50, "humor": 70, "scope": 75,
+      "plot_vs_character": 75, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wisecracking problem-solving keeps humor high and tone hopeful despite planet-scale stakes."
+  },
+  {
+    "title": "Lessons in Chemistry",
+    "author": "Bonnie Garmus",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A sexism-thwarted 1960s chemist ends up hosting a TV cooking show.",
+    "primary": ["book_club_fiction", "historical_fiction"],
+    "influence": ["satire"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 30, "interiority": 50, "tone": 30,
+      "emotional_intensity": 50, "humor": 60, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 25,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Openly feminist argument with clear villains; wry comic voice throughout."
+  },
+  {
+    "title": "Breaking Dawn",
+    "author": "Stephenie Meyer",
+    "year": 2008,
+    "form": "novel",
+    "tagline": "Bella marries her vampire, becomes pregnant, and faces the Volturi.",
+    "primary": ["paranormal_romance", "vampire", "young_adult"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 45, "prose_density": 30, "structural_complexity": 25,
+      "abstraction": 10, "interiority": 70, "tone": 15,
+      "emotional_intensity": 60, "humor": 10, "scope": 25,
+      "plot_vs_character": 50, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very hopeful wish-fulfilment ending; inward-looking narration, buildup to a battle that never comes."
+  },
+  {
+    "title": "The Cruel Prince",
+    "author": "Holly Black",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "A mortal girl raised in Faerie schemes for power at a vicious court.",
+    "primary": ["dark_fantasy", "young_adult"],
+    "influence": ["romantasy"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 60, "tone": 60,
+      "emotional_intensity": 55, "humor": 15, "scope": 40,
+      "plot_vs_character": 65, "moral_ambiguity": 70,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Morally murky heroine and court betrayals drive high ambiguity."
+  },
+  {
+    "title": "The Time Traveler's Wife",
+    "author": "Audrey Niffenegger",
+    "year": 2003,
+    "form": "novel",
+    "tagline": "A love story bent by a husband who drifts involuntarily through time.",
+    "primary": ["contemporary_romance", "time_travel"],
+    "influence": ["book_club_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 45, "prose_density": 40, "structural_complexity": 80,
+      "abstraction": 25, "interiority": 70, "tone": 55,
+      "emotional_intensity": 75, "humor": 20, "scope": 15,
+      "plot_vs_character": 30, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nonlinear dual-narrator chronology is the defining feature; intimate, grief-heavy."
+  },
+  {
+    "title": "The Women",
+    "author": "Kristin Hannah",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A young Army nurse serves in Vietnam and returns to a country that ignores her.",
+    "primary": ["historical_fiction", "book_club_fiction"],
+    "influence": ["anti_war"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 55, "tone": 60,
+      "emotional_intensity": 80, "humor": 5, "scope": 35,
+      "plot_vs_character": 45, "moral_ambiguity": 35,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Wrenching war and homecoming trauma; argues women veterans deserve recognition."
+  },
+  {
+    "title": "The Notebook",
+    "author": "Nicholas Sparks",
+    "year": 1996,
+    "form": "novel",
+    "tagline": "An old man reads a postwar love story to a woman losing her memory.",
+    "primary": ["historical_romance", "melodrama"],
+    "influence": [],
+    "metrics": {
+      "momentum": 45, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 15, "interiority": 55, "tone": 30,
+      "emotional_intensity": 70, "humor": 5, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Tight two-person scope; sentimental intensity framed by a nursing-home story."
+  },
+  {
+    "title": "Reminders of Him",
+    "author": "Colleen Hoover",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "Released from prison, a mother fights to meet the daughter she lost.",
+    "primary": ["contemporary_romance", "melodrama"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 25,
+      "abstraction": 10, "interiority": 70, "tone": 50,
+      "emotional_intensity": 80, "humor": 15, "scope": 10,
+      "plot_vs_character": 40, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plain prose but high-voltage grief and guilt; letters and dual POV."
+  },
+  {
+    "title": "Eat, Pray, Love",
+    "author": "Elizabeth Gilbert",
+    "year": 2006,
+    "form": "life_writing",
+    "tagline": "After divorce, a writer spends a year in Italy, India and Indonesia.",
+    "primary": ["memoir_and_autobiography", "travel_writing"],
+    "influence": ["theology_and_mysticism"],
+    "metrics": {
+      "momentum": 40, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 45, "interiority": 85, "tone": 15,
+      "emotional_intensity": 50, "humor": 55, "scope": 25,
+      "plot_vs_character": 20, "moral_ambiguity": 20,
+      "prescriptiveness": 45, "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Highly introspective and upbeat; spiritual musings are personal, not evidence-based."
+  },
+  {
+    "title": "Me Before You",
+    "author": "Jojo Moyes",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A quirky caregiver falls for the paralysed man she was hired to cheer up.",
+    "primary": ["contemporary_romance", "book_club_fiction"],
+    "influence": ["tragedy", "romantic_comedy"],
+    "metrics": {
+      "momentum": 55, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 25, "interiority": 60, "tone": 55,
+      "emotional_intensity": 80, "humor": 45, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Assisted-dying dilemma gives high ambiguity; funny voice, devastating ending."
+  },
+  {
+    "title": "A Thousand Splendid Suns",
+    "author": "Khaled Hosseini",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "Two wives of one cruel man endure decades of war in Kabul.",
+    "primary": ["historical_fiction", "domestic_and_family_saga"],
+    "influence": ["political_and_social_fiction", "tragedy"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 20, "interiority": 55, "tone": 75,
+      "emotional_intensity": 90, "humor": 5, "scope": 50,
+      "plot_vs_character": 45, "moral_ambiguity": 25,
+      "prescriptiveness": 50, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Among the most wrenching here; household story set against thirty years of national war."
+  },
+  {
+    "title": "Never Lie",
+    "author": "Freida McFadden",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "Snowed in at a vanished psychiatrist's house, a newlywed finds her session tapes.",
+    "primary": ["psychological_thriller"],
+    "influence": [],
+    "metrics": {
+      "momentum": 90, "prose_density": 10, "structural_complexity": 40,
+      "abstraction": 10, "interiority": 50, "tone": 65,
+      "emotional_intensity": 55, "humor": 10, "scope": 10,
+      "plot_vs_character": 85, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Twist-driven, very plain sentences; alternates present day with transcripts."
+  },
+  {
+    "title": "Heir of Fire",
+    "author": "Sarah J. Maas",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A grieving assassin trains with a fae warrior to reclaim her magic.",
+    "primary": ["epic_high_fantasy", "romantasy"],
+    "influence": ["young_adult"],
+    "metrics": {
+      "momentum": 55, "prose_density": 35, "structural_complexity": 50,
+      "abstraction": 15, "interiority": 60, "tone": 55,
+      "emotional_intensity": 65, "humor": 15, "scope": 65,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Series widens to multiple POV threads; slow training middle lowers momentum."
+  },
+  {
+    "title": "The Selection",
+    "author": "Kiera Cass",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A lower-caste girl joins a televised contest to marry the prince.",
+    "primary": ["young_adult", "dystopian"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 60, "prose_density": 10, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 55, "tone": 25,
+      "emotional_intensity": 40, "humor": 25, "scope": 35,
+      "plot_vs_character": 45, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Very light prose and linear plot; dystopia is mostly backdrop to a love triangle."
+  },
+  {
+    "title": "Twisted Love",
+    "author": "Ana Huang",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "A brooding billionaire falls for his best friend's sister while plotting revenge.",
+    "primary": ["dark_romance", "contemporary_romance"],
+    "influence": ["erotica"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 25,
+      "abstraction": 5, "interiority": 65, "tone": 35,
+      "emotional_intensity": 65, "humor": 15, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Entirely concrete and relationship-centred; dual POV with trauma flashbacks."
+  },
+  {
+    "title": "Beach Read",
+    "author": "Emily Henry",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "Two blocked rival novelists swap genres for a summer.",
+    "primary": ["romantic_comedy", "contemporary_romance"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 70, "tone": 30,
+      "emotional_intensity": 55, "humor": 65, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Banter-heavy and intimate; grief undercurrent keeps it from pure fluff."
+  },
+  {
+    "title": "Looking for Alaska",
+    "author": "John Green",
+    "year": 2005,
+    "form": "novel",
+    "tagline": "A boarding-school newcomer is drawn to a girl he can't figure out.",
+    "primary": ["school_story", "young_adult"],
+    "influence": ["tragedy", "philosophical_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 45, "interiority": 70, "tone": 55,
+      "emotional_intensity": 75, "humor": 50, "scope": 15,
+      "plot_vs_character": 30, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Before/after countdown split; pranks and humor give way to grief."
+  },
+  {
+    "title": "Life of Pi",
+    "author": "Yann Martel",
+    "year": 2001,
+    "form": "novel",
+    "tagline": "A shipwrecked boy shares a lifeboat with a Bengal tiger.",
+    "primary": ["survival", "maritime", "philosophical_fiction"],
+    "influence": ["magical_realism", "metafiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 45, "structural_complexity": 45,
+      "abstraction": 55, "interiority": 70, "tone": 45,
+      "emotional_intensity": 60, "humor": 40, "scope": 30,
+      "plot_vs_character": 55, "moral_ambiguity": 60,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Frame story and rival versions of events; argues for faith as the better story."
+  },
+  {
+    "title": "The Shining",
+    "author": "Stephen King",
+    "year": 1977,
+    "form": "novel",
+    "tagline": "A recovering alcoholic caretaker unravels in an isolated haunted hotel.",
+    "primary": ["haunted_house", "psychological_horror"],
+    "influence": ["gothic_horror"],
+    "metrics": {
+      "momentum": 60, "prose_density": 40, "structural_complexity": 35,
+      "abstraction": 20, "interiority": 75, "tone": 75,
+      "emotional_intensity": 75, "humor": 10, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Deep inside Jack's mind; one family, one building, steadily darkening."
+  },
+  {
+    "title": "The Maze Runner",
+    "author": "James Dashner",
+    "year": 2009,
+    "form": "novel",
+    "tagline": "Memory-wiped boys try to escape a deadly shifting maze.",
+    "primary": ["dystopian", "young_adult"],
+    "influence": ["post_apocalyptic", "survival"],
+    "metrics": {
+      "momentum": 85, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 40, "tone": 60,
+      "emotional_intensity": 55, "humor": 10, "scope": 40,
+      "plot_vs_character": 80, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Mystery-box pacing with simple prose; wider world only revealed at the end."
+  },
+  {
+    "title": "Water for Elephants",
+    "author": "Sara Gruen",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "A nursing-home resident recalls joining a Depression-era traveling circus.",
+    "primary": ["historical_fiction", "book_club_fiction"],
+    "influence": ["historical_romance"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 35,
+      "abstraction": 15, "interiority": 60, "tone": 50,
+      "emotional_intensity": 60, "humor": 25, "scope": 20,
+      "plot_vs_character": 55, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Dual-timeline frame; vivid concrete circus world, mid-range on most axes."
+  }
+]

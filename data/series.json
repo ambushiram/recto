@@ -8,6 +8,11 @@
         "book_id": 8,
         "position": 1,
         "title": "The Hobbit"
+      },
+      {
+        "book_id": 54,
+        "position": 2,
+        "title": "The Fellowship of the Ring"
       }
     ]
   },
@@ -32,6 +37,36 @@
         "book_id": 10,
         "position": 1,
         "title": "Harry Potter and the Philosopher's Stone"
+      },
+      {
+        "book_id": 29,
+        "position": 2,
+        "title": "Harry Potter and the Chamber of Secrets"
+      },
+      {
+        "book_id": 25,
+        "position": 3,
+        "title": "Harry Potter and the Prisoner of Azkaban"
+      },
+      {
+        "book_id": 34,
+        "position": 4,
+        "title": "Harry Potter and the Goblet of Fire"
+      },
+      {
+        "book_id": 41,
+        "position": 5,
+        "title": "Harry Potter and the Order of the Phoenix"
+      },
+      {
+        "book_id": 44,
+        "position": 6,
+        "title": "Harry Potter and the Half-Blood Prince"
+      },
+      {
+        "book_id": 37,
+        "position": 7,
+        "title": "Harry Potter and the Deathly Hallows"
       }
     ]
   },
@@ -56,6 +91,466 @@
         "book_id": 16,
         "position": 1,
         "title": "Catch-22"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "the_hunger_games",
+    "name": "The Hunger Games",
+    "volumes": [
+      {
+        "book_id": 21,
+        "position": 1,
+        "title": "The Hunger Games"
+      },
+      {
+        "book_id": 33,
+        "position": 2,
+        "title": "Catching Fire"
+      },
+      {
+        "book_id": 42,
+        "position": 3,
+        "title": "Mockingjay"
+      },
+      {
+        "book_id": 143,
+        "position": 5,
+        "title": "Sunrise on the Reaping"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "the_twilight_saga",
+    "name": "The Twilight Saga",
+    "volumes": [
+      {
+        "book_id": 22,
+        "position": 1,
+        "title": "Twilight"
+      },
+      {
+        "book_id": 82,
+        "position": 2,
+        "title": "New Moon"
+      },
+      {
+        "book_id": 88,
+        "position": 3,
+        "title": "Eclipse"
+      },
+      {
+        "book_id": 102,
+        "position": 4,
+        "title": "Breaking Dawn"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "it_ends_with_us",
+    "name": "It Ends with Us",
+    "volumes": [
+      {
+        "book_id": 27,
+        "position": 1,
+        "title": "It Ends with Us"
+      },
+      {
+        "book_id": 81,
+        "position": 2,
+        "title": "It Starts with Us"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "a_court_of_thorns_and_roses",
+    "name": "A Court of Thorns and Roses",
+    "volumes": [
+      {
+        "book_id": 30,
+        "position": 1,
+        "title": "A Court of Thorns and Roses"
+      },
+      {
+        "book_id": 49,
+        "position": 2,
+        "title": "A Court of Mist and Fury"
+      },
+      {
+        "book_id": 57,
+        "position": 3,
+        "title": "A Court of Wings and Ruin"
+      },
+      {
+        "book_id": 75,
+        "position": 4,
+        "title": "A Court of Frost and Starlight"
+      },
+      {
+        "book_id": 76,
+        "position": 5,
+        "title": "A Court of Silver Flames"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "divergent",
+    "name": "Divergent",
+    "volumes": [
+      {
+        "book_id": 32,
+        "position": 1,
+        "title": "Divergent"
+      },
+      {
+        "book_id": 123,
+        "position": 2,
+        "title": "Insurgent"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "the_empyrean",
+    "name": "The Empyrean",
+    "volumes": [
+      {
+        "book_id": 38,
+        "position": 1,
+        "title": "Fourth Wing"
+      },
+      {
+        "book_id": 61,
+        "position": 2,
+        "title": "Iron Flame"
+      },
+      {
+        "book_id": 94,
+        "position": 3,
+        "title": "Onyx Storm"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "the_housemaid",
+    "name": "The Housemaid",
+    "volumes": [
+      {
+        "book_id": 39,
+        "position": 1,
+        "title": "The Housemaid"
+      },
+      {
+        "book_id": 90,
+        "position": 2,
+        "title": "The Housemaid's Secret"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "percy_jackson_and_the_olympians",
+    "name": "Percy Jackson and the Olympians",
+    "volumes": [
+      {
+        "book_id": 48,
+        "position": 1,
+        "title": "The Lightning Thief"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "millennium",
+    "name": "Millennium",
+    "volumes": [
+      {
+        "book_id": 50,
+        "position": 1,
+        "title": "The Girl with the Dragon Tattoo"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "robert_langdon",
+    "name": "Robert Langdon",
+    "volumes": [
+      {
+        "book_id": 51,
+        "position": 1,
+        "title": "Angels & Demons"
+      },
+      {
+        "book_id": 68,
+        "position": 2,
+        "title": "The Da Vinci Code"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "the_chronicles_of_narnia",
+    "name": "The Chronicles of Narnia",
+    "volumes": [
+      {
+        "book_id": 55,
+        "position": 1,
+        "title": "The Lion, the Witch and the Wardrobe"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "fifty_shades",
+    "name": "Fifty Shades",
+    "volumes": [
+      {
+        "book_id": 62,
+        "position": 1,
+        "title": "Fifty Shades of Grey"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "the_giver_quartet",
+    "name": "The Giver Quartet",
+    "volumes": [
+      {
+        "book_id": 63,
+        "position": 1,
+        "title": "The Giver"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "throne_of_glass",
+    "name": "Throne of Glass",
+    "volumes": [
+      {
+        "book_id": 65,
+        "position": 1,
+        "title": "Throne of Glass"
+      },
+      {
+        "book_id": 89,
+        "position": 2,
+        "title": "Crown of Midnight"
+      },
+      {
+        "book_id": 112,
+        "position": 3,
+        "title": "Heir of Fire"
+      },
+      {
+        "book_id": 124,
+        "position": 4,
+        "title": "Queen of Shadows"
+      },
+      {
+        "book_id": 145,
+        "position": 5,
+        "title": "Empire of Storms"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "the_handmaids_tale",
+    "name": "The Handmaid's Tale",
+    "volumes": [
+      {
+        "book_id": 69,
+        "position": 1,
+        "title": "The Handmaid's Tale"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "little_women",
+    "name": "Little Women",
+    "volumes": [
+      {
+        "book_id": 70,
+        "position": 1,
+        "title": "Little Women"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "the_mortal_instruments",
+    "name": "The Mortal Instruments",
+    "volumes": [
+      {
+        "book_id": 80,
+        "position": 1,
+        "title": "City of Bones"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "the_hitchhikers_guide_to_the_galaxy",
+    "name": "The Hitchhiker's Guide to the Galaxy",
+    "volumes": [
+      {
+        "book_id": 85,
+        "position": 1,
+        "title": "The Hitchhiker's Guide to the Galaxy"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "the_inheritance_cycle",
+    "name": "The Inheritance Cycle",
+    "volumes": [
+      {
+        "book_id": 97,
+        "position": 1,
+        "title": "Eragon"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "a_good_girls_guide_to_murder",
+    "name": "A Good Girl's Guide to Murder",
+    "volumes": [
+      {
+        "book_id": 99,
+        "position": 1,
+        "title": "A Good Girl's Guide to Murder"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "the_folk_of_the_air",
+    "name": "The Folk of the Air",
+    "volumes": [
+      {
+        "book_id": 103,
+        "position": 1,
+        "title": "The Cruel Prince"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "me_before_you",
+    "name": "Me Before You",
+    "volumes": [
+      {
+        "book_id": 109,
+        "position": 1,
+        "title": "Me Before You"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "the_selection",
+    "name": "The Selection",
+    "volumes": [
+      {
+        "book_id": 113,
+        "position": 1,
+        "title": "The Selection"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "twisted",
+    "name": "Twisted",
+    "volumes": [
+      {
+        "book_id": 114,
+        "position": 1,
+        "title": "Twisted Love"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "the_shining",
+    "name": "The Shining",
+    "volumes": [
+      {
+        "book_id": 118,
+        "position": 1,
+        "title": "The Shining"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "the_maze_runner",
+    "name": "The Maze Runner",
+    "volumes": [
+      {
+        "book_id": 119,
+        "position": 1,
+        "title": "The Maze Runner"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "his_dark_materials",
+    "name": "His Dark Materials",
+    "volumes": [
+      {
+        "book_id": 127,
+        "position": 1,
+        "title": "The Golden Compass"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "enders_saga",
+    "name": "Ender's Saga",
+    "volumes": [
+      {
+        "book_id": 138,
+        "position": 1,
+        "title": "Ender's Game"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "off_campus",
+    "name": "Off-Campus",
+    "volumes": [
+      {
+        "book_id": 139,
+        "position": 1,
+        "title": "The Deal"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "we_were_liars",
+    "name": "We Were Liars",
+    "volumes": [
+      {
+        "book_id": 141,
+        "position": 1,
+        "title": "We Were Liars"
       }
     ]
   }

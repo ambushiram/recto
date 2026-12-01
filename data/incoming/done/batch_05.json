@@ -1,0 +1,452 @@
+[
+  {
+    "title": "Book Lovers",
+    "author": "Emily Henry",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A ruthless literary agent keeps colliding with a rival editor in a tiny town.",
+    "primary": ["romantic_comedy", "contemporary_romance"],
+    "influence": [],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 65, "tone": 20,
+      "emotional_intensity": 50, "humor": 70, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Banter-driven and warm; humor high, scope tightly intimate around two people and a sister."
+  },
+  {
+    "title": "The Outsiders",
+    "author": "S.E. Hinton",
+    "year": 1967,
+    "form": "novel",
+    "tagline": "A teenage greaser narrates a violent season of class warfare with rich kids.",
+    "primary": ["young_adult", "coming_of_age"],
+    "influence": ["social_realism", "tragedy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 20, "structural_complexity": 10,
+      "abstraction": 20, "interiority": 55, "tone": 60,
+      "emotional_intensity": 75, "humor": 15, "scope": 20,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plain teenage voice, single linear thread; deaths make it emotionally intense."
+  },
+  {
+    "title": "Insurgent",
+    "author": "Veronica Roth",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "Guilt-ridden Tris fights on as faction war splits a walled Chicago.",
+    "primary": ["dystopian", "young_adult"],
+    "influence": ["thriller"],
+    "metrics": {
+      "momentum": 80, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 60, "tone": 70,
+      "emotional_intensity": 65, "humor": 5, "scope": 45,
+      "plot_vs_character": 70, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, plain action prose with almost no humor; grief keeps the tone dark."
+  },
+  {
+    "title": "Queen of Shadows",
+    "author": "Sarah J. Maas",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "An assassin-queen returns to her old city to settle debts and free allies.",
+    "primary": ["epic_high_fantasy", "romantasy"],
+    "influence": ["young_adult"],
+    "metrics": {
+      "momentum": 75, "prose_density": 35, "structural_complexity": 50,
+      "abstraction": 15, "interiority": 50, "tone": 55,
+      "emotional_intensity": 70, "humor": 20, "scope": 60,
+      "plot_vs_character": 70, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Many rotating POVs raise structure; plot-forward with high-stakes romance and battles."
+  },
+  {
+    "title": "The Invisible Life of Addie LaRue",
+    "author": "V.E. Schwab",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "A woman cursed to be forgotten lives three centuries until someone remembers her.",
+    "primary": ["low_fantasy", "historical_fiction"],
+    "influence": ["contemporary_romance", "folklore"],
+    "metrics": {
+      "momentum": 40, "prose_density": 55, "structural_complexity": 55,
+      "abstraction": 35, "interiority": 70, "tone": 50,
+      "emotional_intensity": 60, "humor": 15, "scope": 30,
+      "plot_vs_character": 30, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Two interleaved timelines and lyrical prose; slow, introspective pacing."
+  },
+  {
+    "title": "I'm Glad My Mom Died",
+    "author": "Jennette McCurdy",
+    "year": 2022,
+    "form": "life_writing",
+    "tagline": "A former child star recounts life under her controlling mother and after.",
+    "primary": ["memoir_and_autobiography"],
+    "influence": ["black_comedy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 80, "tone": 60,
+      "emotional_intensity": 80, "humor": 65, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": 10
+    },
+    "confidence": "high",
+    "note": "Short punchy chapters; painful material delivered with deadpan dark humor; purely personal account."
+  },
+  {
+    "title": "The Golden Compass",
+    "author": "Philip Pullman",
+    "year": 1995,
+    "form": "novel",
+    "tagline": "Lyra journeys north to rescue stolen children and uncovers a cosmic conspiracy.",
+    "primary": ["epic_high_fantasy", "young_adult", "adventure"],
+    "influence": ["philosophical_fiction"],
+    "metrics": {
+      "momentum": 70, "prose_density": 40, "structural_complexity": 20,
+      "abstraction": 45, "interiority": 40, "tone": 55,
+      "emotional_intensity": 60, "humor": 20, "scope": 65,
+      "plot_vs_character": 65, "moral_ambiguity": 45,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Adventure-driven; critique of church authority is present but not yet the trilogy's full argument."
+  },
+  {
+    "title": "The Curious Incident of the Dog in the Night-Time",
+    "author": "Mark Haddon",
+    "year": 2003,
+    "form": "novel",
+    "tagline": "A literal-minded teenager investigates a neighbor's dead dog and uncovers family secrets.",
+    "primary": ["psychological_fiction", "mystery"],
+    "influence": ["coming_of_age", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 60, "prose_density": 20, "structural_complexity": 40,
+      "abstraction": 30, "interiority": 85, "tone": 40,
+      "emotional_intensity": 55, "humor": 50, "scope": 10,
+      "plot_vs_character": 45, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wholly inside Christopher's perception; math digressions and diagrams add structure to plain prose."
+  },
+  {
+    "title": "Remarkably Bright Creatures",
+    "author": "Shelby Van Pelt",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "A grieving widow at an aquarium befriends a clever octopus who sees everything.",
+    "primary": ["book_club_fiction"],
+    "influence": ["slice_of_life", "mystery"],
+    "metrics": {
+      "momentum": 45, "prose_density": 30, "structural_complexity": 40,
+      "abstraction": 20, "interiority": 60, "tone": 25,
+      "emotional_intensity": 50, "humor": 50, "scope": 15,
+      "plot_vs_character": 40, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Gentle, warm small-town story; octopus chapters add a second narrating voice."
+  },
+  {
+    "title": "The Metamorphosis",
+    "author": "Franz Kafka",
+    "year": 1915,
+    "form": "novel",
+    "tagline": "A salesman wakes as a giant insect and his family slowly turns away.",
+    "primary": ["absurdist_fiction", "modernism"],
+    "influence": ["body_horror", "black_comedy", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 45, "prose_density": 45, "structural_complexity": 10,
+      "abstraction": 55, "interiority": 65, "tone": 85,
+      "emotional_intensity": 55, "humor": 35, "scope": 10,
+      "plot_vs_character": 30, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Bleak outcome told in flat, deadpan prose; one house, one family, one linear thread."
+  },
+  {
+    "title": "Happy Place",
+    "author": "Emily Henry",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "Broken-up exes fake being together for one last week with old friends.",
+    "primary": ["contemporary_romance"],
+    "influence": ["book_club_fiction", "slice_of_life"],
+    "metrics": {
+      "momentum": 55, "prose_density": 30, "structural_complexity": 40,
+      "abstraction": 15, "interiority": 65, "tone": 30,
+      "emotional_intensity": 55, "humor": 55, "scope": 15,
+      "plot_vs_character": 30, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Past and present timelines alternate; more wistful than Henry's lighter romcoms."
+  },
+  {
+    "title": "Where the Sidewalk Ends",
+    "author": "Shel Silverstein",
+    "year": 1974,
+    "form": "poetry",
+    "tagline": "Silly, sly illustrated poems about kids, monsters and impossible situations.",
+    "primary": ["children_s", "absurdist_comedy"],
+    "influence": [],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 35, "interiority": 35, "tone": 15,
+      "emotional_intensity": 15, "humor": 95, "scope": 20,
+      "plot_vs_character": null, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Humor nearly everywhere; simple language, light emotional touch; no overarching narrative."
+  },
+  {
+    "title": "Slaughterhouse-Five",
+    "author": "Kurt Vonnegut Jr.",
+    "year": 1969,
+    "form": "novel",
+    "tagline": "Billy Pilgrim, unstuck in time, keeps returning to the firebombing of Dresden.",
+    "primary": ["anti_war", "metafiction", "black_comedy"],
+    "influence": ["time_travel", "postmodernism"],
+    "metrics": {
+      "momentum": 55, "prose_density": 30, "structural_complexity": 85,
+      "abstraction": 50, "interiority": 45, "tone": 75,
+      "emotional_intensity": 45, "humor": 70, "scope": 60,
+      "plot_vs_character": 45, "moral_ambiguity": 60,
+      "prescriptiveness": 60, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Shattered chronology; bleak subject held at a cool, ironic distance with pervasive dark jokes."
+  },
+  {
+    "title": "Paper Towns",
+    "author": "John Green",
+    "year": 2008,
+    "form": "novel",
+    "tagline": "A teen follows clues to find the enigmatic girl next door who vanished.",
+    "primary": ["young_adult", "coming_of_age"],
+    "influence": ["mystery", "road_novel"],
+    "metrics": {
+      "momentum": 55, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 35, "interiority": 65, "tone": 35,
+      "emotional_intensity": 45, "humor": 60, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Witty teen voice; quest plot serves a reflection on idealizing other people."
+  },
+  {
+    "title": "The Wedding People",
+    "author": "Alison Espach",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "A woman in despair lands at a Newport hotel overrun by a stranger's wedding.",
+    "primary": ["book_club_fiction"],
+    "influence": ["black_comedy", "comedy_of_manners", "contemporary_romance"],
+    "metrics": {
+      "momentum": 45, "prose_density": 40, "structural_complexity": 25,
+      "abstraction": 30, "interiority": 75, "tone": 40,
+      "emotional_intensity": 55, "humor": 65, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Heavy premise handled with comic, humane warmth; deeply inside the protagonist's head."
+  },
+  {
+    "title": "Circe",
+    "author": "Madeline Miller",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "Greek myth's exiled witch recounts her long life among gods and mortals.",
+    "primary": ["mythic_fantasy"],
+    "influence": ["ancient_world_setting", "mythology"],
+    "metrics": {
+      "momentum": 40, "prose_density": 55, "structural_complexity": 20,
+      "abstraction": 35, "interiority": 80, "tone": 45,
+      "emotional_intensity": 60, "humor": 10, "scope": 45,
+      "plot_vs_character": 30, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Lyrical first-person interiority across millennia; episodic, unhurried, almost humorless."
+  },
+  {
+    "title": "Eleanor Oliphant Is Completely Fine",
+    "author": "Gail Honeyman",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "A lonely, rigid office worker's routine cracks open through an unexpected friendship.",
+    "primary": ["book_club_fiction", "psychological_fiction"],
+    "influence": ["slice_of_life"],
+    "metrics": {
+      "momentum": 45, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 20, "interiority": 85, "tone": 40,
+      "emotional_intensity": 65, "humor": 65, "scope": 10,
+      "plot_vs_character": 20, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Funny, oblivious narrator masks buried trauma; entirely character-driven and intimate."
+  },
+  {
+    "title": "Ender's Game",
+    "author": "Orson Scott Card",
+    "year": 1985,
+    "form": "novel",
+    "tagline": "A gifted child is trained through brutal war games to save humanity.",
+    "primary": ["military_sf", "school_story"],
+    "influence": ["first_contact", "young_adult"],
+    "metrics": {
+      "momentum": 75, "prose_density": 25, "structural_complexity": 20,
+      "abstraction": 45, "interiority": 65, "tone": 65,
+      "emotional_intensity": 60, "humor": 10, "scope": 75,
+      "plot_vs_character": 55, "moral_ambiguity": 85,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Species-level stakes; adults' manipulation and the ending leave morality deeply unresolved."
+  },
+  {
+    "title": "The Deal",
+    "author": "Elle Kennedy",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "A college hockey star trades tutoring for helping a singer win her crush.",
+    "primary": ["sports_romance"],
+    "influence": ["campus_and_academic_fiction", "erotica"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 55, "tone": 25,
+      "emotional_intensity": 50, "humor": 50, "scope": 10,
+      "plot_vs_character": 40, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain, conversational prose; dual POV romance with explicit scenes."
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "year": 2016,
+    "form": "treatise",
+    "tagline": "A profane argument for choosing which problems and values are worth caring about.",
+    "primary": ["self_help_and_productivity"],
+    "influence": ["psychology", "memoir_and_autobiography"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 65, "interiority": 40, "tone": 40,
+      "emotional_intensity": 30, "humor": 65, "scope": 40,
+      "plot_vs_character": null, "moral_ambiguity": 30,
+      "prescriptiveness": 85, "rigor": 20
+    },
+    "confidence": "high",
+    "note": "Tells readers how to live; casual, jokey, anecdote-based rather than evidence-driven."
+  },
+  {
+    "title": "We Were Liars",
+    "author": "E. Lockhart",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A rich girl's fractured memory of one island summer hides a devastating truth.",
+    "primary": ["young_adult", "mystery"],
+    "influence": ["tragedy", "domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 65, "prose_density": 50, "structural_complexity": 45,
+      "abstraction": 25, "interiority": 80, "tone": 70,
+      "emotional_intensity": 75, "humor": 15, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 55,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fragmented, poetic narration built around an amnesiac twist; grief-heavy ending."
+  },
+  {
+    "title": "Tomorrow, and Tomorrow, and Tomorrow",
+    "author": "Gabrielle Zevin",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "Two friends build video games together across three decades of love and rupture.",
+    "primary": ["book_club_fiction"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 50, "prose_density": 40, "structural_complexity": 55,
+      "abstraction": 35, "interiority": 65, "tone": 50,
+      "emotional_intensity": 70, "humor": 30, "scope": 30,
+      "plot_vs_character": 30, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Time jumps, shifting POVs and an in-game chapter; friendship-centered and emotionally heavy."
+  },
+  {
+    "title": "Sunrise on the Reaping",
+    "author": "Suzanne Collins",
+    "year": 2025,
+    "form": "novel",
+    "tagline": "Young Haymitch is reaped for a doubled Quarter Quell and defies the Capitol.",
+    "primary": ["dystopian", "young_adult"],
+    "influence": ["survival", "tragedy"],
+    "metrics": {
+      "momentum": 85, "prose_density": 25, "structural_complexity": 20,
+      "abstraction": 20, "interiority": 50, "tone": 85,
+      "emotional_intensity": 80, "humor": 15, "scope": 55,
+      "plot_vs_character": 70, "moral_ambiguity": 45,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Bleaker than the original trilogy; known tragic outcome; explicit theme of propaganda."
+  },
+  {
+    "title": "Funny Story",
+    "author": "Emily Henry",
+    "year": 2024,
+    "form": "novel",
+    "tagline": "Two people dumped for each other's partners become roommates and fake-date.",
+    "primary": ["romantic_comedy", "contemporary_romance"],
+    "influence": [],
+    "metrics": {
+      "momentum": 55, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 65, "tone": 20,
+      "emotional_intensity": 50, "humor": 70, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Warm, banter-heavy small-town romance; low stakes, intimate scope."
+  },
+  {
+    "title": "Empire of Storms",
+    "author": "Sarah J. Maas",
+    "year": 2016,
+    "form": "novel",
+    "tagline": "Aelin gathers allies across continents as war with Erawan's armies begins.",
+    "primary": ["epic_high_fantasy", "romantasy"],
+    "influence": ["young_adult", "maritime"],
+    "metrics": {
+      "momentum": 75, "prose_density": 35, "structural_complexity": 60,
+      "abstraction": 20, "interiority": 50, "tone": 60,
+      "emotional_intensity": 75, "humor": 20, "scope": 70,
+      "plot_vs_character": 70, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Many POV threads and continent-wide war; cliffhanger ending pushes emotional intensity."
+  }
+]

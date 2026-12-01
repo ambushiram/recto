@@ -1,0 +1,452 @@
+[
+  {
+    "title": "The Lovely Bones",
+    "author": "Alice Sebold",
+    "year": 2002,
+    "form": "novel",
+    "tagline": "A murdered teenager watches from heaven as her family breaks apart and slowly heals.",
+    "primary": ["domestic_and_family_saga", "book_club_fiction"],
+    "influence": ["coming_of_age", "crime"],
+    "metrics": {
+      "momentum": 50, "prose_density": 35, "structural_complexity": 40,
+      "abstraction": 25, "interiority": 70, "tone": 60,
+      "emotional_intensity": 80, "humor": 10, "scope": 25,
+      "plot_vs_character": 30, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching grief told from inside; the killer is plainly evil, so ambiguity is low."
+  },
+  {
+    "title": "The Nightingale",
+    "author": "Kristin Hannah",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "Two estranged French sisters resist the Nazi occupation in very different ways.",
+    "primary": ["historical_fiction", "book_club_fiction"],
+    "influence": ["domestic_and_family_saga", "melodrama"],
+    "metrics": {
+      "momentum": 70, "prose_density": 25, "structural_complexity": 35,
+      "abstraction": 15, "interiority": 50, "tone": 70,
+      "emotional_intensity": 85, "humor": 5, "scope": 45,
+      "plot_vs_character": 55, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Plain prose but heavy wartime suffering; designed to wring tears, almost no humor."
+  },
+  {
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "year": 1847,
+    "form": "novel",
+    "tagline": "An orphaned governess guards her conscience and independence while loving her secretive employer.",
+    "primary": ["coming_of_age", "melodrama"],
+    "influence": ["gothic_horror", "psychological_fiction"],
+    "metrics": {
+      "momentum": 50, "prose_density": 60, "structural_complexity": 15,
+      "abstraction": 35, "interiority": 80, "tone": 40,
+      "emotional_intensity": 70, "humor": 10, "scope": 25,
+      "plot_vs_character": 30, "moral_ambiguity": 40,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Intensely first-person and introspective; single linear life story."
+  },
+  {
+    "title": "Ugly Love",
+    "author": "Colleen Hoover",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A no-strings arrangement with a guarded pilot turns into something painful.",
+    "primary": ["contemporary_romance"],
+    "influence": ["erotica", "melodrama"],
+    "metrics": {
+      "momentum": 70, "prose_density": 15, "structural_complexity": 30,
+      "abstraction": 10, "interiority": 65, "tone": 45,
+      "emotional_intensity": 75, "humor": 20, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose, tiny scope; past-trauma timeline drives emotional intensity."
+  },
+  {
+    "title": "A Court of Frost and Starlight",
+    "author": "Sarah J. Maas",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "The Night Court recovers from war and gathers for a winter solstice.",
+    "primary": ["romantasy"],
+    "influence": ["slice_of_life", "epic_high_fantasy"],
+    "metrics": {
+      "momentum": 30, "prose_density": 25, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 65, "tone": 25,
+      "emotional_intensity": 40, "humor": 30, "scope": 30,
+      "plot_vs_character": 20, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Low-stakes holiday interlude: little plot drive, warm tone, character-driven."
+  },
+  {
+    "title": "A Court of Silver Flames",
+    "author": "Sarah J. Maas",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "Self-destructive Nesta trains alongside Cassian and confronts her trauma as new threats rise.",
+    "primary": ["romantasy"],
+    "influence": ["erotica", "epic_high_fantasy"],
+    "metrics": {
+      "momentum": 60, "prose_density": 25, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 70, "tone": 45,
+      "emotional_intensity": 70, "humor": 25, "scope": 45,
+      "plot_vs_character": 35, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Trauma-recovery arc makes it highly interior; plain prose, explicit romance."
+  },
+  {
+    "title": "Wuthering Heights",
+    "author": "Emily Brontë",
+    "year": 1847,
+    "form": "novel",
+    "tagline": "Obsessive love and revenge consume two families on the Yorkshire moors.",
+    "primary": ["tragedy", "domestic_and_family_saga"],
+    "influence": ["gothic_horror", "pastoral_and_rural"],
+    "metrics": {
+      "momentum": 50, "prose_density": 60, "structural_complexity": 55,
+      "abstraction": 25, "interiority": 60, "tone": 75,
+      "emotional_intensity": 85, "humor": 10, "scope": 30,
+      "plot_vs_character": 45, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Nested narrators across two generations; savage passions with no clear heroes."
+  },
+  {
+    "title": "The Love Hypothesis",
+    "author": "Ali Hazelwood",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "A biology PhD student fake-dates a notoriously harsh young professor.",
+    "primary": ["romantic_comedy"],
+    "influence": ["campus_and_academic_fiction", "erotica"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 55, "tone": 10,
+      "emotional_intensity": 40, "humor": 70, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Breezy, warm and funny; simple sentences, a single linear thread."
+  },
+  {
+    "title": "The Song of Achilles",
+    "author": "Madeline Miller",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "Patroclus tells of his love for Achilles, from boyhood to Troy.",
+    "primary": ["ancient_world_setting", "tragedy"],
+    "influence": ["mythic_fantasy", "coming_of_age"],
+    "metrics": {
+      "momentum": 55, "prose_density": 50, "structural_complexity": 10,
+      "abstraction": 25, "interiority": 70, "tone": 65,
+      "emotional_intensity": 85, "humor": 10, "scope": 45,
+      "plot_vs_character": 35, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Linear single narrator building to a devastating, foreknown ending."
+  },
+  {
+    "title": "City of Bones",
+    "author": "Cassandra Clare",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "A New York teen discovers a hidden world of demon hunters after her mother vanishes.",
+    "primary": ["urban_fantasy", "young_adult"],
+    "influence": ["paranormal_romance"],
+    "metrics": {
+      "momentum": 80, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 40, "tone": 40,
+      "emotional_intensity": 55, "humor": 40, "scope": 40,
+      "plot_vs_character": 75, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Fast, plot-driven action with snarky banter; fairly clear-cut villain."
+  },
+  {
+    "title": "It Starts with Us",
+    "author": "Colleen Hoover",
+    "year": 2022,
+    "form": "novel",
+    "tagline": "Lily reconnects with her first love while her abusive ex refuses to let go.",
+    "primary": ["contemporary_romance"],
+    "influence": ["domestic_and_family_saga"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 60, "tone": 35,
+      "emotional_intensity": 60, "humor": 15, "scope": 10,
+      "plot_vs_character": 35, "moral_ambiguity": 30,
+      "prescriptiveness": 60, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain prose; clearly advocates breaking cycles of domestic abuse."
+  },
+  {
+    "title": "New Moon",
+    "author": "Stephenie Meyer",
+    "year": 2006,
+    "form": "novel",
+    "tagline": "Abandoned by Edward, a heartbroken Bella grows close to her werewolf friend Jacob.",
+    "primary": ["paranormal_romance", "young_adult"],
+    "influence": ["vampire", "werewolf"],
+    "metrics": {
+      "momentum": 45, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 75, "tone": 55,
+      "emotional_intensity": 70, "humor": 10, "scope": 15,
+      "plot_vs_character": 30, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Long stretches of Bella's heartbreak make it the series' most interior, slowest book."
+  },
+  {
+    "title": "Memoirs of a Geisha",
+    "author": "Arthur Golden",
+    "year": 1997,
+    "form": "novel",
+    "tagline": "A fisherman's daughter sold to a Kyoto okiya rises to become a celebrated geisha.",
+    "primary": ["historical_fiction", "coming_of_age"],
+    "influence": ["book_club_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 45, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 65, "tone": 45,
+      "emotional_intensity": 55, "humor": 15, "scope": 30,
+      "plot_vs_character": 40, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Linear retrospective memoir frame; mid-range across most dimensions."
+  },
+  {
+    "title": "Charlotte's Web",
+    "author": "E.B. White",
+    "year": 1952,
+    "form": "novel",
+    "tagline": "A clever spider spins words into her web to save a pig.",
+    "primary": ["children_s"],
+    "influence": ["pastoral_and_rural"],
+    "metrics": {
+      "momentum": 50, "prose_density": 20, "structural_complexity": 10,
+      "abstraction": 15, "interiority": 35, "tone": 25,
+      "emotional_intensity": 55, "humor": 45, "scope": 10,
+      "plot_vs_character": 45, "moral_ambiguity": 10,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, simple barnyard tale with moral clarity; Charlotte's death adds real weight."
+  },
+  {
+    "title": "The Hitchhiker's Guide to the Galaxy",
+    "author": "Douglas Adams",
+    "year": 1979,
+    "form": "novel",
+    "tagline": "Seconds before Earth is demolished, an ordinary Englishman hitches a ride into space.",
+    "primary": ["absurdist_comedy", "space_opera"],
+    "influence": ["satire", "parody"],
+    "metrics": {
+      "momentum": 75, "prose_density": 40, "structural_complexity": 35,
+      "abstraction": 45, "interiority": 20, "tone": 35,
+      "emotional_intensity": 10, "humor": 100, "scope": 95,
+      "plot_vs_character": 55, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Jokes nearly every line; universe-spanning scope; Earth's destruction played completely cool."
+  },
+  {
+    "title": "The Perks of Being a Wallflower",
+    "author": "Stephen Chbosky",
+    "year": 1999,
+    "form": "novel",
+    "tagline": "A shy, troubled freshman writes letters about friendship, love and buried pain.",
+    "primary": ["coming_of_age", "young_adult"],
+    "influence": ["psychological_fiction", "school_story"],
+    "metrics": {
+      "momentum": 50, "prose_density": 10, "structural_complexity": 20,
+      "abstraction": 20, "interiority": 90, "tone": 50,
+      "emotional_intensity": 80, "humor": 25, "scope": 10,
+      "plot_vs_character": 15, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Confessional letters: almost all inner life, very simple sentences, intimate scope."
+  },
+  {
+    "title": "All the Light We Cannot See",
+    "author": "Anthony Doerr",
+    "year": 2014,
+    "form": "novel",
+    "tagline": "A blind French girl and a German orphan's paths converge in wartime Saint-Malo.",
+    "primary": ["historical_fiction", "book_club_fiction"],
+    "influence": ["anti_war"],
+    "metrics": {
+      "momentum": 60, "prose_density": 55, "structural_complexity": 60,
+      "abstraction": 25, "interiority": 55, "tone": 65,
+      "emotional_intensity": 70, "humor": 5, "scope": 45,
+      "plot_vs_character": 45, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Short alternating chapters jumping across timelines; lyrical prose, almost no humor."
+  },
+  {
+    "title": "Eclipse",
+    "author": "Stephenie Meyer",
+    "year": 2007,
+    "form": "novel",
+    "tagline": "Bella chooses between Edward and Jacob as a vengeful vampire builds an army.",
+    "primary": ["paranormal_romance", "young_adult"],
+    "influence": ["vampire", "werewolf"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 10,
+      "abstraction": 10, "interiority": 70, "tone": 35,
+      "emotional_intensity": 60, "humor": 15, "scope": 20,
+      "plot_vs_character": 40, "moral_ambiguity": 25,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Love triangle dominates; linear, plain prose with a clear external villain."
+  },
+  {
+    "title": "Crown of Midnight",
+    "author": "Sarah J. Maas",
+    "year": 2013,
+    "form": "novel",
+    "tagline": "As the king's champion, an assassin secretly defies her orders while uncovering dark magic.",
+    "primary": ["epic_high_fantasy", "young_adult"],
+    "influence": ["romantasy"],
+    "metrics": {
+      "momentum": 75, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 15, "interiority": 50, "tone": 55,
+      "emotional_intensity": 65, "humor": 20, "scope": 50,
+      "plot_vs_character": 65, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Plot-driven intrigue and twists; accessible prose."
+  },
+  {
+    "title": "The Housemaid's Secret",
+    "author": "Freida McFadden",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "Millie's new housekeeping job comes with a guest room she's forbidden to enter.",
+    "primary": ["domestic_thriller", "psychological_thriller"],
+    "influence": [],
+    "metrics": {
+      "momentum": 90, "prose_density": 10, "structural_complexity": 25,
+      "abstraction": 5, "interiority": 45, "tone": 55,
+      "emotional_intensity": 60, "humor": 20, "scope": 10,
+      "plot_vs_character": 85, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Short cliffhanger chapters and twists; very simple prose, entirely concrete."
+  },
+  {
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "year": 1818,
+    "form": "novel",
+    "tagline": "A scientist brings a creature to life and is destroyed by his rejection of it.",
+    "primary": ["gothic_horror", "philosophical_fiction"],
+    "influence": ["tragedy"],
+    "metrics": {
+      "momentum": 50, "prose_density": 65, "structural_complexity": 45,
+      "abstraction": 50, "interiority": 75, "tone": 80,
+      "emotional_intensity": 80, "humor": 0, "scope": 40,
+      "plot_vs_character": 40, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "No humor at all; nested frame narratives; creator and creature share the guilt."
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "year": 1890,
+    "form": "novel",
+    "tagline": "A beautiful young man stays unchanged while his portrait records every sin.",
+    "primary": ["gothic_horror", "philosophical_fiction"],
+    "influence": ["comedy_of_manners", "tragedy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 70, "structural_complexity": 15,
+      "abstraction": 60, "interiority": 55, "tone": 65,
+      "emotional_intensity": 50, "humor": 55, "scope": 25,
+      "plot_vs_character": 40, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ornate, epigram-heavy prose; witty salon talk mixed with idea-driven aestheticism."
+  },
+  {
+    "title": "Normal People",
+    "author": "Sally Rooney",
+    "year": 2018,
+    "form": "novel",
+    "tagline": "Two Irish teenagers drift together and apart through school and university.",
+    "primary": ["psychological_fiction", "contemporary_romance"],
+    "influence": ["coming_of_age", "campus_and_academic_fiction"],
+    "metrics": {
+      "momentum": 45, "prose_density": 30, "structural_complexity": 20,
+      "abstraction": 25, "interiority": 85, "tone": 55,
+      "emotional_intensity": 65, "humor": 15, "scope": 15,
+      "plot_vs_character": 10, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Almost wholly character-driven; detached style hides deep inner turmoil."
+  },
+  {
+    "title": "Onyx Storm",
+    "author": "Rebecca Yarros",
+    "year": 2025,
+    "form": "novel",
+    "tagline": "Violet looks beyond the Empire's borders for allies against the venin.",
+    "primary": ["romantasy"],
+    "influence": ["epic_high_fantasy", "dark_fantasy"],
+    "metrics": {
+      "momentum": 80, "prose_density": 20, "structural_complexity": 25,
+      "abstraction": 10, "interiority": 55, "tone": 60,
+      "emotional_intensity": 75, "humor": 30, "scope": 55,
+      "plot_vs_character": 70, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "low",
+    "note": "Fast, twist-heavy and accessible; scores inferred from series style more than details."
+  },
+  {
+    "title": "People We Meet on Vacation",
+    "author": "Emily Henry",
+    "year": 2021,
+    "form": "novel",
+    "tagline": "Two estranged best friends take one more summer trip together to fix things.",
+    "primary": ["romantic_comedy"],
+    "influence": ["slice_of_life"],
+    "metrics": {
+      "momentum": 50, "prose_density": 25, "structural_complexity": 40,
+      "abstraction": 10, "interiority": 60, "tone": 15,
+      "emotional_intensity": 45, "humor": 65, "scope": 10,
+      "plot_vs_character": 25, "moral_ambiguity": 15,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, banter-heavy; alternates between past summers and the present."
+  }
+]

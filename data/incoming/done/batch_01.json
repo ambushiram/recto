@@ -1,0 +1,177 @@
+[
+  {
+    "id": "the_hunger_games", "title": "The Hunger Games", "author": "Suzanne Collins", "year": 2008, "form": "novel",
+    "tagline": "A girl volunteers for a televised fight to the death to save her sister.",
+    "primary": ["totalitarian_dystopia", "young_adult", "survival"], "influence": ["political_satire"],
+    "metrics": {"momentum": 90, "prose_density": 20, "structural_complexity": 15, "abstraction": 15, "interiority": 40, "tone": 65, "emotional_intensity": 65, "humor": 10, "scope": 50, "plot_vs_character": 75, "moral_ambiguity": 50, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Anchor book; relentless momentum in plain first-person present tense."
+  },
+  {
+    "id": "twilight", "title": "Twilight", "author": "Stephenie Meyer", "year": 2005, "form": "novel",
+    "tagline": "A new girl in a rainy town falls for a vampire classmate.",
+    "primary": ["paranormal_romance", "young_adult"], "influence": ["vampire"],
+    "metrics": {"momentum": 45, "prose_density": 25, "structural_complexity": 10, "abstraction": 15, "interiority": 75, "tone": 25, "emotional_intensity": 70, "humor": 15, "scope": 15, "plot_vs_character": 35, "moral_ambiguity": 30, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Intimate, swooning interiority; plot stays slow until the late hunter chase."
+  },
+  {
+    "id": "to_kill_a_mockingbird", "title": "To Kill a Mockingbird", "author": "Harper Lee", "year": 1960, "form": "novel",
+    "tagline": "A lawyer's young daughter watches her Alabama town try a Black man.",
+    "primary": ["coming_of_age", "legal_fiction"], "influence": ["southern_gothic"],
+    "metrics": {"momentum": 45, "prose_density": 40, "structural_complexity": 20, "abstraction": 30, "interiority": 50, "tone": 45, "emotional_intensity": 65, "humor": 45, "scope": 30, "plot_vs_character": 40, "moral_ambiguity": 25, "prescriptiveness": 65, "rigor": null},
+    "confidence": "high", "note": "Clear moral lines and a plainly stated lesson in empathy; warm child's-eye humor."
+  },
+  {
+    "id": "the_great_gatsby", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "year": 1925, "form": "novel",
+    "tagline": "A self-made millionaire throws parties to win back a lost love.",
+    "primary": ["modernism", "tragedy"], "influence": ["satire"],
+    "metrics": {"momentum": 55, "prose_density": 65, "structural_complexity": 30, "abstraction": 40, "interiority": 60, "tone": 70, "emotional_intensity": 55, "humor": 25, "scope": 35, "plot_vs_character": 45, "moral_ambiguity": 75, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Lyrical, dense prose; nobody comes out morally clean."
+  },
+  {
+    "id": "harry_potter_and_the_prisoner_of_azkaban", "title": "Harry Potter and the Prisoner of Azkaban", "author": "J.K. Rowling", "year": 1999, "form": "novel",
+    "tagline": "An escaped prisoner seems to be hunting Harry during his third year.",
+    "primary": ["portal_and_school_fantasy", "middle_grade"], "influence": ["mystery", "time_travel"],
+    "metrics": {"momentum": 75, "prose_density": 25, "structural_complexity": 30, "abstraction": 15, "interiority": 40, "tone": 35, "emotional_intensity": 55, "humor": 55, "scope": 30, "plot_vs_character": 70, "moral_ambiguity": 35, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Brisk mystery plot; the time-loop replay adds some structure."
+  },
+  {
+    "id": "pride_and_prejudice", "title": "Pride and Prejudice", "author": "Jane Austen", "year": 1813, "form": "novel",
+    "tagline": "A sharp-witted sister and a proud gentleman misjudge each other.",
+    "primary": ["comedy_of_manners", "romantic_comedy"], "influence": ["domestic_and_family_saga"],
+    "metrics": {"momentum": 50, "prose_density": 40, "structural_complexity": 10, "abstraction": 25, "interiority": 55, "tone": 10, "emotional_intensity": 45, "humor": 75, "scope": 25, "plot_vs_character": 25, "moral_ambiguity": 25, "prescriptiveness": 35, "rigor": null},
+    "confidence": "high", "note": "Anchor book; warmest tone, pervasive irony, single linear thread."
+  },
+  {
+    "id": "it_ends_with_us", "title": "It Ends with Us", "author": "Colleen Hoover", "year": 2016, "form": "novel",
+    "tagline": "A florist's romance with a neurosurgeon turns into a cycle of abuse.",
+    "primary": ["contemporary_romance"], "influence": ["melodrama", "domestic_and_family_saga"],
+    "metrics": {"momentum": 65, "prose_density": 15, "structural_complexity": 30, "abstraction": 15, "interiority": 70, "tone": 50, "emotional_intensity": 85, "humor": 20, "scope": 15, "plot_vs_character": 45, "moral_ambiguity": 60, "prescriptiveness": 60, "rigor": null},
+    "confidence": "high", "note": "Very plain prose carrying wrenching emotion; clear message about leaving abuse."
+  },
+  {
+    "id": "animal_farm", "title": "Animal Farm", "author": "George Orwell", "year": 1945, "form": "novella",
+    "tagline": "Farm animals overthrow their farmer, and the pigs become the new masters.",
+    "primary": ["political_satire"], "influence": ["fairy_tale", "totalitarian_dystopia"],
+    "metrics": {"momentum": 70, "prose_density": 20, "structural_complexity": 10, "abstraction": 70, "interiority": 10, "tone": 80, "emotional_intensity": 50, "humor": 40, "scope": 70, "plot_vs_character": 70, "moral_ambiguity": 30, "prescriptiveness": 70, "rigor": null},
+    "confidence": "high", "note": "Allegory: minimal interiority, high abstraction and scope, bleak ending, clear warning."
+  },
+  {
+    "id": "harry_potter_and_the_chamber_of_secrets", "title": "Harry Potter and the Chamber of Secrets", "author": "J.K. Rowling", "year": 1998, "form": "novel",
+    "tagline": "Students are turning to stone, and Harry hears a voice in the walls.",
+    "primary": ["portal_and_school_fantasy", "middle_grade"], "influence": ["whodunit"],
+    "metrics": {"momentum": 75, "prose_density": 20, "structural_complexity": 20, "abstraction": 15, "interiority": 35, "tone": 30, "emotional_intensity": 45, "humor": 55, "scope": 25, "plot_vs_character": 75, "moral_ambiguity": 20, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Plot-driven school mystery with clear villains and steady comic relief."
+  },
+  {
+    "id": "a_court_of_thorns_and_roses", "title": "A Court of Thorns and Roses", "author": "Sarah J. Maas", "year": 2015, "form": "novel",
+    "tagline": "A huntress is taken to a faerie realm as payment for a kill.",
+    "primary": ["romantasy"], "influence": ["fairy_tale"],
+    "metrics": {"momentum": 55, "prose_density": 30, "structural_complexity": 10, "abstraction": 15, "interiority": 65, "tone": 40, "emotional_intensity": 65, "humor": 20, "scope": 40, "plot_vs_character": 50, "moral_ambiguity": 45, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Beauty-and-the-Beast retelling; slow middle, intense final trials."
+  },
+  {
+    "id": "the_seven_husbands_of_evelyn_hugo", "title": "The Seven Husbands of Evelyn Hugo", "author": "Taylor Jenkins Reid", "year": 2017, "form": "novel",
+    "tagline": "An aging film star tells a young journalist the truth about her marriages.",
+    "primary": ["historical_fiction"], "influence": ["historical_romance", "melodrama"],
+    "metrics": {"momentum": 70, "prose_density": 25, "structural_complexity": 45, "abstraction": 20, "interiority": 60, "tone": 50, "emotional_intensity": 70, "humor": 30, "scope": 30, "plot_vs_character": 50, "moral_ambiguity": 75, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Frame narrative, husband-by-husband sections and inserted articles; ruthless, ambiguous heroine."
+  },
+  {
+    "id": "divergent", "title": "Divergent", "author": "Veronica Roth", "year": 2011, "form": "novel",
+    "tagline": "In a city sorted into factions, a girl hides that she fits several.",
+    "primary": ["dystopian", "young_adult"], "influence": ["coming_of_age"],
+    "metrics": {"momentum": 80, "prose_density": 20, "structural_complexity": 10, "abstraction": 20, "interiority": 50, "tone": 55, "emotional_intensity": 60, "humor": 10, "scope": 50, "plot_vs_character": 70, "moral_ambiguity": 35, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Fast training-and-action plot in plain prose; little humor."
+  },
+  {
+    "id": "catching_fire", "title": "Catching Fire", "author": "Suzanne Collins", "year": 2009, "form": "novel",
+    "tagline": "The Hunger Games victor's defiance sparks rebellion, and she's sent back into the arena.",
+    "primary": ["totalitarian_dystopia", "young_adult"], "influence": ["survival", "political_thriller"],
+    "metrics": {"momentum": 85, "prose_density": 20, "structural_complexity": 15, "abstraction": 20, "interiority": 45, "tone": 70, "emotional_intensity": 70, "humor": 10, "scope": 60, "plot_vs_character": 75, "moral_ambiguity": 55, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Same drive as book one, bleaker and wider in political scope."
+  },
+  {
+    "id": "harry_potter_and_the_goblet_of_fire", "title": "Harry Potter and the Goblet of Fire", "author": "J.K. Rowling", "year": 2000, "form": "novel",
+    "tagline": "Harry is mysteriously entered into a deadly tournament between wizarding schools.",
+    "primary": ["portal_and_school_fantasy", "middle_grade"], "influence": ["mystery", "young_adult"],
+    "metrics": {"momentum": 70, "prose_density": 25, "structural_complexity": 30, "abstraction": 15, "interiority": 40, "tone": 45, "emotional_intensity": 60, "humor": 50, "scope": 40, "plot_vs_character": 70, "moral_ambiguity": 35, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Tournament structure drives the plot; the graveyard turns the tone darker."
+  },
+  {
+    "id": "verity", "title": "Verity", "author": "Colleen Hoover", "year": 2018, "form": "novel",
+    "tagline": "A ghostwriter finds a famous author's chilling secret autobiography.",
+    "primary": ["psychological_thriller"], "influence": ["erotica", "gothic_horror"],
+    "metrics": {"momentum": 85, "prose_density": 15, "structural_complexity": 35, "abstraction": 10, "interiority": 60, "tone": 75, "emotional_intensity": 75, "humor": 5, "scope": 10, "plot_vs_character": 65, "moral_ambiguity": 80, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Manuscript-within-novel; propulsive, dark, deliberately unresolved morally."
+  },
+  {
+    "id": "the_diary_of_a_young_girl", "title": "The Diary of a Young Girl", "author": "Anne Frank", "year": 1947, "form": "life_writing",
+    "tagline": "A Jewish teenager's diary from two years hiding in an Amsterdam annex.",
+    "primary": ["diaries_and_letters", "holocaust_literature"], "influence": ["coming_of_age"],
+    "metrics": {"momentum": 30, "prose_density": 25, "structural_complexity": 10, "abstraction": 35, "interiority": 85, "tone": 45, "emotional_intensity": 60, "humor": 35, "scope": 20, "plot_vs_character": 15, "moral_ambiguity": 25, "prescriptiveness": null, "rigor": 10},
+    "confidence": "high", "note": "Scored as written: intimate, introspective, often hopeful; little plot movement."
+  },
+  {
+    "id": "harry_potter_and_the_deathly_hallows", "title": "Harry Potter and the Deathly Hallows", "author": "J.K. Rowling", "year": 2007, "form": "novel",
+    "tagline": "Harry and his friends hunt for the pieces of Voldemort's soul.",
+    "primary": ["portal_and_school_fantasy", "young_adult"], "influence": ["adventure", "dark_fantasy"],
+    "metrics": {"momentum": 75, "prose_density": 25, "structural_complexity": 30, "abstraction": 25, "interiority": 45, "tone": 60, "emotional_intensity": 80, "humor": 30, "scope": 50, "plot_vs_character": 70, "moral_ambiguity": 45, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Most emotionally intense of the series; the camping stretch slows momentum."
+  },
+  {
+    "id": "fourth_wing", "title": "Fourth Wing", "author": "Rebecca Yarros", "year": 2023, "form": "novel",
+    "tagline": "A frail scribe is forced into a deadly war college for dragon riders.",
+    "primary": ["romantasy"], "influence": ["portal_and_school_fantasy", "erotica"],
+    "metrics": {"momentum": 85, "prose_density": 15, "structural_complexity": 10, "abstraction": 10, "interiority": 60, "tone": 50, "emotional_intensity": 65, "humor": 35, "scope": 35, "plot_vs_character": 65, "moral_ambiguity": 45, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Very plain, fast prose; snarky banter and constant danger."
+  },
+  {
+    "id": "the_housemaid", "title": "The Housemaid", "author": "Freida McFadden", "year": 2022, "form": "novel",
+    "tagline": "A woman with a past takes a live-in maid job with an unstable employer.",
+    "primary": ["psychological_thriller"], "influence": [],
+    "metrics": {"momentum": 90, "prose_density": 10, "structural_complexity": 30, "abstraction": 10, "interiority": 50, "tone": 60, "emotional_intensity": 65, "humor": 15, "scope": 10, "plot_vs_character": 80, "moral_ambiguity": 60, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Simplest prose in batch; short chapters and twist-driven momentum, POV switch midway."
+  },
+  {
+    "id": "the_catcher_in_the_rye", "title": "The Catcher in the Rye", "author": "J.D. Salinger", "year": 1951, "form": "novel",
+    "tagline": "An expelled teenager drifts around New York for three days.",
+    "primary": ["coming_of_age", "psychological_fiction"], "influence": ["picaresque"],
+    "metrics": {"momentum": 35, "prose_density": 30, "structural_complexity": 15, "abstraction": 30, "interiority": 90, "tone": 60, "emotional_intensity": 55, "humor": 65, "scope": 10, "plot_vs_character": 15, "moral_ambiguity": 40, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "All voice and inner life; sardonic humor over grief, almost no plot."
+  },
+  {
+    "id": "harry_potter_and_the_order_of_the_phoenix", "title": "Harry Potter and the Order of the Phoenix", "author": "J.K. Rowling", "year": 2003, "form": "novel",
+    "tagline": "No one believes Voldemort is back, and the Ministry takes over Hogwarts.",
+    "primary": ["portal_and_school_fantasy", "young_adult"], "influence": ["political_satire"],
+    "metrics": {"momentum": 60, "prose_density": 25, "structural_complexity": 25, "abstraction": 20, "interiority": 55, "tone": 60, "emotional_intensity": 70, "humor": 45, "scope": 45, "plot_vs_character": 60, "moral_ambiguity": 45, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Longest and slowest of the series; angrier, more interior Harry."
+  },
+  {
+    "id": "mockingjay", "title": "Mockingjay", "author": "Suzanne Collins", "year": 2010, "form": "novel",
+    "tagline": "Katniss becomes the reluctant symbol of a war against the Capitol.",
+    "primary": ["totalitarian_dystopia", "young_adult"], "influence": ["anti_war", "political_thriller"],
+    "metrics": {"momentum": 75, "prose_density": 20, "structural_complexity": 15, "abstraction": 30, "interiority": 55, "tone": 85, "emotional_intensity": 80, "humor": 5, "scope": 65, "plot_vs_character": 65, "moral_ambiguity": 80, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Bleakest of the trilogy; both sides compromised, trauma-heavy ending."
+  },
+  {
+    "id": "where_the_crawdads_sing", "title": "Where the Crawdads Sing", "author": "Delia Owens", "year": 2018, "form": "novel",
+    "tagline": "An abandoned girl grows up alone in a marsh, then is accused of murder.",
+    "primary": ["coming_of_age", "pastoral_and_rural"], "influence": ["mystery", "legal_fiction"],
+    "metrics": {"momentum": 45, "prose_density": 55, "structural_complexity": 35, "abstraction": 25, "interiority": 60, "tone": 45, "emotional_intensity": 65, "humor": 10, "scope": 20, "plot_vs_character": 40, "moral_ambiguity": 65, "prescriptiveness": null, "rigor": null},
+    "confidence": "medium", "note": "Lyrical nature prose; two alternating timelines converge on the trial."
+  },
+  {
+    "id": "harry_potter_and_the_half_blood_prince", "title": "Harry Potter and the Half-Blood Prince", "author": "J.K. Rowling", "year": 2005, "form": "novel",
+    "tagline": "Dumbledore shows Harry memories of Voldemort's past as war closes in.",
+    "primary": ["portal_and_school_fantasy", "young_adult"], "influence": ["mystery", "romantic_comedy"],
+    "metrics": {"momentum": 60, "prose_density": 25, "structural_complexity": 35, "abstraction": 20, "interiority": 45, "tone": 55, "emotional_intensity": 65, "humor": 55, "scope": 40, "plot_vs_character": 55, "moral_ambiguity": 50, "prescriptiveness": null, "rigor": null},
+    "confidence": "high", "note": "Pensieve flashbacks layer the structure; teen-romance comedy against a dark ending."
+  },
+  {
+    "id": "the_alchemist", "title": "The Alchemist", "author": "Paulo Coelho", "year": 1988, "form": "novel",
+    "tagline": "A shepherd boy travels to Egypt following a dream of treasure.",
+    "primary": ["philosophical_fiction"], "influence": ["fairy_tale", "theology_and_mysticism", "adventure"],
+    "metrics": {"momentum": 50, "prose_density": 20, "structural_complexity": 10, "abstraction": 70, "interiority": 45, "tone": 10, "emotional_intensity": 40, "humor": 10, "scope": 30, "plot_vs_character": 50, "moral_ambiguity": 20, "prescriptiveness": 90, "rigor": null},
+    "confidence": "high", "note": "Openly didactic fable: maximal prescriptiveness, hopeful tone, abstract maxims."
+  }
+]

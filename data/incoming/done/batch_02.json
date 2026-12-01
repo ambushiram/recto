@@ -1,0 +1,452 @@
+[
+  {
+    "title": "The Silent Patient",
+    "author": "Alex Michaelides",
+    "year": 2019,
+    "form": "novel",
+    "tagline": "A therapist fixates on a painter who stopped speaking after shooting her husband.",
+    "primary": ["psychological_thriller"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 85, "prose_density": 25, "structural_complexity": 45,
+      "abstraction": 20, "interiority": 60, "tone": 70,
+      "emotional_intensity": 55, "humor": 5, "scope": 15,
+      "plot_vs_character": 70, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Fast, twist-driven; diary/narrator timeline trick raises structure; very intimate scope."
+  },
+  {
+    "title": "The Kite Runner",
+    "author": "Khaled Hosseini",
+    "year": 2003,
+    "form": "novel",
+    "tagline": "An Afghan exile returns home to atone for betraying his childhood friend.",
+    "primary": ["coming_of_age", "historical_fiction"],
+    "influence": ["political_and_social_fiction", "book_club_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 30,
+      "abstraction": 20, "interiority": 65, "tone": 70,
+      "emotional_intensity": 85, "humor": 10, "scope": 45,
+      "plot_vs_character": 45, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wrenching guilt-and-redemption arc; plain prose; bleak events with a hopeful close."
+  },
+  {
+    "title": "The Lightning Thief",
+    "author": "Rick Riordan",
+    "year": 2005,
+    "form": "novel",
+    "tagline": "A dyslexic boy learns he's Poseidon's son and quests to clear his name.",
+    "primary": ["middle_grade", "mythic_fantasy"],
+    "influence": ["adventure", "coming_of_age"],
+    "metrics": {
+      "momentum": 85, "prose_density": 10, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 45, "tone": 20,
+      "emotional_intensity": 40, "humor": 75, "scope": 45,
+      "plot_vs_character": 75, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Wisecracking narrator gives high humor; very simple prose; brisk quest structure."
+  },
+  {
+    "title": "A Court of Mist and Fury",
+    "author": "Sarah J. Maas",
+    "year": 2016,
+    "form": "novel",
+    "tagline": "A traumatized heroine leaves one fae court and falls for its rival's lord.",
+    "primary": ["romantasy"],
+    "influence": ["epic_high_fantasy", "erotica"],
+    "metrics": {
+      "momentum": 60, "prose_density": 30, "structural_complexity": 15,
+      "abstraction": 15, "interiority": 70, "tone": 40,
+      "emotional_intensity": 70, "humor": 30, "scope": 45,
+      "plot_vs_character": 45, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Romance and trauma recovery drive it; heavy interiority; linear single viewpoint."
+  },
+  {
+    "title": "The Girl with the Dragon Tattoo",
+    "author": "Stieg Larsson",
+    "year": 2005,
+    "form": "novel",
+    "tagline": "A disgraced journalist and a hacker probe a decades-old family disappearance.",
+    "primary": ["nordic_noir", "whodunit"],
+    "influence": ["conspiracy_thriller", "political_and_social_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 35, "structural_complexity": 50,
+      "abstraction": 25, "interiority": 40, "tone": 80,
+      "emotional_intensity": 65, "humor": 10, "scope": 35,
+      "plot_vs_character": 70, "moral_ambiguity": 55,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Slow start, dual threads; bleak violence; overt stance on violence against women."
+  },
+  {
+    "title": "Angels & Demons",
+    "author": "Dan Brown",
+    "year": 2000,
+    "form": "novel",
+    "tagline": "A symbologist races across Rome to stop an antimatter bomb under the Vatican.",
+    "primary": ["conspiracy_thriller", "mystery"],
+    "influence": ["techno_thriller"],
+    "metrics": {
+      "momentum": 95, "prose_density": 20, "structural_complexity": 30,
+      "abstraction": 30, "interiority": 25, "tone": 40,
+      "emotional_intensity": 50, "humor": 15, "scope": 50,
+      "plot_vs_character": 90, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Ticking-clock chapters give near-maximal momentum; thin characterization, plot-driven."
+  },
+  {
+    "title": "The Girl on the Train",
+    "author": "Paula Hawkins",
+    "year": 2015,
+    "form": "novel",
+    "tagline": "An alcoholic commuter glimpses something from her train and gets entangled in a disappearance.",
+    "primary": ["domestic_thriller", "psychological_thriller"],
+    "influence": ["mystery"],
+    "metrics": {
+      "momentum": 75, "prose_density": 25, "structural_complexity": 55,
+      "abstraction": 15, "interiority": 75, "tone": 75,
+      "emotional_intensity": 60, "humor": 5, "scope": 10,
+      "plot_vs_character": 60, "moral_ambiguity": 60,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Three unreliable narrators across shifted timelines; tiny suburban scope; grim, humorless."
+  },
+  {
+    "title": "Lord of the Flies",
+    "author": "William Golding",
+    "year": 1954,
+    "form": "novel",
+    "tagline": "Stranded schoolboys descend from order into savagery on a deserted island.",
+    "primary": ["philosophical_fiction", "survival"],
+    "influence": ["tragedy", "coming_of_age"],
+    "metrics": {
+      "momentum": 60, "prose_density": 45, "structural_complexity": 10,
+      "abstraction": 65, "interiority": 40, "tone": 85,
+      "emotional_intensity": 75, "humor": 5, "scope": 45,
+      "plot_vs_character": 60, "moral_ambiguity": 50,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Allegory of human nature: bleak, linear, clearly argues innate savagery."
+  },
+  {
+    "title": "The Fellowship of the Ring",
+    "author": "J.R.R. Tolkien",
+    "year": 1954,
+    "form": "novel",
+    "tagline": "A hobbit sets out with companions to destroy a ring of terrible power.",
+    "primary": ["epic_high_fantasy", "adventure"],
+    "influence": ["mythic_fantasy"],
+    "metrics": {
+      "momentum": 40, "prose_density": 60, "structural_complexity": 35,
+      "abstraction": 25, "interiority": 30, "tone": 35,
+      "emotional_intensity": 50, "humor": 30, "scope": 85,
+      "plot_vs_character": 70, "moral_ambiguity": 20,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Vast mythic scope and history; leisurely, digressive pacing; clear good versus evil."
+  },
+  {
+    "title": "The Lion, the Witch and the Wardrobe",
+    "author": "C.S. Lewis",
+    "year": 1950,
+    "form": "novel",
+    "tagline": "Four siblings step through a wardrobe into a land frozen by a witch.",
+    "primary": ["children_s", "portal_and_school_fantasy"],
+    "influence": ["fairy_tale", "mythic_fantasy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 15, "structural_complexity": 15,
+      "abstraction": 25, "interiority": 25, "tone": 15,
+      "emotional_intensity": 45, "humor": 30, "scope": 45,
+      "plot_vs_character": 65, "moral_ambiguity": 5,
+      "prescriptiveness": 40, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Starkest good-versus-evil; warm tone; Christian allegory carries a gentle message."
+  },
+  {
+    "title": "The Help",
+    "author": "Kathryn Stockett",
+    "year": 2009,
+    "form": "novel",
+    "tagline": "Black maids and a young white writer expose 1960s Mississippi's household injustices.",
+    "primary": ["historical_fiction", "political_and_social_fiction"],
+    "influence": ["book_club_fiction", "regional_fiction"],
+    "metrics": {
+      "momentum": 55, "prose_density": 25, "structural_complexity": 35,
+      "abstraction": 15, "interiority": 60, "tone": 35,
+      "emotional_intensity": 60, "humor": 40, "scope": 30,
+      "plot_vs_character": 40, "moral_ambiguity": 25,
+      "prescriptiveness": 60, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Three narrators; warm humor offsets injustice; clear moral lines and message."
+  },
+  {
+    "title": "A Court of Wings and Ruin",
+    "author": "Sarah J. Maas",
+    "year": 2017,
+    "form": "novel",
+    "tagline": "Feyre spies inside an enemy court as the fae realms march to war.",
+    "primary": ["romantasy"],
+    "influence": ["epic_high_fantasy", "erotica"],
+    "metrics": {
+      "momentum": 65, "prose_density": 30, "structural_complexity": 25,
+      "abstraction": 15, "interiority": 65, "tone": 45,
+      "emotional_intensity": 70, "humor": 25, "scope": 60,
+      "plot_vs_character": 55, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Broader war scope than its predecessor; romance-heavy interiority; plain prose."
+  },
+  {
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "year": 1953,
+    "form": "novel",
+    "tagline": "A fireman who burns books begins secretly reading them.",
+    "primary": ["totalitarian_dystopia"],
+    "influence": ["philosophical_fiction"],
+    "metrics": {
+      "momentum": 60, "prose_density": 55, "structural_complexity": 10,
+      "abstraction": 55, "interiority": 60, "tone": 70,
+      "emotional_intensity": 55, "humor": 5, "scope": 60,
+      "plot_vs_character": 45, "moral_ambiguity": 25,
+      "prescriptiveness": 80, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Overtly argues for books and thought; lyrical, metaphor-heavy prose; linear."
+  },
+  {
+    "title": "The Book Thief",
+    "author": "Markus Zusak",
+    "year": 2005,
+    "form": "novel",
+    "tagline": "Death narrates a foster girl's book-stealing life in Nazi Germany.",
+    "primary": ["historical_fiction", "holocaust_literature"],
+    "influence": ["young_adult", "coming_of_age"],
+    "metrics": {
+      "momentum": 40, "prose_density": 55, "structural_complexity": 40,
+      "abstraction": 30, "interiority": 60, "tone": 75,
+      "emotional_intensity": 85, "humor": 30, "scope": 30,
+      "plot_vs_character": 35, "moral_ambiguity": 35,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Devastating ending; Death's digressive, foreshadowing narration slows momentum."
+  },
+  {
+    "title": "Of Mice and Men",
+    "author": "John Steinbeck",
+    "year": 1937,
+    "form": "novel",
+    "tagline": "Two drifting ranch hands chase a shared dream of owning land.",
+    "primary": ["tragedy", "social_realism"],
+    "influence": ["pastoral_and_rural"],
+    "metrics": {
+      "momentum": 65, "prose_density": 20, "structural_complexity": 5,
+      "abstraction": 20, "interiority": 20, "tone": 85,
+      "emotional_intensity": 80, "humor": 15, "scope": 15,
+      "plot_vs_character": 50, "moral_ambiguity": 75,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Single linear thread, externally told; bleak ending poses a hard moral choice."
+  },
+  {
+    "title": "Iron Flame",
+    "author": "Rebecca Yarros",
+    "year": 2023,
+    "form": "novel",
+    "tagline": "Violet's second year at a dragon war college unravels deeper conspiracies.",
+    "primary": ["romantasy"],
+    "influence": ["portal_and_school_fantasy", "epic_high_fantasy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 20, "structural_complexity": 20,
+      "abstraction": 10, "interiority": 65, "tone": 50,
+      "emotional_intensity": 65, "humor": 35, "scope": 45,
+      "plot_vs_character": 55, "moral_ambiguity": 50,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Very plain, voicey prose; romance-centred interiority; banter lifts the humor."
+  },
+  {
+    "title": "Fifty Shades of Grey",
+    "author": "E.L. James",
+    "year": 2011,
+    "form": "novel",
+    "tagline": "A student begins a BDSM-contract relationship with a controlling billionaire.",
+    "primary": ["erotica", "contemporary_romance"],
+    "influence": ["dark_romance"],
+    "metrics": {
+      "momentum": 55, "prose_density": 15, "structural_complexity": 5,
+      "abstraction": 5, "interiority": 70, "tone": 35,
+      "emotional_intensity": 55, "humor": 20, "scope": 5,
+      "plot_vs_character": 30, "moral_ambiguity": 40,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Narrowest scope: one couple; simple prose; driven by the narrator's inner monologue."
+  },
+  {
+    "title": "The Giver",
+    "author": "Lois Lowry",
+    "year": 1993,
+    "form": "novel",
+    "tagline": "A boy in a painless, controlled community inherits its buried memories.",
+    "primary": ["dystopian", "middle_grade"],
+    "influence": ["coming_of_age"],
+    "metrics": {
+      "momentum": 60, "prose_density": 15, "structural_complexity": 10,
+      "abstraction": 45, "interiority": 55, "tone": 50,
+      "emotional_intensity": 55, "humor": 5, "scope": 45,
+      "plot_vs_character": 50, "moral_ambiguity": 40,
+      "prescriptiveness": 55, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Spare prose; argues that pain and choice are worth keeping; ambiguous ending."
+  },
+  {
+    "title": "Romeo and Juliet",
+    "author": "William Shakespeare",
+    "year": 1597,
+    "form": "play",
+    "tagline": "Two teens from feuding Verona families fall in love, with fatal results.",
+    "primary": ["tragedy"],
+    "influence": ["melodrama"],
+    "metrics": {
+      "momentum": 70, "prose_density": 75, "structural_complexity": 15,
+      "abstraction": 20, "interiority": 50, "tone": 70,
+      "emotional_intensity": 80, "humor": 40, "scope": 25,
+      "plot_vs_character": 60, "moral_ambiguity": 45,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Dense Elizabethan verse; compressed, urgent plot; Mercutio and Nurse supply comedy."
+  },
+  {
+    "title": "Throne of Glass",
+    "author": "Sarah J. Maas",
+    "year": 2012,
+    "form": "novel",
+    "tagline": "A teenage assassin competes to become the tyrant king's champion.",
+    "primary": ["epic_high_fantasy", "young_adult"],
+    "influence": ["romantasy"],
+    "metrics": {
+      "momentum": 70, "prose_density": 20, "structural_complexity": 15,
+      "abstraction": 10, "interiority": 50, "tone": 40,
+      "emotional_intensity": 45, "humor": 25, "scope": 35,
+      "plot_vs_character": 65, "moral_ambiguity": 30,
+      "prescriptiveness": null, "rigor": null
+    },
+    "confidence": "medium",
+    "note": "Competition-and-mystery plot; simple prose; love triangle; scope widens only later."
+  },
+  {
+    "title": "The Midnight Library",
+    "author": "Matt Haig",
+    "year": 2020,
+    "form": "novel",
+    "tagline": "Between life and death, a woman tries out the lives she didn't live.",
+    "primary": ["philosophical_fiction", "book_club_fiction"],
+    "influence": ["magical_realism"],
+    "metrics": {
+      "momentum": 65, "prose_density": 15, "structural_complexity": 45,
+      "abstraction": 50, "interiority": 70, "tone": 25,
+      "emotional_intensity": 55, "humor": 25, "scope": 20,
+      "plot_vs_character": 40, "moral_ambiguity": 25,
+      "prescriptiveness": 80, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Explicitly delivers a life-affirming lesson; many alternate lives; very plain prose."
+  },
+  {
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "year": 1943,
+    "form": "novel",
+    "tagline": "A stranded pilot meets a small prince who visits strange, lonely planets.",
+    "primary": ["fairy_tale", "philosophical_fiction", "children_s"],
+    "influence": [],
+    "metrics": {
+      "momentum": 45, "prose_density": 15, "structural_complexity": 25,
+      "abstraction": 70, "interiority": 50, "tone": 50,
+      "emotional_intensity": 55, "humor": 35, "scope": 25,
+      "plot_vs_character": 20, "moral_ambiguity": 20,
+      "prescriptiveness": 65, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Simple words, abstract allegory; episodic planets; aphoristic lessons about what matters."
+  },
+  {
+    "title": "The Da Vinci Code",
+    "author": "Dan Brown",
+    "year": 2003,
+    "form": "novel",
+    "tagline": "A Louvre murder sends a symbologist after a secret the Church buried.",
+    "primary": ["conspiracy_thriller", "mystery"],
+    "influence": [],
+    "metrics": {
+      "momentum": 95, "prose_density": 15, "structural_complexity": 30,
+      "abstraction": 35, "interiority": 25, "tone": 35,
+      "emotional_intensity": 45, "humor": 10, "scope": 55,
+      "plot_vs_character": 90, "moral_ambiguity": 40,
+      "prescriptiveness": 45, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Cliffhanger every chapter; flat prose; pushes its sacred-feminine thesis fairly hard."
+  },
+  {
+    "title": "The Handmaid's Tale",
+    "author": "Margaret Atwood",
+    "year": 1985,
+    "form": "novel",
+    "tagline": "In a theocratic America, a woman is kept as a breeding servant.",
+    "primary": ["totalitarian_dystopia"],
+    "influence": ["political_and_social_fiction", "psychological_fiction"],
+    "metrics": {
+      "momentum": 35, "prose_density": 55, "structural_complexity": 45,
+      "abstraction": 35, "interiority": 90, "tone": 85,
+      "emotional_intensity": 70, "humor": 20, "scope": 50,
+      "plot_vs_character": 20, "moral_ambiguity": 40,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Claustrophobic inner monologue; flashbacks and historical-notes frame; meditative pace."
+  },
+  {
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "year": 1868,
+    "form": "novel",
+    "tagline": "Four March sisters grow up through poverty, ambition, love and loss.",
+    "primary": ["domestic_and_family_saga", "coming_of_age"],
+    "influence": ["slice_of_life"],
+    "metrics": {
+      "momentum": 40, "prose_density": 35, "structural_complexity": 25,
+      "abstraction": 20, "interiority": 50, "tone": 20,
+      "emotional_intensity": 55, "humor": 45, "scope": 20,
+      "plot_vs_character": 20, "moral_ambiguity": 15,
+      "prescriptiveness": 70, "rigor": null
+    },
+    "confidence": "high",
+    "note": "Warm, episodic and character-led; openly moralizing about virtue and duty."
+  }
+]
