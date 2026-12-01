@@ -1,6 +1,9 @@
 # Book scoring rubric v1
 
-You are scoring books for a content-based book recommendation system. I will give you a list of books (title + author). For each one, return one JSON record in the schema at the bottom. Output a single JSON array and nothing else.
+You are scoring books for a content-based book recommendation system. I will give you a list of books, one per line as `Title | Author | form`. For each one, return one JSON record in the schema at the bottom. Output a single JSON array and nothing else.
+
+- Copy `title` and `author` **exactly** as given in the list, character for character.
+- Copy `form` as given. If the form says `choose`, pick the best fit from the forms list.
 
 ## Scoring rules
 
@@ -38,6 +41,8 @@ You are scoring books for a content-based book recommendation system. I will giv
 
 Conditional examples: `plot_vs_character` Ulysses 5, The Hunger Games 75. `moral_ambiguity` Pride and Prejudice 25, Crime and Punishment 90. `prescriptiveness` Meditations 90.
 
+For fiction, score `prescriptiveness` only when the book clearly argues a position (1984: yes; The Stranger: no, so `null`).
+
 ## Anchor books (fixed scores, core metrics)
 
 | book | momentum | prose_density | structural_complexity | abstraction | interiority | tone | emotional_intensity | humor | scope |
@@ -61,6 +66,7 @@ Conditional examples: `plot_vs_character` Ulysses 5, The Hunger Games 75. `moral
 
 **Literary & Realist Fiction**
 - Psychological fiction `psychological_fiction`
+- Book-club fiction `book_club_fiction`
 - Slice of life `slice_of_life`
 - Domestic & family saga `domestic_and_family_saga`
 - Coming-of-age `coming_of_age`
@@ -108,6 +114,8 @@ Conditional examples: `plot_vs_character` Ulysses 5, The Hunger Games 75. `moral
 - Historical romance `historical_romance`
 - Melodrama `melodrama`
 - Paranormal romance `paranormal_romance`
+- Dark romance `dark_romance`
+- Sports romance `sports_romance`
 - Erotica `erotica`
 
 **Mystery, Crime & Thriller**
@@ -123,6 +131,7 @@ Conditional examples: `plot_vs_character` Ulysses 5, The Hunger Games 75. `moral
   - Heist `heist`
 - Thriller `thriller`
   - Psychological thriller `psychological_thriller`
+  - Domestic thriller `domestic_thriller`
   - Political thriller `political_thriller`
   - Spy `spy`
   - Legal thriller `legal_thriller`
@@ -251,7 +260,7 @@ Conditional examples: `plot_vs_character` Ulysses 5, The Hunger Games 75. `moral
 - Personal finance `personal_finance`
 - How-to & skills `how_to_and_skills`
 
-**Forms** (pick exactly one): `novel`, `novella`, `short_stories`, `poetry`, `play`, `essays`, `life_writing`, `treatise`, `narrative_nonfiction`
+**Forms** (pick exactly one): `novel`, `novella`, `short_stories`, `poetry`, `play`, `essays`, `life_writing`, `treatise`, `narrative_nonfiction`, `picture_book`, `scripture`
 
 ## Output schema
 

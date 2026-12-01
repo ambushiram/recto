@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "forms": [
   "novel",
   "novella",
@@ -9,7 +9,9 @@
   "essays",
   "life_writing",
   "treatise",
-  "narrative_nonfiction"
+  "narrative_nonfiction",
+  "picture_book",
+  "scripture"
  ],
  "nodes": [
   {
@@ -20,6 +22,11 @@
   {
    "id": "psychological_fiction",
    "name": "Psychological fiction",
+   "parent": "literary_and_realist_fiction"
+  },
+  {
+   "id": "book_club_fiction",
+   "name": "Book-club fiction",
    "parent": "literary_and_realist_fiction"
   },
   {
@@ -248,6 +255,16 @@
    "parent": "romance"
   },
   {
+   "id": "dark_romance",
+   "name": "Dark romance",
+   "parent": "romance"
+  },
+  {
+   "id": "sports_romance",
+   "name": "Sports romance",
+   "parent": "romance"
+  },
+  {
    "id": "erotica",
    "name": "Erotica",
    "parent": "romance"
@@ -315,6 +332,11 @@
   {
    "id": "psychological_thriller",
    "name": "Psychological thriller",
+   "parent": "thriller"
+  },
+  {
+   "id": "domestic_thriller",
+   "name": "Domestic thriller",
    "parent": "thriller"
   },
   {

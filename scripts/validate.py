@@ -1,21 +1,25 @@
 """
-validate.py - checks data/books.json against the rules of the project.
+validate.py - checks data/books.json and builds data/series.json.
 
 Run from the project folder:   python scripts/validate.py
 
-It stops on real errors (unknown genre, score out of range, missing field...)
-and auto-fixes harmless things:
+Sources of truth:
+  data/books.csv    title, author, series, series number and form of every book
+  data/genres.json  the genre tree and the allowed forms
+  data/books.json   the scored books (what the AI returned)
+
+It stops on real errors (unknown genre, score out of range, a book that isn't
+in books.csv...) and auto-fixes harmless things:
   1. a book without a number id gets the next free number (ids never change after that)
-  2. every book gets a readable slug made from title + author, used to spot duplicates
-  3. a parent genre is removed when one of its children is also tagged
-If it fixed something and found no errors, it saves the fixed books.json.
+  2. every book gets a readable slug made from title + author
+  3. form and series info are copied from books.csv
+  4. a parent genre is removed when one of its children is also tagged
+If there are no errors, it saves books.json and rebuilds series.json.
 """
 
-import json
-import re
-from pathlib import Path
+import difflib
 
-DATA = Path(__file__).parent.parent / "data"
+from common import book_slug, load_catalog, load_json, make_slug, parse_position, save_json
 
 CORE_METRICS = [
     "momentum", "prose_density", "structural_complexity", "abstraction",
@@ -25,13 +29,8 @@ CONDITIONAL_METRICS = ["plot_vs_character", "moral_ambiguity", "prescriptiveness
 REQUIRED_FIELDS = ["title", "author", "year", "form", "tagline",
                    "primary", "influence", "metrics", "confidence"]
 CONFIDENCE_LEVELS = ["high", "medium", "low"]
-
-
-def make_slug(text):
-    """'Harry Potter and the Philosopher's Stone' -> 'harry_potter_and_the_philosophers_stone'"""
-    text = text.lower().replace("'", "").replace("’", "").replace("&", "and")
-    text = re.sub(r"[^a-z0-9]+", "_", text)  # anything that isn't a letter or digit becomes _
-    return text.strip("_")
+FIELD_ORDER = ["id", "slug", "title", "author", "year", "form", "series_id", "series_position",
+               "tagline", "primary", "influence", "metrics", "confidence", "note"]
 
 
 def ancestors(genre_id, parent_of):
@@ -44,28 +43,43 @@ def ancestors(genre_id, parent_of):
     return result
 
 
-def check_book(book, parent_of, forms, errors, fixes):
+def check_book(book, catalog, parent_of, forms, errors, fixes):
     title = book.get("title", "<no title>")
 
     # 1. required fields
-    for field in REQUIRED_FIELDS:
-        if field not in book:
-            errors.append(f"{title}: missing field '{field}'")
-    if errors and errors[-1].startswith(title):
+    missing = [f for f in REQUIRED_FIELDS if f not in book]
+    for field in missing:
+        errors.append(f"{title}: missing field '{field}'")
+    if missing:
         return  # no point checking the rest of a broken record
 
-    # 2. readable slug from title + author (the number id is handled in main)
-    slug = make_slug(title) + "__" + make_slug(book["author"])
-    if book.get("slug") != slug:
-        book["slug"] = slug
+    # 2. the book must exist in books.csv (catches titles the AI changed)
+    book["slug"] = book_slug(title, book["author"])
+    row = catalog.get(book["slug"])
+    if row is None:
+        same_author = [r["title"] for r in catalog.values() if r["author"] == book["author"]]
+        guess = (difflib.get_close_matches(title, same_author, n=1, cutoff=0.3)
+                 or difflib.get_close_matches(title, [r["title"] for r in catalog.values()], n=1))
+        hint = f" - did you mean '{guess[0]}'?" if guess else ""
+        errors.append(f"{title} ({book['author']}): not found in books.csv{hint}")
+        return
 
-    # 3. form and confidence
+    # 3. form: books.csv decides, unless it says 'choose'
+    if row["form"] != "choose" and book["form"] != row["form"]:
+        fixes.append(f"{title}: form '{book['form']}' -> '{row['form']}' (from books.csv)")
+        book["form"] = row["form"]
     if book["form"] not in forms:
         errors.append(f"{title}: unknown form '{book['form']}'")
+
+    # 4. series: copied from books.csv (the id is filled in later, in main)
+    book["_series_name"] = row["series"] or None
+    book["series_position"] = parse_position(row["series_number"])
+
+    # 5. confidence
     if book["confidence"] not in CONFIDENCE_LEVELS:
         errors.append(f"{title}: confidence must be one of {CONFIDENCE_LEVELS}")
 
-    # 4. genre tags
+    # 6. genre tags
     primary, influence = book["primary"], book["influence"]
     if not 1 <= len(primary) <= 3:
         errors.append(f"{title}: needs 1-3 primary tags, has {len(primary)}")
@@ -85,7 +99,7 @@ def check_book(book, parent_of, forms, errors, fixes):
     book["primary"] = [t for t in primary if t not in redundant]
     book["influence"] = [t for t in influence if t not in redundant]
 
-    # 5. metrics
+    # 7. metrics
     metrics = book["metrics"]
     for key in metrics:
         if key not in CORE_METRICS + CONDITIONAL_METRICS:
@@ -98,41 +112,80 @@ def check_book(book, parent_of, forms, errors, fixes):
             errors.append(f"{title}: metric '{key}' must be a whole number 0-100, got {value}")
 
 
+def assign_book_ids(books, fixes):
+    """Existing number ids are kept forever; new books get the next free number."""
+    used = [b["id"] for b in books if isinstance(b.get("id"), int)]
+    next_id = max(used, default=0) + 1
+    for book in books:
+        if not isinstance(book.get("id"), int):
+            fixes.append(f"{book['title']}: assigned book id {next_id}")
+            book["id"] = next_id
+            next_id += 1
+
+
+def build_series(books, old_series, errors, fixes):
+    """Every series with at least one scored book gets an entry, even with only one volume.
+    Series ids work like book ids: kept forever, new series get the next free number."""
+    id_of = {s["name"]: s["id"] for s in old_series}
+    next_id = max(id_of.values(), default=0) + 1
+
+    volumes = {}
+    for book in books:
+        name = book.pop("_series_name", None)
+        if name is None:
+            book["series_id"] = None
+            continue
+        if name not in id_of:
+            fixes.append(f"new series '{name}': assigned series id {next_id}")
+            id_of[name] = next_id
+            next_id += 1
+        book["series_id"] = id_of[name]
+        volumes.setdefault(name, []).append(book)
+
+    series = []
+    for name, members in volumes.items():
+        members.sort(key=lambda b: b["series_position"])
+        positions = [b["series_position"] for b in members]
+        for p in set(positions):
+            if positions.count(p) > 1:
+                errors.append(f"series '{name}': more than one book at position {p}")
+        series.append({
+            "id": id_of[name],
+            "slug": make_slug(name),
+            "name": name,
+            "volumes": [{"book_id": b["id"], "position": b["series_position"], "title": b["title"]}
+                        for b in members],
+        })
+    series.sort(key=lambda s: s["id"])
+    return series
+
+
 def main():
-    genres = json.loads((DATA / "genres.json").read_text(encoding="utf-8"))
+    genres = load_json("genres.json")
     parent_of = {node["id"]: node["parent"] for node in genres["nodes"]}
     forms = genres["forms"]
-
-    books_path = DATA / "books.json"
-    books = json.loads(books_path.read_text(encoding="utf-8"))
+    catalog = load_catalog()
+    books = load_json("books.json")
+    old_series = load_json("series.json", default=[])
 
     errors, fixes = [], []
     for book in books:
-        check_book(book, parent_of, forms, errors, fixes)
+        check_book(book, catalog, parent_of, forms, errors, fixes)
+    if not errors:
+        assign_book_ids(books, fixes)
+        series = build_series(books, old_series, errors, fixes)
 
-    # number ids: keep existing ones forever, give new books the next free number
-    used = [b["id"] for b in books if isinstance(b.get("id"), int)]
-    next_id = max(used, default=0) + 1
-    for i, book in enumerate(books):
-        if not isinstance(book.get("id"), int):
-            fixes.append(f"{book.get('title')}: assigned id {next_id}")
-            book["id"] = next_id
-            next_id += 1
-        # put id and slug at the top of each record so the file stays readable
-        books[i] = {"id": book["id"], "slug": book.get("slug"),
-                    **{k: v for k, v in book.items() if k not in ("id", "slug")}}
-
-    # duplicates: same id, or same title + author (the same book added twice)
+    # duplicates: same id, or the same book added twice
     seen_ids, seen_slugs = set(), set()
     for book in books:
-        if book["id"] in seen_ids:
+        if book.get("id") in seen_ids:
             errors.append(f"two books share id {book['id']}")
-        if book["slug"] in seen_slugs:
+        if book.get("slug") in seen_slugs:
             errors.append(f"duplicate book: {book['title']} by {book['author']}")
-        seen_ids.add(book["id"])
-        seen_slugs.add(book["slug"])
+        seen_ids.add(book.get("id"))
+        seen_slugs.add(book.get("slug"))
 
-    print(f"Checked {len(books)} books.\n")
+    print(f"Checked {len(books)} books ({len(books)} of {len(catalog)} in books.csv are scored).\n")
     if fixes:
         print(f"Fixed automatically ({len(fixes)}):")
         for line in fixes:
@@ -143,11 +196,12 @@ def main():
         for line in errors:
             print("  x", line)
         print("\nNothing was saved.")
-    elif fixes:
-        books_path.write_text(json.dumps(books, indent=2, ensure_ascii=False), encoding="utf-8")
-        print("No errors. Saved the fixed books.json.")
-    else:
-        print("No errors, nothing to fix. All good.")
+        return
+
+    books = [{key: book.get(key) for key in FIELD_ORDER} for book in books]  # tidy field order
+    save_json("books.json", books)
+    save_json("series.json", series)
+    print(f"No errors. Saved books.json and series.json ({len(series)} series).")
 
 
 if __name__ == "__main__":

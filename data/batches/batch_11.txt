@@ -1,0 +1,25 @@
+Don Quixote | Miguel de Cervantes | novel
+Gravity's Rainbow | Thomas Pynchon | novel
+Holy Bible | Various Authors | scripture
+Stoner | John Williams | novel
+The Divine Comedy | Dante Alighieri | poetry
+Anna Karenina | Leo Tolstoy | novel
+The Iliad | Homer | poetry
+War and Peace | Leo Tolstoy | novel
+Swann's Way | Marcel Proust | novel
+In the Shadow of Young Girls in Flower | Marcel Proust | novel
+The Guermantes Way | Marcel Proust | novel
+Sodom and Gomorrah | Marcel Proust | novel
+The Prisoner | Marcel Proust | novel
+The Fugitive | Marcel Proust | novel
+Time Regained | Marcel Proust | novel
+2666 | Roberto Bolaño | novel
+Faust | Johann Wolfgang von Goethe | play
+The Shadow of the Torturer | Gene Wolfe | novel
+The Claw of the Conciliator | Gene Wolfe | novel
+The Sword of the Lictor | Gene Wolfe | novel
+The Citadel of the Autarch | Gene Wolfe | novel
+Dubliners | James Joyce | short_stories
+Journey to the End of the Night | Louis-Ferdinand Céline | novel
+Book of Disquiet | Fernando Pessoa | novel
+The Sound and the Fury | William Faulkner | novel

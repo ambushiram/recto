@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "slug": "middle_earth",
+    "name": "Middle-earth",
+    "volumes": [
+      {
+        "book_id": 8,
+        "position": 1,
+        "title": "The Hobbit"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "a_song_of_ice_and_fire",
+    "name": "A Song of Ice and Fire",
+    "volumes": [
+      {
+        "book_id": 9,
+        "position": 1,
+        "title": "A Game of Thrones"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "harry_potter",
+    "name": "Harry Potter",
+    "volumes": [
+      {
+        "book_id": 10,
+        "position": 1,
+        "title": "Harry Potter and the Philosopher's Stone"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "dune",
+    "name": "Dune",
+    "volumes": [
+      {
+        "book_id": 13,
+        "position": 1,
+        "title": "Dune"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "catch_22",
+    "name": "Catch-22",
+    "volumes": [
+      {
+        "book_id": 16,
+        "position": 1,
+        "title": "Catch-22"
+      }
+    ]
+  }
+]

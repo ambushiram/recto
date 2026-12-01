@@ -1,0 +1,25 @@
+It | Stephen King | novel
+The Perfect Marriage | Jeneva Rose | novel
+A Wrinkle in Time | Madeleine L'Engle | novel
+Kingdom of Ash | Sarah J. Maas | novel
+The Odyssey | Homer | poetry
+A Man Called Ove | Fredrik Backman | novel
+Tuesdays with Morrie | Mitch Albom | life_writing
+My Sister's Keeper | Jodi Picoult | novel
+Sharp Objects | Gillian Flynn | novel
+Red, White & Royal Blue | Casey McQuiston | novel
+Eleanor & Park | Rainbow Rowell | novel
+The Titan's Curse | Rick Riordan | novel
+Tower of Dawn | Sarah J. Maas | novel
+Gone with the Wind | Margaret Mitchell | novel
+The Battle of the Labyrinth | Rick Riordan | novel
+The Giving Tree | Shel Silverstein | picture_book
+Becoming | Michelle Obama | life_writing
+The Inmate | Freida McFadden | novel
+Just for the Summer | Abby Jimenez | novel
+None of This Is True | Lisa Jewell | novel
+The Housemaid Is Watching | Freida McFadden | novel
+Red Queen | Victoria Aveyard | novel
+Into the Wild | Jon Krakauer | choose
+Wonder | R.J. Palacio | novel
+The Tattooist of Auschwitz | Heather Morris | novel

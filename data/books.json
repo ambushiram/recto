@@ -5,7 +5,9 @@
     "title": "The Stranger",
     "author": "Albert Camus",
     "year": 1942,
-    "form": "novella",
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "An indifferent clerk kills a man and refuses to perform remorse.",
     "primary": [
       "absurdist_fiction",
@@ -38,7 +40,9 @@
     "title": "Notes from Underground",
     "author": "Fyodor Dostoevsky",
     "year": 1864,
-    "form": "novella",
+    "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A spiteful recluse rants against reason, then recalls his humiliations.",
     "primary": [
       "existentialist_fiction",
@@ -72,6 +76,8 @@
     "author": "Franz Kafka",
     "year": 1925,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A bank clerk is arrested and prosecuted for a crime never named.",
     "primary": [
       "absurdist_fiction",
@@ -106,6 +112,8 @@
     "author": "Albert Camus",
     "year": 1942,
     "form": "essays",
+    "series_id": null,
+    "series_position": null,
     "tagline": "If life is absurd, why not suicide? Camus argues for revolt.",
     "primary": [
       "absurdism"
@@ -138,6 +146,8 @@
     "author": "Friedrich Nietzsche",
     "year": 1886,
     "form": "treatise",
+    "series_id": null,
+    "series_position": null,
     "tagline": "Aphoristic assault on philosophers' prejudices and the morality of good versus evil.",
     "primary": [
       "modern"
@@ -171,6 +181,8 @@
     "author": "Donna Tartt",
     "year": 1992,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "Elite classics students at a Vermont college kill one of their own.",
     "primary": [
       "dark_academia",
@@ -205,6 +217,8 @@
     "author": "Gillian Flynn",
     "year": 2012,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A wife vanishes, and her husband and her diary tell rival stories.",
     "primary": [
       "psychological_thriller"
@@ -238,6 +252,8 @@
     "author": "J.R.R. Tolkien",
     "year": 1937,
     "form": "novel",
+    "series_id": 1,
+    "series_position": 1,
     "tagline": "A home-loving hobbit joins dwarves to reclaim treasure from a dragon.",
     "primary": [
       "epic_high_fantasy",
@@ -272,6 +288,8 @@
     "author": "George R.R. Martin",
     "year": 1996,
     "form": "novel",
+    "series_id": 2,
+    "series_position": 1,
     "tagline": "Noble houses scheme for a throne while winter and old threats return.",
     "primary": [
       "epic_high_fantasy",
@@ -305,6 +323,8 @@
     "author": "J.K. Rowling",
     "year": 1997,
     "form": "novel",
+    "series_id": 3,
+    "series_position": 1,
     "tagline": "An orphan learns he's a wizard and starts school at Hogwarts.",
     "primary": [
       "portal_and_school_fantasy",
@@ -338,6 +358,8 @@
     "author": "George Orwell",
     "year": 1949,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A Party worker secretly rebels against a regime that controls truth itself.",
     "primary": [
       "totalitarian_dystopia",
@@ -371,6 +393,8 @@
     "author": "Aldous Huxley",
     "year": 1932,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A pleasure-engineered world state meets an outsider raised on Shakespeare.",
     "primary": [
       "dystopian",
@@ -404,6 +428,8 @@
     "author": "Frank Herbert",
     "year": 1965,
     "form": "novel",
+    "series_id": 4,
+    "series_position": 1,
     "tagline": "A ducal heir on a desert planet becomes a feared messiah.",
     "primary": [
       "space_opera"
@@ -437,6 +463,8 @@
     "author": "John Green",
     "year": 2012,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "Two teenagers with cancer fall in love and chase an author.",
     "primary": [
       "young_adult",
@@ -470,6 +498,8 @@
     "author": "Bram Stoker",
     "year": 1897,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "Letters and diaries track a band hunting a Transylvanian count in England.",
     "primary": [
       "gothic_horror",
@@ -503,6 +533,8 @@
     "author": "Joseph Heller",
     "year": 1961,
     "form": "novel",
+    "series_id": 5,
+    "series_position": 1,
     "tagline": "A WWII bombardier tries every absurd trick to stop flying missions.",
     "primary": [
       "anti_war",
@@ -537,6 +569,8 @@
     "author": "Cormac McCarthy",
     "year": 1985,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A teenage runaway rides with scalp hunters across the 1840s borderlands.",
     "primary": [
       "revisionist_western",
@@ -570,6 +604,8 @@
     "author": "Agatha Christie",
     "year": 1939,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "Ten strangers on an island are killed one by one.",
     "primary": [
       "whodunit"
@@ -602,6 +638,8 @@
     "author": "David Foster Wallace",
     "year": 1996,
     "form": "novel",
+    "series_id": null,
+    "series_position": null,
     "tagline": "A tennis academy, a rehab halfway house, and a lethally entertaining film.",
     "primary": [
       "postmodernism",
@@ -631,11 +669,13 @@
   },
   {
     "id": 20,
-    "slug": "sapiens__yuval_noah_harari",
-    "title": "Sapiens",
+    "slug": "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
+    "title": "Sapiens: A Brief History of Humankind",
     "author": "Yuval Noah Harari",
     "year": 2011,
     "form": "narrative_nonfiction",
+    "series_id": null,
+    "series_position": null,
     "tagline": "How shared fictions let one ape species dominate the planet.",
     "primary": [
       "sociology_and_anthropology",
