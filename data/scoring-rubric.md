@@ -259,7 +259,6 @@ One object per book, in a single JSON array, no text outside it:
 
 ```json
 {
-  "id": "the_road",
   "title": "The Road",
   "author": "Cormac McCarthy",
   "year": 2006,
@@ -279,7 +278,6 @@ One object per book, in a single JSON array, no text outside it:
 }
 ```
 
-- `id`: lowercase snake_case of the title.
 - `year`: year of first publication (negative for BCE; approximate for ancient works).
 - `tagline`: under 15 words, in your own words.
 - `confidence`: `"high"`, `"medium"` or `"low"`, based on how well you actually know the book.
