@@ -237,9 +237,34 @@ export function recommend(db, likedBooks) {
     oneTaste,
     groups,
     commonGround: common,
-    adventurous: adventurous(db, likedBooks, pool, used),
+    adventurous: oneTaste ? adventurous(db, likedBooks, pool, used) : [],   // only for a single taste
     summary: oneTaste ? tasteSummary(db, likedBooks) : null,
   };
+}
+
+// ---------- series ----------
+
+// A series' profile is the average of its volumes, so it can be compared like a book.
+function seriesProfile(db, series) {
+  const volumes = series.volumes.map(v => db.bookById[v.book_id]).filter(Boolean);
+  return { ...centroid(volumes), volumes };
+}
+
+// Other series most like this one (compared by their average profiles).
+export function similarSeries(db, series, n = 5) {
+  const me = seriesProfile(db, series);
+  return db.series
+    .filter(s => s.id !== series.id)
+    .map(s => ({ series: s, score: similarity(me, seriesProfile(db, s)) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, n);
+}
+
+// Books from outside the series that match its average profile.
+export function booksLikeSeries(db, series, n = 8) {
+  const me = seriesProfile(db, series);
+  const pool = candidates(db, me.volumes);
+  return topMatches(me, pool, n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, me.volumes, p.book) }));
 }
 
 // For a book's own page: similar books from outside its series.

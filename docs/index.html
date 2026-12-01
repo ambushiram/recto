@@ -3,43 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recto</title>
+  <title>recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="inner">
-    <a class="logo" href="index.html">Recto</a>
-    <nav>
-      <a href="browse.html">Browse</a>
-      <a href="recommend.html">Recommend</a>
-      <a href="lists.html">Lists</a>
-      <a href="roadmap.html">Roadmap</a>
-    </nav>
-  </div>
-</header>
-<main>
+<div id="header" data-page="home"></div>
+<div class="page">
+<main id="main">
   <section class="hero">
-    <h1>Welcome to Recto</h1>
-    <p class="mood">In the mood for…</p>
-    <ul class="mood-links">
-      <li><a href="browse.html">…browsing books?</a></li>
-      <li><a href="recommend.html">…getting personalized recommendations?</a></li>
-      <li><a href="lists.html">…checking out some lists?</a></li>
-    </ul>
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1>Welcome to recto</h1>
+      <p>In the mood for <a href="browse.html">browsing books</a>, <a href="recommend.html">personal recommendations</a> or <a href="lists.html">some lists</a>?</p>
+    </div>
   </section>
-
-  <h2>From the shelves</h2>
-  <div id="featured"></div>
+  <div class="home-cols">
+    <section>
+      <h2>From the shelves <span class="side" id="book-count"></span></h2>
+      <div class="reviews" id="featured"></div>
+    </section>
+    <aside>
+      <h2>Lists <a class="side" href="lists.html">all lists</a></h2>
+      <div class="listcards" id="home-lists"></div>
+    </aside>
+  </div>
 </main>
+</div>
 <script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
 import { loadData } from "./js/data.js";
 import { ALL_METRICS, METRIC_TERMS } from "./js/engine.js";
-import { esc, cover, bookUrl, termList, formatYear, showError } from "./js/ui.js";
+import { esc, cover, bookUrl, formatYear, plainList, showError } from "./js/ui.js";
 
-const box = document.getElementById("featured");
-
-// the three metrics furthest from the middle of the scale, as "High momentum" / "Low rigor"
+// the three metrics furthest from the middle of the scale ("High momentum", "Bleak tone", ...)
 function strongestTraits(book) {
   return ALL_METRICS
     .filter(key => book.metrics[key] != null)
@@ -49,24 +49,39 @@ function strongestTraits(book) {
     .map(m => METRIC_TERMS[m.key][m.value >= 50 ? "high" : "low"]);
 }
 
+// a shuffle that stays the same for the whole day, so the wall changes daily, not on every click
+function dailyShuffle(items) {
+  let seed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return [...items].sort(() => random() - 0.5);
+}
+
 try {
   const db = await loadData();
-  box.innerHTML = db.featured.map(({ book, reviewer, review }) => `
-    <article class="feature">
-      <a href="${bookUrl(book)}">${cover(book, "m")}</a>
-      <div class="feature-text">
-        <a class="book-title" href="${bookUrl(book)}">${esc(book.title)}</a>
-        <div class="book-meta">${esc(book.author)} · ${formatYear(book.year)}</div>
-        <div class="genres">${book.primary.map(id => `<span class="genre">${esc(db.genreById[id].name)}</span>`).join("")}</div>
-        ${termList(strongestTraits(book))}
-        <blockquote class="review">
-          <p>${esc(review)}</p>
-          <footer>${esc(reviewer)}</footer>
-        </blockquote>
+  document.getElementById("book-count").textContent = `${db.books.length} books`;
+
+  const withCovers = dailyShuffle(db.books.filter(b => b.cover)).slice(0, 32);
+  document.getElementById("wall").innerHTML = withCovers.map(cover).join("");
+
+  document.getElementById("featured").innerHTML = db.featured.map(({ book, reviewer, review }) => `
+    <article class="rev">
+      <a href="${bookUrl(book)}">${cover(book)}</a>
+      <div>
+        <a href="${bookUrl(book)}"><b>${esc(book.title)}</b></a> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
+        <div class="why">${esc(plainList(book.primary.map(id => db.genreById[id].name)))} · <b>${esc(plainList(strongestTraits(book)).toLowerCase())}</b></div>
+        <p>${esc(review)}</p>
+        <div class="by">${esc(reviewer)}</div>
       </div>
     </article>`).join("");
+
+  document.getElementById("home-lists").innerHTML = dailyShuffle(db.lists).slice(0, 2).map(list => `
+    <a class="listcard" href="list.html?id=${list.id}">
+      <div class="covers">${list.books.slice(0, 5).map(cover).join("")}</div>
+      <b>${esc(list.title)}</b>
+      <span class="muted">${esc(list.description)}</span>
+    </a>`).join("");
 } catch (error) {
-  showError(box, error);
+  showError(document.getElementById("featured"), error);
 }
 </script>
 </body>

@@ -21,6 +21,7 @@ export async function loadData() {
   for (const book of books) book.cover = covers[book.id] || null;
   books.sort((a, b) => a.title.localeCompare(b.title));
   cached = prepare(books, genres, series);
+  cached.genres = genres;
 
   // lists and front-page picks refer to books by slug; drop any that aren't in the catalog
   const bySlug = Object.fromEntries(books.map(b => [b.slug, b]));

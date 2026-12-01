@@ -3,52 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recto</title>
+  <title>recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="inner">
-    <a class="logo" href="index.html">Recto</a>
-    <nav>
-      <a href="browse.html">Browse</a>
-      <a href="recommend.html">Recommend</a>
-      <a href="lists.html" class="active">Lists</a>
-      <a href="roadmap.html">Roadmap</a>
-    </nav>
-  </div>
-</header>
-<main>
+<div id="header" data-page="lists"></div>
+<div class="page">
+<main id="main">
   <div id="list"></div>
 </main>
+</div>
 <script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
 import { loadData, param } from "./js/data.js";
 import { esc, cover, bookUrl, formatYear, showError } from "./js/ui.js";
 
 const box = document.getElementById("list");
-
 try {
   const db = await loadData();
   const list = db.listById[Number(param("id"))];
   if (!list) throw new Error("This list doesn't exist.");
-  document.title = `${list.title} · Recto`;
+  document.title = `${list.title} · recto`;
   box.innerHTML = `
-    <p class="muted"><a href="lists.html">Lists</a></p>
+    <p class="muted" style="margin:0"><a href="lists.html">Lists</a></p>
     <h1>${esc(list.title)}</h1>
-    <p class="muted">${esc(list.description)}</p>
-    <ol class="ranked">
-      ${list.books.map(book => `
-        <li>
-          <a class="book-row" href="${bookUrl(book)}">
-            ${cover(book, "m")}
-            <div class="book-row-text">
-              <div class="book-title">${esc(book.title)}</div>
-              <div class="book-meta">${esc(book.author)} · ${formatYear(book.year)}</div>
-              <p class="list-tagline">${esc(book.tagline)}</p>
-            </div>
-          </a>
-        </li>`).join("")}
-    </ol>`;
+    <p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>
+    <ol class="ranked" style="max-width:820px">${list.books.map(book => `
+      <li><a class="row" href="${bookUrl(book)}">
+        ${cover(book)}
+        <div>
+          <span class="t">${esc(book.title)}</span> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
+          <div style="margin-top:3px">${esc(book.tagline)}</div>
+        </div>
+      </a></li>`).join("")}</ol>`;
 } catch (error) {
   showError(box, error);
 }

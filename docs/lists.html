@@ -3,42 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lists · Recto</title>
+  <title>Lists · recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="inner">
-    <a class="logo" href="index.html">Recto</a>
-    <nav>
-      <a href="browse.html">Browse</a>
-      <a href="recommend.html">Recommend</a>
-      <a href="lists.html" class="active">Lists</a>
-      <a href="roadmap.html">Roadmap</a>
-    </nav>
-  </div>
-</header>
-<main>
+<div id="header" data-page="lists"></div>
+<div class="page">
+<main id="main">
   <h1>Lists</h1>
-  <p class="muted">Ten starting points, hand-picked.</p>
-  <div id="lists" class="list-cards"></div>
+  <p class="muted" style="margin:-12px 0 0">Ten starting points, hand-picked.</p>
+  <div class="list-cards" id="lists"></div>
 </main>
+</div>
 <script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
 import { loadData } from "./js/data.js";
 import { esc, cover, showError } from "./js/ui.js";
 
 const box = document.getElementById("lists");
-
 try {
   const db = await loadData();
   box.innerHTML = db.lists.map(list => `
-    <a class="list-card" href="list.html?id=${list.id}">
-      <div class="list-covers">${list.books.slice(0, 4).map(b => cover(b, "s")).join("")}</div>
-      <div>
-        <div class="book-title">${esc(list.title)}</div>
-        <div class="book-meta">${esc(list.description)}</div>
-        <div class="book-meta">${list.books.length} books</div>
-      </div>
+    <a class="listcard" href="list.html?id=${list.id}">
+      <div class="covers">${list.books.slice(0, 5).map(cover).join("")}</div>
+      <b>${esc(list.title)}</b>
+      <span class="muted">${esc(list.description)} · ${list.books.length} books</span>
     </a>`).join("");
 } catch (error) {
   showError(box, error);

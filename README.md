@@ -2,14 +2,14 @@
 
 A content-based book recommender. Pick a few books you liked; Recto groups them by taste, recommends books for each group, and shows what your picks have in common.
 
-**Live site:** https://YOUR-USERNAME.github.io/book-recommender/
+**Live site:** https://ambushiram.github.io/recto/
 
 ## What it does
 
 - **Recommendations by taste.** If your picks are similar, you get one list. If they point in different directions (say *The Stranger*, *The Hobbit* and *Gone Girl*), Recto says so, recommends books for each group separately, and then looks for common ground across all of them.
 - **Transparent matches.** Every recommendation lists the terms it shares with your picks, e.g. *Absurdist fiction · High moral ambiguity · Intimate scope*, and each group of picks shows what its books have in common.
 - **Fiction-to-nonfiction bridges.** Genre links connect schools of thought with the fiction that explores them, so *The Stranger* can lead to *The Myth of Sisyphus*.
-- **Book, series and list pages.** Every book shows its genres and similar books from outside its own series; every series has its own page; ten curated lists offer starting points. The metric profiles stay behind the scenes and only drive the matching.
+- **Book, series, author and list pages.** Every book shows its genres, series and similar books from outside its own series; every series and author has a page; ten curated lists offer starting points. Browse filters by genre (including sub-genres), form and year. The metric profiles stay behind the scenes and only drive the matching.
 
 ## How it works
 

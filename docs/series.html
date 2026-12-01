@@ -3,27 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recto</title>
+  <title>recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="inner">
-    <a class="logo" href="index.html">Recto</a>
-    <nav>
-      <a href="browse.html">Browse</a>
-      <a href="recommend.html">Recommend</a>
-      <a href="lists.html">Lists</a>
-      <a href="roadmap.html">Roadmap</a>
-    </nav>
-  </div>
-</header>
-<main>
+<div id="header" data-page="series"></div>
+<div class="page">
+<main id="main">
   <div id="series"></div>
 </main>
+</div>
 <script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
 import { loadData, param } from "./js/data.js";
-import { esc, bookRow, showError } from "./js/ui.js";
+import { similarSeries, booksLikeSeries } from "./js/engine.js";
+import { esc, cover, bookRow, bookTile, seriesUrl, authorUrl, formatYear, showError } from "./js/ui.js";
 
 const box = document.getElementById("series");
 
@@ -31,20 +29,43 @@ try {
   const db = await loadData();
   const series = db.seriesById[Number(param("id"))];
   if (!series) throw new Error("This series isn't in the catalog.");
-  document.title = `${series.name} · Recto`;
-  const count = series.volumes.length;
+  document.title = `${series.name} · recto`;
+  const volumes = series.volumes.map(v => db.bookById[v.book_id]);
+  const authors = [...new Set(volumes.map(b => b.author))];
+  const years = volumes.map(b => b.year);
+  const count = volumes.length;
 
   box.innerHTML = `
-    <p class="muted">Series</p>
-    <h1>${esc(series.name)}</h1>
-    <p class="muted">${count} ${count === 1 ? "volume" : "volumes"} in the catalog</p>
-    <section class="group">
-      ${series.volumes.map(v => `
-        <div style="display:flex;gap:1rem;align-items:center">
-          <div class="muted" style="width:2.5rem;text-align:right">#${v.position}</div>
-          <div style="flex:1">${bookRow(db.bookById[v.book_id])}</div>
-        </div>`).join("")}
-    </section>`;
+    <div class="head2">
+      <div class="cover-col">
+        ${cover(volumes[0])}
+        <div class="mob-title"><h1>${esc(series.name)}</h1><span class="muted">Series</span></div>
+      </div>
+      <div>
+        <h1 class="desk-title">${esc(series.name)}</h1>
+        <table class="info">
+          <tr><th>Author</th><td>${authors.map(a => `<a href="${authorUrl(a)}">${esc(a)}</a>`).join(", ")}</td></tr>
+          <tr><th>Published</th><td class="num">${formatYear(Math.min(...years))}${count > 1 ? `–${formatYear(Math.max(...years))}` : ""}</td></tr>
+          <tr><th>In catalog</th><td>${count} ${count === 1 ? "volume" : "volumes"}</td></tr>
+        </table>
+        <h2 style="margin-top:14px">Volumes</h2>
+        <div class="rows">${series.volumes.map(v => bookRow(db.bookById[v.book_id], null, `<div class="why">Book ${v.position}</div>`)).join("")}</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <section>
+        <h2>Similar series</h2>
+        <div class="rows">${similarSeries(db, series, 5).map(({ series: s }) => {
+          const first = db.bookById[s.volumes[0].book_id];
+          return `<a class="row" href="${seriesUrl(s)}">${cover(first)}<div><span class="t">${esc(s.name)}</span>
+            <span class="muted">${esc(first.author)}</span><div class="why">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</div></div></a>`;
+        }).join("")}</div>
+      </section>
+      <section>
+        <h2>Similar books <span class="side">outside this series</span></h2>
+        <div class="rows">${booksLikeSeries(db, series, 5).map(r => bookRow(r.book, r.terms)).join("")}</div>
+      </section>
+    </div>`;
 } catch (error) {
   showError(box, error);
 }
