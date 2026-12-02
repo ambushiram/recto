@@ -195,6 +195,17 @@ main > * { min-width: 0; }
 /* ---------- book / series / author ---------- */
 
 .head2 { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; }
+
+/* book page: the top half is tinted with the cover's main colour (set per book as --cover-color),
+   mixed into the green so it stays dark enough for light text */
+.band { padding: 18px; margin: 0 -18px; border: 1px solid transparent; }
+.band.tinted {
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--bg)),
+    color-mix(in srgb, var(--cover-color) 38%, var(--bg));
+  border-color: color-mix(in srgb, var(--cover-color) 45%, var(--line));
+}
+.band.tinted .info th, .band.tinted .muted { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .mob-title { display: none; }
 .info { border-collapse: collapse; margin-top: 10px; }
 .info th { text-align: right; vertical-align: top; color: var(--muted); font-weight: 400; padding: 3px 12px 3px 0; white-space: nowrap; }
@@ -233,6 +244,7 @@ main > * { min-width: 0; }
   .rev { grid-template-columns: 56px minmax(0, 1fr); padding: 12px 0; }
 
   .head2 { grid-template-columns: minmax(0, 1fr); }
+  .band { padding: 14px; margin: 0 -14px; }
   .head2 .cover-col { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: end; }
   .mob-title { display: block; }
   .desk-title { display: none; }

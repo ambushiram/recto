@@ -9,16 +9,19 @@ export async function loadData() {
   const get = async name => {
     const response = await fetch(`data/${name}`);
     if (!response.ok) {
-      if (name === "covers.json") return {};                              // optional files
+      if (name === "covers.json" || name === "colors.json") return {};    // optional files
       if (name === "lists.json" || name === "featured.json") return [];
       throw new Error(`Could not load data/${name}`);
     }
     return response.json();
   };
-  const [books, genres, series, covers, lists, featured] = await Promise.all(
-    ["books.json", "genres.json", "series.json", "covers.json", "lists.json", "featured.json"].map(get)
+  const [books, genres, series, covers, lists, featured, colors] = await Promise.all(
+    ["books.json", "genres.json", "series.json", "covers.json", "lists.json", "featured.json", "colors.json"].map(get)
   );
-  for (const book of books) book.cover = covers[book.id] || null;
+  for (const book of books) {
+    book.cover = covers[book.id] || null;
+    book.color = colors[book.id] || null;   // most noticeable cover colour, if known
+  }
   books.sort((a, b) => a.title.localeCompare(b.title));
   cached = prepare(books, genres, series);
   cached.genres = genres;

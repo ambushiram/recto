@@ -44,7 +44,11 @@ try {
       ${next ? ` · next: <a href="book.html?id=${next.book_id}">${esc(next.title)}</a>` : ""}</td></tr>`;
   }
 
+  // the top half takes the cover's colour, blended into the page so text stays readable
+  if (book.color) box.style.setProperty("--cover-color", book.color);
+
   box.innerHTML = `
+    <div class="band${book.color ? " tinted" : ""}">
     <div class="head2">
       <div class="cover-col">
         ${cover(book)}
@@ -63,6 +67,7 @@ try {
         </table>
         <p class="syn">${esc(book.tagline)}</p>
       </div>
+    </div>
     </div>
     <section style="margin-top:20px">
       <h2>Similar books <span class="side">outside this series</span></h2>

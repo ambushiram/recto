@@ -26,6 +26,7 @@ export const SETTINGS = {
   commonGroundResults: 3, // how many "common ground" recs when tastes differ
   commonSpread: 20,       // liked books "agree" on a metric when all scores are within this range
   minCommonTerms: 2,      // fewer shared things than this = no real common ground
+  agreementMerge: 4,      // picks sharing a specific genre and this many things in total count as one taste
   maxTerms: 5,            // how many shared terms to show per recommendation
   adventurousResults: 2,  // "if you're feeling adventurous" picks from across the fiction/nonfiction line
   adventurousMinScore: 0.3, // ...and how good a match they must be without any genre link
@@ -148,7 +149,15 @@ export function similarity(a, b) {
 
 // Average-linkage clustering: keep merging the two most similar groups
 // until no pair of groups is more similar than the threshold.
-export function clusterBooks(books) {
+// Two groups also count as one taste when, together, they clearly agree on concrete
+// things: at least one specific shared genre plus enough shared traits. This keeps the
+// grouping consistent with "common ground" (e.g. Animal Farm + 1984).
+function stronglyAgree(db, books) {
+  const { genres, metrics } = agreement(db, books);
+  return genres.length >= 1 && genres.length + metrics.length >= SETTINGS.agreementMerge;
+}
+
+export function clusterBooks(books, db = null) {
   let clusters = books.map(b => [b]);
   const groupSimilarity = (g1, g2) => {
     let sum = 0;
@@ -160,10 +169,12 @@ export function clusterBooks(books) {
     for (let i = 0; i < clusters.length; i++) {
       for (let j = i + 1; j < clusters.length; j++) {
         const s = groupSimilarity(clusters[i], clusters[j]);
-        if (!best || s > best.s) best = { i, j, s };
+        const close = s >= SETTINGS.clusterThreshold ||
+          (db && stronglyAgree(db, [...clusters[i], ...clusters[j]]));
+        if (close && (!best || s > best.s)) best = { i, j, s };
       }
     }
-    if (best.s < SETTINGS.clusterThreshold) break;
+    if (!best) break;   // no pair is close enough: the remaining groups are separate tastes
     clusters[best.i] = clusters[best.i].concat(clusters[best.j]);
     clusters.splice(best.j, 1);
   }
@@ -213,7 +224,7 @@ function topMatches(target, pool, n, skipIds = new Set()) {
 //   commonGround: null or { terms, recommendations }   only when there are several groups
 // }
 export function recommend(db, likedBooks) {
-  const clusters = clusterBooks(likedBooks);
+  const clusters = clusterBooks(likedBooks, db);
   const pool = candidates(db, likedBooks);
   const oneTaste = clusters.length === 1;
   const perCluster = oneTaste ? SETTINGS.singleTasteResults : SETTINGS.perClusterResults;

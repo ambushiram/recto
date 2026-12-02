@@ -206,7 +206,7 @@ def main():
     # the website only sees the docs/ folder, so give it a copy of the data
     site_data = DATA.parent / "docs" / "data"
     site_data.mkdir(parents=True, exist_ok=True)
-    for name in ["books.json", "series.json", "genres.json", "covers.json", "lists.json", "featured.json"]:
+    for name in ["books.json", "series.json", "genres.json", "covers.json", "colors.json", "lists.json", "featured.json"]:
         if (DATA / name).exists():
             shutil.copy(DATA / name, site_data / name)
 
