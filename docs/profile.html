@@ -33,6 +33,7 @@ renderHeader();
 import { loadData, param } from "./js/data.js";
 import { esc, cover, bookTile, showError } from "./js/ui.js";
 import { supabase, myProfile, explain } from "./js/auth.js";
+import { ratingsOf, starsShown, asStars } from "./js/ratings.js";
 
 const box = document.getElementById("profile");
 
@@ -40,7 +41,7 @@ try {
   const name = param("u") || "";
   const [db, me, { data: person, error }] = await Promise.all([
     loadData(), myProfile(),
-    supabase.from("profiles").select("id, username, created_at").eq("username", name).maybeSingle(),
+    supabase.from("profiles").select("id, username, created_at, ratings_public").eq("username", name).maybeSingle(),
   ]);
   if (error) throw error;
   if (!person) throw new Error(`There's no reader called "${name}".`);
@@ -71,30 +72,26 @@ try {
       </div>`;
     };
     const filled = [1, 2, 3, 4, 5].filter(p => favs[p]).length;
-    box.innerHTML = `
-      <h1>${esc(person.username)}</h1>
-      <p class="muted lead">Member since ${since}${own ? ` · <a href="account.html">Settings</a>` : ""}</p>
-      <section>
+    favBox.innerHTML = `
         <h2>Favourites <span class="side">${own ? "up to 5 books" : ""}</span></h2>
         ${own || filled
           ? `<div class="grid fav-grid">${[1, 2, 3, 4, 5].map(slot).join("")}</div>`
           : `<p class="muted">No favourites yet.</p>`}
-        <div class="out"></div>
-      </section>`;
+        <div class="out"></div>`;
     if (own) wire(favs);
   }
 
   function wire(favs) {
-    const out = box.querySelector(".out");
+    const out = favBox.querySelector(".out");
     const fail = e => { out.innerHTML = `<p class="msg" role="status">${esc(explain(e))}</p>`; };
-    box.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", async () => {
+    favBox.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", async () => {
       try {
         const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq("position", +b.dataset.remove);
         if (error) throw error;
         render(await loadFavourites());
       } catch (e) { fail(e); }
     }));
-    box.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+    favBox.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
       const p = +b.dataset.pick;
       const panel = document.getElementById(`pick-${p}`);
       const input = panel.querySelector("input");
@@ -136,7 +133,35 @@ try {
     }));
   }
 
+  box.innerHTML = `
+    <h1>${esc(person.username)}</h1>
+    <p class="muted lead">Member since ${since}${own ? ` · <a href="account.html">Settings</a>` : ""}</p>
+    <section id="favourites"></section>
+    <section id="ratings" style="margin-top:20px"></section>`;
+  const favBox = document.getElementById("favourites");
   render(await loadFavourites());
+
+  // ratings: a bar per half star, then the books, best first
+  const ratingBox = document.getElementById("ratings");
+  const ratings = (await ratingsOf(person.id)).filter(r => byId[r.book_id]);
+  if (!ratings.length) {
+    ratingBox.innerHTML = `<h2>Ratings</h2><p class="muted">${
+      !person.ratings_public && !own ? "This reader keeps their ratings private."
+      : own ? "You haven't rated any books yet. Rate books on their pages." : "No ratings yet."}</p>`;
+  } else {
+    const counts = Array.from({ length: 10 }, (_, i) => ratings.filter(r => r.stars === i + 1).length);
+    const most = Math.max(...counts);
+    const average = ratings.reduce((sum, r) => sum + r.stars, 0) / ratings.length / 2;
+    const sorted = [...ratings].sort((a, b) => b.stars - a.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title));
+    ratingBox.innerHTML = `
+      <h2>Ratings <span class="side">${ratings.length} ${ratings.length === 1 ? "book" : "books"} · average ${average.toFixed(2)}${
+        own && !person.ratings_public ? " · only you can see these" : ""}</span></h2>
+      <div class="dist" role="img" aria-label="How many books at each rating">
+        ${counts.map((c, i) => `<div class="dist-col"><span class="dist-bar" style="height:${most ? Math.max(c / most * 100, c ? 4 : 0) : 0}%"></span>
+          <span class="dist-n num">${c || ""}</span><span class="dist-x num">${asStars(i + 1)}</span></div>`).join("")}
+      </div>
+      <div class="grid rated">${sorted.map(r => `<div>${bookTile(byId[r.book_id])}${starsShown(r.stars)}</div>`).join("")}</div>`;
+  }
 } catch (error) {
   showError(box, error);
 }

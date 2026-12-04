@@ -107,7 +107,8 @@ docs/              the website (GitHub Pages serves this folder)
   js/config.js     site settings (report form link, Supabase URL + publishable key)
   js/auth.js       accounts: Supabase client (supabase-js 2.120 from jsDelivr), sign-up/in/out, reset, settings, delete
   account.html     sign in / create account / forgot password / new password / settings (?mode=signup|forgot|newpassword|confirmed)
-  profile.html     profile.html?u=username: member since, 5 favourites (editable on your own profile)
+  profile.html     profile.html?u=username: member since, 5 favourites (editable on your own profile), ratings (distribution + books)
+  js/ratings.js    ratings: book score text, your rating, half-star widget, read-only stars
   js/genres.js     genre tree helpers (parents, sub-genres, books in a genre)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
 README.md, ROADMAP.md, CLAUDE.md (this file), .gitignore (__pycache__/, api_key.txt)
@@ -215,7 +216,9 @@ Decided after several rounds; keep it consistent.
 
 **2.0a status (4 Dec 2026):** Supabase project created by Iram (Frankfurt). supabase/schema.sql written and tested on a local Postgres with a Supabase-like stub (30 checks: sign-up, usernames, ratings + weighted score, hidden ratings, review requirements, votes, reports, bans, comment limit, favourites, account deletion). Font self-hosted. Done 4 Dec: schema.sql run in Supabase (project nmvzfqxnhmliulusadbi, Frankfurt), confirm email on, redirect URLs set; checked from outside (tables exist, anon writes refused).
 
-**2.0b status (4 Dec 2026):** accounts and profiles built: header "Sign in"/username link (loaded separately so the site works if Supabase is down), account.html (sign-up with live username check, sign-in, password reset, settings with privacy toggles, change password, sign out, delete account), profile.html with 5 favourites. Tested with a fake Supabase client in headless Chrome (all flows); real-email test by Iram pending. Sign-ups are open but the site isn't advertised; turn them off in Supabase if spam appears. Next: 2.0c ratings.
+**2.0b status (4 Dec 2026):** accounts and profiles built: header "Sign in"/username link (loaded separately so the site works if Supabase is down), account.html (sign-up with live username check, sign-in, password reset, settings with privacy toggles, change password, sign out, delete account), profile.html with 5 favourites. Tested with a fake Supabase client in headless Chrome (all flows); real-email test by Iram pending. Sign-ups are open but the site isn't advertised; turn them off in Supabase if spam appears. Real-email test passed (Iram's account "ifh", moderator, 5 favourites).
+
+**2.0c status (4 Dec 2026):** ratings built. Book pages: "Rating" row (score from book_stats, shown from 5 ratings, else "Not enough ratings yet (n so far)") and "Your rating" row (half-star widget, Remove; "Sign in to rate" when signed out); both load separately so the page works without Supabase. Profiles: rating distribution (10 bars) + rated books with stars, best first; "keeps their ratings private" when hidden. Tested with the fake Supabase client. Next: 2.0d reviews, votes, comment box.
 
 **API scripts (done, see section 3)**
 Possible later: Batch API mode (half price, results within 24h) once runs reach thousands of books.

@@ -355,3 +355,21 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
   .account-link { order: 2; margin-left: auto; }
   .fav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ratings (2.0c) */
+.stars { position: relative; display: inline-block; width: max-content; justify-self: start; font-size: 22px; line-height: 1; letter-spacing: 1px; vertical-align: middle; }
+.stars-base { color: var(--line); }
+.stars-fill { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--link); pointer-events: none; }
+.stars-hit { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); }
+.stars-hit button { background: none; border: 0; padding: 0; cursor: pointer; }
+.stars-hit button:focus-visible { outline: 1px solid var(--link); }
+.stars-label { margin: 0 8px; font-size: 13px; color: var(--muted); }
+.stars.small { font-size: 13px; letter-spacing: 0; }
+.link-button { background: none; border: 0; padding: 0; font: 12px var(--ui); color: var(--muted); text-decoration: underline; cursor: pointer; }
+.msg-inline { margin-left: 8px; font-size: 12px; color: #e08a7a; }
+.dist { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; height: 110px; max-width: 420px; margin: 6px 0 16px; }
+.dist-col { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; align-items: end; justify-items: center; height: 100%; }
+.dist-bar { width: 100%; background: var(--link); opacity: .85; align-self: end; }
+.dist-n { font-size: 11px; color: var(--muted); min-height: 13px; }
+.dist-x { font-size: 11px; color: var(--muted); }
+.rated > div { display: grid; gap: 3px; align-content: start; }
