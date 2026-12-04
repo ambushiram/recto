@@ -32,10 +32,11 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { ancestors, booksIn, children } from "./js/genres.js";
-import { esc, bookTile, genreUrl, showError } from "./js/ui.js";
+import { ancestors, booksIn, children, groupBook } from "./js/genres.js";
+import { esc, cover, bookTile, genreUrl, showError } from "./js/ui.js";
 
 const box = document.getElementById("genre");
+const SHOWN = 6;  // sub-genres listed before "Show all"
 
 try {
   const db = await loadData();
@@ -44,23 +45,56 @@ try {
   document.title = `${genre.name} · recto`;
 
   const { main, minor } = booksIn(db, genre.id);
-  const link = n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a>`;
   const path = ancestors(db, genre.id);
-  const kids = children(db, genre.id);
   const related = (db.linked[genre.id] || []).map(id => db.genreById[id]);
   const books = n => `${n} ${n === 1 ? "book" : "books"}`;
+  const count = id => booksIn(db, id).main.length;
+
+  // three overlapping covers: the main genre's chosen book on top (if any), then its first books
+  const pick = groupBook(db, genre.id);
+  const stack = [pick, ...main, ...minor].filter((b, i, all) => b && all.indexOf(b) === i).slice(0, 3);
+
+  // sub-genres, A-Z, with their own sub-genres indented underneath
+  const lines = [];
+  const walk = (id, depth) => children(db, id).forEach(k => { lines.push({ node: k, depth }); walk(k.id, depth + 1); });
+  walk(genre.id, 0);
+  const line = ({ node, depth }, i) => `<li class="d${depth}${i >= SHOWN ? " extra" : ""}">
+    <a href="${genreUrl(node.id)}">${esc(node.name)}</a> <span class="muted num">${count(node.id) || ""}</span></li>`;
+
+  let side = "";
+  if (lines.length) {
+    side = `<h2>Sub-genres</h2><ul class="sub-list" id="subs">${lines.map(line).join("")}</ul>
+      ${lines.length > SHOWN ? `<button class="button plain small" id="more" aria-expanded="false">Show all ${lines.length}</button>` : ""}`;
+  } else if (related.length) {
+    side = `<h2>Related</h2><ul class="sub-list">${related.map((n, i) => line({ node: n, depth: 0 }, i)).join("")}</ul>`;
+  } else if (genre.parent) {
+    // no sub-genres: list the genres next to it under the same parent
+    const siblings = children(db, genre.parent).filter(n => n.id !== genre.id);
+    if (siblings.length) side = `<h2>Also in ${esc(db.genreById[genre.parent].name)}</h2>
+      <ul class="sub-list open">${siblings.map((n, i) => line({ node: n, depth: 0 }, 0)).join("")}</ul>`;
+  }
+  const relatedRow = lines.length && related.length
+    ? `<tr><th>Related</th><td>${related.map(n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a>`).join(", ")}</td></tr>` : "";
 
   box.innerHTML = `
-    <p class="crumbs"><a href="genres.html">Genres</a>${path.map(n => ` › ${link(n)}`).join("")}</p>
-    <h1>${esc(genre.name)}</h1>
-    ${genre.description ? `<p class="syn">${esc(genre.description)}</p>` : ""}
-    <table class="info">
-      ${kids.length ? `<tr><th>Sub-genres</th><td>${kids.map(link).join(", ")}</td></tr>` : ""}
-      ${related.length ? `<tr><th>Related</th><td>${related.map(link).join(", ")}</td></tr>` : ""}
-      <tr><th>In catalog</th><td>${books(main.length)} as a main genre${minor.length ? `, ${books(minor.length)} as an influence` : ""}</td></tr>
-    </table>
+    <div class="genre-head${side ? "" : " no-side"}">
+      <div class="genre-main">
+      <div class="stack${stack.length ? "" : " empty"}">${stack.map(b => cover(b)).join("")}</div>
+      <div>
+        <p class="crumbs"><a class="back" href="genres.html">Back to genres</a>${path.length
+          ? ` <span class="sep">·</span> ${path.map(n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a>`).join(" › ")}` : ""}</p>
+        <h1>${esc(genre.name)}</h1>
+        ${genre.description ? `<p class="syn">${esc(genre.description)}</p>` : ""}
+        <table class="info">
+          ${relatedRow}
+          <tr><th>In catalog</th><td>${books(main.length)} as a main genre${minor.length ? `, ${books(minor.length)} as an influence` : ""}</td></tr>
+        </table>
+      </div>
+      </div>
+      ${side ? `<aside class="genre-side">${side}</aside>` : ""}
+    </div>
     <section style="margin-top:20px">
-      <h2>Books <span class="side">${kids.length ? "this genre or one of its sub-genres as a main genre" : "as a main genre"} · <a href="browse.html?genre=${encodeURIComponent(genre.id)}">filter in Browse</a></span></h2>
+      <h2>Books <span class="side">${lines.length ? "this genre or one of its sub-genres as a main genre" : "as a main genre"} · <a href="browse.html?genre=${encodeURIComponent(genre.id)}">filter in Browse</a></span></h2>
       ${main.length ? `<div class="grid">${main.map(b => bookTile(b)).join("")}</div>` : `<p class="muted">No books in the catalog have this as a main genre yet.</p>`}
     </section>
     ${minor.length ? `
@@ -68,6 +102,13 @@ try {
       <h2>Also present in <span class="side">as an influence</span></h2>
       <div class="grid">${minor.map(b => bookTile(b)).join("")}</div>
     </section>` : ""}`;
+
+  const more = document.getElementById("more");
+  if (more) more.addEventListener("click", () => {
+    const open = document.getElementById("subs").classList.toggle("open");
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show fewer" : `Show all ${lines.length}`;
+  });
 } catch (error) {
   showError(box, error);
 }

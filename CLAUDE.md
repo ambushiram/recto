@@ -192,7 +192,7 @@ Decided after several rounds; keep it consistent.
 **Goal:** ~10k entries (books now, manga etc. after 3.0). At that size check: browser load time of books.json, the engine comparing every book on each request, and Open Library cover coverage.
 
 **For 1.1**
-- Descriptions written (describe.py) and live. Genre pages done: genres.html (whole tree with book counts, "Genres" in the top nav) and genre.html?id= (breadcrumb, description, sub-genres, linked fiction/nonfiction genres, books with it as a main genre, then as an influence). Genre links across the site now go to genre pages; Browse keeps its genre filter. Series pages show their description under the info table.
+- Descriptions written (describe.py) and live. Genre pages done. genres.html: main genres in two columns (Fiction / Nonfiction, each A-Z), one row each with a representative cover, book count and the description's first sentence; an arrow opens its sub-genres (A-Z, nested). Fiction/nonfiction split and the covers live in genres.json (nonfiction_groups, group_books by book slug). genre.html?id=: three columns (stack of 3 overlapping covers | breadcrumb, title, description, counts | sub-genres list, first 6 then "Show all"), then books with it as a main genre, then as an influence. Sub-genres are A-Z everywhere. Genre links across the site go to genre pages; Browse keeps its genre filter. Series pages show their description.
 - Covers spot-check done 4 Dec: 56 replaced (study guides, foreign-language editions, a placeholder, a broken image, a single Dante cantica, plain cloth bindings). Fix future wrong ones by editing data/covers.json (fetch_covers.py never overwrites entries), then delete that book's line from colors.json and run fetch_colors.py.
 
 **Small polish ideas**

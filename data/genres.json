@@ -943,5 +943,38 @@
    "nihilism_and_pessimism",
    "existentialist_fiction"
   ]
- ]
+ ],
+ "nonfiction_groups": [
+  "philosophy",
+  "religion_and_spirituality",
+  "history",
+  "social_sciences",
+  "science_and_nature",
+  "life_writing",
+  "narrative_nonfiction",
+  "essays_criticism_and_culture",
+  "self_help_and_practical"
+ ],
+ "group_books": {
+  "literary_and_realist_fiction": "crime_and_punishment__fyodor_dostoevsky",
+  "comedy": "catch_22__joseph_heller",
+  "romance": "pride_and_prejudice__jane_austen",
+  "mystery_crime_and_thriller": "and_then_there_were_none__agatha_christie",
+  "science_fiction": "dune__frank_herbert",
+  "fantasy": "the_fellowship_of_the_ring__j_r_r_tolkien",
+  "horror": "frankenstein__mary_shelley",
+  "adventure_and_survival": "the_old_man_and_the_sea__ernest_hemingway",
+  "war": "slaughterhouse_five__kurt_vonnegut_jr",
+  "western": "blood_meridian__cormac_mccarthy",
+  "epic_and_myth": "the_odyssey__homer",
+  "children_s_and_young_adult": "harry_potter_and_the_philosophers_stone__j_k_rowling",
+  "philosophy": "the_myth_of_sisyphus__albert_camus",
+  "religion_and_spirituality": "confessions__augustine_of_hippo",
+  "history": "storm_of_steel__ernst_j_nger",
+  "social_sciences": "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
+  "science_and_nature": "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
+  "life_writing": "the_diary_of_a_young_girl__anne_frank",
+  "narrative_nonfiction": "into_the_wild__jon_krakauer",
+  "self_help_and_practical": "how_to_win_friends_and_influence_people__dale_carnegie"
+ }
 }

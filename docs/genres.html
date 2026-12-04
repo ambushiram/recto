@@ -27,30 +27,57 @@
 <main id="main">
   <h1>Genres</h1>
   <p class="muted lead" id="count"></p>
-  <div class="genre-tree" id="tree"></div>
+  <div id="groups"></div>
 </main>
 </div>
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
-import { booksIn, children } from "./js/genres.js";
-import { esc, genreUrl, showError } from "./js/ui.js";
+import { booksIn, children, firstSentence, groupBook, groups } from "./js/genres.js";
+import { esc, cover, genreUrl, showError } from "./js/ui.js";
 
-const box = document.getElementById("tree");
+const box = document.getElementById("groups");
 
 try {
   const db = await loadData();
-  const roots = db.genres.nodes.filter(n => n.parent === null);
-  const counts = Object.fromEntries(db.genres.nodes.map(n => [n.id, booksIn(db, n.id).main.length]));
-  const link = n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a> <span class="muted num">${counts[n.id] || ""}</span>`;
+  const count = id => booksIn(db, id).main.length;
+  const books = n => `${n} ${n === 1 ? "book" : "books"}`;
+
+  // sub-genres as a nested list, A-Z at every level
   const branch = id => {
     const kids = children(db, id);
-    return kids.length ? `<ul>${kids.map(k => `<li>${link(k)}${branch(k.id)}</li>`).join("")}</ul>` : "";
+    return kids.length ? `<ul>${kids.map(k => `<li><a href="${genreUrl(k.id)}">${esc(k.name)}</a>
+      <span class="muted num">${count(k.id) || ""}</span>${branch(k.id)}</li>`).join("")}</ul>` : "";
   };
+
+  // one main genre: arrow, cover, name, count and first sentence; the arrow opens its sub-genres
+  const group = node => {
+    const book = groupBook(db, node.id);
+    const kids = children(db, node.id);
+    const head = `
+      ${book ? cover(book) : `<span class="cover cover-empty"></span>`}
+      <div>
+        <a class="t" href="${genreUrl(node.id)}">${esc(node.name)}</a>
+        <span class="muted">${books(count(node.id))}${kids.length ? ` · ${kids.length} sub-genres` : ""}</span>
+        <div class="why">${esc(firstSentence(node.description))}</div>
+      </div>`;
+    return kids.length
+      ? `<details class="group"><summary>${head}<span class="arrow" aria-hidden="true"></span></summary>${branch(node.id)}</details>`
+      : `<div class="group">${head}</div>`;
+  };
+
+  const { fiction, nonfiction } = groups(db);
   document.getElementById("count").textContent =
-    `${db.genres.nodes.length} genres in ${roots.length} groups. The number after each is how many books have it, or one of its sub-genres, as a main genre.`;
-  box.innerHTML = roots.map(r => `<section><h2>${link(r)}</h2>${branch(r.id)}</section>`).join("");
+    `${db.genres.nodes.length} genres. Open a genre with the arrow to see its sub-genres; the numbers are books with it as a main genre.`;
+  box.innerHTML = `
+    <div class="two">
+      <section><h2>Fiction</h2>${fiction.map(group).join("")}</section>
+      <section><h2>Nonfiction</h2>${nonfiction.map(group).join("")}</section>
+    </div>`;
+
+  // clicking the genre's name opens its page instead of toggling the list
+  box.querySelectorAll("summary a").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
 } catch (error) {
   showError(box, error);
 }
