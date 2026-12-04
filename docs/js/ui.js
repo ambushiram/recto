@@ -15,7 +15,7 @@ export function slugify(text) {
 export const bookUrl = book => `book.html?id=${book.id}`;
 export const seriesUrl = series => `series.html?id=${series.id}`;
 export const authorUrl = name => `author.html?name=${encodeURIComponent(slugify(name))}`;
-export const genreUrl = id => `browse.html?genre=${encodeURIComponent(id)}`;
+export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 
 // Cover image, or a plain block with the title when there's no cover
 export function cover(book) {

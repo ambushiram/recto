@@ -25,8 +25,8 @@ It began as "RYM for books", but **never name-drop other sites** on the site its
 
 Version scheme: major.minor. Major = a change in what the product is; minor = added features.
 
-- **1.0 (current):** 349-book catalogue, reading profiles, genre tree, recommendations, browse filters, lists, series and author pages, about and roadmap pages.
-- **1.1:** short descriptions for every series (68) and genre (175); genre pages to browse the tree.
+- **1.0:** 349-book catalogue, reading profiles, genre tree, recommendations, browse filters, lists, series and author pages, about and roadmap pages.
+- **1.1 (current, done 4 Dec 2026):** short descriptions for every series (68) and genre (175); genre pages to browse the tree.
 - **2.0:** accounts; weighted ratings; reviews (with requirements) and comments (looser); minimalistic profiles (username, ratings, reviews, 5 favourites; no avatar, bio, followers or friends).
 - **2.1:** charts sortable by year, genre, popularity, rating.
 - **2.2:** voting on genres and reading profiles (replacing the LLM scores over time); readers can suggest missing books, moderated before going live.
@@ -94,12 +94,13 @@ scripts/
   fetch_colors.py  picks each cover's dominant colour (needs: pip install pillow truststore)
 docs/              the website (GitHub Pages serves this folder)
   index.html browse.html recommend.html book.html series.html series-all.html
-  author.html lists.html list.html roadmap.html about.html style.css
+  author.html lists.html list.html roadmap.html about.html genres.html genre.html 404.html style.css
   js/engine.js     all recommendation logic (no page code)
   js/data.js       loads data/*.json once, prepares it for the engine
   js/layout.js     shared header: wordmark, top nav, site search, phone menu
   js/ui.js         small HTML helpers (rows, tiles, covers, urls, escaping)
   js/config.js     site settings (report form link)
+  js/genres.js     genre tree helpers (parents, sub-genres, books in a genre)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
 README.md, ROADMAP.md, CLAUDE.md (this file), .gitignore (__pycache__/, api_key.txt)
 api_key.txt        Claude API key, one line; NEVER committed (in .gitignore)
@@ -191,8 +192,7 @@ Decided after several rounds; keep it consistent.
 **Goal:** ~10k entries (books now, manga etc. after 3.0). At that size check: browser load time of books.json, the engine comparing every book on each request, and Open Library cover coverage.
 
 **For 1.1**
-- Run describe.py for series (68) and genres (175); read through and edit by hand where needed.
-- Genre pages built on those descriptions; show series descriptions on series pages (data is copied to docs/data/ by validate.py, pages don't read it yet).
+- Descriptions written (describe.py) and live. Genre pages done: genres.html (whole tree with book counts, "Genres" in the top nav) and genre.html?id= (breadcrumb, description, sub-genres, linked fiction/nonfiction genres, books with it as a main genre, then as an influence). Genre links across the site now go to genre pages; Browse keeps its genre filter. Series pages show their description under the info table.
 - Covers spot-check done 4 Dec: 56 replaced (study guides, foreign-language editions, a placeholder, a broken image, a single Dante cantica, plain cloth bindings). Fix future wrong ones by editing data/covers.json (fetch_covers.py never overwrites entries), then delete that book's line from colors.json and run fetch_colors.py.
 
 **Small polish ideas**

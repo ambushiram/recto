@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header" data-page="genres"></div>
+<div class="page">
+<main id="main">
+  <div id="genre"></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { ancestors, booksIn, children } from "./js/genres.js";
+import { esc, bookTile, genreUrl, showError } from "./js/ui.js";
+
+const box = document.getElementById("genre");
+
+try {
+  const db = await loadData();
+  const genre = db.genreById[param("id")];
+  if (!genre) throw new Error("This genre isn't in the genre tree.");
+  document.title = `${genre.name} · recto`;
+
+  const { main, minor } = booksIn(db, genre.id);
+  const link = n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a>`;
+  const path = ancestors(db, genre.id);
+  const kids = children(db, genre.id);
+  const related = (db.linked[genre.id] || []).map(id => db.genreById[id]);
+  const books = n => `${n} ${n === 1 ? "book" : "books"}`;
+
+  box.innerHTML = `
+    <p class="crumbs"><a href="genres.html">Genres</a>${path.map(n => ` › ${link(n)}`).join("")}</p>
+    <h1>${esc(genre.name)}</h1>
+    ${genre.description ? `<p class="syn">${esc(genre.description)}</p>` : ""}
+    <table class="info">
+      ${kids.length ? `<tr><th>Sub-genres</th><td>${kids.map(link).join(", ")}</td></tr>` : ""}
+      ${related.length ? `<tr><th>Related</th><td>${related.map(link).join(", ")}</td></tr>` : ""}
+      <tr><th>In catalog</th><td>${books(main.length)} as a main genre${minor.length ? `, ${books(minor.length)} as an influence` : ""}</td></tr>
+    </table>
+    <section style="margin-top:20px">
+      <h2>Books <span class="side">${kids.length ? "this genre or one of its sub-genres as a main genre" : "as a main genre"} · <a href="browse.html?genre=${encodeURIComponent(genre.id)}">filter in Browse</a></span></h2>
+      ${main.length ? `<div class="grid">${main.map(b => bookTile(b)).join("")}</div>` : `<p class="muted">No books in the catalog have this as a main genre yet.</p>`}
+    </section>
+    ${minor.length ? `
+    <section style="margin-top:20px">
+      <h2>Also present in <span class="side">as an influence</span></h2>
+      <div class="grid">${minor.map(b => bookTile(b)).join("")}</div>
+    </section>` : ""}`;
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

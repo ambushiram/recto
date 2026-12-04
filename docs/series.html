@@ -60,6 +60,7 @@ try {
           <tr><th>Published</th><td class="num">${formatYear(Math.min(...years))}${count > 1 ? `–${formatYear(Math.max(...years))}` : ""}</td></tr>
           <tr><th>In catalog</th><td>${count} ${count === 1 ? "volume" : "volumes"}</td></tr>
         </table>
+        ${series.description ? `<p class="syn">${esc(series.description)}</p>` : ""}
         <h2 style="margin-top:14px">Volumes</h2>
         <div class="rows">${series.volumes.map(v => bookRow(db.bookById[v.book_id], null, `<div class="why">Book ${v.position}</div>`)).join("")}</div>
       </div>

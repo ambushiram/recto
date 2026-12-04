@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Genres · recto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header" data-page="genres"></div>
+<div class="page">
+<main id="main">
+  <h1>Genres</h1>
+  <p class="muted lead" id="count"></p>
+  <div class="genre-tree" id="tree"></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData } from "./js/data.js";
+import { booksIn, children } from "./js/genres.js";
+import { esc, genreUrl, showError } from "./js/ui.js";
+
+const box = document.getElementById("tree");
+
+try {
+  const db = await loadData();
+  const roots = db.genres.nodes.filter(n => n.parent === null);
+  const counts = Object.fromEntries(db.genres.nodes.map(n => [n.id, booksIn(db, n.id).main.length]));
+  const link = n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a> <span class="muted num">${counts[n.id] || ""}</span>`;
+  const branch = id => {
+    const kids = children(db, id);
+    return kids.length ? `<ul>${kids.map(k => `<li>${link(k)}${branch(k.id)}</li>`).join("")}</ul>` : "";
+  };
+  document.getElementById("count").textContent =
+    `${db.genres.nodes.length} genres in ${roots.length} groups. The number after each is how many books have it, or one of its sub-genres, as a main genre.`;
+  box.innerHTML = roots.map(r => `<section><h2>${link(r)}</h2>${branch(r.id)}</section>`).join("");
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

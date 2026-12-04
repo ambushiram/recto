@@ -7,6 +7,7 @@ import { esc, slugify, bookUrl, seriesUrl, authorUrl } from "./ui.js";
 const PAGES = [
   ["index.html", "Home", "home"],
   ["browse.html", "Browse", "browse"],
+  ["genres.html", "Genres", "genres"],
   ["recommend.html", "Recommend", "recommend"],
   ["lists.html", "Lists", "lists"],
   ["series-all.html", "Series", "series"],
