@@ -30,7 +30,7 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { similarBooks } from "./js/engine.js";
+import { similarBooks, bookTraits } from "./js/engine.js";
 import { REPORT_FORM_LINK } from "./js/config.js";
 import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError } from "./js/ui.js";
 
@@ -43,7 +43,7 @@ try {
   document.title = `${book.title} · recto`;
 
   const genreLinks = ids => ids.map(id => `<a href="${genreUrl(id)}">${esc(db.genreById[id].name)}</a>`).join(", ");
-  const lists = db.lists.filter(l => l.books.includes(book));
+  const traits = bookTraits(db, book);
 
   let seriesRow = "";
   if (book.series_id != null) {
@@ -81,7 +81,8 @@ try {
           ${book.influence.length ? `<tr><th>Influences</th><td>${genreLinks(book.influence)}</td></tr>` : ""}
           <tr><th>Rating</th><td id="score"><span class="muted">…</span></td></tr>
           <tr><th>Your rating</th><td id="my-rating"><span class="muted">…</span></td></tr>
-          ${lists.length ? `<tr><th>On lists</th><td>${lists.map(l => `<a href="list.html?id=${l.id}">${esc(l.title)}</a>`).join(", ")}</td></tr>` : ""}
+          ${traits.length ? `<tr><th>Traits</th><td class="traits">${traits.map(t =>
+            `<span class="trait" title="${esc(t.term)}: ${t.value} out of 100"><span class="meter"><i style="width:${t.value}%"></i></span>${esc(t.term)}</span>`).join("")}</td></tr>` : ""}
         </table>
         <p class="syn">${esc(book.tagline)}</p>
         ${report}

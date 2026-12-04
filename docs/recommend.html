@@ -23,8 +23,11 @@
 <div id="header" data-page="recommend"></div>
 <div class="page">
 <main id="main">
+  <div class="rec-cols">
+  <section class="rec-left">
   <div class="adder-box">
     <h1>Books you liked</h1>
+    <p class="muted rec-help">Add a few books and recto finds what they have in common.</p>
     <div class="adder">
       <input class="field" id="add-book" type="text" placeholder="Add a book you liked…" aria-label="Add a book you liked" autocomplete="off">
       <button class="button" id="go" disabled>Recommend</button>
@@ -32,21 +35,26 @@
     </div>
     <div class="picks" id="picked"></div>
   </div>
-  <div id="results" style="display:grid;gap:18px"></div>
+  <div id="results" class="rec-results"></div>
+  </section>
+  <section class="rec-right" id="for-you" aria-live="polite"></section>
+  </div>
 </main>
 </div>
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { recommend } from "./js/engine.js";
-import { esc, bookRow, showError } from "./js/ui.js";
+import { recommend, forYou, FOR_YOU_MIN } from "./js/engine.js";
+import { esc, cover, bookUrl, bookRow, showError } from "./js/ui.js";
+import { loadStart } from "./js/start.js";
 
 const field = document.getElementById("add-book");
 const suggestions = document.getElementById("suggestions");
 const pickedBox = document.getElementById("picked");
 const goButton = document.getElementById("go");
 const results = document.getElementById("results");
+const forYouBox = document.getElementById("for-you");
 
 let db;
 let picked = [];
@@ -58,6 +66,7 @@ try {
   picked = ids.map(id => db.bookById[id]).filter(Boolean);
   renderPicked();
   if (picked.length) run();
+  showForYou();
 } catch (error) {
   showError(results, error);
 }
@@ -137,8 +146,8 @@ function run() {
   if (result.summary) html += `<p class="summary">${esc(result.summary)}</p>`;
   if (!result.oneTaste) {
     html += `<p class="notice">Your picks point in ${groups.length} different directions, so there is no single best match.
-      Suggestions per group follow, then what all of them have in common.</p>`;
-    // on phones, the groups become tabs
+      Each tab has suggestions for one group, then comes what all of them have in common.</p>`;
+    // the groups are tabs (the column is narrow)
     html += `<div class="gtabs" role="tablist">${groups.map((g, i) =>
       `<button role="tab" data-g="${i}" aria-selected="${i === 0}">${esc(g.liked.map(b => b.title).join(" + "))}</button>`).join("")}</div>`;
   }
@@ -157,18 +166,87 @@ function run() {
     const cg = result.commonGround;
     html += `<section><h2>Common ground <span class="side">all ${picked.length}</span></h2>`;
     html += cg.recommendations.length
-      ? `<p class="shared">${esc(cg.terms.join(", "))}</p><div class="rows" style="max-width:560px">${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}</div>`
+      ? `<p class="shared">${esc(cg.terms.join(", "))}</p><div class="rows">${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}</div>`
       : `<p class="muted">Your picks have almost nothing measurable in common${cg.terms.length ? ` (only: ${esc(cg.terms.join(", ").toLowerCase())})` : ""}.</p>`;
     html += `</section>`;
   }
 
   if (result.adventurous.length) {
     html += `<section><h2>If you're feeling adventurous <span class="side">from the other side of the fiction / nonfiction line</span></h2>
-      <div class="rows" style="max-width:560px">${result.adventurous.map(r =>
+      <div class="rows">${result.adventurous.map(r =>
         `<div class="via">Closest to ${esc(r.via.title)}</div>${bookRow(r.book, r.terms)}`).join("")}</div></section>`;
   }
 
   results.innerHTML = html;
+}
+
+// ---------- For you: from the reader's own ratings ----------
+
+async function showForYou() {
+  forYouBox.innerHTML = `<h2>For you</h2><p class="muted">…</p>`;
+  let A, S, me;
+  try {
+    A = await import("./js/auth.js");
+    S = await import("./js/ratings.js");
+    me = await A.myProfile();
+  } catch (error) {
+    console.warn("Accounts not available:", error);
+    forYouBox.innerHTML = `<h2>For you</h2><p class="muted">Personal recommendations can't be loaded right now.</p>`;
+    return;
+  }
+  if (!me) {
+    forYouBox.innerHTML = `<h2>For you</h2>
+      <p>Recommendations from your own ratings, which get sharper with every book you rate.</p>
+      <p class="muted"><a href="account.html">Sign in or make an account</a> and rate ${FOR_YOU_MIN} books to see them here.
+        Not sure what to rate? <a href="start.html">Start here</a>.</p>`;
+    return;
+  }
+  const rows = await S.ratingsOf(me.id);
+  const ratings = rows.map(r => ({ book: db.bookById[r.book_id], stars: r.stars })).filter(r => r.book);
+  if (ratings.length >= FOR_YOU_MIN) return renderForYou(ratings);
+
+  // locked: rate a few books right here to unlock
+  let start;
+  try { start = await loadStart(db); } catch (e) { start = { shelf: [], pool: [] }; }
+  const ratedIds = new Set(ratings.map(r => r.book.id));
+  const offer = start.shelf.filter(b => !ratedIds.has(b.id)).slice(0, 8);
+  const left = FOR_YOU_MIN - ratings.length;
+  forYouBox.innerHTML = `<h2>For you</h2>
+    <p class="unlock"><b>Rate ${left} more ${left === 1 ? "book" : "books"}</b> to unlock recommendations from your own taste.</p>
+    <div class="unlock-dots" aria-hidden="true">${Array.from({ length: FOR_YOU_MIN }, (_, i) => `<i class="${i < ratings.length ? "on" : ""}"></i>`).join("")}</div>
+    ${offer.length ? `<p class="muted qr-help">Read any of these? Rate them here, or rate books from their own pages.</p>
+      <div class="qr-list">${offer.map(b => `<div class="qr-row">
+        <a href="${bookUrl(b)}">${cover(b)}</a>
+        <div><a class="t" href="${bookUrl(b)}">${esc(b.title)}</a> <span class="muted">${esc(b.author)}</span>
+          <div class="qr-stars" data-id="${b.id}"></div></div>
+      </div>`).join("")}</div>
+      <p class="muted qr-help">Haven't read these? <a href="start.html">Start here</a> for some good first books.</p>` : ""}`;
+  forYouBox.querySelectorAll(".qr-stars").forEach(el => {
+    S.starWidget(el, null, async stars => {
+      await S.setRating(+el.dataset.id, stars);
+      const id = +el.dataset.id, i = ratings.findIndex(r => r.book.id === id);
+      if (stars == null) { if (i >= 0) ratings.splice(i, 1); }
+      else if (i >= 0) ratings[i].stars = stars;
+      else ratings.push({ book: db.bookById[id], stars });
+      const n = ratings.length;
+      forYouBox.querySelectorAll(".unlock-dots i").forEach((d, k) => d.classList.toggle("on", k < n));
+      const line = forYouBox.querySelector(".unlock b");
+      if (n >= FOR_YOU_MIN) setTimeout(() => renderForYou(ratings), 600);
+      else line.textContent = `Rate ${FOR_YOU_MIN - n} more ${FOR_YOU_MIN - n === 1 ? "book" : "books"}`;
+    });
+  });
+}
+
+function renderForYou(ratings) {
+  const result = forYou(db, ratings);
+  const names = books => books.map(b => `<i>${esc(b.title)}</i>`);
+  const joined = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+  forYouBox.innerHTML = `<h2>For you <span class="side">from your ${ratings.length} ratings</span></h2>
+    ${result.groups.map(g => `<div class="fy-group">
+      <p class="because">Because you liked ${joined(names(g.because))}</p>
+      <div class="rows">${g.recommendations.map(r => bookRow(r.book, r.terms.slice(0, 3))).join("")}</div>
+    </div>`).join("")}
+    <p class="muted fy-foot">These change as you rate more books.</p>`;
 }
 
 results.addEventListener("click", event => {

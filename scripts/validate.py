@@ -207,7 +207,7 @@ def main():
     site_data = DATA.parent / "docs" / "data"
     site_data.mkdir(parents=True, exist_ok=True)
     for name in ["books.json", "series.json", "genres.json", "covers.json", "colors.json", "lists.json", "featured.json",
-                 "genre_descriptions.json", "series_descriptions.json"]:
+                 "genre_descriptions.json", "series_descriptions.json", "start.json"]:
         if (DATA / name).exists():
             shutil.copy(DATA / name, site_data / name)
 
@@ -219,6 +219,10 @@ def main():
         for slug in lst["books"]:
             if slug not in scored:
                 print(f"  ! list '{lst['title']}': '{slug}' is not in books.json, it will be skipped")
+    start = load_json("start.json", default={})
+    for slug in dict.fromkeys(start.get("shelf", []) + start.get("pool", [])):
+        if slug not in scored:
+            print(f"  ! start page: '{slug}' is not in books.json, it will be skipped")
     for item in load_json("featured.json", default=[]):
         if item["book"] not in scored:
             print(f"  ! front page: '{item['book']}' is not in books.json, it will be skipped")

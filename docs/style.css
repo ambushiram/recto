@@ -123,11 +123,12 @@ main > * { min-width: 0; }
 
 /* sideways cover strip */
 .strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
-.strip a { display: grid; gap: 3px; align-content: start; color: var(--fg); min-width: 0; }
+.strip a { display: grid; gap: 1px; align-content: start; color: var(--fg); min-width: 0; }
 .strip a:hover { text-decoration: none; }
 .strip a:hover .t { text-decoration: underline; }
-.strip .t { font-weight: 700; font-size: 12.5px; line-height: 1.3; }
+.strip .t { font-weight: 700; font-size: 12.5px; line-height: 1.25; }
 .strip .s { color: var(--muted); font-size: 12px; }
+
 
 .notice { margin: 0; padding: 7px 10px; border-left: 3px solid var(--link); background: var(--panel); }
 
@@ -172,10 +173,14 @@ main > * { min-width: 0; }
 /* ---------- browse ---------- */
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px; }
-.grid a { display: grid; gap: 3px; align-content: start; color: var(--fg); font-size: 12.5px; min-width: 0; }
+.grid a { display: grid; gap: 1px; align-content: start; color: var(--fg); font-size: 12.5px; min-width: 0; }
 .grid a:hover { text-decoration: none; }
 .grid a:hover .t { text-decoration: underline; }
-.grid .t { font-weight: 700; line-height: 1.3; }
+.grid .t { font-weight: 700; line-height: 1.25; }
+/* title and author sit close together under covers (like the profile favourites, but left-aligned) */
+.strip a .cover, .grid a .cover { margin-bottom: 5px; }
+.strip .s, .grid .s { line-height: 1.3; }
+.strip .s + .s, .grid .s + .s { margin-top: 3px; }
 .grid .s { color: var(--muted); }
 
 /* ---------- recommend ---------- */
@@ -212,7 +217,17 @@ main > * { min-width: 0; }
 .info td { padding: 3px 0; }
 .syn { margin: 12px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.6; }
 .report { margin: 10px 0 0; font-size: 12px; }
+.traits { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.trait { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.trait .meter { width: 34px; height: 5px; background: color-mix(in srgb, var(--fg) 18%, transparent); display: inline-block; }
+.trait .meter i { display: block; height: 100%; background: var(--link); }
 .report a { color: var(--muted); text-decoration: underline; }
+.profile-band { margin-top: -4px; }
+.profile-band.tinted {
+  background: linear-gradient(to bottom, transparent 30%, var(--bg) 92%), var(--fav-gradient);
+  border-color: transparent;
+}
+.profile-band.tinted .muted, .profile-band.tinted .lead { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .band.tinted .report a { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 
@@ -458,3 +473,58 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .taste { margin: -6px 0 14px; font-size: 14px; max-width: 760px; }
 .taste b { font-weight: 700; color: var(--fg); }
 .recent-ratings.all { max-width: 640px; }
+
+/* ---------- Recommend: your picks on the left, "For you" on the right ---------- */
+
+.rec-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.rec-help { margin: -4px 0 0; font-size: 13px; }
+.rec-left .adder-box { max-width: none; }
+.rec-results { display: grid; gap: 16px; margin-top: 14px; }
+.rec-results:empty { display: none; }
+.rec-left .gtabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.rec-left .gtabs button {
+  font: 500 13px var(--ui); background: none; color: var(--muted); border: 0;
+  border-bottom: 2px solid transparent; padding: 8px 10px; cursor: pointer; white-space: nowrap;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+}
+.rec-left .gtabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--link); }
+.rec-left .cols { grid-template-columns: minmax(0, 1fr); }
+.rec-left .cols.tabbed > div:not(.on) { display: none; }
+.rec-left .cols.tabbed h2 { display: none; }
+.rec-right { border-left: 1px solid var(--line); padding-left: 28px; min-height: 240px; }
+.rec-right h2 { margin-top: 6px; }
+.because { margin: 14px 0 2px; font-size: 13px; color: var(--muted); }
+.because i { color: var(--fg); font-style: italic; }
+.fy-group:first-of-type .because { margin-top: 4px; }
+.fy-foot { font-size: 12px; margin-top: 12px; }
+.unlock { margin: 6px 0 8px; font-size: 15px; }
+.unlock-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+.unlock-dots i { width: 28px; height: 6px; background: var(--line); }
+.unlock-dots i.on { background: var(--link); }
+.qr-help { font-size: 12.5px; margin: 4px 0 6px; }
+.qr-list { display: grid; }
+.qr-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.qr-row .t { font-weight: 700; }
+.qr-stars { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 12px; }
+@media (max-width: 860px) {
+  .rec-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rec-right { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; }
+}
+
+/* ---------- Start here ---------- */
+
+.start-lead { font-size: 15px; max-width: 70ch; line-height: 1.55; margin: 6px 0 16px; }
+.quiz { display: grid; gap: 10px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 22px; position: relative; }
+.quiz .q { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.q-text { font-weight: 700; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 13px var(--ui); background: none; color: var(--fg); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.chip:hover { border-color: var(--link); }
+.chip[aria-pressed="true"] { background: var(--link); color: var(--bg); border-color: var(--link); font-weight: 700; }
+.quiz-reset { justify-self: start; font-size: 12.5px; }
+.start-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 18px 14px; }
+.start-grid .tag { font-size: 11.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.start-foot { margin-top: 22px; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .quiz .q { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}

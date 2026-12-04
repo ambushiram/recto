@@ -79,6 +79,7 @@ data/
   covers.json      { book id: cover image url }   (Open Library)
   colors.json      { book id: "#rrggbb" }         (most noticeable cover colour)
   lists.json       10 curated lists, books referenced by slug
+  start.json       Start here page: 'shelf' (24 shown by default, in order) and 'pool' (78 the quiz picks from), by slug; unscored ones are skipped
   featured.json    5 front-page books with written reviews, referenced by slug
   batches/         book lists waiting to be scored (from make_batches.py)
   incoming/        scored answers waiting to be added (add_scores.py moves them to incoming/done/)
@@ -109,6 +110,7 @@ docs/              the website (GitHub Pages serves this folder)
   account.html     sign in / create account / forgot password / new password / settings (?mode=signup|forgot|newpassword|confirmed)
   profile.html     profile.html?u=username. Desktop: left = 5 favourites (titles centred) then 5 recent reviews (or "x hasn't reviewed anything yet"); right = rating distribution (10 bars) then 10 most recent ratings (small cover, title, author, stars, date). Phone order: favourites (sideways strip), ratings, reviews.
   js/ratings.js    ratings: book score text, your rating, half-star widget, read-only stars
+  js/start.js      Start here: loads start.json, the 4-question quiz (mood, world, darkness, length) and its scoring
   js/reviews.js    reviews (ranked by net votes + a head start fading over 3 days), votes, review requirements, comments, moderator hide/show (logged)
   js/genres.js     genre tree helpers (parents, sub-genres, books in a genre)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
@@ -222,6 +224,15 @@ Decided after several rounds; keep it consistent.
 **2.0c status (4 Dec 2026):** ratings built. Book pages: "Rating" row (score from book_stats, shown from 5 ratings, else "Not enough ratings yet (n so far)") and "Your rating" row (half-star widget, Remove; "Sign in to rate" when signed out); both load separately so the page works without Supabase. Profiles: rating distribution (10 bars) + rated books with stars, best first; "keeps their ratings private" when hidden. Tested with the fake Supabase client. Next: 2.0d reviews, votes, comment box.
 
 **2.0d status (4 Dec 2026):** built. Book pages (below Similar books): Reviews (write/edit/delete own; rules note; 200-character minimum with counter; spoiler box hides text behind a click; reviewer's public rating shown; up/down votes with the agreed note, click again to take back, not on own; net score only; moderators can Hide/Show again, logged) and the comment box, called Chat: a narrow column right of the reviews (3/4 reviews, 1/4 chat; below the reviews on phones), Twitch-chat style one-liners, newest at the top, Enter sends, 500 characters in the page (the database allows 1500), spoilers blurred until clicked, delete own, moderators hide, refreshes every 30 seconds while the page is visible. Requirements are enforced by the database; the page explains what's missing ("once your account is 3 days old ... and you've rated 5 books"). Profile: taste line from engine.readerTaste ("Rates bleak, serious and opinionated books highest. Most-liked genres: ..."; needs 5 ratings) and profile.html?u=x&view=ratings (all ratings, sortable by recent/highest/lowest/title/year). Tested with the fake client. Next: 2.0e moderation (report links, moderator page), then the launch gate.
+
+**Recommend / Start here update (4 Dec 2026):**
+- Recommend page split in two: left = the old "books you liked" tool (groups are always tabs now), right = **For you** (engine.forYou): from all the reader's ratings, liked = above their own average (top 20), disliked books push similar ones down, liked books clustered into up to 3 tastes, 12 picks with "Because you liked A, B and C". Not editable. Needs 5 ratings (FOR_YOU_MIN); below that a "Rate N more" panel with progress dots and the first unrated books of the Start here shelf to rate in place; signed out = invitation.
+- **Start here** page (start.html, nav after Home; front-page hero says "New to reading? Start here."): hand-picked pool of acclaimed but approachable books (data/start.json, validate copies it and warns about unscored slugs), optional chip quiz that re-picks 12 live, default shelf of 24 with taglines.
+- Book page: "On lists" replaced by **Traits**, the 4 metrics where the book is furthest from the catalogue average in standard deviations (engine.bookTraits; low prescriptiveness/rigor never shown), each with a tiny 0-100 meter.
+- Front page "From the shelves" renamed "Featured reviews".
+- Title and author sit closer under covers everywhere (strips and grids), left-aligned.
+- Profile top is tinted with a left-to-right gradient of the favourites' cover colours (colors.json), fading into the page.
+- Community challenges: agreed for after launch, once there are users. "Rated during the month = read", no leaderboards, a profile badge on completion, monthly, created only by Iram, built on lists or genres. No reading shelves for now.
 
 **API scripts (done, see section 3)**
 Possible later: Batch API mode (half price, results within 24h) once runs reach thousands of books.

@@ -253,6 +253,52 @@ export function recommend(db, likedBooks) {
   };
 }
 
+// ---------- "For you": recommendations from a reader's ratings ----------
+
+// ratings: [{ book, stars }] with stars 1-10. Books rated above the reader's own average are
+// their taste; books rated well below it push similar books down. The liked books are split into
+// tastes like on the Recommend page, so a reader of Kafka and of fantasy gets both, not a blend.
+// Returns null below FOR_YOU_MIN ratings, else { groups: [ { because: [books], recommendations } ] }.
+export const FOR_YOU_MIN = 5;
+
+export function forYou(db, ratings, total = 12) {
+  const rated = ratings.filter(r => r.book);
+  if (rated.length < FOR_YOU_MIN) return null;
+  const mean = rated.reduce((s, r) => s + r.stars, 0) / rated.length;
+  const byStars = [...rated].sort((a, b) => b.stars - a.stars);   // stable: equal stars keep the given order
+
+  let liked = byStars.filter(r => r.stars - mean >= 0.5 && r.stars >= 6);
+  if (!liked.length) liked = byStars.filter(r => r.stars >= 6);       // everything rated the same
+  if (!liked.length) liked = byStars.slice(0, 3);                       // nothing rated well at all
+  liked = liked.slice(0, 20);
+  const disliked = byStars.filter(r => r.stars - mean <= -1.5 || r.stars <= 4).slice(-8).map(r => r.book);
+
+  const starsOf = new Map(rated.map(r => [r.book.id, r.stars]));
+  const clusters = clusterBooks(liked.map(r => r.book), db)
+    .map(group => ({ group, weight: group.reduce((s, b) => s + (starsOf.get(b.id) - mean + 1), 0) }))
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 3);
+  const totalWeight = clusters.reduce((s, c) => s + c.weight, 0);
+  const pool = candidates(db, rated.map(r => r.book));
+  const used = new Set();
+
+  const penalty = book => disliked.length ? 0.4 * Math.max(...disliked.map(d => similarity(d, book))) : 0;
+  const groups = clusters.map(({ group, weight }) => {
+    const n = clusters.length === 1 ? total : Math.max(3, Math.round(total * weight / totalWeight));
+    const center = centroid(group);
+    const picks = pool.filter(b => !used.has(b.id))
+      .map(b => ({ book: b, score: similarity(center, b) - penalty(b) }))
+      .sort((x, y) => y.score - x.score)
+      .slice(0, n);
+    picks.forEach(p => used.add(p.book.id));
+    return {
+      because: [...group].sort((a, b) => starsOf.get(b.id) - starsOf.get(a.id)).slice(0, 3),
+      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, group, p.book) })),
+    };
+  });
+  return { groups };
+}
+
 // ---------- series ----------
 
 // A series' profile is the average of its volumes, so it can be compared like a book.
@@ -459,6 +505,30 @@ function clusterLabel(db, center, group) {
 // ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than
 // the reader's own average they liked it, so "rates bleak books highest" means what it says.
 // Returns { words: ["bleak", ...], genres: [genre ids] } or null with too few ratings.
+// A book's most distinctive traits: the metrics where it sits furthest from the catalogue
+// average (measured in standard deviations, so a scale where most books score low, like humor,
+// only counts when the book really stands out). Returns [{ key, term, value, high }].
+export function bookTraits(db, book, n = 4) {
+  if (!db.metricSpread) {
+    db.metricSpread = {};
+    for (const key of ALL_METRICS) {
+      const values = db.books.map(b => b.metrics[key]).filter(v => v != null);
+      const mean = db.metricMeans[key];
+      db.metricSpread[key] = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length) || 1;
+    }
+  }
+  return ALL_METRICS.filter(key => book.metrics[key] != null)
+    .map(key => {
+      const value = book.metrics[key], high = value > db.metricMeans[key];
+      return { key, value, high, z: Math.abs(value - db.metricMeans[key]) / db.metricSpread[key],
+               term: METRIC_TERMS[key][high ? "high" : "low"] };
+    })
+    .filter(t => t.z >= 0.75)
+    .filter(t => t.high || !["prescriptiveness", "rigor"].includes(t.key))  // "not preachy" isn't a trait worth naming
+    .sort((a, b) => b.z - a.z)
+    .slice(0, n);
+}
+
 export function readerTaste(db, ratings, minRatings = 5) {
   if (ratings.length < minRatings) return null;
   const mean = ratings.reduce((s, r) => s + r.stars, 0) / ratings.length;

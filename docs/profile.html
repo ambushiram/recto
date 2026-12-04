@@ -106,7 +106,7 @@ try {
     taste.genres.length ? `Most-liked genres: ${taste.genres.map(g => `<a href="${genreUrl(g)}">${esc(db.genreById[g].name)}</a>`).join(", ")}.` : "",
   ].filter(Boolean).join(" ")}</p>`;
 
-  box.innerHTML = `
+  box.innerHTML = `<div class="band profile-band" id="profile-band">
     <h1>${esc(person.username)}</h1>
     <p class="muted lead">Member since ${since} · ${ratings.length} ${ratings.length === 1 ? "rating" : "ratings"}${
       own ? ` · <a href="account.html">Settings</a>` : ""}</p>
@@ -117,7 +117,19 @@ try {
         <section id="reviews"></section>
       </div>
       <section class="profile-right" id="ratings"></section>
-    </div>`;
+    </div></div>`;
+
+  // the background takes its colours from the favourites' covers, left to right in favourite order
+  function paintBand(favs) {
+    const band = document.getElementById("profile-band");
+    const colors = [1, 2, 3, 4, 5].map(p => favs[p] && favs[p].color).filter(Boolean);
+    band.classList.toggle("tinted", colors.length > 0);
+    if (!colors.length) return;
+    const stops = (colors.length === 1 ? [colors[0], colors[0]] : colors)
+      .map(c => `color-mix(in srgb, ${c} 34%, var(--bg))`).join(", ");
+    band.style.setProperty("--fav-gradient", `linear-gradient(100deg, ${stops})`);
+    band.style.setProperty("--cover-color", colors[0]);
+  }
 
   // ---------- favourites (editable on your own profile) ----------
   const favBox = document.getElementById("favourites");
@@ -144,6 +156,7 @@ try {
         </div>
       </div>`;
     };
+    paintBand(favs);
     const filled = [1, 2, 3, 4, 5].filter(p => favs[p]).length;
     favBox.innerHTML = `
       <h2>Favourites</h2>
