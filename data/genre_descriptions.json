@@ -1,0 +1,702 @@
+{
+  "literary_and_realist_fiction": {
+    "name": "Literary & Realist Fiction",
+    "text": "Literary and realist fiction is a broad category of novels and stories in which character, language and theme take priority over plot conventions. Most of it is set in recognisable worlds, whether contemporary or historical, and examines individual psychology, family life, social structures and moral questions. Its range runs from plain, observational realism to formally experimental and philosophical work."
+  },
+  "psychological_fiction": {
+    "name": "Psychological fiction",
+    "text": "Psychological fiction centres on the inner lives of its characters, treating motive, perception, memory and emotional conflict as the main subject rather than outward events. Narration often stays close to one consciousness, using first-person voice, interior monologue or free indirect style, and plot tends to follow shifts in a character's state of mind. It overlaps with realist fiction but gives mental processes more weight than social setting."
+  },
+  "book_club_fiction": {
+    "name": "Book-club fiction",
+    "text": "Book-club fiction is an informal category of accessible, character-driven novels chosen for their suitability for group discussion. These books usually centre on emotionally charged situations, such as grief, family, love, war or personal reinvention, and raise moral or social questions that invite differing opinions. Compared with more experimental literary fiction, the prose and structure tend to be straightforward, and the pacing leans toward the commercial."
+  },
+  "slice_of_life": {
+    "name": "Slice of life",
+    "text": "Slice of life fiction depicts ordinary experience in a particular time and place, with little reliance on dramatic plot. Its attention falls on routines, relationships, small decisions and passing moments, and the narrative often follows no strong arc toward a climax or resolution. Compared with broader literary and realist fiction, it places less weight on major events or sustained conflict and more on texture and observation."
+  },
+  "domestic_and_family_saga": {
+    "name": "Domestic & family saga",
+    "text": "Domestic & family saga centres on the lives of a household or a family line, following relationships between parents, children, siblings and spouses as they develop under pressure. Plots turn on marriage, inheritance, loss, secrets and obligation, often across years or generations. Unlike broader literary fiction, the family itself is the main unit of the story, and its shifting loyalties and conflicts drive the narrative."
+  },
+  "coming_of_age": {
+    "name": "Coming-of-age",
+    "text": "Coming-of-age fiction follows a young protagonist through the transition from childhood or adolescence to adulthood. The narrative usually centres on formative experiences such as loss, first love, moral choice or conflict with family and society, and on the gradual change in the character's understanding of themselves and the world. Unlike broader literary and realist fiction, it is organised around that process of maturation, often tracing it across a span of years."
+  },
+  "school_story": {
+    "name": "School story",
+    "text": "School stories are novels set mainly in an educational institution, most often a secondary school or boarding school, in which classrooms, dormitories, teachers and peer groups shape the plot. Within coming-of-age fiction, they concentrate on adolescence as it unfolds in a closed, rule-bound community with its own hierarchies and pressures. The genre includes realist fiction as well as stories that move the school setting into speculative or imagined worlds."
+  },
+  "campus_and_academic_fiction": {
+    "name": "Campus & academic fiction",
+    "text": "Campus & academic fiction is set in universities and colleges and centres on students, lecturers and administrators, along with the institutions that employ and shape them. Typical subjects include scholarly ambition, rivalry, teaching, intellectual friendship and the pressures of university life. The tone ranges from satirical to elegiac. Dark academia is a sub-genre that adds secrecy, moral transgression and violence to the academic setting."
+  },
+  "dark_academia": {
+    "name": "Dark academia",
+    "text": "Dark academia is a strand of campus fiction set in elite, often isolated educational institutions, where intense study of classics, literature or art shapes the characters' lives. Close-knit student circles, secrecy and moral transgression, frequently ending in violence or ruin, replace the satire and social comedy of the wider campus novel. Its tone is brooding and introspective, with a strong sense of place."
+  },
+  "social_realism": {
+    "name": "Social realism",
+    "text": "Social realism covers fiction that depicts the conditions of ordinary life, especially those shaped by class, poverty, labour and institutional power. It favours plain, observed detail over romance or idealisation, and treats individual hardship as the product of wider social circumstances. It overlaps with literary realism but puts greater weight on social critique, often with a political aim."
+  },
+  "kitchen_sink_realism": {
+    "name": "Kitchen sink realism",
+    "text": "Kitchen sink realism is a form of social realism that emerged in Britain in the late 1950s, across theatre, fiction, film and television. It portrays the domestic lives of working-class people, usually in industrial towns, with attention to cramped housing, wage labour, family tension and thwarted ambition. Compared with wider social realism, it is more tightly focused on home and local community, and often features angry, disaffected young protagonists."
+  },
+  "socialist_realism": {
+    "name": "Socialist realism",
+    "text": "Socialist realism is a state-sponsored mode of fiction that originated in the Soviet Union and was formally adopted in 1934. It depicts working life, industrial and collective endeavour, and political struggle in a realistic style, usually with a positive hero whose growth in class consciousness serves a larger ideological purpose. Unlike broader social realism, which tends to examine social conditions critically, it was required to affirm the ideals of the socialist state."
+  },
+  "urban_fiction": {
+    "name": "Urban fiction",
+    "text": "Urban fiction is realist writing set in the contemporary inner city, concerned with the daily conditions of its residents, including poverty, crime, housing, policing and the informal economy. It is usually written in a direct, vernacular voice and often draws on the experience of Black and Latino communities in American cities. Unlike broader social realism, it centres on a single urban setting and its street culture."
+  },
+  "regional_fiction": {
+    "name": "Regional fiction",
+    "text": "Regional fiction is set in a particular geographic area, and its landscape, dialect, customs, history and social structures shape both plot and characters. The place functions as more than backdrop: it informs how people speak, work, worship and understand themselves. It differs from broader realist fiction in this close attention to local detail, and it includes sub-genres such as Southern Gothic and pastoral and rural writing."
+  },
+  "southern_gothic": {
+    "name": "Southern Gothic",
+    "text": "Southern Gothic sets the conventions of Gothic fiction in the American South, using decaying estates, small towns and fractured families as the backdrop for stories of moral and social decay. Typical concerns include the legacy of slavery and the Civil War, class and racial hierarchies, religious extremity, and violence or madness within the family. It differs from other regional fiction in its grotesque characters and its dark, often ironic tone. The mode developed in the early twentieth century."
+  },
+  "pastoral_and_rural": {
+    "name": "Pastoral & rural",
+    "text": "Pastoral and rural fiction is set in the countryside, on farms, in villages or in wild landscapes, and treats place as a central force in the story rather than a backdrop. Its plots often follow the seasons, agricultural labour, close communities and a character's bond with the land. Unlike broader regional fiction, it centres on rural life specifically, and its tone ranges from idyllic to unsparing."
+  },
+  "political_and_social_fiction": {
+    "name": "Political & social fiction",
+    "text": "Political and social fiction examines how power, institutions and social structures shape individual lives. Its subject matter includes government and authoritarianism, class, race, poverty, justice and ideological conflict, treated through realistic narratives or extended imagined scenarios. Unlike fiction centred mainly on personal relationships or private experience, it makes the pressures of the wider society its central concern."
+  },
+  "prison_fiction": {
+    "name": "Prison fiction",
+    "text": "Prison fiction takes confinement as its central setting or premise, following inmates, guards, or those held in detention under legal or political authority. It concerns the daily routines, hierarchies and psychology of incarceration, and often examines justice, punishment and state power. Unlike crime fiction, the emphasis falls on life inside rather than on the offence or its investigation."
+  },
+  "legal_fiction": {
+    "name": "Legal fiction",
+    "text": "Legal fiction centres on the law and the people who work within it, including lawyers, judges, defendants and jurors. Trials, investigations and disputes drive the plot, and the courtroom often serves as a stage for larger questions of justice, prejudice and moral responsibility. It differs from the legal thriller in giving less weight to suspense and more to character and social context."
+  },
+  "historical_fiction": {
+    "name": "Historical fiction",
+    "text": "Historical fiction sets invented or dramatised stories in a real past period, with attention to the customs, material conditions and events of the time. Characters may be fictional, historical figures, or a mixture of both. It differs from the wider category of literary and realist fiction in that the setting is itself a researched subject, and from history writing in that it relies on imagined scenes, dialogue and interior lives."
+  },
+  "biographical_novel": {
+    "name": "Biographical novel",
+    "text": "A biographical novel takes the life of a real person as its framework and fills it out with invented scenes, dialogue and interior thought. It differs from a biography in that the author reconstructs what the record does not supply, and from wider historical fiction in that the narrative stays centred on one documented individual. Treatment ranges from close adherence to the known facts to freer imaginative interpretation."
+  },
+  "ancient_world_setting": {
+    "name": "Ancient world setting",
+    "text": "Historical fiction set in antiquity, usually in the Mediterranean world, the Near East or the early empires of Asia, covering periods such as Bronze Age Greece, classical Athens, the Roman Republic and Empire, and Egypt under the pharaohs. Novels may follow invented characters or fictionalised historical figures, and some retell myth or epic from a human perspective. Sources are fragmentary, so authors fill gaps with imagination and reconstruction."
+  },
+  "medieval_setting": {
+    "name": "Medieval setting",
+    "text": "Medieval setting covers historical fiction set in Europe and neighbouring regions between roughly the fifth and fifteenth centuries. Typical subjects include monastic and court life, feudal obligation, the Church, plague, crusade and pilgrimage. These novels usually reconstruct period belief and daily routine in detail, and some also draw on the mindset of medieval thought, such as scholastic debate or religious heresy, to shape plot and theme."
+  },
+  "philosophical_fiction": {
+    "name": "Philosophical fiction",
+    "text": "Philosophical fiction uses narrative to examine questions of ethics, free will, meaning, knowledge and the nature of human existence. Plot and character serve as vehicles for ideas, which are tested through the choices and circumstances of the people depicted rather than argued in the abstract. It differs from philosophy proper in working through story, and it includes existentialist and absurdist fiction as sub-genres."
+  },
+  "existentialist_fiction": {
+    "name": "Existentialist fiction",
+    "text": "Existentialist fiction dramatises questions of freedom, choice, responsibility and the apparent meaninglessness of existence through the experience of individual characters. Narratives tend to centre on isolated or alienated figures in confrontation with absurd or indifferent circumstances, often told in the first person. It is narrower than philosophical fiction generally, being tied to existentialist thought, which took shape mainly in twentieth-century Europe."
+  },
+  "absurdist_fiction": {
+    "name": "Absurdist fiction",
+    "text": "Absurdist fiction presents human existence as lacking inherent meaning or order, often through protagonists who face illogical situations, impersonal institutions or events that resist explanation. Unlike broader philosophical fiction, which tends to argue positions through character and plot, it dramatizes the gap between human desire for meaning and an indifferent world. Narration is frequently flat, detached or darkly comic."
+  },
+  "modernist_and_experimental": {
+    "name": "Modernist & experimental",
+    "text": "Modernist and experimental fiction departs from the conventions of linear, realist narrative. It favours fragmented chronology, shifting or unreliable perspectives, stream of consciousness, and attention to the form of the text itself. Its sub-genres range from early twentieth-century modernism and the Dada and Surrealist movements to postmodern and metafictional works that question how fiction is constructed."
+  },
+  "modernism": {
+    "name": "Modernism",
+    "text": "Modernist fiction emerged in the early twentieth century, when writers abandoned the linear plots and omniscient narration of the nineteenth-century realist novel. Its characteristic methods include stream of consciousness, shifting viewpoints, fragmented chronology and a focus on inner perception over external event. Alienation, memory, the unreliability of experience and the strain of modern life recur as concerns."
+  },
+  "postmodernism": {
+    "name": "Postmodernism",
+    "text": "Postmodernist fiction questions the stability of narrative, authorship and meaning. It favours fragmented or nested structures, unreliable narrators, parody, pastiche, digression and self-reference, and often mixes historical material with invention, or high and popular culture. It developed after the Second World War out of modernism, but is more sceptical of any unifying order and more playful in its treatment of form."
+  },
+  "metafiction": {
+    "name": "Metafiction",
+    "text": "Metafiction is fiction that draws attention to its own status as a constructed work. Narrators comment on the act of writing, authors enter their own stories, and conventions of plot, character and genre are exposed, parodied or questioned. Though the technique has older precedents, it became a defining concern of postmodern writing, and it differs from other experimental fiction in making the relationship between text and reader part of its subject."
+  },
+  "surrealist_fiction": {
+    "name": "Surrealist fiction",
+    "text": "Surrealist fiction applies the methods of the surrealist movement to prose, relying on dream logic, abrupt juxtaposition and the irrational in place of causal plotting. Its narratives often treat impossible events as unremarkable, and it draws on free association and the unconscious. It differs from fantasy in having no invented, internally consistent world, and from other experimental fiction in its roots in the movement that began in 1920s France."
+  },
+  "dada": {
+    "name": "Dada",
+    "text": "Dada was an avant-garde movement that began in Zurich in 1916, in reaction to the First World War and the social order that had produced it. In literature it favours nonsense, chance procedures, sound poems and collage over coherent narrative, treating logic and conventional meaning as discredited. Unlike Surrealism, which followed it, Dada has no interest in dream or the unconscious as a source of order."
+  },
+  "magical_realism": {
+    "name": "Magical realism",
+    "text": "Magical realism presents supernatural or impossible events as ordinary parts of an otherwise realistic world, with narrators and characters accepting them without surprise or explanation. It is closely associated with twentieth-century Latin American writing, though it has since appeared in many literatures. Unlike fantasy, it keeps its setting recognisably real and often uses the marvellous to address history, politics and memory."
+  },
+  "autofiction": {
+    "name": "Autofiction",
+    "text": "Autofiction blends autobiography with invented material, typically with a narrator who closely resembles the author and draws on documented events from the author's life. Unlike memoir, it makes no claim to strict factual accuracy and often alters names, incidents or chronology. Unlike conventional fiction, it keeps the author's own experience as its main subject, and some works use that tension between fact and invention as a theme."
+  },
+  "tragedy": {
+    "name": "Tragedy",
+    "text": "Tragedy covers works in which a central figure or group moves toward ruin, loss or death, usually through a combination of personal flaw, circumstance and forces beyond individual control. The form descends from classical Greek drama and has been adapted across plays and novels. Unlike a general serious drama, a tragedy treats its catastrophe as the shape of the whole work, not an incident within it."
+  },
+  "comedy": {
+    "name": "Comedy",
+    "text": "Comedy covers works in which humour is the central means of engaging with their subject. The range is wide, from gentle social observation and domestic farce to bleak, absurd or openly political treatments of war, institutions and human folly. Tone varies from light to dark, and the laughter often serves to examine behaviour, convention or power rather than simply to amuse."
+  },
+  "satire": {
+    "name": "Satire",
+    "text": "Satire uses humour, irony, exaggeration and parody to expose and criticise human folly, vice and social institutions. Where comedy more broadly aims at amusement, satire directs its laughter at a target, such as a government, an industry, a social class or a cultural habit. It appears in many forms, including fable, fantasy, realist fiction and dystopian narrative."
+  },
+  "political_satire": {
+    "name": "Political satire",
+    "text": "Political satire uses humour, irony and exaggeration to criticise governments, politicians, ideologies and the exercise of power. It often works through allegory, fable or fantasy, placing real institutions and events at a remove through invented states, talking animals or supernatural intrusions. Where satire in general may target any social failing, this subgenre is concerned specifically with authority, propaganda and the abuse of office."
+  },
+  "parody": {
+    "name": "Parody",
+    "text": "Parody is a form of comedy that imitates the style, conventions or content of an existing work, genre or author, usually to mock, comment on or play with its model. It relies on the reader's familiarity with what is being imitated, and its methods include exaggeration, incongruity and deliberate misuse of established forms. Where broader comedy may stand on its own, parody depends on a target."
+  },
+  "black_comedy": {
+    "name": "Black comedy",
+    "text": "Black comedy treats death, war, violence, disease and moral corruption as material for humour. It differs from broader comedy in that the laughter arises from grim or taboo circumstances and is often tied to absurdity, institutional indifference or the breakdown of social order. Tone is typically deadpan or satirical, and resolutions are seldom consoling."
+  },
+  "absurdist_comedy": {
+    "name": "Absurdist comedy",
+    "text": "Absurdist comedy builds humour from situations that defy logic, convention or reasonable cause and effect, and it plays them out with a straight face. Characters often pursue ordinary aims inside an irrational world, or apply rigorous reasoning to nonsensical premises. It differs from broader comedy in treating illogic as the central device rather than an occasional source of jokes, and it frequently carries an undertone of philosophical unease about meaning and order."
+  },
+  "comedy_of_manners": {
+    "name": "Comedy of manners",
+    "text": "Comedy of manners treats the behaviour, conventions and social ambitions of a narrow, usually genteel class, with wit and irony as its chief tools. Plots tend to turn on courtship, money, reputation and etiquette, and the humour comes from the gap between how characters present themselves and what they want. It differs from broader comedy in its restraint, its attention to dialogue and its close observation of social codes."
+  },
+  "romance": {
+    "name": "Romance",
+    "text": "Romance centres on the development of a romantic relationship, usually between two main characters, and treats that relationship as the core of the plot rather than a subplot. The genre ranges widely in tone, from comic and lighthearted to tragic, and in setting, from historical periods to the present day and to supernatural worlds. Many works are expected to end with the couple united, while others follow love through loss or conflict."
+  },
+  "contemporary_romance": {
+    "name": "Contemporary romance",
+    "text": "Contemporary romance is set in the present day or recent past and centres on the development of a romantic relationship between realistic characters. Plots draw on ordinary settings and concerns such as work, family, class, health and past trauma, and the central relationship drives the narrative. Unlike historical romance, it uses modern social norms; unlike speculative romance, it generally avoids invented worlds or supernatural elements."
+  },
+  "romantic_comedy": {
+    "name": "Romantic comedy",
+    "text": "Romantic comedy is a branch of romance in which the central love story is developed through humour, misunderstanding and social awkwardness. Its plots commonly rely on mismatched or antagonistic pairs, fake relationships, forced proximity or rivalry that gives way to attachment, and they follow the convention of a happy ending. Compared with the wider romance genre, the tone is lighter and the emphasis falls on wit, banter and comic situations."
+  },
+  "historical_romance": {
+    "name": "Historical romance",
+    "text": "Historical romance is a subgenre of romance in which a love story unfolds in a defined past period, with the central relationship shaped by the customs, class structures and events of that era. Settings range from medieval Europe to the mid-twentieth century. Unlike contemporary romance, the lovers' choices are constrained by period norms such as arranged marriage, inheritance law or war."
+  },
+  "melodrama": {
+    "name": "Melodrama",
+    "text": "Melodrama is a subgenre of romance in which love is tested by heightened emotion, sharp moral contrasts and sudden reversals of fortune. Plots turn on separation, secrets, sacrifice, betrayal and illness, and feeling is given full, open expression rather than restraint. Compared with the wider romance genre, the emphasis falls less on courtship than on the suffering and endurance that surround it."
+  },
+  "paranormal_romance": {
+    "name": "Paranormal romance",
+    "text": "Paranormal romance is a subgenre of romance in which the central relationship involves or is shaped by supernatural elements. Typical figures include vampires, shapeshifters, witches, ghosts and other beings outside ordinary human experience. Unlike general romance, the supernatural setting or the nature of a character drives the plot and the obstacles to the couple, and the story usually still ends with the relationship intact."
+  },
+  "dark_romance": {
+    "name": "Dark romance",
+    "text": "Dark romance is a subgenre of romance in which the central relationship is built on morally troubling material, such as obsession, stalking, coercion, captivity, or violence. Love interests are often criminals or otherwise dangerous, and the tension comes from power imbalance and menace. Unlike conventional romance, it does not always guarantee a conventional happy ending."
+  },
+  "sports_romance": {
+    "name": "Sports romance",
+    "text": "Sports romance is a subgenre of romance in which the central relationship develops within the world of competitive athletics. Protagonists are typically players, coaches, trainers or others connected to a team, and the plot often draws on training schedules, rivalries, injuries and the pressures of a season. Unlike romance in general, the sporting setting shapes the characters' goals and the obstacles between them."
+  },
+  "erotica": {
+    "name": "Erotica",
+    "text": "Erotica centres on sexual desire and sexual experience as the main subject of the narrative, with relationships and emotional development serving that focus rather than leading it. Unlike mainstream romance, it does not require a conventional courtship plot or a settled happy ending, and its depictions of intimacy are generally explicit and extended."
+  },
+  "mystery_crime_and_thriller": {
+    "name": "Mystery, Crime & Thriller",
+    "text": "Mystery, Crime & Thriller covers fiction organised around a crime, a threat or a hidden truth. The category spans puzzle-driven investigations, studies of criminals and the societies around them, morally ambiguous urban fiction, and suspense narratives built on danger and pursuit. Its sub-genres differ in emphasis, from solving a question to the experience of risk, but all rely on tension and the gradual disclosure of information."
+  },
+  "mystery": {
+    "name": "Mystery",
+    "text": "Mystery fiction is organised around a puzzle, usually a crime such as a murder or disappearance, whose solution is withheld until late in the narrative. A detective, professional or amateur, gathers clues and interviews suspects while the author sets out evidence for the reader to weigh. It differs from the broader crime and thriller genres in giving priority to deduction and revelation over danger, pursuit or the criminal's perspective."
+  },
+  "whodunit": {
+    "name": "Whodunit",
+    "text": "The whodunit is a form of mystery built around the identity of a culprit. A crime, usually a murder, is committed early, and a closed circle of suspects is examined through clues, alibis and interviews until the solution is revealed. Unlike other crime fiction, it centres on the puzzle of deduction rather than on pursuit, danger or the criminal's psychology."
+  },
+  "cozy_mystery": {
+    "name": "Cozy mystery",
+    "text": "Cozy mystery is a subgenre of the traditional mystery in which violence and sexual content occur offstage and the tone stays restrained. The setting is usually a small, close-knit community, and the sleuth is an amateur, such as a shopkeeper, baker or retired teacher. The puzzle is solved through observation and conversation, and order is restored at the end. Compared with the wider mystery genre, it gives little attention to forensic or procedural detail."
+  },
+  "police_procedural": {
+    "name": "Police procedural",
+    "text": "Police procedural is a form of crime fiction centred on the routine work of law enforcement: gathering evidence, interviewing witnesses, filing reports and following chains of command. Investigations are usually carried out by a team of professionals, not a lone amateur or private detective, and the narrative often attends to bureaucracy, forensic method and the strain the work places on officers' personal lives. It took recognisable shape in mid-twentieth-century American writing."
+  },
+  "noir": {
+    "name": "Noir",
+    "text": "Noir is crime fiction concerned with moral corruption, fatalism and the darker side of human nature rather than with the solving of a puzzle. Protagonists are often compromised, and institutions such as the police, business and government are shown as complicit or ineffective. It differs from the conventional detective story in that justice is uncertain and resolutions tend to be bleak."
+  },
+  "hardboiled": {
+    "name": "Hardboiled",
+    "text": "Hardboiled fiction centres on a tough, often solitary investigator, typically a private detective, working in a corrupt urban setting where police, politicians and business interests are compromised. The prose is terse and unsentimental, with sharp dialogue and frequent violence. It emerged in 1920s America, and differs from the puzzle-driven traditional mystery by stressing atmosphere, moral ambiguity and the detective's own code over the solving of a riddle."
+  },
+  "nordic_noir": {
+    "name": "Nordic noir",
+    "text": "Nordic noir is crime fiction set in Scandinavia and the wider Nordic region, marked by bleak landscapes, long winters and a sombre, restrained tone. It often pairs police procedure or investigative journalism with social criticism, examining institutional failure, inequality and violence beneath the surface of welfare-state societies. Unlike classic American noir, its protagonists are frequently civil servants or professionals rather than private detectives."
+  },
+  "crime": {
+    "name": "Crime",
+    "text": "Crime fiction takes criminal acts and the people who commit them as its central subject, often following the offender's methods, motives and circumstances rather than the detective's pursuit. It covers organised crime, conspiracies, violence and their social context. Unlike the whodunit, the puzzle of identity matters less than the workings of the crime and its consequences."
+  },
+  "gangster": {
+    "name": "Gangster",
+    "text": "Gangster fiction centres on organised criminal enterprises, such as mafias, syndicates and street gangs, and follows their members from the inside. Typical subjects are the rise and fall of a criminal career, loyalty and betrayal within the group, territorial rivalry, and the corruption of local institutions. Unlike detective fiction, the offenders rather than the investigators are the protagonists."
+  },
+  "heist": {
+    "name": "Heist",
+    "text": "Heist fiction centres on the planning and execution of a single large theft, usually carried out by a team of specialists, each with a distinct skill such as safecracking, forgery or infiltration. The plot typically follows a recruitment phase, a detailed plan, and an execution in which events diverge from that plan. It differs from wider crime fiction in following the perpetrators rather than the investigators, and it appears in settings ranging from contemporary cities to invented worlds."
+  },
+  "thriller": {
+    "name": "Thriller",
+    "text": "Thrillers are driven by tension and the threat of imminent danger, with the stakes set early and escalating toward a climax. Where a classic mystery reconstructs a past crime, a thriller centres on what is about to happen, whether to an individual, a family or a wider society. Its sub-genres are mostly defined by setting or by the source of the danger."
+  },
+  "psychological_thriller": {
+    "name": "Psychological thriller",
+    "text": "Psychological thrillers centre on the minds and motives of their characters rather than on chases or procedural detail. Tension comes from deception, obsession, memory and mistrust, and the narrative often relies on unreliable narrators, concealed information and late revisions of what the reader has been told. Compared with the wider thriller genre, the threat is usually domestic or interpersonal, and the action is more contained."
+  },
+  "domestic_thriller": {
+    "name": "Domestic thriller",
+    "text": "Domestic thrillers set their danger within ordinary private life: marriages, families, households and close friendships. The threat usually comes from someone the protagonist knows well, and the tension depends on secrets, lies and unreliable perception rather than on external plots of espionage or organised crime. Narration is often first-person or shifts between several viewpoints, and the genre became prominent in the 2010s."
+  },
+  "political_thriller": {
+    "name": "Political thriller",
+    "text": "Political thrillers build suspense around the pursuit, defence or abuse of governmental power. Their plots typically involve conspiracies, assassinations, election manipulation, intelligence operations or threats to national security, and their protagonists are often officials, journalists, agents or ordinary citizens drawn into high-level intrigue. Compared with the wider thriller category, institutions and state decision-making are central to the stakes rather than a backdrop."
+  },
+  "spy": {
+    "name": "Spy",
+    "text": "Spy fiction centres on intelligence work: the recruitment and handling of agents, surveillance, infiltration, and the running of covert operations on behalf of a state. It differs from the wider thriller in its attention to institutions and secrecy, with plots often turning on betrayal, divided loyalties and moral compromise. Many works are set against real conflicts, especially the Cold War."
+  },
+  "legal_thriller": {
+    "name": "Legal thriller",
+    "text": "Legal thrillers centre their suspense on the legal system, with lawyers, prosecutors or judges as protagonists and the courtroom, the trial process or a case under preparation as the main arena. Unlike the wider thriller genre, the danger often arises from evidence, testimony and procedure, and from the ethical pressures placed on those who practise law. The form took shape in twentieth-century American fiction."
+  },
+  "techno_thriller": {
+    "name": "Techno-thriller",
+    "text": "Techno-thrillers are thrillers in which advanced technology, usually military, scientific or computational, drives the plot and shapes the stakes. They tend to rely on detailed, plausible-seeming explanations of how systems work, and on characters such as engineers, soldiers, researchers or analysts who understand them. Unlike the broader thriller, the danger often arises from the technology itself or from its misuse. The form took shape in the 1980s."
+  },
+  "conspiracy_thriller": {
+    "name": "Conspiracy thriller",
+    "text": "The conspiracy thriller centres on a protagonist who uncovers a hidden plot by a secret group, a corrupt institution or elements within government. The narrative usually follows the gradual exposure of the scheme through investigation, documents, coded clues and betrayals. Unlike the broader thriller, it relies less on a single pursuit or threat and more on the question of who can be trusted."
+  },
+  "science_fiction": {
+    "name": "Science Fiction",
+    "text": "Science fiction is fiction that explores the effects of imagined scientific, technological or social change, usually by setting its stories in the future, in space, in alternate histories or on other worlds. Its range runs from rigorously extrapolated speculation to political allegory and adventure. Works in the genre often examine how institutions, societies and individuals respond to new conditions."
+  },
+  "hard_sf": {
+    "name": "Hard SF",
+    "text": "Hard SF is a subgenre of science fiction that grounds its speculation in established science and technology, with close attention to physical plausibility. Plots frequently turn on engineering problems, orbital mechanics, biology or chemistry, and the narrative works through them in detail. Unlike softer science fiction, it treats scientific accuracy as a constraint rather than a backdrop."
+  },
+  "space_opera": {
+    "name": "Space opera",
+    "text": "Space opera is science fiction set on a large interstellar stage, typically involving star-spanning empires, fleets, rival political powers and the personal fates of those caught up in them. It emphasises adventure, conflict and intrigue over rigorous scientific extrapolation, and often draws on the structures of epic, romance and dynastic drama. The term originated in 1940s American pulp magazines, and the genre has since expanded to include military SF as a sub-genre."
+  },
+  "military_sf": {
+    "name": "Military SF",
+    "text": "Military SF centres on armed conflict in a science-fictional setting, usually involving interstellar or interplanetary war, advanced weaponry and the structures of military life. Narratives tend to follow soldiers, officers or cadets, and attend to training, command, logistics and tactics. Compared with wider space opera, it gives more weight to the institutions of war and the moral costs of fighting."
+  },
+  "first_contact": {
+    "name": "First contact",
+    "text": "First contact is a subgenre of science fiction concerned with the first meeting between humans and an intelligent species from elsewhere. Its stories centre on the problems of recognition, communication and mutual understanding, and often on how individuals or societies respond to the encounter. Unlike general alien-invasion fiction, it does not assume that the meeting will be hostile or that conflict drives the plot."
+  },
+  "cyberpunk": {
+    "name": "Cyberpunk",
+    "text": "Cyberpunk is a subgenre of science fiction set in near-future societies shaped by advanced computing, networked information and invasive biotechnology. Its stories typically centre on hackers, mercenaries and other marginal figures operating in cities dominated by powerful corporations. Compared with broader science fiction, it focuses less on space travel and more on technology's effect on class, identity and the limits of the human body. It emerged in the early 1980s."
+  },
+  "retrofuturism": {
+    "name": "Retrofuturism",
+    "text": "Retrofuturism is science fiction that imagines the future as people of an earlier era pictured it, drawing on the aesthetics, technologies and social assumptions of past decades. Where mainstream science fiction extrapolates from the present, retrofuturist works look backward to earlier visions, such as Victorian machinery or mid-century atomic optimism, and rebuild them as alternate or nostalgic worlds."
+  },
+  "steampunk": {
+    "name": "Steampunk",
+    "text": "Steampunk imagines an alternate or future history in which steam power and nineteenth-century technology remain dominant or have been combined with fantastical inventions. Stories are most often set in Victorian Britain or the American West and feature airships, clockwork automata and analytical engines. It differs from other retrofuturism in its focus on industrial-era aesthetics and the social tensions of that age, such as class, empire and mechanisation."
+  },
+  "dystopian": {
+    "name": "Dystopian",
+    "text": "Dystopian fiction depicts societies in which social, political or technological organisation has produced oppression, deprivation or the erosion of individual freedom. The setting is usually an imagined future, and the story follows how its rules are enforced and how characters live within or against them. Unlike utopian fiction, it examines the costs of an ordered society, often as a warning about present tendencies."
+  },
+  "totalitarian_dystopia": {
+    "name": "Totalitarian dystopia",
+    "text": "Totalitarian dystopia is a subgenre of dystopian fiction in which an all-controlling state dominates public and private life. Typical features include pervasive surveillance, enforced ideology, rewritten history, censorship, and the suppression of dissent through propaganda or force. Unlike dystopias driven by ecological collapse or corporate power, the central threat here is political authority that seeks total command over its citizens' bodies, speech and thought."
+  },
+  "utopian": {
+    "name": "Utopian",
+    "text": "Utopian fiction depicts an imagined society organised to a coherent set of ideals, usually presented as better than the author's own. The narrative often follows a visitor who tours the community and learns how its institutions, economy and customs work, so the form leans toward social and political argument rather than plot. Within science fiction, it frequently draws on technology or future settings to test those ideas."
+  },
+  "post_apocalyptic": {
+    "name": "Post-apocalyptic",
+    "text": "Post-apocalyptic fiction is set after a catastrophe that has largely destroyed or transformed civilisation, such as nuclear war, pandemic, ecological collapse or an unexplained cataclysm. Its focus is on survivors and the world they inherit: scarcity, the breakdown of social order, and the attempt to preserve or rebuild moral and cultural life. Unlike apocalyptic fiction, which centres on the disaster itself, it concerns the aftermath."
+  },
+  "alternate_history": {
+    "name": "Alternate history",
+    "text": "Alternate history imagines a world in which a real historical event ended differently, then follows the political, social and personal consequences. The point of divergence is usually a specific moment, such as the outcome of a war or an election, and the narrative works out what would plausibly have followed. Unlike most science fiction, it looks to a changed past rather than to an invented future."
+  },
+  "time_travel": {
+    "name": "Time travel",
+    "text": "Time travel fiction centres on characters who move, by machine, magic or an unexplained condition, to a point in the past or future. Its stories often turn on causality and paradox, the problem of altering events, and the contrast between historical periods. It overlaps with historical fiction and romance, and its mechanism may be scientific or left deliberately vague."
+  },
+  "social_sf": {
+    "name": "Social SF",
+    "text": "Social science fiction takes its starting point from society rather than technology, using imagined futures, alien contacts or altered worlds to examine institutions, class, gender, politics and culture. The science or invention is usually a framing device, and the plot turns on how communities and individuals respond to it. It is often grouped with soft science fiction, though it is more specifically concerned with social structure."
+  },
+  "superhero": {
+    "name": "Superhero",
+    "text": "Superhero fiction centres on characters who possess extraordinary abilities, advanced technology or exceptional training, and who use them to protect others or to confront powerful antagonists. Its stories typically examine the burden of power, the strain of a double life, and the ethics of vigilantism. Unlike wider science fiction, which usually builds its premise around a speculative world or idea, the genre builds it around individual figures and their identities."
+  },
+  "fantasy": {
+    "name": "Fantasy",
+    "text": "Fantasy is fiction in which magic, supernatural beings or invented worlds are integral to the story, whether the setting is a wholly secondary world or a hidden layer of our own. It draws on myth, folklore and legend, and its internal rules, such as how magic works or how a society is organised, usually matter to the plot. Its range runs from large-scale conflicts over kingdoms to intimate, character-driven tales, and from grim to lighthearted in tone."
+  },
+  "epic_high_fantasy": {
+    "name": "Epic / high fantasy",
+    "text": "Epic or high fantasy is set in a fully invented secondary world with its own geography, history, peoples and, usually, a system of magic. Its stories operate on a large scale, following quests, wars or struggles for thrones whose outcome decides the fate of whole realms. Where other fantasy may take place in or beside the real world, this branch builds its setting from the ground up, often across many volumes."
+  },
+  "sword_and_sorcery": {
+    "name": "Sword and sorcery",
+    "text": "Sword and sorcery is a subgenre of fantasy centred on individual adventurers, typically warriors, thieves or mercenaries, whose stories unfold in violent, morally ambiguous secondary worlds. Plots are usually personal and episodic, involving treasure, survival, revenge or rival sorcerers, rather than the fate of kingdoms. It differs from epic fantasy in its smaller scale and its grittier, action-driven tone. The form took shape in American pulp magazines of the 1930s."
+  },
+  "low_fantasy": {
+    "name": "Low fantasy",
+    "text": "Low fantasy places magical elements in the ordinary, real-world setting of our own world, rather than in an invented secondary world of the kind found in high fantasy. The supernatural is typically hidden, rare or known only to a few characters, and the narrative tends to centre on individual lives and local stakes rather than world-altering conflicts. The term is also sometimes applied to stories set in invented worlds where magic is scarce or gritty."
+  },
+  "dark_fantasy": {
+    "name": "Dark fantasy",
+    "text": "Dark fantasy combines the settings and devices of fantasy with elements drawn from horror, tragedy or moral ambiguity. Its worlds tend to be violent or decaying, its magic costly or corrupting, and its characters compromised, with outcomes that are often bleak. It differs from heroic fantasy in giving less weight to clear moral order or triumph over evil. Grimdark is a more cynical and brutal sub-genre."
+  },
+  "grimdark": {
+    "name": "Grimdark",
+    "text": "Grimdark is a subgenre of dark fantasy set in morally compromised worlds where violence is graphic and consequences are lasting. Protagonists tend to be flawed, self-interested or outright villainous, and institutions such as monarchies, churches and armies are shown as corrupt or brutal. Unlike broader dark fantasy, which may keep a moral order intact, grimdark typically withholds clear victories and rewards pragmatism over heroism."
+  },
+  "urban_fantasy": {
+    "name": "Urban fantasy",
+    "text": "Urban fantasy sets magical elements within a modern or near-modern city, rather than in a secondary world or a rural, pre-industrial landscape. Supernatural beings, hidden societies and magical systems typically coexist with contemporary institutions, technology and street-level life, and often remain concealed from ordinary inhabitants. Plots tend to follow investigation, conflict between factions or personal transformation, with the city itself serving as a distinct setting."
+  },
+  "portal_and_school_fantasy": {
+    "name": "Portal & school fantasy",
+    "text": "Portal & school fantasy covers stories in which characters move from the ordinary world into a hidden or separate magical one, either through a gateway such as a wardrobe, door or railway platform, or by enrolling at a school of magic. Protagonists are typically children or adolescents, and the plot follows their education in the new world's rules. Unlike epic fantasy, the story is anchored in the everyday world and its contrast with the magical one."
+  },
+  "romantasy": {
+    "name": "Romantasy",
+    "text": "Romantasy combines fantasy with romance, treating the central love story as a main plot driver rather than a subplot. Stories are set in invented or magical worlds, such as faerie courts, war colleges or dragon-riding cultures, and the central relationship's development runs alongside political conflict, quests or war. Unlike broader fantasy, where romance is usually secondary, romance conventions such as slow-burn attraction and an emotionally satisfying outcome shape the structure."
+  },
+  "mythic_fantasy": {
+    "name": "Mythic fantasy",
+    "text": "Mythic fantasy draws its stories, characters and settings from the myths, legends and folklore of real cultures, whether retelling them, setting them in the modern world or building new narratives from their motifs. Gods, heroes, monsters and the structures of ancient storytelling are central. It differs from broader fantasy, which usually invents its own secondary worlds and magic systems, in its reliance on existing mythological traditions."
+  },
+  "horror": {
+    "name": "Horror",
+    "text": "Horror is fiction designed to provoke fear, dread or revulsion, usually by confronting characters with a threat they cannot easily understand or escape. The threat may be a monster, a haunted place, a human aggressor or a disturbance of the mind or body. The genre covers a wide range, from slow, atmospheric tales of unease to explicit depictions of violence and bodily harm, and it draws on settings from the historical to the contemporary."
+  },
+  "gothic_horror": {
+    "name": "Gothic horror",
+    "text": "Gothic horror combines the fear and dread of horror with the atmosphere of the older Gothic tradition: decaying castles, remote or isolated settings, family secrets, and the intrusion of the supernatural or the monstrous into a rational world. It tends to stress mood, psychological unease and moral transgression over graphic violence. The mode took shape in late eighteenth-century Britain and continued through the nineteenth century."
+  },
+  "supernatural_horror": {
+    "name": "Supernatural horror",
+    "text": "Supernatural horror draws its fear from forces that lie outside natural law, such as ghosts, demons, curses and the undead. Its settings are usually ordinary places or households disturbed by an intrusion from beyond, and its threats often follow rules of their own that the characters must learn. It differs from other horror in that the source of dread is not human malice or psychological breakdown but something otherworldly."
+  },
+  "haunted_house": {
+    "name": "Haunted house",
+    "text": "Haunted house fiction centres on a dwelling, such as a mansion, hotel or ordinary family home, that is troubled by supernatural presences. The building acts as both setting and antagonist, with its history, architecture and past occupants shaping the events. Unlike other supernatural horror, the action stays largely confined to one place, and plots often turn on the secrets of its past."
+  },
+  "vampire": {
+    "name": "Vampire",
+    "text": "Vampire fiction centres on undead beings who sustain themselves on human blood, usually with a set of traditional traits: aversion to sunlight, immortality, and a vulnerability to particular weapons or rituals. Within supernatural horror it is distinguished by recurring themes of predation, seduction, contagion and the long span of a vampire's life. Treatments range from dread-driven horror to romance and sympathetic first-person narratives."
+  },
+  "werewolf": {
+    "name": "Werewolf",
+    "text": "Werewolf fiction centres on humans who transform into wolves or wolflike beasts, whether through a curse, a bite, or an inherited condition. Common concerns include loss of control, the violence beneath civilised behaviour, and the fear of contagion. Unlike vampire fiction, the monster is usually the protagonist or a close relation, and the transformation tends to follow a cycle, often tied to the moon."
+  },
+  "zombie": {
+    "name": "Zombie",
+    "text": "Zombie fiction centres on the reanimated dead, whether raised by magic, infection or unexplained causes, and on the people who must survive among them. Many works follow the collapse of social order and the ethical strain it places on survivors, while others focus on a single outbreak or an individual's encounter with the undead. The genre draws on Haitian folklore and was reshaped in the twentieth century by film."
+  },
+  "psychological_horror": {
+    "name": "Psychological horror",
+    "text": "Psychological horror is a subgenre of horror that draws its fear from the mind rather than from external threats. Its stories centre on unstable perception, guilt, paranoia and deteriorating mental states, and they often leave open whether the disturbing events are real or imagined. Violence and the supernatural, where present, are secondary to the characters' inner disintegration."
+  },
+  "cosmic_horror": {
+    "name": "Cosmic horror",
+    "text": "Cosmic horror is a subgenre of horror in which the source of fear is the vastness and indifference of the universe rather than a local or personal threat. Its stories typically involve ancient, incomprehensible entities and forbidden knowledge that erodes characters' sanity or sense of human significance. Unlike much supernatural horror, it seldom offers a monster that can be defeated or a moral order that is restored."
+  },
+  "body_horror": {
+    "name": "Body horror",
+    "text": "Body horror is a subgenre of horror in which the main source of fear is the alteration, mutation, infection or violation of the human body. Typical subjects include disease, parasitism, grotesque transformation, medical intervention and the loss of bodily autonomy. Unlike horror that relies on external threats such as ghosts or killers, it locates the threat in flesh itself, often as a way of examining identity and the limits of the self."
+  },
+  "folk_horror": {
+    "name": "Folk horror",
+    "text": "Folk horror sets its dread in rural or isolated communities, where older customs, superstitions and pagan survivals persist beneath a veneer of modernity. Outsiders, such as travellers, officials or newcomers, typically encounter practices that others accept as ordinary. It differs from wider horror in grounding the threat in landscape, tradition and communal belief rather than in a lone monster or supernatural intruder."
+  },
+  "extreme_horror": {
+    "name": "Extreme horror",
+    "text": "Extreme horror is a subgenre of horror that depicts violence, gore, sexual transgression and bodily harm in explicit and unflinching detail. Where mainstream horror often relies on suggestion, atmosphere or restraint, extreme horror presents graphic content directly and at length, frequently with a nihilistic or confrontational tone. Its work tends to test the limits of acceptable content, and some books in it are controversial for that reason."
+  },
+  "adventure_and_survival": {
+    "name": "Adventure & Survival",
+    "text": "Adventure & Survival covers fiction organised around physical journeys, dangerous environments and the test of endurance. Its range runs from quest narratives and sea voyages to road novels and episodic picaresques, as well as stories of people stranded or hunted far from ordinary society. Plot is driven by travel, risk and the resources characters can muster, often in wilderness or hostile settings."
+  },
+  "adventure": {
+    "name": "Adventure",
+    "text": "Adventure fiction centres on a protagonist who leaves familiar surroundings and undertakes a journey, quest or expedition through unfamiliar or hazardous territory. The plot is driven by travel, physical challenge and encounters with danger, and the setting often carries as much weight as the characters. It differs from the wider survival category in that the journey and its goal, rather than endurance alone, give the story its shape. Swashbuckler is a sub-genre."
+  },
+  "swashbuckler": {
+    "name": "Swashbuckler",
+    "text": "Swashbuckler fiction centres on dashing, quick-witted heroes who settle matters with swords, daring escapes and elaborate schemes. Typical settings are historical, often the courts, ports and warships of early modern Europe or the Caribbean, with plots built around rivalry, honour, romance and political intrigue. Compared with adventure fiction generally, it favours a stylised, heroic tone and duels over wilderness struggle or endurance."
+  },
+  "survival": {
+    "name": "Survival",
+    "text": "Survival fiction centres on characters struggling to stay alive against hostile conditions: wilderness, isolation, scarcity, or the collapse of ordered society. The plot is driven by immediate practical problems such as food, water, shelter and injury, and often by the psychological strain these produce. Unlike the wider adventure category, the emphasis falls on endurance rather than exploration or conquest."
+  },
+  "disaster": {
+    "name": "Disaster",
+    "text": "Disaster fiction centres on characters caught in a sudden catastrophe, such as an earthquake, flood, fire, epidemic or industrial accident, and follows the immediate struggle to survive and escape. The event is usually confined to a short period and a specific place, which sets it apart from the broader Survival category and from post-apocalyptic fiction, where the catastrophe has already taken place. Plots often turn on failures of planning, authority or technology."
+  },
+  "road_novel": {
+    "name": "Road novel",
+    "text": "The road novel organises its narrative around a journey, usually overland, in which travel supplies both the plot and the structure. Episodes tend to be linked by movement from place to place rather than by a single enclosed setting. Journeys may be driven by flight, migration, pursuit or search, and the route often serves to examine a society or to change the traveller."
+  },
+  "maritime": {
+    "name": "Maritime",
+    "text": "Maritime fiction takes place largely at sea or in ports and coastal communities, with ships, voyages and the sailor's trade as its central subject. Plots tend to turn on navigation, weather, crew relations and the physical demands of life afloat. It differs from the wider adventure genre in treating the ocean or river as a sustained setting rather than an occasional obstacle."
+  },
+  "picaresque": {
+    "name": "Picaresque",
+    "text": "Picaresque fiction follows a roguish or low-born protagonist through a loosely linked series of episodes, usually told in the first person. The hero drifts between employers, places and social classes, and the satire that results exposes the hypocrisy and corruption of the societies he passes through. It originated in sixteenth-century Spain. Unlike a typical adventure novel, it has little tightly plotted quest, and the structure is episodic rather than driven toward a single goal."
+  },
+  "war": {
+    "name": "War",
+    "text": "Books in this category take armed conflict as their central subject or setting. They cover combat and campaigns as well as life behind the lines, occupation, displacement, captivity and the long aftermath of war for survivors and societies. The category spans fiction, memoir and other nonfiction, and ranges across many wars and periods. It includes sub-genres such as anti-war writing and Holocaust literature, and sits alongside military history, which treats the same conflicts in a more strictly historical mode."
+  },
+  "anti_war": {
+    "name": "Anti-war",
+    "text": "Anti-war fiction is a branch of war literature that portrays armed conflict as destructive, irrational or morally indefensible. Rather than celebrating heroism or victory, it emphasises the human cost of fighting, the absurdity of military institutions and the lasting psychological damage done to survivors. Approaches range from realistic testimony to satire and fantasy, and the genre became prominent after the First World War."
+  },
+  "holocaust_literature": {
+    "name": "Holocaust literature",
+    "text": "Holocaust literature comprises fiction, memoir, diaries, poetry and testimony concerned with the Nazi persecution and murder of European Jews and other targeted groups between 1933 and 1945. It includes accounts by survivors and victims, as well as later works that imagine or reconstruct the period. Unlike broader war writing, it centres on genocide, the camps and ghettos, and their moral and historical aftermath."
+  },
+  "western": {
+    "name": "Western",
+    "text": "Westerns are set in the American West, most often in the later nineteenth century, and centre on frontier life: ranching, cattle drives, railroads, mining camps, and conflicts among settlers, outlaws, lawmen, soldiers and Native peoples. The genre emphasises landscape, violence and questions of law and justice. Its range runs from traditional adventure narratives to critical reworkings of the frontier myth and modern-day stories in western settings."
+  },
+  "revisionist_western": {
+    "name": "Revisionist Western",
+    "text": "The revisionist Western retains the frontier setting and period of the traditional Western but questions its founding myths. It tends to portray westward expansion as violent, morally compromised or economically driven, gives greater weight to Native American, Mexican and other marginalised perspectives, and treats lawmen, outlaws and settlers as ambiguous figures. Heroic codes and clear moral lines give way to bleakness and doubt."
+  },
+  "neo_western": {
+    "name": "Neo-Western",
+    "text": "Neo-Western fiction applies the conventions of the Western to a later setting, usually the American West of the mid-twentieth century to the present day. Ranchers, lawmen, drifters and outlaws appear alongside highways, border towns and modern institutions. Where the classic Western tends to affirm frontier ideals, the neo-Western is often more sceptical, treating violence, land and the myth of the frontier with moral ambiguity."
+  },
+  "epic_and_myth": {
+    "name": "Epic & Myth",
+    "text": "Epic & Myth covers narrative works rooted in traditional storytelling: long poems on heroic or cosmic themes, accounts of gods and the origins of the world, and tales passed down through communities. The category spans ancient texts, medieval and early modern poems, and modern fiction that adapts or reworks inherited stories. Its sub-genres are Epic, Mythology and Folklore."
+  },
+  "epic": {
+    "name": "Epic",
+    "text": "Epic is a long narrative poem, usually in elevated verse, that recounts the deeds of heroic figures against a background of war, travel or cosmic conflict. It typically opens by invoking a muse, begins in the middle of events and treats the fate of a people or of humanity as a whole. Unlike the broader category of myth, it is a deliberately composed literary form with a settled set of conventions."
+  },
+  "mythology": {
+    "name": "Mythology",
+    "text": "Mythology covers traditional narratives about gods, heroes, creation and the origins of customs and natural phenomena, drawn from oral and written sources across cultures. It includes primary texts, retellings and collections, along with scholarly studies of them. Unlike epic as a verse form, the category is defined by its content and by the cultural role these stories played for the communities that told them."
+  },
+  "folklore": {
+    "name": "Folklore",
+    "text": "Folklore covers narratives, beliefs and customs passed down within a community, usually by oral tradition before being written down or collected. Typical material includes legends, fables, tall tales, local superstitions and stories of spirits, tricksters and supernatural beings. Unlike myth, which tends to concern gods and the origins of the world, folklore centres on ordinary people and everyday settings. Fairy tale is its best-known sub-genre."
+  },
+  "fairy_tale": {
+    "name": "Fairy tale",
+    "text": "Fairy tales are short narratives in which magic is treated as an ordinary part of the world. They typically feature archetypal figures such as princes, witches, talking animals and youngest sons, along with trials in threes, transformations and a formal opening and close. Derived from oral folklore, they differ from myth and legend in being set outside any specific historical time or place. Literary authors have since adapted and reworked the form."
+  },
+  "children_s_and_young_adult": {
+    "name": "Children's & Young Adult",
+    "text": "Fiction and non-fiction written primarily for readers from early childhood through the late teens, usually grouped by age range. The sub-genres run from picture books and early readers, through middle grade for roughly eight to twelve-year-olds, to young adult for teenagers. Protagonists tend to be close to the age of the intended audience, and themes such as identity, family, friendship and the transition to adulthood recur across all three levels."
+  },
+  "children_s": {
+    "name": "Children's",
+    "text": "Children's literature covers books written primarily for readers from early childhood up to about the age of twelve, including picture books, verse, fables and novels. Language and structure are generally accessible, and protagonists are often young themselves. The category spans many genres and tones, and it differs from Young Adult in its younger audience and its typically gentler treatment of themes such as growing up, family and loss."
+  },
+  "middle_grade": {
+    "name": "Middle grade",
+    "text": "Middle grade is fiction written for readers of roughly eight to twelve, sitting between early chapter books and young adult fiction. Protagonists are usually around that age, and stories centre on school, family, friendship and the first encounters with larger moral questions. Content and themes are kept gentler than in young adult fiction, and romance is minimal or absent."
+  },
+  "young_adult": {
+    "name": "Young adult",
+    "text": "Young adult fiction is written for and about readers roughly between twelve and eighteen, though its audience extends well beyond that range. Its protagonists are typically teenagers, and its plots centre on identity, family, friendship, first romance and the move toward independence. It spans realism, fantasy, dystopia and romance, and differs from children's fiction in its darker themes and more mature treatment of them."
+  },
+  "philosophy": {
+    "name": "Philosophy",
+    "text": "Philosophy covers systematic inquiry into questions of knowledge, existence, ethics, reason and the organisation of society. Works range from formal treatises and dialogues to aphorisms, meditations and religious-philosophical poems, drawn from Western and Eastern traditions across antiquity to the present. Unlike science, which tests claims empirically, philosophy proceeds largely through argument, definition and conceptual analysis."
+  },
+  "ancient_and_classical": {
+    "name": "Ancient & classical",
+    "text": "Ancient and classical philosophy covers the writings of thinkers in Greece and Rome from roughly the sixth century BCE to late antiquity. Its subjects include ethics, politics, metaphysics, logic and the nature of knowledge. The texts take the form of dialogues, treatises, letters and personal notebooks, and many survive only in fragments or through later commentary."
+  },
+  "eastern": {
+    "name": "Eastern",
+    "text": "Eastern philosophy covers the intellectual traditions that developed in Asia, chiefly in India, China, Japan and Tibet. Its main strands include Hindu, Buddhist, Confucian, Daoist and Jain thought. These traditions often join metaphysics to ethics and spiritual practice, and they transmit their ideas through scriptures, commentaries and dialogues rather than through the systematic treatises common in Western philosophy."
+  },
+  "modern": {
+    "name": "Modern",
+    "text": "Modern philosophy covers Western thought from roughly the seventeenth century to the end of the nineteenth, a period that begins with Descartes and ends around the time of Nietzsche. It is concerned with the limits and sources of knowledge, the nature of the self, and the grounds of morality, politics and religion, often in systematic form. Compared with ancient and medieval philosophy, it places the individual thinking subject and the authority of reason at the centre of inquiry."
+  },
+  "existentialism": {
+    "name": "Existentialism",
+    "text": "Existentialism is a strand of philosophy centred on individual existence, freedom and choice. Its writers examine anxiety, death, authenticity and the responsibility of giving one's life meaning in a world with no given purpose. Unlike systematic metaphysics, it often works through personal reflection, essay and narrative, and it has close ties to literature. Absurdism is a sub-genre."
+  },
+  "absurdism": {
+    "name": "Absurdism",
+    "text": "Absurdism is a philosophical position, developed within and alongside existentialism, that holds that human beings seek meaning, order and justification in a universe that offers none, and that this mismatch is the central fact of existence. Unlike nihilism, it does not conclude that life is worthless; it asks how to live with the conflict. Its main concerns are revolt, freedom and acceptance of uncertainty."
+  },
+  "nihilism_and_pessimism": {
+    "name": "Nihilism & pessimism",
+    "text": "Nihilism and pessimism cover philosophical writing that questions whether existence has inherent meaning, value or purpose. Nihilist works reject or deflate claims about objective morality and truth, while pessimist works hold that suffering outweighs satisfaction in life and that the world is more bad than good. Both traditions draw on nineteenth-century German and Russian thought and overlap with existentialism, though they tend to reach bleaker conclusions."
+  },
+  "political_and_social_theory": {
+    "name": "Political & social theory",
+    "text": "Political & social theory is the branch of philosophy concerned with how societies are organised and how power, authority and obligation ought to be distributed. It covers questions of justice, the state, property, class, liberty and the effects of technology and economy on collective life. Works range from ancient dialogues to modern critiques, and are argumentative rather than descriptive in method."
+  },
+  "religion_and_spirituality": {
+    "name": "Religion & Spirituality",
+    "text": "Religion & Spirituality covers writing about the sacred, the divine and the ultimate questions of human existence. It includes foundational scriptures, theological argument, devotional and mystical writing, and works that examine or reject religious belief. The category spans many traditions and periods, from ancient texts to modern philosophical inquiry."
+  },
+  "scripture_and_sacred_texts": {
+    "name": "Scripture & sacred texts",
+    "text": "Scripture and sacred texts are the foundational writings of religious traditions, regarded by their communities as divinely inspired, revealed or authoritative. They include narrative, law, poetry, prophecy, hymns and philosophical dialogue, often composed and compiled over long periods by many hands. Unlike works of theology or commentary, which interpret these writings, books here present the texts themselves, usually in translation."
+  },
+  "theology_and_mysticism": {
+    "name": "Theology & mysticism",
+    "text": "Theology & mysticism covers writing that reasons systematically about the divine and writing that records direct or contemplative experience of it. Theology tends toward doctrine, argument and scriptural interpretation, while mystical works are more often devotional, poetic or autobiographical. The genre spans many traditions, including Christian, Hindu, Jewish, Islamic and Buddhist thought, and ranges from philosophical treatises to visionary verse and spiritual memoir."
+  },
+  "secularism_and_atheism": {
+    "name": "Secularism & atheism",
+    "text": "Secularism & atheism covers books that examine life, ethics and public institutions without reference to the supernatural. Atheist titles argue against belief in gods or analyse the history and psychology of unbelief, while secularist titles address the separation of religion from government, education and law. Unlike most of the parent category, these works treat religion mainly as an object of critique, history or sociology."
+  },
+  "history": {
+    "name": "History",
+    "text": "History covers non-fiction works that reconstruct and interpret the human past, drawing on archives, documents, material remains and testimony. Books in this category range from narrative accounts of single events or lives to broad studies of nations, institutions and long-term change. The sub-genres divide the field by period and by theme, including ancient and medieval history, modern history and military history."
+  },
+  "ancient_and_medieval_history": {
+    "name": "Ancient & medieval history",
+    "text": "Ancient and medieval history covers the human past from the earliest written records to roughly the fifteenth century, including the civilisations of Mesopotamia, Egypt, Greece, Rome, China and India, and the societies of medieval Europe, Byzantium and the Islamic world. Works in this category rely on sparse and often fragmentary sources, and many weigh textual, archaeological and material evidence against one another. The category is bounded by period rather than by method or theme."
+  },
+  "modern_history": {
+    "name": "Modern history",
+    "text": "Modern history covers the period from roughly the end of the fifteenth century to the present, though scholars place the starting point differently. Books in this genre address subjects such as the Reformation, colonial expansion, the Enlightenment, industrialisation, revolutions, world wars and decolonisation. It differs from earlier periods mainly in its larger body of documentary sources and its attention to nation-states and global connections."
+  },
+  "military_history": {
+    "name": "Military history",
+    "text": "Military history examines the conduct and consequences of armed conflict, covering campaigns and battles, strategy and tactics, weapons and logistics, and the experience of soldiers and civilians in wartime. It differs from general history in its focus on how wars were planned, fought and endured. Accounts range from operational studies to personal narratives and memoirs."
+  },
+  "social_sciences": {
+    "name": "Social Sciences",
+    "text": "Social Sciences covers the systematic study of human behaviour, societies and institutions. Its range extends from individual minds and small groups to markets, states and whole civilisations, drawing on methods that include fieldwork, statistical analysis, historical comparison and theoretical argument. Works in the category may be academic monographs, synthesising overviews or critical and polemical treatises on how people organise their collective life."
+  },
+  "psychology": {
+    "name": "Psychology",
+    "text": "Psychology is the scientific study of mind and behaviour, covering perception, memory, emotion, personality, development and mental disorder. Books in the genre range from academic surveys and accounts of experimental research to clinical case studies and works on therapy. Unlike neighbouring fields such as sociology, it centres mainly on the individual rather than on groups or institutions."
+  },
+  "sociology_and_anthropology": {
+    "name": "Sociology & anthropology",
+    "text": "Sociology and anthropology study human societies and cultures: how people organise themselves into groups, institutions and kinships, and how beliefs, customs and power relations shape everyday life. Sociology tends to focus on contemporary social structures and patterns, often drawing on statistics and surveys. Anthropology emphasises cultural variation and long-term human development, often drawing on fieldwork and comparison across societies."
+  },
+  "economics_and_business": {
+    "name": "Economics & business",
+    "text": "Economics & business covers writing on how societies produce, distribute and consume goods and services, and on how firms and markets operate. It spans theoretical and historical studies of economic systems alongside practical works on management, enterprise and finance. The category sits within the social sciences, with economics focusing on analysis and business on organisational and financial practice."
+  },
+  "economics": {
+    "name": "Economics",
+    "text": "Economics is the study of how societies produce, distribute and consume goods and services, and how individuals, firms and governments make choices under conditions of scarcity. Works in the genre range from theoretical treatments of value, markets and money to historical and critical analyses of particular economic systems. Unlike business writing, which concerns the management of enterprises, economics addresses the wider structures and institutions within which commercial activity takes place."
+  },
+  "business_and_finance": {
+    "name": "Business & finance",
+    "text": "Business & finance covers books on how firms are organised, managed and funded, and on how money moves through markets. Typical subjects include corporate strategy, accounting, investing, banking, entrepreneurship and the history of particular companies or financial crises. Compared with the wider field of economics, it is more concerned with the practice and institutions of commerce than with general economic theory."
+  },
+  "politics_and_current_affairs": {
+    "name": "Politics & current affairs",
+    "text": "Politics & current affairs covers non-fiction on how governments, parties and institutions operate, and on the public events and policy questions of the present day. Typical works include analyses of elections and ideologies, studies of foreign policy and international relations, and book-length reporting on contemporary developments. Unlike political theory or history, it centres on recent and ongoing matters."
+  },
+  "science_and_nature": {
+    "name": "Science & Nature",
+    "text": "Science & Nature covers non-fiction about the natural world and the methods used to study it. Its range includes the physical and life sciences, medicine and health, and the environment, along with accounts of how scientific ideas developed. Works in the category vary from broad syntheses for general readers to closely argued studies of a single field or problem."
+  },
+  "popular_science": {
+    "name": "Popular science",
+    "text": "Popular science presents findings, methods and debates from the natural and social sciences to non-specialist audiences, usually in narrative prose with minimal technical notation. Authors may be working researchers, journalists or historians of science. Unlike textbooks, which aim at systematic coverage, these books tend to follow a single question, discovery or theme. Unlike the wider Science & Nature category, the focus is on explanation and interpretation rather than field guides or reference material."
+  },
+  "medicine_and_health": {
+    "name": "Medicine & health",
+    "text": "Books on medicine and health cover the human body, its diseases and the ways they are understood, diagnosed and treated. The range includes the history of medical practice, clinical and public health science, biomedical research, and accounts of illness, caregiving and medical institutions. Unlike general science writing, these works centre on human health and its social, ethical and practical dimensions."
+  },
+  "nature_and_environment": {
+    "name": "Nature & environment",
+    "text": "Nature & environment covers non-fiction about the living world and the human relationship to it. Subjects include ecosystems, wildlife, landscapes, climate, conservation and land use. Unlike the more laboratory-oriented sciences in the parent category, books here often combine field observation or reporting with history, policy and reflection on how people shape and depend on their surroundings."
+  },
+  "life_writing": {
+    "name": "Life Writing",
+    "text": "Life Writing covers non-fiction in which the subject is a real person's life, told either by the person themselves or by someone else. It spans biography, memoir and autobiography, and the personal documents of diaries and letters. The forms differ in who holds the pen, how much time they cover, and whether they draw on recollection, private papers or outside research."
+  },
+  "biography": {
+    "name": "Biography",
+    "text": "Biography is the account of a person's life written by someone other than its subject. It rests on research into letters, records, interviews and other sources, and arranges events into a narrative that often seeks to explain character, motive and historical context. It differs from autobiography and memoir in that the author writes from outside the life being described."
+  },
+  "memoir_and_autobiography": {
+    "name": "Memoir & autobiography",
+    "text": "Memoir and autobiography are first-person accounts of a real life, written by the person who lived it. Autobiography tends to cover a whole life in roughly chronological order, while memoir usually concentrates on a particular period, relationship or experience and is shaped by the author's later reflection on it. Both are presented as nonfiction, which separates them from autofiction, where invented material is blended with autobiographical elements."
+  },
+  "diaries_and_letters": {
+    "name": "Diaries & letters",
+    "text": "Diaries and letters are first-person records written in the course of daily life, usually for oneself or for a specific correspondent rather than for publication. Entries or exchanges are dated and arranged in sequence, so events and opinions appear as they were understood at the time. Unlike autobiography or memoir, which are composed in retrospect, they are shaped by what the writer did not yet know."
+  },
+  "narrative_nonfiction": {
+    "name": "Narrative Nonfiction",
+    "text": "Narrative nonfiction presents factual material using the techniques of storytelling: scene construction, character development, a sustained plot and a consistent point of view. The subject may be a crime, an expedition, a sporting season or a personal journey, and the author's research, reporting or lived experience supplies the content. It differs from straightforward reportage or reference writing in its attention to structure and voice."
+  },
+  "true_crime": {
+    "name": "True crime",
+    "text": "True crime is nonfiction that recounts real criminal cases, most often murders, in narrative form. Its sources are court records, police files, interviews and journalistic investigation, and it typically follows a case from the offence through the inquiry to trial and aftermath. Where crime fiction invents its events, true crime is bound to documented fact and often examines the people and institutions involved."
+  },
+  "journalism": {
+    "name": "Journalism",
+    "text": "Journalism within narrative nonfiction covers book-length works built from reporting: interviews, documents, direct observation and sustained fieldwork. Subjects include events, people, institutions and social conditions, presented with scene, character and a developed storyline. Unlike memoir or essay, the author usually stays outside the story as an investigator, and claims are tied to sources that can be checked."
+  },
+  "travel_writing": {
+    "name": "Travel writing",
+    "text": "Travel writing is nonfiction that recounts journeys and the places, people and customs encountered along the way. Unlike a guidebook, which supplies practical information, it is organised around the writer's own account and perspective, and often joins description of landscape and society with reflection, history or personal change. Forms range from expedition narratives to memoirs of extended stays abroad."
+  },
+  "sports_writing": {
+    "name": "Sports writing",
+    "text": "Sports writing is narrative nonfiction centred on athletes, teams, competitions and the institutions around them. It takes the form of book-length reportage, biography, memoir and essay, often following a single season, event or career. Unlike match reports or daily coverage, it draws on extended access and research to examine character, training, rivalry, money and the wider culture in which sport is played."
+  },
+  "essays_criticism_and_culture": {
+    "name": "Essays, Criticism & Culture",
+    "text": "Nonfiction in which the writer's argument, observation and prose style carry as much weight as the subject itself. The category covers personal and reflective essays, extended critical writing on literature and culture, and commentary on the visual arts, music and film. Pieces are usually short or mid-length and are often gathered into collections."
+  },
+  "essay": {
+    "name": "Essay",
+    "text": "The essay is a short-to-medium prose form in which a writer works through a subject, often a personal one, by argument, observation and digression rather than by formal treatise. Its structure is loose and exploratory, and the author's own voice and judgement are usually central. Subjects range from the everyday to the philosophical, political or aesthetic. The form dates from the late sixteenth century and Montaigne."
+  },
+  "literary_and_cultural_criticism": {
+    "name": "Literary & cultural criticism",
+    "text": "Literary & cultural criticism covers book-length studies and collected essays that interpret and evaluate works of literature, art, film, music and other forms of cultural production. The approach is analytical rather than biographical or journalistic, drawing on theory, history and close reading to examine form, meaning and context. Within the wider essays category, it centres on the interpretation of works and movements."
+  },
+  "art_music_and_film": {
+    "name": "Art, music & film",
+    "text": "Books in this genre are essays and criticism about the visual arts, music and cinema, along with the people, movements and institutions that shape them. They include interpretive writing on single works or artists, historical surveys of styles and periods, and studies of how images and sound are made and received. Critical argument and close analysis take precedence over reference or instruction."
+  },
+  "self_help_and_practical": {
+    "name": "Self-Help & Practical",
+    "text": "Books in this category aim to help the reader change something in their own life or acquire a usable ability. It spans psychological and behavioural advice, guidance on money and household finance, and instruction in specific crafts and everyday skills. Titles typically combine explanation with exercises, rules of thumb or step-by-step methods, and often draw on research, case studies or the author's own experience."
+  },
+  "self_help_and_productivity": {
+    "name": "Self-help & productivity",
+    "text": "Self-help and productivity books offer methods for changing personal behaviour, whether in habits, emotional life, relationships or work. They are written as practical guidance, usually combining general principles with anecdotes, research summaries and exercises the reader can apply. The genre ranges from advice on social skills and attitude to systems for managing time, attention and goals. Unlike psychology titles, it is aimed at personal application rather than academic study."
+  },
+  "personal_finance": {
+    "name": "Personal finance",
+    "text": "Personal finance books cover the management of an individual's or household's money. Typical subjects include budgeting, saving, debt repayment, insurance, taxation, retirement planning and investing for non-professionals. Unlike general business or economics titles, they address private decisions rather than firms or markets, and they often combine practical method with discussion of the habits and attitudes that shape spending and saving."
+  },
+  "how_to_and_skills": {
+    "name": "How-to & skills",
+    "text": "How-to & skills books give step-by-step instruction in a defined practical activity, such as woodworking, cooking, writing, public speaking or home repair. They concentrate on technique, tools and procedure, and are usually organised so that skills build in sequence. Unlike the wider self-help category, they address a particular craft or task rather than personal change or wellbeing."
+  }
+}

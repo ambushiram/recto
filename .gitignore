@@ -1,1 +1,4 @@
 __pycache__/
+
+# Claude API key: never commit this
+api_key.txt

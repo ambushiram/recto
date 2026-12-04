@@ -1,0 +1,274 @@
+{
+  "middle_earth": {
+    "name": "Middle-earth",
+    "text": "Middle-earth is the imagined world created by J.R.R. Tolkien, set in an ancient age inhabited by hobbits, elves, dwarves, men and wizards, among other peoples. The series begins with Bilbo Baggins, a hobbit who joins a company of dwarves to recover their treasure from a dragon. It continues with his heir Frodo and a fellowship charged with destroying the One Ring, a weapon of the Dark Lord Sauron. The volumes share geography, history, languages and recurring characters."
+  },
+  "a_song_of_ice_and_fire": {
+    "name": "A Song of Ice and Fire",
+    "text": "A Song of Ice and Fire, by George R.R. Martin, is set on the continents of Westeros and Essos, where noble houses compete for the Iron Throne after the death of a king. The story follows a large cast of point-of-view characters, including the Starks of Winterfell, and mixes political intrigue and war with the return of long-dormant dangers beyond the Wall. Seasons last for years, and the approach of a long winter shapes the action."
+  },
+  "harry_potter": {
+    "name": "Harry Potter",
+    "text": "The series is set in a contemporary Britain where a hidden wizarding society exists alongside the ordinary world. It follows Harry Potter, an orphan who learns on his eleventh birthday that he is a wizard and enrols at Hogwarts School of Witchcraft and Wizardry. Each early volume covers a school year, while a longer conflict with the dark wizard Voldemort links the books. The series was written by J.K. Rowling, with the later stage play text co-written with Jack Thorne."
+  },
+  "dune": {
+    "name": "Dune",
+    "text": "Frank Herbert's Dune is set in a far-future interstellar empire where noble houses hold fiefs granted by an emperor. Its first volume follows Paul Atreides, heir to a ducal house, after his family takes charge of Arrakis, a desert planet that is the only source of the spice melange. The series draws together ecology, religion, dynastic politics and the consequences of prophecy."
+  },
+  "catch_22": {
+    "name": "Catch-22",
+    "text": "Joseph Heller's Catch-22 series is set among an American bomber squadron stationed on the Mediterranean island of Pianosa during the Second World War. The first volume follows Captain John Yossarian, a bombardier who tries by increasingly absurd means to avoid flying more combat missions. Military bureaucracy and its self-contradicting rules, the title's \"catch\" among them, shape the action and the dark humour throughout."
+  },
+  "the_hunger_games": {
+    "name": "The Hunger Games",
+    "text": "Suzanne Collins's series is set in Panem, a North American state ruled by the wealthy Capitol over twelve impoverished districts. Each year the Capitol forces every district to send two young tributes to fight to the death in a televised event, the Hunger Games. The central trilogy follows Katniss Everdeen, a teenager from District 12, through the games and the rebellion that follows, while later volumes return to earlier decades of the same world."
+  },
+  "the_twilight_saga": {
+    "name": "The Twilight Saga",
+    "text": "Stephenie Meyer's series follows Bella Swan, a teenager who moves to the rainy town of Forks, Washington, and falls in love with Edward Cullen, a classmate who belongs to a family of vampires. The romance draws her into conflicts with other vampires, a werewolf pack and the Volturi, the vampire world's ruling coven. Each volume centres on Bella's choices between mortal life and immortality."
+  },
+  "it_ends_with_us": {
+    "name": "It Ends with Us",
+    "text": "Colleen Hoover's It Ends with Us series follows Lily Bloom, a young woman who opens a flower shop in Boston and begins a relationship with Ryle Kincaid, a neurosurgeon. The first volume examines how that relationship becomes abusive and why leaving is difficult, drawing on Lily's memories of her parents' marriage. The later volume follows Lily's life after the separation and her renewed contact with Atlas Corrigan, her first love."
+  },
+  "a_court_of_thorns_and_roses": {
+    "name": "A Court of Thorns and Roses",
+    "text": "Sarah J. Maas's series is set in Prythian, a land divided into seven courts ruled by high fae lords, with a wall separating it from the human territories to the south. It follows Feyre, a mortal huntress taken into the fae realm after killing a wolf, and later her sister Nesta. The volumes combine romance with court politics, war and the aftermath of trauma."
+  },
+  "divergent": {
+    "name": "Divergent",
+    "text": "Veronica Roth's Divergent series is set in a future Chicago whose society is divided into five factions, each built around a single virtue: honesty, selflessness, bravery, peacefulness and intelligence. Beatrice \"Tris\" Prior, raised in the selfless faction, discovers that her aptitudes do not fit one category, a trait the authorities treat as dangerous. The series follows her and her partner Four as tensions between the factions escalate and the limits of their enclosed society are tested."
+  },
+  "the_empyrean": {
+    "name": "The Empyrean",
+    "text": "The Empyrean, by Rebecca Yarros, is set in the militarised kingdom of Navarre, where young people train to bond with dragons at Basgiath War College. Violet Sorrengail, raised to be a scribe, is instead conscripted into the Riders Quadrant, where cadets die in training and rivalries are lethal. The series follows her through the college's politics, a war against the venin, and a romance with a fellow rider."
+  },
+  "the_housemaid": {
+    "name": "The Housemaid",
+    "text": "The Housemaid series by Freida McFadden follows Millie, a young woman with a criminal record who takes live-in housekeeping work in the homes of wealthy employers. Each volume sets her inside a household where the family's polished surface conceals instability or secrets, and her position as a domestic worker gives her close access to the people around her. The books are narrated in the first person, with shifting viewpoints."
+  },
+  "percy_jackson_and_the_olympians": {
+    "name": "Percy Jackson and the Olympians",
+    "text": "Rick Riordan's series is set in a contemporary America where the gods of ancient Greece still exist and have children with mortals. Percy Jackson, a twelve-year-old with dyslexia and ADHD, discovers he is the son of Poseidon and is taken to Camp Half-Blood, a training ground for young demigods. Each volume follows a quest involving Greek monsters, places and myths, narrated in the first person by Percy."
+  },
+  "millennium": {
+    "name": "Millennium",
+    "text": "The series is set in contemporary Sweden and follows Mikael Blomkvist, a financial journalist at the magazine Millennium, and Lisbeth Salander, a young freelance researcher and hacker. In the first volume, Blomkvist is hired to investigate the decades-old disappearance of a member of a wealthy industrial family, and Salander joins the inquiry. Stieg Larsson's novels pair these investigations with an examination of violence against women and of corruption in business and state institutions."
+  },
+  "robert_langdon": {
+    "name": "Robert Langdon",
+    "text": "The series follows Robert Langdon, a Harvard professor of religious iconography and symbology, who is drawn into investigations where art, architecture and religious history conceal secrets. Each volume unfolds over a short span of time in a European city, with Langdon decoding symbols and historical clues while pursued by powerful organisations. Dan Brown's novels link institutions such as the Vatican and secret societies to modern crimes."
+  },
+  "the_chronicles_of_narnia": {
+    "name": "The Chronicles of Narnia",
+    "text": "The Chronicles of Narnia, by C.S. Lewis, are fantasy novels set in Narnia, a land of talking animals and mythical creatures reached from our world through magical portals. In the first volume, four siblings evacuated from wartime London find a wardrobe leading to a country held in perpetual winter by a witch. Children from England are drawn into Narnia's affairs at different points in its history, with the lion Aslan as the recurring figure."
+  },
+  "fifty_shades": {
+    "name": "Fifty Shades",
+    "text": "Fifty Shades, by E.L. James, follows Anastasia Steele, a literature student in Seattle, and Christian Grey, a wealthy young businessman. Their relationship begins around a proposed contract governing a dominant-submissive arrangement, and the books trace the conflict between his need for control and the emotional involvement that develops. The series combines contemporary romance with explicit erotic content."
+  },
+  "the_giver_quartet": {
+    "name": "The Giver Quartet",
+    "text": "The Giver Quartet by Lois Lowry is set in a future society that has removed pain, conflict and choice in favour of order and sameness. The first volume follows Jonas, a twelve-year-old assigned to receive the community's stored memories of the past from a single elder. The linked novels examine the costs of that arrangement for the people who live inside it."
+  },
+  "throne_of_glass": {
+    "name": "Throne of Glass",
+    "text": "Throne of Glass, by Sarah J. Maas, is a fantasy series set in the continent of Erilea, where the young assassin Celaena Sardothien is taken from a prison labour camp to compete for the post of royal champion to a conquering king. Over the following volumes, her allegiances, her hidden identity and the magic suppressed across the realm drive a widening conflict that reaches several kingdoms and their rulers."
+  },
+  "the_handmaids_tale": {
+    "name": "The Handmaid's Tale",
+    "text": "Margaret Atwood's series is set in Gilead, a theocratic regime that has replaced the United States after a coup and responds to collapsing birth rates by assigning fertile women to elite households as handmaids. The first volume is narrated by Offred, one such woman, who recalls her earlier life while living under constant surveillance. The books examine how the state controls bodies, language and records."
+  },
+  "little_women": {
+    "name": "Little Women",
+    "text": "The series follows the four March sisters, Meg, Jo, Beth and Amy, who grow up in a New England household during and after the American Civil War while their father is away serving as an army chaplain. Louisa May Alcott draws on domestic routine, money worries and the sisters' differing ambitions to trace their move from childhood into adult life. The later volumes continue the family's story through marriage, work and the next generation."
+  },
+  "the_mortal_instruments": {
+    "name": "The Mortal Instruments",
+    "text": "The Mortal Instruments, by Cassandra Clare, is set in contemporary New York, where fifteen-year-old Clary Fray learns that Shadowhunters, a society of half-angel demon hunters, operate unseen alongside the mundane world. After her mother disappears, Clary is drawn into their conflicts and into the search for a set of powerful artefacts. The series follows her, the Shadowhunter Jace, and their allies as a feud from the previous generation resurfaces."
+  },
+  "the_hitchhikers_guide_to_the_galaxy": {
+    "name": "The Hitchhiker's Guide to the Galaxy",
+    "text": "Douglas Adams's series begins when Arthur Dent, an ordinary Englishman, is taken off Earth moments before it is demolished to make way for a hyperspace bypass. He travels the galaxy with Ford Prefect, a researcher for the electronic guidebook of the title, and a small crew of misfits. The volumes combine science-fiction settings with satire, digression and comic philosophy."
+  },
+  "the_inheritance_cycle": {
+    "name": "The Inheritance Cycle",
+    "text": "The Inheritance Cycle is an epic fantasy series by Christopher Paolini, set in the land of Alagaësia, where the Empire is ruled by the tyrant King Galbatorix. It begins with Eragon, a farm boy who finds a dragon egg and becomes a Dragon Rider, an order the king long ago destroyed. He is drawn into the rebellion against the Empire, and the series follows the war that results."
+  },
+  "a_good_girls_guide_to_murder": {
+    "name": "A Good Girl's Guide to Murder",
+    "text": "A Good Girl's Guide to Murder, by Holly Jackson, is a young adult mystery set in the English town of Little Kilton. Pippa Fitz-Amobi, a teenage student, chooses a closed local murder case as the subject of her final-year project. She begins to question whether the boy blamed for it was guilty, and her research leads her to interview people connected to the case."
+  },
+  "the_folk_of_the_air": {
+    "name": "The Folk of the Air",
+    "text": "Holly Black's series follows Jude Duarte, a mortal girl brought to the High Court of Faerie as a child after her parents are murdered. Raised among the fey who killed them, she is drawn into the court's intrigues and sets out to win a place of power in a society that despises humans. The volumes are linked by political maneuvering, shifting loyalties and a fraught relationship with one of the royal princes."
+  },
+  "me_before_you": {
+    "name": "Me Before You",
+    "text": "Jojo Moyes's series begins in a small English town, where Louisa Clark, a young woman who has lost her job at a café, takes work as a carer for Will Traynor. Will is a former financier left quadriplegic after an accident. The books follow Louisa's life and relationships as the events of that first arrangement shape her choices."
+  },
+  "the_selection": {
+    "name": "The Selection",
+    "text": "The Selection, by Kiera Cass, is set in Illéa, a monarchy that rose from the ruins of the United States and divides its citizens into numbered castes. When Prince Maxon comes of age, thirty-five young women are chosen by lottery to compete for his hand in a televised event. America Singer, a musician from a lower caste, enters reluctantly and is taken to the palace, where the contest unfolds alongside political unrest outside its walls."
+  },
+  "twisted": {
+    "name": "Twisted",
+    "text": "Twisted is a series of contemporary romances by Ana Huang, each following a different couple from an interconnected group of wealthy, high-status characters. The first volume centres on a billionaire who becomes involved with his best friend's younger sister while pursuing a plan for revenge. The second follows a princess and her bodyguard as her royal obligations conflict with their growing attachment."
+  },
+  "the_shining": {
+    "name": "The Shining",
+    "text": "Stephen King's The Shining series is set around the Overlook Hotel, an isolated Colorado resort, and the family of Jack Torrance, a recovering alcoholic who takes a winter caretaker's job there. His young son Danny has a psychic ability known as the shining, which makes him sensitive to the hotel's past. The series ties together the Torrance family and the lasting effects of what happens at the Overlook."
+  },
+  "the_maze_runner": {
+    "name": "The Maze Runner",
+    "text": "The Maze Runner series by James Dashner follows Thomas, a teenage boy who wakes in a lift with no memory of his past and arrives in the Glade, a walled settlement of other boys. The Glade sits at the centre of a vast maze whose walls shift each night and which is patrolled by dangerous creatures. The boys have built a society around mapping the maze and searching for a way out."
+  },
+  "his_dark_materials": {
+    "name": "His Dark Materials",
+    "text": "His Dark Materials, by Philip Pullman, follows Lyra Belacqua, a girl raised among the scholars of Jordan College in a world similar to but distinct from ours. Every person there has a daemon, an animal companion embodying their inner nature. In the first volume, Lyra travels north to find abducted children, a search that raises questions about Dust and the authority of the Church."
+  },
+  "enders_saga": {
+    "name": "Ender's Saga",
+    "text": "Orson Scott Card's Ender's Saga is set in a future Earth that has survived two invasions by an alien species and is preparing for a third. The series begins with Andrew \"Ender\" Wiggin, a young child selected for his intelligence and sent to an orbital Battle School, where the training of commanders takes the form of competitive war games. The later volumes follow the consequences of that training."
+  },
+  "off_campus": {
+    "name": "Off-Campus",
+    "text": "Off-Campus is a series of contemporary romances by Elle Kennedy, set among the hockey players and students of Briar University in Massachusetts. Each volume follows a different couple, with the team and a shared circle of housemates and friends linking the books. The first novel opens with a hockey star who agrees to help a classmate attract another man in exchange for academic tutoring."
+  },
+  "we_were_liars": {
+    "name": "We Were Liars",
+    "text": "E. Lockhart's series centres on Cadence Sinclair Eastman, a member of a wealthy New England family that spends its summers on a private island off Massachusetts. After an accident during her fifteenth summer leaves her with migraines and gaps in her memory, Cadence returns to the island two years later to piece together what happened. The narration draws on fairy-tale motifs and the family's tensions over inheritance."
+  },
+  "crescent_city": {
+    "name": "Crescent City",
+    "text": "Crescent City is an urban fantasy series by Sarah J. Maas set in Lunathion, a modern metropolis in the world of Midgard, where humans live alongside Fae, angels, shifters and other magical beings under the rule of the Asteri. It follows Bryce Quinlan, a half-Fae woman, and Hunt Athalar, an angel bound into servitude. The first volume begins with the investigation of a series of murders in the city."
+  },
+  "maple_hills": {
+    "name": "Maple Hills",
+    "text": "Maple Hills is a series of contemporary sports romances by Hannah Grace, set around the ice rinks of a fictional American university. The first volume pairs a figure skater with the captain of the hockey team after the two are made to share rink time. Each book centres on a different couple connected to the campus athletic community."
+  },
+  "holes": {
+    "name": "Holes",
+    "text": "Holes, by Louis Sachar, follows Stanley Yelnats, a boy sent to Camp Green Lake, a juvenile detention camp in the Texas desert where inmates must dig a hole every day. His family has long blamed its bad luck on a curse, and the digging gradually connects his own situation to events from several generations earlier. The narrative moves between the present-day camp and earlier episodes of the Yelnats family's history."
+  },
+  "miss_peregrines_peculiar_children": {
+    "name": "Miss Peregrine's Peculiar Children",
+    "text": "Ransom Riggs's series follows Jacob Portman, a Florida teenager who travels to a remote Welsh island after the death of his grandfather, hoping to understand the stories the old man told him about an orphanage and its unusual residents. There he finds a house kept in a repeating day by a protective headmistress. The books pair the narrative with vintage found photographs, and the children's \"peculiar\" abilities connect the volumes."
+  },
+  "ready_player_one": {
+    "name": "Ready Player One",
+    "text": "Ernest Cline's series is set in a near-future America marked by energy shortages and economic decline, where most people spend their time in the OASIS, a vast virtual reality platform. The first volume follows Wade Watts, a teenager living in poverty, who competes with rival hunters and a corporation to solve puzzles left by the OASIS's late creator, which lead to control of his fortune and of the platform. The puzzles draw heavily on 1980s popular culture."
+  },
+  "shatter_me": {
+    "name": "Shatter Me",
+    "text": "Tahereh Mafi's Shatter Me series is set in a dystopian future in which a authoritarian regime, the Reestablishment, has taken control after environmental collapse. Its central character is Juliette, a teenager whose skin kills anyone she touches and who has spent months confined in an asylum. The first volume follows her release into the custody of the regime's ambitious young commander."
+  },
+  "time_quintet": {
+    "name": "Time Quintet",
+    "text": "Madeleine L'Engle's Time Quintet follows the Murry family, whose members are drawn into journeys across space and time. Beginning with thirteen-year-old Meg Murry, who sets out through a tesseract to find her missing physicist father, the books combine science fiction concepts with fantasy and Christian themes. The series centres on the conflict between conformity and individuality, and on the powers of love and free will against a spreading darkness."
+  },
+  "red_queen": {
+    "name": "Red Queen",
+    "text": "Red Queen, by Victoria Aveyard, is set in a kingdom divided by blood. Silvers, a ruling elite, hold superhuman abilities, while the commoner Reds serve them and are conscripted into their wars. The narrator, Mare Barrow, a Red thief, discovers a power she should not have, and she is drawn into the politics of the royal court and the rebellion that opposes it."
+  },
+  "wonder": {
+    "name": "Wonder",
+    "text": "Wonder, by R.J. Palacio, centres on August Pullman, a boy born with a facial difference who has been educated at home and enters a mainstream school for the first time in fifth grade. The first volume follows his year among classmates, teachers and family, told through several narrators. The series extends this setting and cast through related stories."
+  },
+  "the_tattooist_of_auschwitz": {
+    "name": "The Tattooist of Auschwitz",
+    "text": "This series is set in Nazi-occupied Europe during the Second World War and is based on the testimony of Slovak Jewish survivor Lale Sokolov. The first volume follows a prisoner at Auschwitz-Birkenau who is assigned to tattoo identification numbers on new arrivals and who meets a young woman he is made to number. The books by Heather Morris draw on his later life and recollections to dramatise events before, during and after the camps."
+  },
+  "six_of_crows": {
+    "name": "Six of Crows",
+    "text": "Set in the Grisha universe, Leigh Bardugo's Six of Crows follows a crew of young outcasts in Ketterdam, a mercantile city modelled loosely on early modern Amsterdam. Kaz Brekker, a gang leader from the city's criminal underworld, assembles a team of specialists to carry out a heist against a heavily guarded fortress. Chapters rotate between the viewpoints of the crew, whose individual histories shape the plan."
+  },
+  "summer": {
+    "name": "Summer",
+    "text": "Jenny Han's Summer series follows Belly Conklin, who spends every summer at a beach house in Cousins Beach with her mother, her older brother, and the family of her mother's closest friend. The first volume finds her at sixteen, caught between the two sons of that family, Conrad and Jeremiah, whom she has known all her life. The books trace her changing relationships with them across several summers and into early adulthood."
+  },
+  "outlander": {
+    "name": "Outlander",
+    "text": "Diana Gabaldon's series follows Claire Randall, a British combat nurse reunited with her husband after the Second World War, who is carried back through a circle of standing stones to Scotland in 1743. Caught between the English garrison and the Highland clans, she builds a new life among the Scots and becomes involved with a young warrior, Jamie Fraser. The volumes combine historical detail with romance and time travel."
+  },
+  "the_inheritance_games": {
+    "name": "The Inheritance Games",
+    "text": "The Inheritance Games, by Jennifer Lynn Barnes, follows Avery Grambs, a teenager living in her car, who is unexpectedly named the main heir to the fortune of a reclusive billionaire she never met. Moving into his mansion, she finds herself living alongside the family he disinherited, whose members have their own reasons to question the will. The series centres on the puzzles, riddles and hidden passages the dead man left behind, and on the question of why he chose her."
+  },
+  "anne_of_green_gables": {
+    "name": "Anne of Green Gables",
+    "text": "L.M. Montgomery's series is set in the farming community of Avonlea on Prince Edward Island, Canada, in the late nineteenth and early twentieth centuries. It begins with Anne Shirley, an eleven-year-old orphan sent by mistake to the elderly siblings Matthew and Marilla Cuthbert, who had asked for a boy to help on their farm. The volumes follow her growth through school, friendship and village life, with the island's landscape and seasons as a constant backdrop."
+  },
+  "shadow_and_bone": {
+    "name": "Shadow and Bone",
+    "text": "Shadow and Bone, by Leigh Bardugo, is set in Ravka, a kingdom divided by the Shadow Fold, a band of darkness inhabited by predatory creatures. Alina Starkov, an orphan serving as an army mapmaker, discovers a power that draws her into the court of the Grisha, a class of magic practitioners. The series follows her as the war and the origins of the Fold come to light."
+  },
+  "cerulean_chronicles": {
+    "name": "Cerulean Chronicles",
+    "text": "The Cerulean Chronicles, by T.J. Klune, are set in a world where magical beings exist alongside ordinary people and are monitored by a government agency. The first volume follows Linus Baker, a caseworker who is sent to assess an orphanage on a remote island that houses dangerous magical children. His visit tests the rules he has long followed, and the stories centre on found family and prejudice."
+  },
+  "red_rising_saga": {
+    "name": "Red Rising Saga",
+    "text": "The Red Rising Saga is set in a future where humanity is divided into a colour-coded caste system. Darrow, a Red who mines helium-3 on Mars, is remade as a Gold, the ruling caste, and enters their military academy to destroy their order from within. Pierce Brown's series combines dystopian social structure with interplanetary warfare and political intrigue."
+  },
+  "bridget_jones": {
+    "name": "Bridget Jones",
+    "text": "The series follows Bridget Jones, a single woman living in London, through her working life, friendships and relationships. It is written as a first-person diary, with entries that record her weight, her drinking and smoking, and her resolutions for self-improvement. Helen Fielding's first volume begins with the new year and traces Bridget's uncertain romantic involvements with her employer and with a family acquaintance."
+  },
+  "fae_and_alchemy": {
+    "name": "Fae & Alchemy",
+    "text": "Fae & Alchemy is a romantasy series by Callie Hart set in a world of fae courts and alchemical magic. The first volume follows a thief from a desert region who is pulled through a pool of quicksilver and into the conflict of a guarded, battle-hardened fae warrior. The series combines political and military intrigue with a slow-building romance between the two."
+  },
+  "the_lunar_chronicles": {
+    "name": "The Lunar Chronicles",
+    "text": "The Lunar Chronicles, by Marissa Meyer, retells classic fairy tales in a science-fiction setting. The first volume follows Cinder, a cyborg mechanic in New Beijing, a city struck by a deadly plague and wary of the Lunar people who live on the Moon. Later volumes bring in further tale-based characters, and the stories converge around a threat from Luna."
+  },
+  "cat_and_mouse": {
+    "name": "Cat and Mouse",
+    "text": "H.D. Carlton's Cat and Mouse series belongs to the dark romance genre and centres on a pursuit that combines obsession, fear and desire. The first volume follows Adeline, a writer who inherits her grandmother's old manor and soon finds herself stalked by a masked man. The series develops the consequences of that fixation for both of them."
+  },
+  "caraval": {
+    "name": "Caraval",
+    "text": "Caraval, by Stephanie Garber, follows Scarlett Dragna, who has long dreamed of attending Caraval, an annual performance in which the audience takes part in an elaborate game. When her sister Tella is taken, Scarlett must enter the contest and find her before it ends. The series is set in a world of enchantments, shifting rules and illusions, where players cannot easily tell what is staged and what is real."
+  },
+  "knockemout": {
+    "name": "Knockemout",
+    "text": "The Knockemout series by Lucy Score is a set of contemporary romances set in a small Virginia town. The first volume follows a bride who leaves her wedding and ends up in Knockemout, where she is thrown together with the town's gruff barber. The books centre on its tight-knit community of residents and the relationships that form among them."
+  },
+  "the_kingkiller_chronicle": {
+    "name": "The Kingkiller Chronicle",
+    "text": "The Kingkiller Chronicle, by Patrick Rothfuss, is set in the secondary world of Temerant. Its frame is a quiet innkeeper, Kvothe, who dictates his life story to a scribe over three days. The account covers his youth with a travelling troupe, years of poverty, and his studies at the University, where he pursues the truth behind the legends that surround him."
+  },
+  "the_powerless_trilogy": {
+    "name": "The Powerless Trilogy",
+    "text": "The Powerless Trilogy, by Lauren Roberts, is set in the kingdom of Ilya, where people with supernatural abilities, the Elites, hold status and safety while those without them are despised. Paedyn Gray, a powerless pickpocket, survives by posing as a Psychic. Her cover is tested when she becomes entangled in the Purging Trials and with Prince Kitt, a Plague-hunting Elite."
+  },
+  "one_of_us_is_lying": {
+    "name": "One of Us Is Lying",
+    "text": "The series by Karen M. McManus is set at Bayview High, a school in California. It begins when five students enter detention and only four leave alive. The four survivors, each fitting a familiar school type, become suspects in the death of Simon Kelleher, who ran a gossip app that exposed his classmates' secrets. The books follow the investigation and the pressures it places on their lives."
+  },
+  "to_all_the_boys_ive_loved_before": {
+    "name": "To All the Boys I've Loved Before",
+    "text": "The series follows Lara Jean Song Covey, a sixteen-year-old Korean American girl who writes a private letter to each boy she has loved and keeps the letters in a hatbox. When the letters are mailed without her knowledge, she must deal with the consequences in her family, school and social life. Written by Jenny Han, it centres on first love, sisterhood and growing up."
+  },
+  "jurassic_park": {
+    "name": "Jurassic Park",
+    "text": "Michael Crichton's series is set in a world where genetic engineering has made it possible to recreate extinct dinosaurs from preserved DNA. The first volume follows a group of scientists and visitors invited to a remote island park, where the containment systems fail and the animals escape their enclosures. The books combine scientific exposition with an examination of chaos theory, commercial pressure and the limits of technological control."
+  },
+  "mistborn": {
+    "name": "Mistborn",
+    "text": "Brandon Sanderson's Mistborn is set in the Final Empire, a world of ash-fall and mist ruled for a thousand years by the immortal Lord Ruler. Vin, a young street thief, is recruited by a crew of skilled criminals led by Kelsier, who plan to overthrow him. The series combines heist planning with a detailed magic system based on ingesting and burning metals."
+  },
+  "in_search_of_lost_time": {
+    "name": "In Search of Lost Time",
+    "text": "Marcel Proust's In Search of Lost Time follows an unnamed narrator from childhood in the French countryside through adolescence and love affairs to a place in Parisian high society during the Belle Époque and the First World War. Memory, desire, jealousy, social ambition and the nature of art are examined at length in long, digressive sentences. Involuntary recollection links the volumes and shapes the narrator's eventual vocation as a writer."
+  },
+  "the_book_of_the_new_sun": {
+    "name": "The Book of the New Sun",
+    "text": "Gene Wolfe's series follows Severian, a young apprentice of the torturers' guild in the city of Nessus, on a far-future Earth lit by a fading sun. Exiled from the guild after an act of mercy, he travels north carrying a sword and, later, a sacred relic. The narrative takes the form of his memoir, written long after the events it records."
+  },
+  "alice": {
+    "name": "Alice",
+    "text": "The Alice books by Lewis Carroll follow a young English girl who passes into fantasy worlds governed by their own illogical rules. In the first volume she falls down a rabbit hole and meets talking animals, shifting proportions, and officials who speak in riddles, wordplay and parody. The books share a protagonist and a dreamlike structure, in which logic and language are repeatedly turned on their heads."
+  }
+}
