@@ -268,6 +268,8 @@ main > * { min-width: 0; }
   .cols.tabbed h2 { display: none; }
 }
 
+.sample-note { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-style: italic; }
+
 /* ---------- genre pages ---------- */
 
 .lead { margin: 4px 0 14px; font-size: 13px; }

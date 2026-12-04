@@ -27,7 +27,7 @@ Version scheme: major.minor. Major = a change in what the product is; minor = ad
 
 - **1.0:** 349-book catalogue, reading profiles, genre tree, recommendations, browse filters, lists, series and author pages, about and roadmap pages.
 - **1.1 (current, done 4 Dec 2026):** short descriptions for every series (68) and genre (175); genre pages to browse the tree.
-- **2.0:** accounts; weighted ratings; reviews (with requirements) and comments (looser); minimalistic profiles (username, ratings, reviews, 5 favourites; no avatar, bio, followers or friends).
+- **2.0:** accounts; weighted ratings (scale decided: 0.5-5 stars in half steps); reviews (with requirements) and comments (looser); minimalistic profiles (username, ratings, reviews, 5 favourites; no avatar, bio, followers or friends).
 - **2.1:** charts sortable by year, genre, popularity, rating.
 - **2.2:** voting on genres and reading profiles (replacing the LLM scores over time); readers can suggest missing books, moderated before going live.
 - **3.0:** manga, light novels and visual novels (see content policy).
@@ -200,7 +200,7 @@ Decided after several rounds; keep it consistent.
 - Favicon: done (docs/favicon.svg, favicon-32.png, apple-touch-icon.png; Iram's open-book design, option A: green covers, black pages, light "o" on the right page).
 - Link-preview image: done (docs/preview.jpg, 1200x630, wall of 27 covers + "recto" in Georgia + "Books, reading profiles and recommendations"). Every page has the icon and og:/twitter: tags in its head.
 - Report link on book pages: built ("Report a problem with this page" under the tagline). Opens Iram's Google Form with the book prefilled; the form link goes in docs/js/config.js (REPORT_FORM_LINK, with BOOK as placeholder). Hidden while empty. Iram fixes reports by hand. Moves into recto itself in 2.0.
-- Front-page featured reviews are signed with invented usernames; label them as sample reviews by Iram (or drop the names) before posting the site.
+- Front-page featured reviews: labelled "Sample reviews, written by recto's creator until accounts and reader reviews exist" (names kept). Replace with real reviews in 2.0.
 - Real-phone test: done by Iram, nothing broken.
 - Post the site where interested readers are and collect feedback. Decided: only once accounts exist (2.0), not before.
 
@@ -211,6 +211,18 @@ Possible later: Batch API mode (half price, results within 24h) once runs reach 
 
 ## 8. Notes for 2.0 and later (agreed ideas)
 
+**Full 2.0 plan (decisions, data model, build order):** https://claude.ai/artifact/UrS2t9Lax2tRc81ubsZ3Ny
+Decided 4 Dec 2026, summary:
+- Backend Supabase (free plan, EU/Frankfurt region); book data stays in the repo, Supabase only holds what users create.
+- Email + password login only; verified email before posting; usernames fixed; account deletion removes everything.
+- Ratings 0.5-5 stars (stored 1-10), Bayesian weighted score (m = 10 to start), new accounts weigh half, shown from 5 ratings. Ratings public on profiles by default, can be hidden (still counted).
+- Reviews: account 3+ days old, 5+ ratings, 200-10,000 characters, rating optional, spoiler box. Up/downvotes on reviews (one per user, not own) with the note "upvote interesting, thought-provoking reviews; downvote badly made, off-topic or offensive ones, not for whether you agree"; sorted by votes with a short boost for new reviews; net score only.
+- No comments on reviews (avoids user-centric drama). Instead a flat comment box per book page: newest first, no replies, no likes, 20/day.
+- Moderation: reports inside recto, private moderator page, moderation log; later an AI pre-screen of new reviews/comments (hides only clear violations, never bans).
+- Readers like you (right after 2.0): taste profile from ratings (books weighted by rating minus the user's own average), match = 50% profile similarity + 50% rating agreement on shared books (5+). Private list of up to 10 matches, mutual; "show me to similar readers" on by default, can be switched off.
+- Build order: 2.0a foundations (Supabase, tables, security rules, self-hosted fonts) -> 2.0b accounts/profiles -> 2.0c ratings -> 2.0d reviews, votes, comment box -> 2.0e moderation -> launch gate (Impressum + privacy policy, phone test, then post the site). Impressum address decided close to launch.
+
+- Rating scale: 0.5-5 stars in half steps (decided 4 Dec 2026).
 - Ratings: Bayesian average so few votes can't dominate; new or suspicious accounts weigh less; exact weights not published.
 - Reviews: minimum length (~200 characters), a rating attached, some account history first; rules shown above the review box. Comments: account + rate limits only.
 - Moderation ladder: automatic de-weighting → reports → removal + warning → suspension → ban; keep a moderation log.
@@ -222,6 +234,8 @@ Possible later: Batch API mode (half price, results within 24h) once runs reach 
 - Manga/light novels (3.0): one entry per series, not per volume; prose_density may be null; new genre branches (shōnen/seinen are audiences, isekai etc.); covers from another source than Open Library. Series pages list **story arcs** (with volume ranges) that readers can like; arcs get a star when liked clearly more than their neighbours (to avoid early-volume bias); optional "read up to volume X".
 
 ---
+
+- Phone app (decided as a plan, 4 Dec 2026): step 1 after 2.0 is a PWA (web manifest + service worker, so the site installs to the home screen and opens full screen; no app stores). Step 2, only if users ask for it: wrap the site into store apps with something like Capacitor (Apple yearly fee, Google one-time fee, store review).
 
 ## 9. Working with Iram
 
