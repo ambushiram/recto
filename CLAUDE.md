@@ -90,7 +90,7 @@ scripts/
   validate.py      checks books.json, assigns ids, builds series.json, copies data into docs/data/
   make_batches.py  writes unscored books into data/batches/ (manual fallback; score_books.py replaces it)
   add_scores.py    appends scored JSON from data/incoming/ to books.json
-  fetch_covers.py  finds covers on Open Library (looser retries for misses)
+  fetch_covers.py  finds covers on Open Library: English editions whose title matches, modern (ISBN) first; `--redo <id>` re-fetches one
   fetch_colors.py  picks each cover's dominant colour (needs: pip install pillow truststore)
 docs/              the website (GitHub Pages serves this folder)
   index.html browse.html recommend.html book.html series.html series-all.html
@@ -99,6 +99,7 @@ docs/              the website (GitHub Pages serves this folder)
   js/data.js       loads data/*.json once, prepares it for the engine
   js/layout.js     shared header: wordmark, top nav, site search, phone menu
   js/ui.js         small HTML helpers (rows, tiles, covers, urls, escaping)
+  js/config.js     site settings (report form link)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
 README.md, ROADMAP.md, CLAUDE.md (this file), .gitignore (__pycache__/, api_key.txt)
 api_key.txt        Claude API key, one line; NEVER committed (in .gitignore)
@@ -198,7 +199,7 @@ Decided after several rounds; keep it consistent.
 - Styled 404 page: done (docs/404.html; `<base href="/recto/">` keeps links working at any depth).
 - Favicon: done (docs/favicon.svg, favicon-32.png, apple-touch-icon.png; Iram's open-book design, option A: green covers, black pages, light "o" on the right page).
 - Link-preview image: done (docs/preview.jpg, 1200x630, wall of 27 covers + "recto" in Georgia + "Books, reading profiles and recommendations"). Every page has the icon and og:/twitter: tags in its head.
-- Report button on book pages (wrong cover/description): agreed in principle; how reports are collected (Google Form suggested) not decided yet. Moves into recto itself in 2.0.
+- Report link on book pages: built ("Report a problem with this page" under the tagline). Opens Iram's Google Form with the book prefilled; the form link goes in docs/js/config.js (REPORT_FORM_LINK, with BOOK as placeholder). Hidden while empty. Iram fixes reports by hand. Moves into recto itself in 2.0.
 - Front-page featured reviews are signed with invented usernames; label them as sample reviews by Iram (or drop the names) before posting the site.
 - Real-phone test: done by Iram, nothing broken.
 - Post the site where interested readers are and collect feedback. Decided: only once accounts exist (2.0), not before.

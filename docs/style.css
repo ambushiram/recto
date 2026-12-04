@@ -211,6 +211,9 @@ main > * { min-width: 0; }
 .info th { text-align: right; vertical-align: top; color: var(--muted); font-weight: 400; padding: 3px 12px 3px 0; white-space: nowrap; }
 .info td { padding: 3px 0; }
 .syn { margin: 12px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.6; }
+.report { margin: 10px 0 0; font-size: 12px; }
+.report a { color: var(--muted); text-decoration: underline; }
+.band.tinted .report a { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 
 /* ---------- lists ---------- */

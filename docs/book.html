@@ -33,6 +33,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
 import { similarBooks } from "./js/engine.js";
+import { REPORT_FORM_LINK } from "./js/config.js";
 import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError } from "./js/ui.js";
 
 const box = document.getElementById("book");
@@ -56,6 +57,11 @@ try {
       ${next ? ` · next: <a href="book.html?id=${next.book_id}">${esc(next.title)}</a>` : ""}</td></tr>`;
   }
 
+  // "Report a problem" opens the Google Form with this book already filled in
+  const report = REPORT_FORM_LINK
+    ? `<p class="report"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(`${book.title} by ${book.author} (id ${book.id})`)))}" target="_blank" rel="noopener">Report a problem with this page</a></p>`
+    : "";
+
   // the top half takes the cover's colour, blended into the page so text stays readable
   if (book.color) box.style.setProperty("--cover-color", book.color);
 
@@ -78,6 +84,7 @@ try {
           ${lists.length ? `<tr><th>On lists</th><td>${lists.map(l => `<a href="list.html?id=${l.id}">${esc(l.title)}</a>`).join(", ")}</td></tr>` : ""}
         </table>
         <p class="syn">${esc(book.tagline)}</p>
+        ${report}
       </div>
     </div>
     </div>
