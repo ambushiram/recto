@@ -2,3 +2,9 @@ __pycache__/
 
 # Claude API key: never commit this
 api_key.txt
+
+# model comparison test output
+data/model_test/
+
+# Batch API runs that have been sent but not collected yet
+data/api_batches/

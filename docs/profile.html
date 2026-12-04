@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Profile · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+</head>
+<body>
+<div id="header" data-page="profile"></div>
+<div class="page">
+<main id="main">
+  <div id="profile"><p class="muted">Loading…</p></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { esc, cover, bookTile, showError } from "./js/ui.js";
+import { supabase, myProfile, explain } from "./js/auth.js";
+
+const box = document.getElementById("profile");
+
+try {
+  const name = param("u") || "";
+  const [db, me, { data: person, error }] = await Promise.all([
+    loadData(), myProfile(),
+    supabase.from("profiles").select("id, username, created_at").eq("username", name).maybeSingle(),
+  ]);
+  if (error) throw error;
+  if (!person) throw new Error(`There's no reader called "${name}".`);
+  document.title = `${person.username} · recto`;
+
+  const own = me && me.id === person.id;
+  const byId = Object.fromEntries(db.books.map(b => [b.id, b]));
+  const since = new Date(person.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+  async function loadFavourites() {
+    const { data, error } = await supabase.from("favourites").select("book_id, position").eq("user_id", person.id);
+    if (error) throw error;
+    return Object.fromEntries(data.map(f => [f.position, byId[f.book_id]]).filter(([, b]) => b));
+  }
+
+  function render(favs) {
+    const slot = p => {
+      const book = favs[p];
+      if (!own) return book ? bookTile(book) : "";
+      return `<div class="fav-slot">
+        ${book ? bookTile(book) : `<span class="cover cover-empty fav-empty">${p}</span>`}
+        <button class="button plain small" data-pick="${p}">${book ? "Change" : "Choose a book"}</button>
+        ${book ? `<button class="button plain small" data-remove="${p}">Remove</button>` : ""}
+        <div class="fav-search" id="pick-${p}" hidden>
+          <input class="field" placeholder="Search by title or author" aria-label="Search books for favourite ${p}" autocomplete="off">
+          <div class="dropdown" hidden></div>
+        </div>
+      </div>`;
+    };
+    const filled = [1, 2, 3, 4, 5].filter(p => favs[p]).length;
+    box.innerHTML = `
+      <h1>${esc(person.username)}</h1>
+      <p class="muted lead">Member since ${since}${own ? ` · <a href="account.html">Settings</a>` : ""}</p>
+      <section>
+        <h2>Favourites <span class="side">${own ? "up to 5 books" : ""}</span></h2>
+        ${own || filled
+          ? `<div class="grid fav-grid">${[1, 2, 3, 4, 5].map(slot).join("")}</div>`
+          : `<p class="muted">No favourites yet.</p>`}
+        <div class="out"></div>
+      </section>`;
+    if (own) wire(favs);
+  }
+
+  function wire(favs) {
+    const out = box.querySelector(".out");
+    const fail = e => { out.innerHTML = `<p class="msg" role="status">${esc(explain(e))}</p>`; };
+    box.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", async () => {
+      try {
+        const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq("position", +b.dataset.remove);
+        if (error) throw error;
+        render(await loadFavourites());
+      } catch (e) { fail(e); }
+    }));
+    box.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+      const p = +b.dataset.pick;
+      const panel = document.getElementById(`pick-${p}`);
+      const input = panel.querySelector("input");
+      const list = panel.querySelector(".dropdown");
+      panel.hidden = !panel.hidden;
+      input.focus();
+      input.oninput = () => {
+        const q = input.value.trim().toLowerCase();
+        // titles where a word starts with what was typed come first, then any other match
+        const rank = x => {
+          const t = x.title.toLowerCase(), a = x.author.toLowerCase();
+          if (t.startsWith(q) || t.startsWith("the " + q)) return 0;
+          if (` ${t}`.includes(` ${q}`)) return 1;
+          if (` ${a}`.includes(` ${q}`)) return 2;
+          return t.includes(q) || a.includes(q) ? 3 : 9;
+        };
+        const hits = q.length < 2 ? [] : db.books.map(x => [rank(x), x]).filter(([r]) => r < 9)
+          .sort((m, n) => m[0] - n[0] || m[1].title.localeCompare(n[1].title)).slice(0, 8).map(([, x]) => x);
+        list.innerHTML = hits.map(x => `<a href="#" data-book="${x.id}">${esc(x.title)} <span class="sub">${esc(x.author)}</span></a>`).join("")
+          || (q.length >= 2 ? `<div class="dd-label">Nothing found</div>` : "");
+        list.hidden = !list.innerHTML;
+      };
+      list.onclick = async e => {
+        const a = e.target.closest("[data-book]");
+        if (!a) return;
+        e.preventDefault();
+        const bookId = +a.dataset.book;
+        try {
+          // one book per slot and each book once: clear both, then save
+          for (const [col, val] of [["position", p], ["book_id", bookId]]) {
+            const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq(col, val);
+            if (error) throw error;
+          }
+          const { error } = await supabase.from("favourites").insert({ user_id: me.id, book_id: bookId, position: p });
+          if (error) throw error;
+          render(await loadFavourites());
+        } catch (err) { fail(err); }
+      };
+    }));
+  }
+
+  render(await loadFavourites());
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

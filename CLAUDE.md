@@ -85,21 +85,29 @@ data/
 scripts/
   common.py        shared helpers (make_slug, book_slug, load/save json, load_catalog)
   claude_api.py    the only file that talks to the Claude API (key, caching, cost count, parallel runs)
-  score_books.py   scores unscored books from books.csv, one per request, checked + retried
+  score_books.py   scores unscored books from books.csv, one per request, checked + retried; --batch/--collect for half price
+  compare_models.py  re-scores 30 known books with a given model and compares with books.json
   describe.py      writes genre/series descriptions, one per request, checked + retried
   validate.py      checks books.json, assigns ids, builds series.json, copies data into docs/data/
   make_batches.py  writes unscored books into data/batches/ (manual fallback; score_books.py replaces it)
   add_scores.py    appends scored JSON from data/incoming/ to books.json
   fetch_covers.py  finds covers on Open Library: English editions whose title matches, modern (ISBN) first; `--redo <id>` re-fetches one
   fetch_colors.py  picks each cover's dominant colour (needs: pip install pillow truststore)
+supabase/
+  schema.sql       the whole 2.0 database: 9 tables, row-level security rules, triggers (paste into SQL Editor once)
+  README.md        Supabase setup steps (auth settings, redirect URLs, moderator, refresh)
 docs/              the website (GitHub Pages serves this folder)
+  fonts/           Atkinson Hyperlegible Next, self-hosted (fonts.css + woff2, OFL licence); no Google Fonts
   index.html browse.html recommend.html book.html series.html series-all.html
   author.html lists.html list.html roadmap.html about.html genres.html genre.html 404.html style.css
   js/engine.js     all recommendation logic (no page code)
   js/data.js       loads data/*.json once, prepares it for the engine
   js/layout.js     shared header: wordmark, top nav, site search, phone menu
   js/ui.js         small HTML helpers (rows, tiles, covers, urls, escaping)
-  js/config.js     site settings (report form link)
+  js/config.js     site settings (report form link, Supabase URL + publishable key)
+  js/auth.js       accounts: Supabase client (supabase-js 2.120 from jsDelivr), sign-up/in/out, reset, settings, delete
+  account.html     sign in / create account / forgot password / new password / settings (?mode=signup|forgot|newpassword|confirmed)
+  profile.html     profile.html?u=username: member since, 5 favourites (editable on your own profile)
   js/genres.js     genre tree helpers (parents, sub-genres, books in a genre)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
 README.md, ROADMAP.md, CLAUDE.md (this file), .gitignore (__pycache__/, api_key.txt)
@@ -112,7 +120,8 @@ python scripts/validate.py                       # after any data change
 python -m http.server 8000 --directory docs      # view locally at http://localhost:8000
 git add .  /  git commit -m "..."  /  git push   # push = goes live in 1-2 minutes
 ```
-Adding books: add lines to books.csv → `score_books.py` (try `--dry-run`, then `--limit 3`) → `add_scores.py` → `validate.py` → `fetch_covers.py` → `fetch_colors.py` → push. Failures land in data/incoming/failed.txt.
+Adding books: add lines to books.csv → `score_books.py --batch` (half price, Batch API; `--dry-run` first shows count and cost) → hours later `score_books.py --collect` (checks answers, retries failures live) → `add_scores.py` → `validate.py` → `fetch_covers.py` → `fetch_colors.py` → push. Without `--batch` it scores immediately at full price. Failures land in data/incoming/failed.txt; sent-but-uncollected batches are tracked in data/api_batches/ (git-ignored).
+Model for new books: Sonnet 5.5 via batch (decided 4 Dec 2026 after `compare_models.py`: vs existing scores Sonnet differed 5.0 points on average, Haiku 6.7 with prescriptiveness off by 15.7 and more failed answers). Catalogue target before 2.0 launch: 2,500 books, built area by area in a separate chat (quota table and prompt agreed 4 Dec).
 Descriptions: `describe.py genres` / `describe.py series` (`--limit`, `--redo <id>`, `--dry-run`) → read them → `validate.py` → push.
 API scripts need `pip install anthropic` and api_key.txt. Default model claude-sonnet-5-5 (`--model` to change). Stopping (Ctrl+C, no credit) loses nothing; rerun the same command to continue.
 
@@ -203,6 +212,10 @@ Decided after several rounds; keep it consistent.
 - Front-page featured reviews: labelled "Sample reviews, written by recto's creator until accounts and reader reviews exist" (names kept). Replace with real reviews in 2.0.
 - Real-phone test: done by Iram, nothing broken.
 - Post the site where interested readers are and collect feedback. Decided: only once accounts exist (2.0), not before.
+
+**2.0a status (4 Dec 2026):** Supabase project created by Iram (Frankfurt). supabase/schema.sql written and tested on a local Postgres with a Supabase-like stub (30 checks: sign-up, usernames, ratings + weighted score, hidden ratings, review requirements, votes, reports, bans, comment limit, favourites, account deletion). Font self-hosted. Done 4 Dec: schema.sql run in Supabase (project nmvzfqxnhmliulusadbi, Frankfurt), confirm email on, redirect URLs set; checked from outside (tables exist, anon writes refused).
+
+**2.0b status (4 Dec 2026):** accounts and profiles built: header "Sign in"/username link (loaded separately so the site works if Supabase is down), account.html (sign-up with live username check, sign-in, password reset, settings with privacy toggles, change password, sign out, delete account), profile.html with 5 favourites. Tested with a fake Supabase client in headless Chrome (all flows); real-email test by Iram pending. Sign-ups are open but the site isn't advertised; turn them off in Supabase if spam appears. Next: 2.0c ratings.
 
 **API scripts (done, see section 3)**
 Possible later: Batch API mode (half price, results within 24h) once runs reach thousands of books.

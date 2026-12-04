@@ -7,3 +7,9 @@
 //   3. Paste the link between the quotes below.
 // The site replaces BOOK with the page's book (title, author and id).
 export const REPORT_FORM_LINK = "https://docs.google.com/forms/d/e/1FAIpQLScrQ2IIhjvTKjDphxqy9zW37vb4Ite1tdbWOt3gBVaDzZ30qg/viewform?usp=pp_url&entry.387207668=BOOK";
+
+// Supabase (accounts and everything readers create, from version 2.0).
+// The publishable key is meant to be public: what it may do is limited by the database's
+// security rules (supabase/schema.sql). The secret key never goes here.
+export const SUPABASE_URL = "https://nmvzfqxnhmliulusadbi.supabase.co";
+export const SUPABASE_KEY = "sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc";

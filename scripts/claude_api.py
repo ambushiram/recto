@@ -97,14 +97,7 @@ class Claude:
         while True:
             options = {"thinking": self.thinking} if self.thinking else {}
             try:
-                response = self.client.messages.create(
-                    model=self.model,
-                    max_tokens=max_tokens,
-                    system=[{"type": "text", "text": instructions,
-                             "cache_control": {"type": "ephemeral"}}],
-                    messages=messages,
-                    **options,
-                )
+                response = self.client.messages.create(**self.params(instructions, messages, max_tokens))
                 break
             except a.AuthenticationError:
                 raise FatalError("The API key was rejected. Check api_key.txt, or make a new key in the Claude Console.")
@@ -121,17 +114,66 @@ class Claude:
             except a.NotFoundError:
                 raise FatalError(f"Model '{self.model}' wasn't found. Check the name, or leave out --model.")
 
-        usage = response.usage
+        self.count(response.usage)
+        return answer_text(response)
+
+    def params(self, instructions, messages, max_tokens=4000):
+        """Everything one request sends. Used for normal requests and for batches."""
+        params = {
+            "model": self.model,
+            "max_tokens": max_tokens,
+            "system": [{"type": "text", "text": instructions, "cache_control": {"type": "ephemeral"}}],
+            "messages": messages,
+        }
+        if self.thinking:
+            params["thinking"] = self.thinking
+        return params
+
+    def count(self, usage, batch=False):
+        """Adds one answer's tokens to the running total (batch answers cost half)."""
+        share = 0.5 if batch else 1.0
         with self.lock:
             self.requests += 1
-            self.tokens["input"] += usage.input_tokens or 0
-            self.tokens["output"] += usage.output_tokens or 0
-            self.tokens["cache_write"] += getattr(usage, "cache_creation_input_tokens", 0) or 0
-            self.tokens["cache_read"] += getattr(usage, "cache_read_input_tokens", 0) or 0
-        text = "".join(block.text for block in response.content if block.type == "text").strip()
-        if not text:
-            raise EmptyAnswer(f"the answer was empty (stop reason: {response.stop_reason})")
-        return text
+            self.tokens["input"] += share * (usage.input_tokens or 0)
+            self.tokens["output"] += share * (usage.output_tokens or 0)
+            self.tokens["cache_write"] += share * (getattr(usage, "cache_creation_input_tokens", 0) or 0)
+            self.tokens["cache_read"] += share * (getattr(usage, "cache_read_input_tokens", 0) or 0)
+
+    # ---- Batch API: many requests sent at once, answered within 24 hours, half price ----
+
+    def send_batch(self, requests):
+        """requests: [(custom_id, params), ...]. Returns the batch id."""
+        try:
+            batch = self.client.messages.batches.create(
+                requests=[{"custom_id": cid, "params": p} for cid, p in requests])
+        except self.anthropic.AuthenticationError:
+            raise FatalError("The API key was rejected. Check api_key.txt, or make a new key in the Claude Console.")
+        except self.anthropic.BadRequestError as error:
+            if "credit" in str(error).lower():
+                raise FatalError("Your API credit has run out. Add credit in the Claude Console (Billing).")
+            raise
+        return batch.id
+
+    def batch_status(self, batch_id):
+        """(finished?, {'processing': n, 'succeeded': n, 'errored': n, ...})"""
+        batch = self.client.messages.batches.retrieve(batch_id)
+        counts = batch.request_counts
+        numbers = {k: getattr(counts, k, 0) for k in ("processing", "succeeded", "errored", "canceled", "expired")}
+        return batch.processing_status == "ended", numbers
+
+    def batch_answers(self, batch_id):
+        """Yields (custom_id, answer text or None, problem or None) for a finished batch."""
+        for entry in self.client.messages.batches.results(batch_id):
+            result = entry.result
+            if result.type != "succeeded":
+                yield entry.custom_id, None, f"the batch request {result.type}"
+                continue
+            self.count(result.message.usage, batch=True)
+            try:
+                yield entry.custom_id, answer_text(result.message), None
+            except EmptyAnswer as error:
+                yield entry.custom_id, None, str(error)
+
 
     def cost(self):
         prices = PRICES.get(self.model)
@@ -191,3 +233,10 @@ def run_jobs(items, work, on_done, workers=4):
         if future.done() and not future.cancelled() and future.exception() is None:
             on_done(item, future.result())
     return False
+
+
+def answer_text(message):
+    text = "".join(block.text for block in message.content if block.type == "text").strip()
+    if not text:
+        raise EmptyAnswer(f"the answer was empty (stop reason: {message.stop_reason})")
+    return text

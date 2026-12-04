@@ -1,0 +1,84 @@
+// auth.js - accounts: the Supabase connection, sign-up, sign-in, the signed-in reader's profile.
+// Pages import what they need from here; layout.js uses it for the header link.
+
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// full address of a page next to this one, for links in emails (confirmation, password reset)
+export const here = page => new URL(page, location.href).href;
+
+let cached;
+// the signed-in reader's profile row, or null when signed out
+export function myProfile() {
+  cached ??= (async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return null;
+    const { data } = await supabase.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
+    return data ? { ...data, email: session.user.email } : null;
+  })();
+  return cached;
+}
+export function forgetProfile() { cached = undefined; }
+
+export async function usernameFree(name) {
+  const { data, error } = await supabase.rpc("username_available", { name });
+  if (error) throw error;
+  return data;
+}
+
+export async function signUp(email, password, username) {
+  const { error } = await supabase.auth.signUp({
+    email, password,
+    options: { data: { username }, emailRedirectTo: here("account.html?mode=confirmed") },
+  });
+  if (error) throw error;
+}
+
+export async function signIn(email, password) {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  forgetProfile();
+  if (error) throw error;
+}
+
+export async function signOut() {
+  await supabase.auth.signOut();
+  forgetProfile();
+}
+
+export async function sendPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: here("account.html?mode=newpassword") });
+  if (error) throw error;
+}
+
+export async function setPassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+}
+
+export async function saveSettings(id, changes) {
+  const { error } = await supabase.from("profiles").update(changes).eq("id", id);
+  forgetProfile();
+  if (error) throw error;
+}
+
+export async function deleteAccount() {
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) throw error;
+  await signOut();
+}
+
+// Supabase's English error messages, in recto's words
+export function explain(error) {
+  const m = String(error?.message || error || "");
+  if (/invalid login credentials/i.test(m)) return "The email or password is wrong.";
+  if (/email not confirmed/i.test(m)) return "Confirm your email first: open the link in the email we sent you.";
+  if (/signups? not allowed|signup.*disabled/i.test(m)) return "Sign-ups are closed during the private beta.";
+  if (/already registered|already been registered/i.test(m)) return "There's already an account with this email. Sign in instead.";
+  if (/password should be at least|weak password/i.test(m)) return "The password is too short or too simple. Use at least 8 characters with letters and digits.";
+  if (/rate limit|too many/i.test(m)) return "Too many attempts. Wait a few minutes and try again.";
+  if (/same.*password/i.test(m)) return "The new password must be different from the old one.";
+  if (/failed to fetch|network/i.test(m)) return "Couldn't reach the server. Check your connection and try again.";
+  return m || "Something went wrong.";
+}

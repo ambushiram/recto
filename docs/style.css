@@ -328,3 +328,30 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
   .stack .cover:nth-child(3) { width: 74px; left: 58px; top: 9px; }
   .group ul { padding-left: 16px; }
 }
+
+/* ---------- accounts and profiles (2.0) ---------- */
+
+.account-link { color: var(--fg); font-weight: 500; white-space: nowrap; padding: 6px 4px; }
+.account { max-width: 520px; display: grid; gap: 18px; }
+.form { display: grid; gap: 12px; max-width: 380px; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.form label.check { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 8px; color: var(--fg); font-size: 14px; }
+.form label.check .help { grid-column: 2; }
+.form .field { width: 100%; }
+.form .button { justify-self: start; }
+.help { font-size: 12px; color: var(--muted); margin: 0; }
+.help.bad { color: #e08a7a; }
+.msg { margin: 0; padding: 7px 10px; border-left: 3px solid #e08a7a; background: var(--panel); font-size: 13.5px; }
+.msg.ok { border-left-color: var(--link); }
+.links { font-size: 13px; color: var(--muted); margin: 0; }
+.button.danger { background: #b5533f; color: var(--fg); }
+.fav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 680px; }
+.fav-slot { display: grid; gap: 6px; align-content: start; position: relative; }
+.fav-slot .button { justify-self: start; }
+.fav-empty { display: grid; place-items: center; font-size: 20px; color: var(--muted); aspect-ratio: 2 / 3; }
+.fav-search { position: relative; }
+.fav-search .field { width: 100%; font-size: 13px; }
+@media (max-width: 760px) {
+  .account-link { order: 2; margin-left: auto; }
+  .fav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

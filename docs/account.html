@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Account · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+</head>
+<body>
+<div id="header" data-page="account"></div>
+<div class="page">
+<main id="main">
+  <div class="account" id="account"><p class="muted">Loading…</p></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { param } from "./js/data.js";
+import { esc } from "./js/ui.js";
+import { supabase, myProfile, forgetProfile, usernameFree, signUp, signIn, signOut, sendPasswordReset,
+         setPassword, saveSettings, deleteAccount, explain } from "./js/auth.js";
+
+const box = document.getElementById("account");
+const show = html => { box.innerHTML = html; };
+const message = (text, ok = false) => `<p class="msg${ok ? " ok" : ""}" role="status">${esc(text)}</p>`;
+const go = mode => { location.href = `account.html${mode ? `?mode=${mode}` : ""}`; };
+
+// wires a form: runs `action` on submit, shows its error under the button
+function form(id, action) {
+  const f = document.getElementById(id);
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const button = f.querySelector("button[type=submit]");
+    const out = f.querySelector(".out");
+    button.disabled = true; out.innerHTML = "";
+    try { await action(new FormData(f), out); }
+    catch (error) { out.innerHTML = message(explain(error)); }
+    finally { button.disabled = false; }
+  });
+}
+
+function signInView(note = "") {
+  document.title = "Sign in · recto";
+  show(`
+    <h1>Sign in</h1>
+    ${note}
+    <form class="form" id="signin">
+      <label>Email <input class="field" name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input class="field" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <div class="out"></div>
+    </form>
+    <p class="links"><a href="account.html?mode=signup">Create an account</a> · <a href="account.html?mode=forgot">Forgot your password?</a></p>`);
+  form("signin", async data => {
+    await signIn(data.get("email"), data.get("password"));
+    const me = await myProfile();
+    location.href = me ? `profile.html?u=${encodeURIComponent(me.username)}` : "index.html";
+  });
+}
+
+function signUpView() {
+  document.title = "Create an account · recto";
+  show(`
+    <h1>Create an account</h1>
+    <form class="form" id="signup">
+      <label>Username <input class="field" name="username" autocomplete="username" required
+             pattern="[A-Za-z0-9_]{3,20}" maxlength="20" aria-describedby="name-help">
+        <span class="help" id="name-help">3–20 letters, digits or underscores. It can't be changed later.</span></label>
+      <label>Email <input class="field" name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input class="field" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <span class="help">At least 8 characters, with letters and digits.</span></label>
+      <p class="help">By creating an account you agree to the <a href="about.html">rules on the About page</a>.</p>
+      <button class="button" type="submit">Create account</button>
+      <div class="out"></div>
+    </form>
+    <p class="links">Already have an account? <a href="account.html">Sign in</a></p>`);
+
+  // tell people early if the name is taken
+  const name = document.querySelector("[name=username]");
+  const help = document.getElementById("name-help");
+  let timer;
+  name.addEventListener("input", () => {
+    clearTimeout(timer);
+    const value = name.value.trim();
+    help.textContent = "3–20 letters, digits or underscores. It can't be changed later.";
+    help.classList.remove("bad");
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) return;
+    timer = setTimeout(async () => {
+      try {
+        if (!(await usernameFree(value))) { help.textContent = `"${value}" is taken.`; help.classList.add("bad"); }
+      } catch { /* checked again on submit */ }
+    }, 400);
+  });
+
+  form("signup", async (data, out) => {
+    const username = data.get("username").trim();
+    if (!(await usernameFree(username))) throw new Error(`The username "${username}" is taken or not allowed.`);
+    await signUp(data.get("email").trim(), data.get("password"), username);
+    show(`<h1>Check your email</h1>
+      ${message(`We sent a link to ${data.get("email").trim()}. Open it to confirm your address; then you're signed in.`, true)}
+      <p class="help">Nothing there after a few minutes? Check your spam folder.</p>`);
+  });
+}
+
+function forgotView() {
+  document.title = "Reset your password · recto";
+  show(`
+    <h1>Reset your password</h1>
+    <form class="form" id="forgot">
+      <label>Email <input class="field" name="email" type="email" autocomplete="email" required></label>
+      <button class="button" type="submit">Send reset link</button>
+      <div class="out"></div>
+    </form>
+    <p class="links"><a href="account.html">Back to sign in</a></p>`);
+  form("forgot", async (data, out) => {
+    await sendPasswordReset(data.get("email").trim());
+    out.innerHTML = message("If an account uses this email, a reset link is on its way.", true);
+  });
+}
+
+function newPasswordView() {
+  document.title = "New password · recto";
+  show(`
+    <h1>Choose a new password</h1>
+    <form class="form" id="newpass">
+      <label>New password <input class="field" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <span class="help">At least 8 characters, with letters and digits.</span></label>
+      <button class="button" type="submit">Save password</button>
+      <div class="out"></div>
+    </form>`);
+  form("newpass", async (data, out) => {
+    await setPassword(data.get("password"));
+    out.innerHTML = message("Password saved. You're signed in.", true);
+  });
+}
+
+function settingsView(me, note = "") {
+  document.title = "Settings · recto";
+  const since = new Date(me.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  show(`
+    <h1>Settings</h1>
+    ${note}
+    <table class="info">
+      <tr><th>Username</th><td><a href="profile.html?u=${encodeURIComponent(me.username)}">${esc(me.username)}</a></td></tr>
+      <tr><th>Email</th><td>${esc(me.email)}</td></tr>
+      <tr><th>Member since</th><td>${since}</td></tr>
+    </table>
+
+    <section>
+      <h2>Privacy</h2>
+      <form class="form" id="privacy">
+        <label class="check"><input type="checkbox" name="ratings_public" ${me.ratings_public ? "checked" : ""}>
+          Show my ratings on my profile <span class="help">Hidden ratings still count in each book's score.</span></label>
+        <label class="check"><input type="checkbox" name="similar_readers" ${me.similar_readers ? "checked" : ""}>
+          Show me to readers with similar taste <span class="help">Matches are private: only you and the matched reader see them.</span></label>
+        <button class="button" type="submit">Save</button>
+        <div class="out"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Password</h2>
+      <form class="form" id="password">
+        <label>New password <input class="field" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button" type="submit">Change password</button>
+        <div class="out"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Account</h2>
+      <p><button class="button plain" id="signout">Sign out</button></p>
+      <form class="form" id="delete">
+        <p class="help">Deleting your account removes your profile, ratings, reviews, comments and favourites for good.</p>
+        <label>Type your username to confirm <input class="field" name="confirm" autocomplete="off" required></label>
+        <button class="button danger" type="submit">Delete my account</button>
+        <div class="out"></div>
+      </form>
+    </section>`);
+
+  form("privacy", async (data, out) => {
+    await saveSettings(me.id, { ratings_public: data.has("ratings_public"), similar_readers: data.has("similar_readers") });
+    out.innerHTML = message("Saved.", true);
+  });
+  form("password", async (data, out) => {
+    await setPassword(data.get("password"));
+    out.innerHTML = message("Password changed.", true);
+  });
+  document.getElementById("signout").addEventListener("click", async () => { await signOut(); go(""); });
+  form("delete", async data => {
+    if (data.get("confirm").trim() !== me.username) throw new Error("That isn't your username.");
+    await deleteAccount();
+    signInView(message("Your account has been deleted.", true));
+  });
+}
+
+try {
+  const mode = param("mode");
+  // links in emails bring a session with them; wait for Supabase to read it from the address
+  if (mode === "newpassword" || mode === "confirmed") {
+    await new Promise(resolve => {
+      const { data } = supabase.auth.onAuthStateChange(() => { data.subscription.unsubscribe(); resolve(); });
+      setTimeout(resolve, 3000);
+    });
+    forgetProfile();
+  }
+  const me = await myProfile();
+  if (mode === "newpassword") me ? newPasswordView() : signInView(message("This reset link has expired. Ask for a new one.", false));
+  else if (mode === "signup") me ? settingsView(me) : signUpView();
+  else if (mode === "forgot") forgotView();
+  else if (me) settingsView(me, mode === "confirmed" ? message("Your email is confirmed. Welcome to recto.", true) : "");
+  else signInView(mode === "confirmed" ? message("Your email is confirmed. Sign in to continue.", true) : "");
+} catch (error) {
+  show(message(`The account service can't be reached right now (${explain(error)}).`));
+}
+</script>
+</body>
+</html>

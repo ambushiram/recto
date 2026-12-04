@@ -31,16 +31,36 @@ export function renderHeader() {
           <input class="search" id="site-search" type="search" placeholder="Search books, authors, series" aria-label="Search books, authors, series" autocomplete="off">
           <div class="dropdown" id="search-results" hidden></div>
         </div>
+        <a class="account-link" id="account-link" href="account.html">Sign in</a>
       </div>
     </header>
     <div class="scrim" id="scrim" hidden></div>
     <nav class="drawer" id="drawer" aria-label="Menu" hidden>
       <div class="drawer-head"><a class="wordmark" href="index.html">recto</a><button id="menu-close" aria-label="Close menu">×</button></div>
       ${links("item")}
+      <a class="item" id="account-link-menu" href="account.html">Sign in</a>
     </nav>`;
 
   setUpMenu();
   setUpSearch();
+  setUpAccount();
+}
+
+// "Sign in" becomes the reader's username once they're signed in. Loaded separately, so the
+// rest of the site keeps working even if the account service can't be reached.
+async function setUpAccount() {
+  try {
+    const { myProfile } = await import("./auth.js");
+    const me = await myProfile();
+    if (!me) return;
+    for (const id of ["account-link", "account-link-menu"]) {
+      const a = document.getElementById(id);
+      a.textContent = me.username;
+      a.href = `profile.html?u=${encodeURIComponent(me.username)}`;
+    }
+  } catch (error) {
+    console.warn("Account service not reachable:", error);
+  }
 }
 
 function setUpMenu() {
