@@ -31,11 +31,15 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { esc, cover, bookTile, showError } from "./js/ui.js";
+import { esc, cover, bookTile, bookUrl, genreUrl, showError } from "./js/ui.js";
 import { supabase, myProfile, explain } from "./js/auth.js";
 import { ratingsOf, starsShown, asStars } from "./js/ratings.js";
+import { readerTaste, listWords } from "./js/engine.js";
 
 const box = document.getElementById("profile");
+const RECENT = 10;        // recent ratings shown
+const REVIEWS = 5;        // recent reviews shown
+const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 try {
   const name = param("u") || "";
@@ -51,44 +55,112 @@ try {
   const byId = Object.fromEntries(db.books.map(b => [b.id, b]));
   const since = new Date(person.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
+  const [ratingRows, { data: reviews, error: reviewError }] = await Promise.all([
+    ratingsOf(person.id),
+    supabase.from("reviews").select("id, book_id, body, has_spoilers, created_at")
+      .eq("user_id", person.id).order("created_at", { ascending: false }).limit(REVIEWS),
+  ]);
+  if (reviewError) throw reviewError;
+  const ratings = ratingRows.filter(r => byId[r.book_id]);
+  const starsFor = Object.fromEntries(ratings.map(r => [r.book_id, r.stars]));
+  const ratingRow = r => {
+    const book = byId[r.book_id];
+    return `<li><a href="${bookUrl(book)}">${cover(book)}</a>
+      <span class="rr-text"><a class="t" href="${bookUrl(book)}">${esc(book.title)}</a><span class="muted">${esc(book.author)}</span></span>
+      <span class="rr-side">${starsShown(r.stars)}<span class="muted num">${day(r.updated_at)}</span></span></li>`;
+  };
+
+  // ---------- profile.html?u=name&view=ratings: every rating, sortable ----------
+  if (param("view") === "ratings") {
+    document.title = `${person.username}'s ratings · recto`;
+    const orders = {
+      recent: [(a, b) => new Date(b.updated_at) - new Date(a.updated_at), "Most recent"],
+      high: [(a, b) => b.stars - a.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Highest rated"],
+      low: [(a, b) => a.stars - b.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Lowest rated"],
+      title: [(a, b) => byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Title"],
+      year: [(a, b) => byId[a.book_id].year - byId[b.book_id].year, "Year published"],
+    };
+    const draw = key => {
+      document.getElementById("all-ratings").innerHTML = [...ratings].sort(orders[key][0]).map(ratingRow).join("");
+    };
+    box.innerHTML = `
+      <p class="crumbs"><a class="back" href="profile.html?u=${encodeURIComponent(person.username)}">Back to ${esc(person.username)}</a></p>
+      <h1>${esc(person.username)}'s ratings</h1>
+      ${ratings.length ? `
+        <div class="toolbar" style="margin:8px 0 6px"><label>Sort by <select class="field" id="sort">
+          ${Object.entries(orders).map(([k, [, label]]) => `<option value="${k}">${label}</option>`).join("")}</select></label>
+          <span class="muted">${ratings.length} ${ratings.length === 1 ? "book" : "books"}</span></div>
+        <ol class="recent-ratings all" id="all-ratings"></ol>`
+      : `<p class="muted">${!person.ratings_public && !own ? `${esc(person.username)} keeps their ratings private.` : "No ratings yet."}</p>`}`;
+    if (ratings.length) {
+      const select = document.getElementById("sort");
+      select.addEventListener("change", () => draw(select.value));
+      draw("recent");
+    }
+  } else {
+
+  // a one-line taste from the ratings, in the same words the recommendations use
+  const taste = readerTaste(db, ratings.map(r => ({ book: byId[r.book_id], stars: r.stars })));
+  const tasteLine = !taste ? "" : `<p class="taste">${[
+    taste.words.length ? `Rates <b>${esc(listWords(taste.words))}</b> books highest.` : "",
+    taste.genres.length ? `Most-liked genres: ${taste.genres.map(g => `<a href="${genreUrl(g)}">${esc(db.genreById[g].name)}</a>`).join(", ")}.` : "",
+  ].filter(Boolean).join(" ")}</p>`;
+
+  box.innerHTML = `
+    <h1>${esc(person.username)}</h1>
+    <p class="muted lead">Member since ${since} · ${ratings.length} ${ratings.length === 1 ? "rating" : "ratings"}${
+      own ? ` · <a href="account.html">Settings</a>` : ""}</p>
+    ${tasteLine}
+    <div class="profile-cols">
+      <div class="profile-left">
+        <section id="favourites"></section>
+        <section id="reviews"></section>
+      </div>
+      <section class="profile-right" id="ratings"></section>
+    </div>`;
+
+  // ---------- favourites (editable on your own profile) ----------
+  const favBox = document.getElementById("favourites");
+
   async function loadFavourites() {
     const { data, error } = await supabase.from("favourites").select("book_id, position").eq("user_id", person.id);
     if (error) throw error;
     return Object.fromEntries(data.map(f => [f.position, byId[f.book_id]]).filter(([, b]) => b));
   }
 
-  function render(favs) {
+  function renderFavourites(favs) {
     const slot = p => {
       const book = favs[p];
       if (!own) return book ? bookTile(book) : "";
       return `<div class="fav-slot">
         ${book ? bookTile(book) : `<span class="cover cover-empty fav-empty">${p}</span>`}
-        <button class="button plain small" data-pick="${p}">${book ? "Change" : "Choose a book"}</button>
-        ${book ? `<button class="button plain small" data-remove="${p}">Remove</button>` : ""}
+        <div class="fav-actions">
+          <button class="link-button" data-pick="${p}">${book ? "Change" : "Choose"}</button>
+          ${book ? `<button class="link-button" data-remove="${p}">Remove</button>` : ""}
+        </div>
         <div class="fav-search" id="pick-${p}" hidden>
-          <input class="field" placeholder="Search by title or author" aria-label="Search books for favourite ${p}" autocomplete="off">
+          <input class="field" placeholder="Title or author" aria-label="Search books for favourite ${p}" autocomplete="off">
           <div class="dropdown" hidden></div>
         </div>
       </div>`;
     };
     const filled = [1, 2, 3, 4, 5].filter(p => favs[p]).length;
     favBox.innerHTML = `
-        <h2>Favourites <span class="side">${own ? "up to 5 books" : ""}</span></h2>
-        ${own || filled
-          ? `<div class="grid fav-grid">${[1, 2, 3, 4, 5].map(slot).join("")}</div>`
-          : `<p class="muted">No favourites yet.</p>`}
-        <div class="out"></div>`;
-    if (own) wire(favs);
+      <h2>Favourites</h2>
+      ${own || filled ? `<div class="grid fav-grid">${[1, 2, 3, 4, 5].map(slot).join("")}</div>`
+                      : `<p class="muted">${esc(person.username)} hasn't chosen any favourites yet.</p>`}
+      <div class="out"></div>`;
+    if (own) wireFavourites();
   }
 
-  function wire(favs) {
+  function wireFavourites() {
     const out = favBox.querySelector(".out");
     const fail = e => { out.innerHTML = `<p class="msg" role="status">${esc(explain(e))}</p>`; };
     favBox.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", async () => {
       try {
         const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq("position", +b.dataset.remove);
         if (error) throw error;
-        render(await loadFavourites());
+        renderFavourites(await loadFavourites());
       } catch (e) { fail(e); }
     }));
     favBox.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
@@ -127,41 +199,56 @@ try {
           }
           const { error } = await supabase.from("favourites").insert({ user_id: me.id, book_id: bookId, position: p });
           if (error) throw error;
-          render(await loadFavourites());
+          renderFavourites(await loadFavourites());
         } catch (err) { fail(err); }
       };
     }));
   }
 
-  box.innerHTML = `
-    <h1>${esc(person.username)}</h1>
-    <p class="muted lead">Member since ${since}${own ? ` · <a href="account.html">Settings</a>` : ""}</p>
-    <section id="favourites"></section>
-    <section id="ratings" style="margin-top:20px"></section>`;
-  const favBox = document.getElementById("favourites");
-  render(await loadFavourites());
+  renderFavourites(await loadFavourites());
 
-  // ratings: a bar per half star, then the books, best first
+  // ---------- recent reviews ----------
+  const reviewBox = document.getElementById("reviews");
+  const shown = (reviews || []).filter(r => byId[r.book_id]);
+  reviewBox.innerHTML = `<h2>Recent reviews</h2>${!shown.length
+    ? `<p class="muted">${esc(person.username)} hasn't reviewed anything yet.</p>`
+    : shown.map(r => {
+        const book = byId[r.book_id];
+        const text = r.body.length > 320 ? r.body.slice(0, 320).replace(/\s+\S*$/, "") + "…" : r.body;
+        return `<article class="mini-review">
+          <a href="${bookUrl(book)}">${cover(book)}</a>
+          <div>
+            <a class="t" href="${bookUrl(book)}#reviews">${esc(book.title)}</a> <span class="muted">${esc(book.author)}</span>
+            <div class="meta">${starsFor[book.id] ? starsShown(starsFor[book.id]) + " · " : ""}${day(r.created_at)}</div>
+            ${r.has_spoilers ? `<p class="muted"><i>Contains spoilers.</i> <a href="${bookUrl(book)}#reviews">Read it on the book page</a></p>`
+                             : `<p>${esc(text)}</p>`}
+          </div>
+        </article>`;
+      }).join("")}`;
+
+  // ---------- ratings: distribution, then the most recent ----------
   const ratingBox = document.getElementById("ratings");
-  const ratings = (await ratingsOf(person.id)).filter(r => byId[r.book_id]);
   if (!ratings.length) {
     ratingBox.innerHTML = `<h2>Ratings</h2><p class="muted">${
-      !person.ratings_public && !own ? "This reader keeps their ratings private."
-      : own ? "You haven't rated any books yet. Rate books on their pages." : "No ratings yet."}</p>`;
+      !person.ratings_public && !own ? `${esc(person.username)} keeps their ratings private.`
+      : own ? "You haven't rated any books yet. Rate books on their pages." : `${esc(person.username)} hasn't rated anything yet.`}</p>`;
   } else {
     const counts = Array.from({ length: 10 }, (_, i) => ratings.filter(r => r.stars === i + 1).length);
     const most = Math.max(...counts);
     const average = ratings.reduce((sum, r) => sum + r.stars, 0) / ratings.length / 2;
-    const sorted = [...ratings].sort((a, b) => b.stars - a.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title));
     ratingBox.innerHTML = `
       <h2>Ratings <span class="side">${ratings.length} ${ratings.length === 1 ? "book" : "books"} · average ${average.toFixed(2)}${
-        own && !person.ratings_public ? " · only you can see these" : ""}</span></h2>
+        own && !person.ratings_public ? " · only you can see these" : ""}${
+        ratings.length > RECENT ? ` · <a href="profile.html?u=${encodeURIComponent(person.username)}&view=ratings">all ratings</a>` : ""}</span></h2>
       <div class="dist" role="img" aria-label="How many books at each rating">
-        ${counts.map((c, i) => `<div class="dist-col"><span class="dist-bar" style="height:${most ? Math.max(c / most * 100, c ? 4 : 0) : 0}%"></span>
-          <span class="dist-n num">${c || ""}</span><span class="dist-x num">${asStars(i + 1)}</span></div>`).join("")}
+        ${counts.map((c, i) => `<div class="dist-col"><span class="dist-n num">${c || ""}</span>
+          <span class="dist-bar" style="height:${most ? Math.max(c / most * 100, c ? 4 : 0) : 0}%"></span>
+          <span class="dist-x num">${asStars(i + 1)}</span></div>`).join("")}
       </div>
-      <div class="grid rated">${sorted.map(r => `<div>${bookTile(byId[r.book_id])}${starsShown(r.stars)}</div>`).join("")}</div>`;
+      <h3 class="sub-head">Recent ratings</h3>
+      <ol class="recent-ratings">${ratings.slice(0, RECENT).map(ratingRow).join("")}</ol>`;
   }
+  }  // end of the normal profile view
 } catch (error) {
   showError(box, error);
 }

@@ -453,3 +453,40 @@ function clusterLabel(db, center, group) {
     .map(([id]) => db.genreById[id].name);
   return ids.join(" · ") || "Mixed";
 }
+
+// ---------- a reader's taste, from their ratings ----------
+
+// ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than
+// the reader's own average they liked it, so "rates bleak books highest" means what it says.
+// Returns { words: ["bleak", ...], genres: [genre ids] } or null with too few ratings.
+export function readerTaste(db, ratings, minRatings = 5) {
+  if (ratings.length < minRatings) return null;
+  const mean = ratings.reduce((s, r) => s + r.stars, 0) / ratings.length;
+  let weighted = ratings.map(r => ({ ...r, w: r.stars - mean }));
+  if (weighted.every(r => r.w === 0)) weighted = weighted.map(r => ({ ...r, w: 1 }));  // all rated the same
+
+  const traits = [];
+  for (const key of ALL_METRICS) {
+    let sum = 0, total = 0;
+    for (const { book, w } of weighted) {
+      const v = book.metrics[key];
+      if (v == null) continue;
+      sum += w * (v - db.metricMeans[key]);
+      total += Math.abs(w);
+    }
+    if (total) traits.push({ key, lean: sum / total });
+  }
+  const words = traits.filter(t => Math.abs(t.lean) >= 6)
+    .sort((a, b) => Math.abs(b.lean) - Math.abs(a.lean)).slice(0, 3)
+    .map(t => METRIC_WORDS[t.key][t.lean > 0 ? "high" : "low"]);
+
+  // genres of the books rated at or above the reader's average, most frequent first
+  const counts = {};
+  for (const { book, w } of weighted) if (w >= 0) for (const g of book.primary) counts[g] = (counts[g] || 0) + 1;
+  const genres = Object.entries(counts).filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => g);
+
+  return words.length || genres.length ? { words, genres } : null;
+}
+
+export { listWords };

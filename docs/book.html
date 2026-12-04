@@ -91,8 +91,11 @@ try {
     <section style="margin-top:20px">
       <h2>Similar books <span class="side">outside this series</span></h2>
       <div class="strip">${similarBooks(db, book, 8).map(r => bookTile(r.book, r.terms)).join("")}</div>
-    </section>`;
+    </section>
+    <section class="community" id="reviews"></section>
+    <section class="community" id="comments"></section>`;
   showRatings(book);
+  showCommunity(book);
 } catch (error) {
   showError(box, error);
 }
@@ -124,6 +127,189 @@ async function showRatings(book) {
     console.warn("Ratings not available:", error);
     score.innerHTML = mine.innerHTML = `<span class="muted">Not available right now</span>`;
   }
+}
+
+// ---------- reviews and the comment box ----------
+
+const paragraphs = text => text.trim().split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+const when = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const userLink = name => name === "deleted" ? `<span class="muted">deleted account</span>`
+  : `<a class="who" href="profile.html?u=${encodeURIComponent(name)}">${esc(name)}</a>`;
+
+async function showCommunity(book) {
+  const reviewBox = document.getElementById("reviews");
+  const commentBox = document.getElementById("comments");
+  let A, R, S, me;
+  try {
+    A = await import("./js/auth.js");
+    R = await import("./js/reviews.js");
+    S = await import("./js/ratings.js");
+    me = await A.myProfile();
+  } catch (error) {
+    console.warn("Reviews not available:", error);
+    reviewBox.innerHTML = `<h2>Reviews</h2><p class="muted">Reviews can't be loaded right now.</p>`;
+    commentBox.innerHTML = "";
+    return;
+  }
+  const fail = (where, e, rlsText) => {
+    const text = /row-level security/i.test(e?.message || "") ? rlsText : A.explain(e);
+    where.innerHTML = `<p class="msg" role="status">${esc(text)}</p>`;
+  };
+
+  async function renderReviews() {
+    const reviews = await R.reviewsFor(book.id);
+    const votes = await R.myVotes(reviews.map(r => r.id));
+    const mine = me && reviews.find(r => r.user_id === me.id);
+    const blockers = me && !mine ? await R.reviewBlockers(me) : [];
+    const visible = reviews.filter(r => !r.hidden || (me && (me.is_moderator || r.user_id === me.id)));
+
+    let writer = "";
+    if (!me) writer = `<p class="muted"><a href="account.html">Sign in</a> to write a review.</p>`;
+    else if (blockers.length) writer = `<p class="muted">You can write reviews once ${esc(blockers.join(" and "))}.</p>`;
+    else writer = `
+      <button class="button plain small" id="review-toggle">${mine ? "Edit your review" : "Write a review"}</button>
+      <form class="review-form" id="review-form" hidden>
+        <p class="help">Write about the book, not about people. Disagree without attacking anyone, and mark spoilers.
+          <a href="about.html">Full rules</a>. ${S ? "Your rating for this book is shown with your review; rating is optional." : ""}</p>
+        <textarea class="field" name="body" rows="9" maxlength="${R.REVIEW_MAX}" required>${mine ? esc(mine.body) : ""}</textarea>
+        <div class="form-row">
+          <label class="check-inline"><input type="checkbox" name="spoilers" ${mine && mine.has_spoilers ? "checked" : ""}> Contains spoilers</label>
+          <span class="help count" id="review-count"></span>
+        </div>
+        <div class="form-row">
+          <button class="button" type="submit">${mine ? "Save changes" : "Post review"}</button>
+          ${mine ? `<button class="link-button" type="button" id="review-delete">Delete my review</button>` : ""}
+        </div>
+        <div class="out"></div>
+      </form>`;
+
+    const item = r => {
+      const own = me && r.user_id === me.id;
+      const v = votes[r.id] || 0;
+      const canVote = me && !own;
+      return `<article class="review${r.hidden ? " is-hidden" : ""}" data-id="${r.id}">
+        <div class="review-head">${userLink(r.username)}
+          ${r.stars ? S.starsShown(r.stars) : ""}
+          <span class="muted">${when(r.created_at)}${r.edited_at ? " · edited" : ""}</span>
+          ${r.hidden ? `<span class="tag-hidden">Hidden</span>` : ""}
+        </div>
+        ${r.has_spoilers
+          ? `<div class="spoiler"><button class="link-button" data-reveal>This review contains spoilers. Show it</button><div class="review-body" hidden>${paragraphs(r.body)}</div></div>`
+          : `<div class="review-body">${paragraphs(r.body)}</div>`}
+        <div class="review-foot">
+          <span class="votes" aria-label="Review score">
+            ${canVote ? `<button class="vote${v === 1 ? " on" : ""}" data-vote="1" aria-pressed="${v === 1}" aria-label="Upvote">▲</button>` : ""}
+            <span class="num score">${r.score > 0 ? "+" : ""}${r.score}</span>
+            ${canVote ? `<button class="vote${v === -1 ? " on" : ""}" data-vote="-1" aria-pressed="${v === -1}" aria-label="Downvote">▼</button>` : ""}
+          </span>
+          ${me && me.is_moderator && !own ? `<button class="link-button" data-hide="${r.hidden ? 0 : 1}">${r.hidden ? "Show again" : "Hide"}</button>` : ""}
+        </div>
+      </article>`;
+    };
+
+    reviewBox.innerHTML = `
+      <h2>Reviews <span class="side">${visible.length || ""}</span></h2>
+      <div class="writer">${writer}</div>
+      ${visible.length ? `<p class="help vote-note">Upvote reviews that are interesting and thought-provoking. Downvote reviews that are badly made, off topic or offensive. Not for whether you agree.</p>` : ""}
+      ${visible.length ? visible.map(item).join("") : `<p class="muted">No reviews yet.</p>`}`;
+
+    // spoilers
+    reviewBox.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
+      b.nextElementSibling.hidden = false; b.remove();
+    }));
+    // votes: clicking your current vote takes it back
+    reviewBox.querySelectorAll("[data-vote]").forEach(b => b.addEventListener("click", async () => {
+      const id = +b.closest(".review").dataset.id;
+      const value = +b.dataset.vote;
+      try { await R.vote(id, votes[id] === value ? null : value); await renderReviews(); }
+      catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "You can't vote right now."); }
+    }));
+    // moderators
+    reviewBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
+      const id = +b.closest(".review").dataset.id;
+      try { await R.setHidden("reviews", id, b.dataset.hide === "1"); await renderReviews(); }
+      catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "That didn't work."); }
+    }));
+    // the writing form
+    const form = document.getElementById("review-form");
+    if (!form) return;
+    const area = form.querySelector("textarea");
+    const count = document.getElementById("review-count");
+    const updateCount = () => {
+      const n = area.value.trim().length;
+      count.textContent = n < R.REVIEW_MIN ? `${n} / at least ${R.REVIEW_MIN} characters` : `${n} characters`;
+    };
+    area.addEventListener("input", updateCount); updateCount();
+    document.getElementById("review-toggle").addEventListener("click", () => { form.hidden = !form.hidden; if (!form.hidden) area.focus(); });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const out = form.querySelector(".out");
+      const body = area.value.trim();
+      if (body.length < R.REVIEW_MIN) { out.innerHTML = `<p class="msg">Reviews need at least ${R.REVIEW_MIN} characters.</p>`; return; }
+      try { await R.saveReview(book.id, body, form.spoilers.checked, mine ? mine.id : null); await renderReviews(); }
+      catch (err) { fail(out, err, "You can't post a review right now. Reviews need an account at least 3 days old with 5 ratings."); }
+    });
+    const del = document.getElementById("review-delete");
+    if (del) del.addEventListener("click", async () => {
+      if (!confirm("Delete your review of this book?")) return;
+      try { await R.deleteReview(mine.id); await renderReviews(); }
+      catch (err) { fail(form.querySelector(".out"), err, "That didn't work."); }
+    });
+  }
+
+  async function renderComments() {
+    const comments = await R.commentsFor(book.id);
+    const visible = comments.filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
+    commentBox.innerHTML = `
+      <h2>Comments <span class="side">${visible.length || ""}</span></h2>
+      ${me ? `<form class="comment-form" id="comment-form">
+          <textarea class="field" name="body" rows="3" maxlength="${R.COMMENT_MAX}" placeholder="Add a comment about this book" required></textarea>
+          <div class="form-row">
+            <label class="check-inline"><input type="checkbox" name="spoilers"> Contains spoilers</label>
+            <span class="help count" id="comment-count"></span>
+            <button class="button small" type="submit">Post</button>
+          </div>
+          <div class="out"></div>
+        </form>`
+        : `<p class="muted"><a href="account.html">Sign in</a> to comment.</p>`}
+      ${visible.length ? visible.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
+          <div class="review-head">${userLink(c.username)} <span class="muted">${when(c.created_at)}</span>
+            ${c.hidden ? `<span class="tag-hidden">Hidden</span>` : ""}
+            ${me && c.user_id === me.id ? `<button class="link-button" data-delete>Delete</button>` : ""}
+            ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "Show again" : "Hide"}</button>` : ""}
+          </div>
+          ${c.has_spoilers
+            ? `<div class="spoiler"><button class="link-button" data-reveal>Contains spoilers. Show it</button><div class="comment-body" hidden>${paragraphs(c.body)}</div></div>`
+            : `<div class="comment-body">${paragraphs(c.body)}</div>`}
+        </div>`).join("") : `<p class="muted">No comments yet.</p>`}`;
+
+    commentBox.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
+      b.nextElementSibling.hidden = false; b.remove();
+    }));
+    commentBox.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm("Delete your comment?")) return;
+      try { await R.deleteComment(+b.closest(".comment").dataset.id); await renderComments(); } catch (e) { console.warn(e); }
+    }));
+    commentBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
+      try { await R.setHidden("comments", +b.closest(".comment").dataset.id, b.dataset.hide === "1"); await renderComments(); }
+      catch (e) { console.warn(e); }
+    }));
+    const form = document.getElementById("comment-form");
+    if (!form) return;
+    const area = form.querySelector("textarea");
+    const count = document.getElementById("comment-count");
+    area.addEventListener("input", () => { count.textContent = area.value.length > R.COMMENT_MAX - 200 ? `${area.value.length} / ${R.COMMENT_MAX}` : ""; });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const body = area.value.trim();
+      if (!body) return;
+      try { await R.addComment(book.id, body, form.spoilers.checked); await renderComments(); }
+      catch (err) { fail(form.querySelector(".out"), err, "You can't post a comment right now. Comments are limited to 20 a day."); }
+    });
+  }
+
+  try { await renderReviews(); } catch (e) { reviewBox.innerHTML = `<h2>Reviews</h2><p class="muted">Reviews can't be loaded right now.</p>`; console.warn(e); }
+  try { await renderComments(); } catch (e) { commentBox.innerHTML = `<h2>Comments</h2><p class="muted">Comments can't be loaded right now.</p>`; console.warn(e); }
 }
 </script>
 </body>
