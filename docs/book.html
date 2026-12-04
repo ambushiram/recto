@@ -92,8 +92,10 @@ try {
       <h2>Similar books <span class="side">outside this series</span></h2>
       <div class="strip">${similarBooks(db, book, 8).map(r => bookTile(r.book, r.terms)).join("")}</div>
     </section>
-    <section class="community" id="reviews"></section>
-    <section class="community" id="comments"></section>`;
+    <div class="community-cols">
+      <section class="community" id="reviews"></section>
+      <aside class="chat" id="comments"></aside>
+    </div>`;
   showRatings(book);
   showCommunity(book);
 } catch (error) {
@@ -257,59 +259,97 @@ async function showCommunity(book) {
     });
   }
 
-  async function renderComments() {
-    const comments = await R.commentsFor(book.id);
-    const visible = comments.filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
+  // the comment box: a small chat beside the reviews, newest at the top
+  const CHAT_MAX = 500;
+  const ago = t => {
+    const m = Math.round((Date.now() - new Date(t)) / 60000);
+    if (m < 1) return "now";
+    if (m < 60) return m + "m";
+    if (m < 24 * 60) return Math.round(m / 60) + "h";
+    return when(t);
+  };
+  function renderChatShell() {
     commentBox.innerHTML = `
-      <h2>Comments <span class="side">${visible.length || ""}</span></h2>
-      ${me ? `<form class="comment-form" id="comment-form">
-          <textarea class="field" name="body" rows="3" maxlength="${R.COMMENT_MAX}" placeholder="Add a comment about this book" required></textarea>
-          <div class="form-row">
-            <label class="check-inline"><input type="checkbox" name="spoilers"> Contains spoilers</label>
+      <h2>Chat <span class="side" id="chat-count"></span></h2>
+      ${me ? `<form class="chat-form" id="comment-form">
+          <textarea class="field" name="body" rows="1" maxlength="${CHAT_MAX}" placeholder="Say something about this book" required></textarea>
+          <div class="chat-row">
+            <label class="check-inline"><input type="checkbox" name="spoilers"> Spoiler</label>
             <span class="help count" id="comment-count"></span>
-            <button class="button small" type="submit">Post</button>
+            <button class="button small" type="submit">Send</button>
           </div>
           <div class="out"></div>
         </form>`
-        : `<p class="muted"><a href="account.html">Sign in</a> to comment.</p>`}
-      ${visible.length ? visible.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
-          <div class="review-head">${userLink(c.username)} <span class="muted">${when(c.created_at)}</span>
-            ${c.hidden ? `<span class="tag-hidden">Hidden</span>` : ""}
-            ${me && c.user_id === me.id ? `<button class="link-button" data-delete>Delete</button>` : ""}
-            ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "Show again" : "Hide"}</button>` : ""}
-          </div>
-          ${c.has_spoilers
-            ? `<div class="spoiler"><button class="link-button" data-reveal>Contains spoilers. Show it</button><div class="comment-body" hidden>${paragraphs(c.body)}</div></div>`
-            : `<div class="comment-body">${paragraphs(c.body)}</div>`}
-        </div>`).join("") : `<p class="muted">No comments yet.</p>`}`;
-
-    commentBox.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
-      b.nextElementSibling.hidden = false; b.remove();
-    }));
-    commentBox.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
-      if (!confirm("Delete your comment?")) return;
-      try { await R.deleteComment(+b.closest(".comment").dataset.id); await renderComments(); } catch (e) { console.warn(e); }
-    }));
-    commentBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
-      try { await R.setHidden("comments", +b.closest(".comment").dataset.id, b.dataset.hide === "1"); await renderComments(); }
-      catch (e) { console.warn(e); }
-    }));
+        : `<p class="muted chat-signin"><a href="account.html">Sign in</a> to chat.</p>`}
+      <div class="chat-list" id="chat-list"></div>`;
     const form = document.getElementById("comment-form");
     if (!form) return;
     const area = form.querySelector("textarea");
     const count = document.getElementById("comment-count");
-    area.addEventListener("input", () => { count.textContent = area.value.length > R.COMMENT_MAX - 200 ? `${area.value.length} / ${R.COMMENT_MAX}` : ""; });
+    const grow = () => { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight, 140) + "px"; };
+    area.addEventListener("input", () => {
+      grow();
+      count.textContent = area.value.length > CHAT_MAX - 100 ? `${CHAT_MAX - area.value.length}` : "";
+    });
+    area.addEventListener("keydown", e => {   // Enter sends, Shift+Enter makes a new line
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const body = area.value.trim();
       if (!body) return;
-      try { await R.addComment(book.id, body, form.spoilers.checked); await renderComments(); }
-      catch (err) { fail(form.querySelector(".out"), err, "You can't post a comment right now. Comments are limited to 20 a day."); }
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        await R.addComment(book.id, body, form.spoilers.checked);
+        area.value = ""; form.spoilers.checked = false; count.textContent = ""; grow();
+        form.querySelector(".out").textContent = "";
+        await renderComments();
+      } catch (err) { fail(form.querySelector(".out"), err, "You can't send a message right now. The chat allows 20 messages a day."); }
+      button.disabled = false;
+      area.focus();
     });
   }
 
+  async function renderComments() {
+    const list = document.getElementById("chat-list");
+    if (!list) return;
+    const comments = await R.commentsFor(book.id);
+    const visible = comments.filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
+    document.getElementById("chat-count").textContent = visible.length || "";
+    list.innerHTML = visible.length ? visible.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
+        <span class="chat-time" title="${new Date(c.created_at).toLocaleString()}">${ago(c.created_at)}</span>
+        ${userLink(c.username)}${c.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}
+        ${c.has_spoilers
+          ? `<span class="chat-spoiler" data-reveal tabindex="0" title="Spoiler. Click to show">${esc(c.body)}</span>`
+          : `<span class="chat-text">${esc(c.body)}</span>`}
+        <span class="chat-actions">
+          ${me && c.user_id === me.id ? `<button class="link-button" data-delete>delete</button>` : ""}
+          ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "show again" : "hide"}</button>` : ""}
+        </span>
+      </div>`).join("") : `<p class="muted chat-empty">No messages yet. Start it off.</p>`;
+
+    list.querySelectorAll("[data-reveal]").forEach(b => {
+      const show = () => b.classList.add("shown");
+      b.addEventListener("click", show);
+      b.addEventListener("keydown", e => { if (e.key === "Enter") show(); });
+    });
+    list.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm("Delete your message?")) return;
+      try { await R.deleteComment(+b.closest(".comment").dataset.id); await renderComments(); } catch (e) { console.warn(e); }
+    }));
+    list.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
+      try { await R.setHidden("comments", +b.closest(".comment").dataset.id, b.dataset.hide === "1"); await renderComments(); }
+      catch (e) { console.warn(e); }
+    }));
+  }
+
+  // keep the chat fresh while the page is open and visible (every 30 seconds)
+  setInterval(() => { if (!document.hidden) renderComments().catch(e => console.warn(e)); }, 30000);
+
   try { await renderReviews(); } catch (e) { reviewBox.innerHTML = `<h2>Reviews</h2><p class="muted">Reviews can't be loaded right now.</p>`; console.warn(e); }
-  try { await renderComments(); } catch (e) { commentBox.innerHTML = `<h2>Comments</h2><p class="muted">Comments can't be loaded right now.</p>`; console.warn(e); }
+  renderChatShell();
+  try { await renderComments(); } catch (e) { document.getElementById("chat-list").innerHTML = `<p class="muted">The chat can't be loaded right now.</p>`; console.warn(e); }
 }
 </script>
 </body>
