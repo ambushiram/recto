@@ -1,0 +1,217 @@
+# recto: project brief
+
+Read this before working on recto. It records what the site is, every decision made so far and why, how the code and data fit together, and what's still open. Keep it up to date when something changes.
+
+Live site: https://ambushiram.github.io/recto/ · Repo: github.com/ambushiram/recto
+Owner: Iram (solo project, also a CV piece). Works on Windows, VS Code, PowerShell terminal.
+
+---
+
+## 1. What recto is
+
+recto is an alternative to the larger, more established book sites. Its focus is on complex, deep and thought-provoking books rather than on whatever is currently most popular. The community it aims for will most likely be small, but dedicated, mature and respectful. Many features are meant to help books that are less popular but still great find readers (recommendations now; charts once ratings exist).
+
+It began as "RYM for books", but **never name-drop other sites** on the site itself (RYM, Goodreads, AOTY, Letterboxd, etc.).
+
+### Writing rules for site copy
+- Plain and factual. **No slogans**, no punchy taglines, no "X, not Y" framing.
+  Example: not "no follower counts, no avatars, nothing to perform" but "minimalistic profiles with no avatars or follower counts".
+- No AI-written "personality". Dry and informative is the house style.
+- Recommendation explanations are **dry term lists** (e.g. "Dark academia · High momentum · Low rigor"), never generated sentences, except the one-line taste summary on the recommend page.
+
+---
+
+## 2. Versions and roadmap
+
+Version scheme: major.minor. Major = a change in what the product is; minor = added features.
+
+- **1.0 (current):** 349-book catalogue, reading profiles, genre tree, recommendations, browse filters, lists, series and author pages, about and roadmap pages.
+- **1.1:** short descriptions for every series (68) and genre (175); genre pages to browse the tree.
+- **2.0:** accounts; weighted ratings; reviews (with requirements) and comments (looser); minimalistic profiles (username, ratings, reviews, 5 favourites; no avatar, bio, followers or friends).
+- **2.1:** charts sortable by year, genre, popularity, rating.
+- **2.2:** voting on genres and reading profiles (replacing the LLM scores over time); readers can suggest missing books, moderated before going live.
+- **3.0:** manga, light novels and visual novels (see content policy).
+
+The roadmap page (`docs/roadmap.html`) shows this list in plain language. `ROADMAP.md` holds the same plan in more technical detail.
+
+---
+
+## 2b. Content policy (decided)
+
+One rule for every medium (books now; manga, light novels and visual novels later):
+
+> recto doesn't include works whose only purpose is sexual arousal. Works with sexual content are included when there's more to them (story, characters, ideas), and they are labeled "Contains explicit sexual content". No work that presents minors in a sexual way meant to arouse, in text or images. Works that depict abuse as abuse (e.g. *Lolita*) are a different matter.
+
+- Test for borderline cases: would the work still be a story with the sexual content removed? Romance/"spicy" books, *Fifty Shades*, story-first VNs: yes → included. Pure erotica, nukige, hentai: no → excluded.
+- No explicit images anywhere on the site; covers are checked one by one.
+- Content labels appear on the work's page **and** on recommendation rows.
+- In 2.0, the minors rule also applies to what users write: reviews/comments dwelling on sexual content involving minors are removed, with bans.
+- Borderline titles are decided one by one and recorded in the decisions log below, with the reason.
+
+### Visual novels (3.0, decided)
+- All visual novels are included, including RPG/strategy hybrids (e.g. Rance). No case-by-case "is it a real VN" research.
+- VNs get a **gameplay** field (none / light / heavy) filled in automatically by the scorer; shown on the page ("Visual novel · heavy gameplay") and usable as a filter.
+- No personal "hide VNs" setting. Filtering exists only in the general charts. Cross-medium recommendations (e.g. *Crime and Punishment* → *Saya no Uta*) are intended.
+
+### Decisions log
+| Work | Decision | Reason |
+|---|---|---|
+| *Saya no Uta* (VN) | Included | Story-first, not a nukige, one of the best-known VNs. Deliberate call under the minors rule (Saya appears as a young girl; she isn't human). |
+| *Metamorphosis* (ShindoL, manga) | Excluded | Hentai; the story mostly exists as setup for sex scenes and ends in misery for its own sake; explicit depiction of a high-school student. |
+
+### Mission wording for later (3.0)
+"recto is a site for finding and discussing works you read: books, manga, light novels and visual novels." Until then the site says "books".
+
+---
+
+## 3. Repository layout
+
+```
+data/
+  books.csv        master catalogue: title, author, series, series_number, form  (one line per book)
+  genres.json      genre tree (175 nodes: id, name, parent), allowed forms, fiction<->nonfiction genre links
+  scoring-rubric.md  the prompt used to score books (metrics, anchors, tag list, output schema)
+  books.json       scored books (generated/validated; see schema below)
+  series.json      generated by validate.py from books.csv + books.json
+  covers.json      { book id: cover image url }   (Open Library)
+  colors.json      { book id: "#rrggbb" }         (most noticeable cover colour)
+  lists.json       10 curated lists, books referenced by slug
+  featured.json    5 front-page books with written reviews, referenced by slug
+  batches/         book lists waiting to be scored (from make_batches.py)
+  incoming/        scored answers waiting to be added (add_scores.py moves them to incoming/done/)
+scripts/
+  common.py        shared helpers (make_slug, book_slug, load/save json, load_catalog)
+  validate.py      checks books.json, assigns ids, builds series.json, copies data into docs/data/
+  make_batches.py  writes unscored books from books.csv into data/batches/ (25 per file)
+  add_scores.py    appends scored JSON from data/incoming/ to books.json
+  fetch_covers.py  finds covers on Open Library (looser retries for misses)
+  fetch_colors.py  picks each cover's dominant colour (needs: pip install pillow truststore)
+docs/              the website (GitHub Pages serves this folder)
+  index.html browse.html recommend.html book.html series.html series-all.html
+  author.html lists.html list.html roadmap.html about.html style.css
+  js/engine.js     all recommendation logic (no page code)
+  js/data.js       loads data/*.json once, prepares it for the engine
+  js/layout.js     shared header: wordmark, top nav, site search, phone menu
+  js/ui.js         small HTML helpers (rows, tiles, covers, urls, escaping)
+  data/            copies of the data files (validate.py writes these; the site only sees docs/)
+README.md, ROADMAP.md, CLAUDE.md (this file), .gitignore (__pycache__/)
+```
+
+### Everyday commands (run from the project folder)
+```
+python scripts/validate.py                       # after any data change
+python -m http.server 8000 --directory docs      # view locally at http://localhost:8000
+git add .  /  git commit -m "..."  /  git push   # push = goes live in 1-2 minutes
+```
+Adding books: add lines to books.csv → `make_batches.py` → score each batch → save answer in data/incoming/ → `add_scores.py` → `validate.py` → `fetch_covers.py` → `fetch_colors.py` → push.
+
+---
+
+## 4. Data model
+
+### Identity
+- **id**: permanent number, assigned by validate.py, never changes (future ratings/reviews attach to it).
+- **slug**: `make_slug(title) + "__" + make_slug(author)`, e.g. `the_stranger__albert_camus`. Used to match books.csv ↔ books.json, detect duplicates, and reference books from lists.json / featured.json.
+- Series also get permanent number ids and a slug. Every series with ≥1 scored book gets a page, even with one volume.
+- **Series and form always come from books.csv**, never from the AI. Form `choose` in books.csv (used for 9 nonfiction books) lets the scorer pick.
+
+### books.json record
+`id, slug, title, author, year (negative = BCE), form, series_id, series_position, tagline, primary[1-3], influence[0-3], metrics{13}, confidence (high/medium/low), note`
+
+### Forms
+novel, novella, short_stories, poetry, play, essays, life_writing, treatise, narrative_nonfiction, picture_book, scripture.
+
+### Genres
+- One shared pool for **primary** genres and **influences**. "Influence" means *a minor presence of that genre in the book*, NOT which authors influenced it.
+- Tree: up to 3 levels, 21 roots. Fiction is deep; nonfiction is deliberately shallow (philosophy has only 6 nodes, no node per school), because the site is mainly about novels.
+- Added for the Goodreads-side catalogue: domestic thriller, dark romance, sports romance, book-club fiction.
+- Tag the deepest fitting node; never tag a parent together with its child (validate.py strips it).
+- **Genre links** connect nonfiction schools to the fiction that explores them (existentialism ↔ existentialist fiction, absurdism ↔ absurdist fiction, etc.), so novels can lead to philosophy.
+- No IDF weighting (decided against); the tree's parent decay does that job.
+
+### Metrics (0-100, multiples of 5)
+Core (always scored): momentum, prose_density, structural_complexity, abstraction, interiority, tone (0 hopeful – 100 bleak), emotional_intensity, humor, scope.
+Conditional (`null` only when meaningless): plot_vs_character (null without narrative), moral_ambiguity, prescriptiveness (for fiction only when it clearly argues a position), rigor (null for fiction/poetry).
+Metric scores are **never shown to users** (book pages don't display them); they only drive matching and the "traits" shown on the front page and in term lists.
+
+### Scoring
+- Done with Claude from `data/scoring-rubric.md` (fixed anchors: The Hunger Games, Crime and Punishment, Ulysses, Pride and Prejudice, Meditations, One Hundred Years of Solitude, The Road).
+- Decision: **one Claude pass per book is enough**; accuracy isn't the goal of the demo, and future community voting will correct scores. Pilot evidence: two independent Claude runs agreed within 2.4 points on average; two different models differed by 7.3.
+- Known risk: scoring many books in one message, or in a very long chat, causes drift (later items get less care, titles get altered). **Plan: an API script that scores one item per request** with the full rubric each time (see open items). Rough cost with Sonnet 5.5 via the batch API: about $2 for the whole catalogue; a new book costs well under a cent. Verify prices at platform.claude.com before relying on this.
+
+---
+
+## 5. Recommendation engine (docs/js/engine.js)
+
+**Similarity of two books** = 0.5 × metric similarity + 0.5 × genre similarity.
+- Metric similarity: mean absolute difference over metrics both books have, then rescaled so raw closeness ≤ 0.6 counts as 0 (otherwise every pair looks ~74% similar).
+- Genre similarity: cosine similarity of weighted tag vectors. Primary = 1.0, influence = 0.4; each parent level inherits half (decay 0.5); linked genres get half weight.
+- **Form and era are deliberately NOT used** (tried and removed: 88% of the catalogue is novels, and form-matching would block the novel → philosophy bridges; era is too weak a signal).
+
+**Recommending from the user's picks**
+1. Group picks by taste (average-linkage clustering). Two groups merge if similarity ≥ 0.4, **or** if together they share ≥1 specific (non-root) genre and ≥4 shared things in total (genres + traits). The second rule exists so "Animal Farm + 1984" isn't split while common ground lists 5 shared traits.
+2. Candidates exclude picked books, later volumes of any series, and series the user already picked from. A series is only ever recommended through its first volume.
+3. **One taste:** 5 recommendations, a one-sentence taste summary ("Your picks are all bleak, introspective and morally grey. They share existentialist fiction."), and up to 2 **"If you're feeling adventurous"** picks from the other side of the fiction/nonfiction line (genre-linked ones first; none if no decent match).
+4. **Several tastes:** a notice that the picks point in different directions, 2 recommendations per group (tabs on phones), each group's "In common" line, then **common ground** (only if the picks share ≥2 things). **No adventurous section** in this case.
+5. Each recommendation shows up to 5 shared terms: shared specific genres first, then traits where all books are within 20 points and clearly high (≥65) or low (≤35).
+
+Book pages show 8 similar books from outside the book's series. Series pages show similar series (compared by the average of their volumes) and similar books.
+
+---
+
+## 6. Design
+
+Decided after several rounds; keep it consistent.
+- **Colours:** reading-room green background `#12201a`, panels `#172a21`/`#1e3529`, lines `#2b4537`, warm off-white text `#e4dfd1`, muted `#9aa799`, brass links/accent `#d8b562`. Dark only.
+- **Book pages:** the top half (cover, title, info table, synopsis) is tinted with the cover's dominant colour (from colors.json), blended into the green so text stays readable; the rest of the page stays green.
+- **Fonts:** Atkinson Hyperlegible Next for everything; the lowercase "recto" wordmark and front-page headline in Georgia (bold serif).
+- **Shapes:** square corners, thin rules between rows, genres as plain text links (no tag boxes).
+- **Layout:** top horizontal navigation (Home, Browse, Recommend, Lists, Series, Roadmap, About) with site search on the right. Pages are dense and should fit one laptop screen (two at most). Book page = RYM-like key/value info table next to the cover.
+- **Front page** may be a bit flashier and more welcoming: a daily-shuffled wall of covers with "Welcome to recto" and the "In the mood for…" links, 5 featured reviews (different reviewer voices), and 2 list strips.
+- **Phone:** same content rearranged, nothing removed. A Menu button opens a side panel (no sideways-scrolling nav); search full width; recommendation groups become tabs; cover strips scroll sideways.
+- **Recommend page:** its own "Add a book you liked…" field with the Recommend button next to it, separate from the site search. Enter in an empty field = Recommend.
+- **Rejected looks** (don't reintroduce): warm cream/serif "elegant" style; pure black; purple or deep blue (RYM's colours); monospace text, uppercase spaced labels, tag boxes and stat tiles ("coding-course look"); left sidebar navigation; Verdana and fonts strongly tied to big sites.
+
+---
+
+## 7. Open items
+
+**Status as of 4 Dec 2026 (last commit: "Cover colour on book pages", 2 Dec):** all 349 books scored and validated (252 high / 91 medium / 6 low confidence), 349 covers, 68 series, redesign and engine fixes live. Not yet in the repo when this was written: colors.json (the colour script failed on SSL; fixed with truststore), the versioned roadmap page and rewritten About page.
+
+**For 1.1**
+- Series (68) and genre (175) descriptions, ideally through the API script, one item per request.
+- Genre pages built on those descriptions.
+- Covers spot-check on Browse; fix wrong ones by editing data/covers.json (the script never overwrites entries).
+- Check that fetch_colors.py has colours for all books (an SSL issue was fixed with the `truststore` package).
+
+**Small polish ideas**
+- Favicon, a link-preview image (for sharing the link on a CV/LinkedIn), a styled 404 page.
+- Test on a real phone.
+- Post the site where interested readers are and collect feedback before building 2.0.
+
+**API scoring script (planned)**
+One script for scoring new books and writing series/genre descriptions: one item per request with the full rubric, automatic validation and retries. Needs an API key from the Claude Console (separate from the Claude subscription), stored in a file that is never committed.
+
+---
+
+## 8. Notes for 2.0 and later (agreed ideas)
+
+- Ratings: Bayesian average so few votes can't dominate; new or suspicious accounts weigh less; exact weights not published.
+- Reviews: minimum length (~200 characters), a rating attached, some account history first; rules shown above the review box. Comments: account + rate limits only.
+- Moderation ladder: automatic de-weighting → reports → removal + warning → suspension → ban; keep a moderation log.
+- Accounts: verified email, usernames can't be changed, accounts can be deleted (GDPR). Email bans alone don't stop repeat abusers; rely on friction for new accounts.
+- Backend: something like Supabase (auth + database, free tier). LLM scores become a "seed" layer that loses weight as votes accumulate.
+- Legal before launching accounts (Germany): privacy policy and Impressum.
+- Money: no ads; maybe an optional supporter subscription later.
+- Copying RYM's general approach is fine; never copy its code, graphics, text or name.
+- Manga/light novels (3.0): one entry per series, not per volume; prose_density may be null; new genre branches (shōnen/seinen are audiences, isekai etc.); covers from another source than Open Library. Series pages list **story arcs** (with volume ranges) that readers can like; arcs get a star when liked clearly more than their neighbours (to avoid early-volume bias); optional "read up to volume X".
+
+---
+
+## 9. Working with Iram
+
+- Explain things plainly; he's learning as he goes and wants to understand what each piece does.
+- Prefer finished files (or one zip) he can drop in, plus the exact commands to run. When he's short on energy, keep his part to unzip → command → push.
+- He decides on design and wording; offer concrete options or a preview rather than describing.
+- Disagree when something is a bad idea, with the reason, then let him decide.
+- Test changes before handing them over.

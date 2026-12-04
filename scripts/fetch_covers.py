@@ -15,6 +15,14 @@ import time
 import urllib.parse
 import urllib.request
 
+# Use the computer's own trusted certificates (Windows/macOS), like the browser does.
+# Fixes "CERTIFICATE_VERIFY_FAILED" when antivirus or a network inspects secure connections.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass  # not installed: Python's own certificate list is used
+
 from common import DATA, load_json, save_json
 
 SEARCH = "https://openlibrary.org/search.json?"

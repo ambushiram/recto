@@ -1,7 +1,7 @@
 """
 fetch_colors.py - finds the most noticeable colour of every book cover.
 
-Needs Pillow (an image library). Install it once:   pip install pillow
+Needs Pillow (an image library). Install once:   pip install pillow truststore
 Run from the project folder:                         python scripts/fetch_colors.py
 
 Saves data/colors.json as { book id: "#rrggbb" } and copies it to docs/data/.
@@ -17,6 +17,14 @@ import time
 import urllib.request
 
 from PIL import Image
+
+# Use the computer's own trusted certificates (Windows/macOS), like the browser does.
+# Fixes "CERTIFICATE_VERIFY_FAILED" when antivirus or a network inspects secure connections.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass  # not installed: Python's own certificate list is used
 
 from common import DATA, load_json, save_json
 
