@@ -18,6 +18,7 @@ If there are no errors, it saves books.json and rebuilds series.json.
 """
 
 import difflib
+import json
 import shutil
 
 from common import DATA, book_slug, load_catalog, load_json, make_slug, parse_position, save_json
@@ -208,7 +209,14 @@ def main():
     site_data.mkdir(parents=True, exist_ok=True)
     for name in ["books.json", "series.json", "genres.json", "covers.json", "colors.json", "lists.json", "featured.json",
                  "genre_descriptions.json", "series_descriptions.json", "start.json"]:
-        if (DATA / name).exists():
+        if not (DATA / name).exists():
+            continue
+        if name == "books.json":
+            # the site's copy leaves out what only the scoring needs and skips the line breaks:
+            # every page downloads this file, so smaller means faster
+            site_books = [{k: v for k, v in book.items() if k not in ("note", "confidence")} for book in books]
+            (site_data / name).write_text(json.dumps(site_books, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        else:
             shutil.copy(DATA / name, site_data / name)
 
     print(f"No errors. Saved books.json and series.json ({len(series)} series), copied data to docs/data/.")

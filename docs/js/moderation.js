@@ -1,0 +1,146 @@
+// moderation.js - reporting reviews, chat messages, profiles and book pages, and the moderator's tools.
+// Anyone signed in can report (up to 30 a day, checked by the database); only moderators can read reports.
+
+import { supabase, myProfile } from "./auth.js";
+
+const check = ({ data, error }) => { if (error) throw error; return data; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+export const REASONS = {
+  review:  ["Spam", "Offensive or hateful", "Spoilers without a warning", "Not about the book", "Other"],
+  comment: ["Spam", "Offensive or hateful", "Spoilers without a warning", "Other"],
+  profile: ["Offensive username", "Spam account", "Other"],
+  book:    ["Wrong cover", "Wrong details or description", "Duplicate book", "Other"],
+};
+const WHAT = { review: "review", comment: "message", profile: "profile", book: "book page" };
+
+export async function fileReport(type, id, reason, note) {
+  const me = await myProfile();
+  if (!me) throw new Error("Sign in to report.");
+  const { error } = await supabase.from("reports").insert({
+    reporter: me.id, target_type: type, target_id: String(id), reason, note: note.trim() || null,
+  });
+  if (error) {
+    if (/row-level security|violates/i.test(error.message)) throw new Error("You've sent a lot of reports today. Try again tomorrow.");
+    throw error;
+  }
+}
+
+// One small dialog, reused for every report button on the page.
+// label: what's being reported, e.g. "Review by reader_b"
+export function openReport(type, id, label) {
+  let dialog = document.getElementById("report-dialog");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "report-dialog";
+    dialog.className = "report-dialog";
+    document.body.append(dialog);
+  }
+  dialog.innerHTML = `<form method="dialog" class="report-form">
+      <h2>Report this ${WHAT[type]}</h2>
+      <p class="muted">${esc(label)}</p>
+      <fieldset><legend>What's wrong?</legend>
+        ${REASONS[type].map((r, i) => `<label><input type="radio" name="reason" value="${esc(r)}" ${i ? "" : "required"}> ${esc(r)}</label>`).join("")}
+      </fieldset>
+      <label class="note-label">Anything else a moderator should know? <span class="muted">(optional)</span>
+        <textarea class="field" name="note" rows="3" maxlength="1000"></textarea></label>
+      <p class="out" aria-live="polite"></p>
+      <div class="report-buttons">
+        <button class="button" type="submit" value="send">Send report</button>
+        <button class="button plain" type="button" data-close>Cancel</button>
+      </div>
+    </form>`;
+  const form = dialog.querySelector("form");
+  const out = form.querySelector(".out");
+  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = form.querySelector("[type=submit]");
+    button.disabled = true;
+    try {
+      await fileReport(type, id, form.reason.value, form.note.value);
+      form.innerHTML = `<h2>Thanks</h2><p>A moderator will take a look.</p>
+        <div class="report-buttons"><button class="button" type="button" data-close>Close</button></div>`;
+      form.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    } catch (error) {
+      out.textContent = error.message || "The report couldn't be sent.";
+      button.disabled = false;
+    }
+  });
+  dialog.showModal();
+}
+
+// ---------- for moderators ----------
+
+const log = async (action, type, id, reason = "") => {
+  const me = await myProfile();
+  check(await supabase.from("moderation_log").insert({ moderator: me.id, action, target_type: type, target_id: String(id), reason }));
+};
+
+// open reports, grouped by what they're about, with that thing loaded
+export async function openCases() {
+  const reports = check(await supabase.from("reports").select("*").eq("status", "open").order("created_at", { ascending: true }));
+  const cases = new Map();
+  for (const r of reports) {
+    const key = `${r.target_type}:${r.target_id}`;
+    if (!cases.has(key)) cases.set(key, { type: r.target_type, id: r.target_id, reports: [] });
+    cases.get(key).reports.push(r);
+  }
+  const list = [...cases.values()];
+  const ids = type => list.filter(c => c.type === type).map(c => Number(c.id) || c.id);
+  const [reviews, comments] = await Promise.all([
+    ids("review").length ? supabase.from("reviews").select("*").in("id", ids("review")).then(check) : [],
+    ids("comment").length ? supabase.from("comments").select("*").in("id", ids("comment")).then(check) : [],
+  ]);
+  const content = new Map([...reviews.map(r => ["review:" + r.id, r]), ...comments.map(c => ["comment:" + c.id, c])]);
+  const people = new Set(reports.map(r => r.reporter));
+  for (const c of list) {
+    c.target = content.get(`${c.type}:${c.id}`) || null;
+    if (c.target) people.add(c.target.user_id);
+    if (c.type === "profile") people.add(c.id);
+  }
+  const profiles = people.size
+    ? check(await supabase.from("profiles").select("id, username, banned_until, created_at").in("id", [...people].filter(Boolean)))
+    : [];
+  const byId = Object.fromEntries(profiles.map(p => [p.id, p]));
+  for (const c of list) {
+    c.author = c.type === "profile" ? byId[c.id] || null : c.target ? byId[c.target.user_id] || null : null;
+    for (const r of c.reports) r.reporterName = byId[r.reporter]?.username || "deleted";
+  }
+  // most reported first, then oldest
+  return list.sort((a, b) => b.reports.length - a.reports.length || a.reports[0].created_at.localeCompare(b.reports[0].created_at));
+}
+
+export async function closeCase(c, status, action) {
+  check(await supabase.from("reports").update({ status }).eq("target_type", c.type).eq("target_id", String(c.id)).eq("status", "open"));
+  await log(action, c.type, c.id, [...new Set(c.reports.map(r => r.reason))].join(", "));
+}
+
+export async function hideContent(c) {
+  check(await supabase.from(c.type === "review" ? "reviews" : "comments").update({ hidden: true }).eq("id", Number(c.id)));
+  await closeCase(c, "done", "hide");
+}
+
+export async function suspend(userId, days, reason = "") {
+  const until = days ? new Date(Date.now() + days * 864e5).toISOString() : null;
+  check(await supabase.from("profiles").update({ banned_until: until }).eq("id", userId));
+  await log(days ? `suspend ${days} days` : "lift suspension", "profile", userId, reason);
+}
+
+export async function resetUsername(userId) {
+  const name = "user_" + userId.replace(/-/g, "").slice(0, 8);
+  check(await supabase.from("profiles").update({ username: name }).eq("id", userId));
+  await log("reset username", "profile", userId, `now ${name}`);
+  return name;
+}
+
+export async function recentLog(limit = 100) {
+  const rows = check(await supabase.from("moderation_log").select("*").order("created_at", { ascending: false }).limit(limit));
+  const ids = [...new Set(rows.map(r => r.moderator).filter(Boolean))];
+  const names = ids.length ? Object.fromEntries(check(await supabase.from("profiles").select("id, username").in("id", ids)).map(p => [p.id, p.username])) : {};
+  return rows.map(r => ({ ...r, moderatorName: names[r.moderator] || "deleted" }));
+}
+
+export async function closedReports(limit = 100) {
+  return check(await supabase.from("reports").select("*").neq("status", "open").order("created_at", { ascending: false }).limit(limit));
+}

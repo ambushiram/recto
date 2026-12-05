@@ -55,9 +55,10 @@ try {
       ${next ? ` · next: <a href="book.html?id=${next.book_id}">${esc(next.title)}</a>` : ""}</td></tr>`;
   }
 
-  // "Report a problem" opens the Google Form with this book already filled in
+  // "Report a problem": signed-in readers get recto's own report box (set up in showCommunity);
+  // everyone else gets the Google Form with this book already filled in
   const report = REPORT_FORM_LINK
-    ? `<p class="report"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(`${book.title} by ${book.author} (id ${book.id})`)))}" target="_blank" rel="noopener">Report a problem with this page</a></p>`
+    ? `<p class="report" id="report-book"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(`${book.title} by ${book.author} (id ${book.id})`)))}" target="_blank" rel="noopener">Report a problem with this page</a></p>`
     : "";
 
   // the top half takes the cover's colour, blended into the page so text stays readable
@@ -154,6 +155,14 @@ async function showCommunity(book) {
     commentBox.innerHTML = "";
     return;
   }
+  // reporting: loaded only for signed-in readers
+  const M = me ? await import("./js/moderation.js") : null;
+  const reportBook = document.getElementById("report-book");
+  if (M && reportBook) {
+    reportBook.innerHTML = `<button class="link-button" type="button">Report a problem with this page</button>`;
+    reportBook.querySelector("button").addEventListener("click", () => M.openReport("book", book.id, `${book.title} by ${book.author}`));
+  }
+
   const fail = (where, e, rlsText) => {
     const text = /row-level security/i.test(e?.message || "") ? rlsText : A.explain(e);
     where.innerHTML = `<p class="msg" role="status">${esc(text)}</p>`;
@@ -206,6 +215,7 @@ async function showCommunity(book) {
             ${canVote ? `<button class="vote${v === -1 ? " on" : ""}" data-vote="-1" aria-pressed="${v === -1}" aria-label="Downvote">▼</button>` : ""}
           </span>
           ${me && me.is_moderator && !own ? `<button class="link-button" data-hide="${r.hidden ? 0 : 1}">${r.hidden ? "Show again" : "Hide"}</button>` : ""}
+          ${me && !own ? `<button class="link-button report-link" data-report="${r.id}" data-who="${esc(r.username)}">Report</button>` : ""}
         </div>
       </article>`;
     };
@@ -228,6 +238,8 @@ async function showCommunity(book) {
       catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "You can't vote right now."); }
     }));
     // moderators
+    reviewBox.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () =>
+      M.openReport("review", +b.dataset.report, `Review by ${b.dataset.who}`)));
     reviewBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
       const id = +b.closest(".review").dataset.id;
       try { await R.setHidden("reviews", id, b.dataset.hide === "1"); await renderReviews(); }
@@ -327,6 +339,7 @@ async function showCommunity(book) {
         <span class="chat-actions">
           ${me && c.user_id === me.id ? `<button class="link-button" data-delete>delete</button>` : ""}
           ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "show again" : "hide"}</button>` : ""}
+          ${me && c.user_id !== me.id ? `<button class="link-button" data-report="${c.id}" data-who="${esc(c.username)}">report</button>` : ""}
         </span>
       </div>`).join("") : `<p class="muted chat-empty">No messages yet. Start it off.</p>`;
 
@@ -338,6 +351,10 @@ async function showCommunity(book) {
     list.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
       if (!confirm("Delete your message?")) return;
       try { await R.deleteComment(+b.closest(".comment").dataset.id); await renderComments(); } catch (e) { console.warn(e); }
+    }));
+    list.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () => {
+      const text = b.closest(".comment").querySelector(".chat-text, .chat-spoiler")?.textContent || "";
+      M.openReport("comment", +b.dataset.report, `${b.dataset.who}: ${text.slice(0, 120)}`);
     }));
     list.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
       try { await R.setHidden("comments", +b.closest(".comment").dataset.id, b.dataset.hide === "1"); await renderComments(); }

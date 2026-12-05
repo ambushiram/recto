@@ -218,7 +218,8 @@ create trigger on_auth_user_created after insert on auth.users
 create or replace function public.protect_profile() returns trigger
   language plpgsql security definer set search_path = public as $$
 begin
-  if new.username is distinct from old.username and auth.uid() is not null then
+  -- usernames are fixed; only a moderator can replace an offensive one
+  if new.username is distinct from old.username and auth.uid() is not null and not public.is_moderator() then
     raise exception 'usernames cannot be changed';
   end if;
   if auth.uid() is not null and not public.is_moderator() and (

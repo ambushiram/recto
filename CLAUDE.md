@@ -111,6 +111,7 @@ docs/              the website (GitHub Pages serves this folder)
   profile.html     profile.html?u=username. Desktop: left = 5 favourites (titles centred) then 5 recent reviews (or "x hasn't reviewed anything yet"); right = rating distribution (10 bars) then 10 most recent ratings (small cover, title, author, stars, date). Phone order: favourites (sideways strip), ratings, reviews.
   js/ratings.js    ratings: book score text, your rating, half-star widget, read-only stars
   js/start.js      Start here: loads start.json, the 4-question quiz (mood, world, darkness, length) and its scoring
+  js/moderation.js report dialog (reviews, chat messages, profiles, book pages) and the moderator's tools (open cases, hide, dismiss, suspend, reset username, log)
   js/reviews.js    reviews (ranked by net votes + a head start fading over 3 days), votes, review requirements, comments, moderator hide/show (logged)
   js/genres.js     genre tree helpers (parents, sub-genres, books in a genre)
   data/            copies of the data files (validate.py writes these; the site only sees docs/)
@@ -274,3 +275,10 @@ Decided 4 Dec 2026, summary:
 - He decides on design and wording; offer concrete options or a preview rather than describing.
 - Disagree when something is a bad idea, with the reason, then let him decide.
 - Test changes before handing them over.
+
+**Speed, Browse and 2.0e moderation (5 Dec 2026):**
+- validate.py writes the site's docs/data/books.json without `note` and `confidence` and without line breaks (2 MB -> 1.2 MB, 370 -> 257 KB as sent). data/books.json keeps everything.
+- Browse shows 99 books per page (11 rows of 9) with a pager; page and filters live in the address (`browse.html?g=literary_and_realist_fiction,war:main,psychological_fiction:inf,-memoir_and_autobiography&page=2`; old `?genre=x` links still work). Genre rules: Has / Has as a main genre / Has as an influence / Leave out; all rules must hold; a genre counts with all its sub-genres.
+- Genre pages show 27 main-genre books and 18 influence books, a different mix each day (books with covers first), with "See all N in Browse" buttons opening Browse pre-filtered. (Before: Browse built 1,970 covers at once, a big genre page 1,607.)
+- 2.0e: Report buttons on reviews, chat messages (hover) and profiles for signed-in readers; book pages use the in-site report box when signed in and the Google Form otherwise. Reasons per type in moderation.js. mod.html (linked from Settings for moderators, not in the nav): open reports grouped per reported thing (most reported first) with Hide it / Fixed it / Suspend 7 days / Reset username / Dismiss; Closed and Log tabs. Moderators also get suspend / lift / reset-username tools on profiles. Every action goes into moderation_log. supabase/update-2.0e.sql (run once) lets moderators change usernames; schema.sql has the same change.
+

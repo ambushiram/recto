@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Moderation · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header" data-page="mod"></div>
+<div class="page">
+<main id="main">
+  <h1>Moderation</h1>
+  <div class="gtabs mod-tabs" role="tablist">
+    <button role="tab" data-tab="open" aria-selected="true">Open reports</button>
+    <button role="tab" data-tab="closed" aria-selected="false">Closed</button>
+    <button role="tab" data-tab="log" aria-selected="false">Log</button>
+  </div>
+  <div id="mod"><p class="muted">…</p></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData } from "./js/data.js";
+import { esc, bookUrl } from "./js/ui.js";
+
+const box = document.getElementById("mod");
+const when = t => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const userLink = p => p ? `<a href="profile.html?u=${encodeURIComponent(p.username)}">${esc(p.username)}</a>` : `<span class="muted">deleted</span>`;
+let A, M, me, db, tab = "open";
+
+try {
+  A = await import("./js/auth.js");
+  M = await import("./js/moderation.js");
+  me = await A.myProfile();
+} catch (error) {
+  box.innerHTML = `<p class="muted">This page can't be loaded right now.</p>`;
+  throw error;
+}
+if (!me || !me.is_moderator) {
+  box.innerHTML = `<p class="muted">This page is for moderators.</p>`;
+  document.querySelector(".mod-tabs").hidden = true;
+} else {
+  db = await loadData();
+  document.querySelector(".mod-tabs").addEventListener("click", event => {
+    const b = event.target.closest("[data-tab]");
+    if (!b) return;
+    tab = b.dataset.tab;
+    document.querySelectorAll(".mod-tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    show();
+  });
+  show();
+}
+
+async function show() {
+  box.innerHTML = `<p class="muted">…</p>`;
+  try {
+    if (tab === "open") await showOpen();
+    else if (tab === "closed") await showClosed();
+    else await showLog();
+  } catch (error) {
+    box.innerHTML = `<p class="msg">${esc(error.message || "Something went wrong.")}</p>`;
+  }
+}
+
+// what a report is about, as a short line with a link
+function subject(c) {
+  const book = c.target ? db.bookById[c.target.book_id] : c.type === "book" ? db.bookById[+c.id] : null;
+  const bookLink = book ? `<a href="${bookUrl(book)}${c.type === "review" ? "#reviews" : c.type === "comment" ? "#comments" : ""}">${esc(book.title)}</a>` : "";
+  if (c.type === "book") return `Book page: ${bookLink || `id ${esc(c.id)} (not in the catalogue)`}`;
+  if (c.type === "profile") return `Profile: ${userLink(c.author)}`;
+  if (!c.target) return `${c.type === "review" ? "Review" : "Chat message"} (already deleted by its author)`;
+  return `${c.type === "review" ? "Review" : "Chat message"} by ${userLink(c.author)} on ${bookLink}${c.target.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}`;
+}
+
+async function showOpen() {
+  const cases = await M.openCases();
+  if (!cases.length) { box.innerHTML = `<p class="muted mod-empty">No open reports. 🎉</p>`; return; }
+  box.innerHTML = `<p class="muted">${cases.length} ${cases.length === 1 ? "thing" : "things"} reported, most reported first.</p>` +
+    cases.map((c, i) => {
+      const banned = c.author && c.author.banned_until && new Date(c.author.banned_until) > new Date();
+      const actions = [];
+      if ((c.type === "review" || c.type === "comment") && c.target && !c.target.hidden) actions.push(`<button class="button small" data-act="hide">Hide it</button>`);
+      if (c.type === "book") actions.push(`<button class="button small" data-act="done">Fixed it</button>`);
+      if (c.author && c.author.id !== me.id) {
+        if (banned) actions.push(`<span class="muted">Suspended until ${new Date(c.author.banned_until).toLocaleDateString("en-GB")}</span>`);
+        else actions.push(`<button class="button plain small" data-act="suspend7">Suspend ${esc(c.author.username)} 7 days</button>`);
+      }
+      if (c.type === "profile" && c.author && c.author.id !== me.id) actions.push(`<button class="button plain small" data-act="rename">Reset username</button>`);
+      actions.push(`<button class="button plain small" data-act="dismiss">Nothing wrong, dismiss</button>`);
+      return `<article class="case" data-i="${i}">
+        <p class="case-what">${subject(c)} <span class="case-count">${c.reports.length} ${c.reports.length === 1 ? "report" : "reports"}</span></p>
+        ${c.target ? `<blockquote class="case-text">${esc(c.target.body.length > 600 ? c.target.body.slice(0, 600) + "…" : c.target.body)}</blockquote>` : ""}
+        <ul class="case-reports">${c.reports.map(r => `<li><b>${esc(r.reason)}</b>${r.note ? `: ${esc(r.note)}` : ""}
+          <span class="muted">· ${esc(r.reporterName)}, ${when(r.created_at)}</span></li>`).join("")}</ul>
+        <div class="case-actions">${actions.join(" ")}<span class="out" aria-live="polite"></span></div>
+      </article>`;
+    }).join("");
+
+  box.querySelectorAll(".case").forEach(el => el.addEventListener("click", async event => {
+    const b = event.target.closest("[data-act]");
+    if (!b) return;
+    const c = cases[+el.dataset.i];
+    el.querySelectorAll("button").forEach(x => x.disabled = true);
+    try {
+      const act = b.dataset.act;
+      if (act === "hide") await M.hideContent(c);
+      else if (act === "done") await M.closeCase(c, "done", "fixed");
+      else if (act === "dismiss") await M.closeCase(c, "dismissed", "dismiss");
+      else if (act === "suspend7") {
+        await M.suspend(c.author.id, 7, c.reports.map(r => r.reason).join(", "));
+        if (c.type === "profile") await M.closeCase(c, "done", "suspend");
+        else { el.querySelector(".out").textContent = `${c.author.username} is suspended for 7 days.`; el.querySelectorAll("button").forEach(x => x.disabled = false); b.remove(); return; }
+      } else if (act === "rename") {
+        if (!confirm(`Change "${c.author.username}" to a neutral username?`)) { el.querySelectorAll("button").forEach(x => x.disabled = false); return; }
+        await M.resetUsername(c.author.id);
+        await M.closeCase(c, "done", "rename");
+      }
+      el.classList.add("closed");
+      el.querySelector(".case-actions").innerHTML = `<span class="muted">Done.</span>`;
+    } catch (error) {
+      el.querySelector(".out").textContent = error.message || "That didn't work.";
+      el.querySelectorAll("button").forEach(x => x.disabled = false);
+    }
+  }));
+}
+
+async function showClosed() {
+  const rows = await M.closedReports();
+  box.innerHTML = rows.length ? `<table class="mod-table"><tr><th>When</th><th>What</th><th>Reason</th><th>Result</th></tr>
+    ${rows.map(r => `<tr><td>${when(r.created_at)}</td><td>${esc(r.target_type)} ${esc(r.target_id.slice(0, 12))}</td>
+      <td>${esc(r.reason)}${r.note ? ` <span class="muted">${esc(r.note)}</span>` : ""}</td><td>${esc(r.status)}</td></tr>`).join("")}</table>`
+    : `<p class="muted">No closed reports yet.</p>`;
+}
+
+async function showLog() {
+  const rows = await M.recentLog();
+  box.innerHTML = rows.length ? `<table class="mod-table"><tr><th>When</th><th>Who</th><th>Did</th><th>To</th><th>Why</th></tr>
+    ${rows.map(r => `<tr><td>${when(r.created_at)}</td><td>${esc(r.moderatorName)}</td><td>${esc(r.action)}</td>
+      <td>${esc(r.target_type)} ${esc(r.target_id.slice(0, 12))}</td><td>${esc(r.reason || "")}</td></tr>`).join("")}</table>`
+    : `<p class="muted">Nothing logged yet.</p>`;
+}
+</script>
+</body>
+</html>

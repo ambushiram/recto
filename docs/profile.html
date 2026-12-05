@@ -45,7 +45,7 @@ try {
   const name = param("u") || "";
   const [db, me, { data: person, error }] = await Promise.all([
     loadData(), myProfile(),
-    supabase.from("profiles").select("id, username, created_at, ratings_public").eq("username", name).maybeSingle(),
+    supabase.from("profiles").select("id, username, created_at, ratings_public, banned_until").eq("username", name).maybeSingle(),
   ]);
   if (error) throw error;
   if (!person) throw new Error(`There's no reader called "${name}".`);
@@ -117,7 +117,48 @@ try {
         <section id="reviews"></section>
       </div>
       <section class="profile-right" id="ratings"></section>
-    </div></div>`;
+    </div>
+    ${me && !own ? `<p class="report profile-report"><button class="link-button" type="button" id="report-profile">Report this profile</button></p>` : ""}
+    ${me && me.is_moderator && !own ? `<div class="mod-tools" id="mod-tools"></div>` : ""}
+    </div>`;
+
+  if (me && !own) {
+    document.getElementById("report-profile").addEventListener("click", async () => {
+      const M = await import("./js/moderation.js");
+      M.openReport("profile", person.id, person.username);
+    });
+  }
+  // moderators can act on a profile directly
+  if (me && me.is_moderator && !own) {
+    const M = await import("./js/moderation.js");
+    const tools = document.getElementById("mod-tools");
+    const draw = () => {
+      const banned = person.banned_until && new Date(person.banned_until) > new Date();
+      tools.innerHTML = `<span class="mod-label">Moderator</span>
+        ${banned ? `<span>Suspended until ${new Date(person.banned_until).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+          <button class="link-button" data-days="0">Lift suspension</button>`
+        : `<button class="link-button" data-days="7">Suspend 7 days</button> <button class="link-button" data-days="30">Suspend 30 days</button>`}
+        <button class="link-button" data-reset>Reset username</button>
+        <span class="out" aria-live="polite"></span>`;
+    };
+    draw();
+    tools.addEventListener("click", async event => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      try {
+        if (b.dataset.reset != null) {
+          if (!confirm(`Change "${person.username}" to a neutral username (user_ and some letters)? This can't be undone by them.`)) return;
+          const name = await M.resetUsername(person.id);
+          location.replace(`profile.html?u=${encodeURIComponent(name)}`);
+          return;
+        }
+        const days = +b.dataset.days;
+        await M.suspend(person.id, days, "from the profile page");
+        person.banned_until = days ? new Date(Date.now() + days * 864e5).toISOString() : null;
+        draw();
+      } catch (error) { tools.querySelector(".out").textContent = error.message; }
+    });
+  }
 
   // the background takes its colours from the favourites' covers, left to right in favourite order
   function paintBand(favs) {

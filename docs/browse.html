@@ -25,7 +25,6 @@
 <main id="main">
   <h1>Browse</h1>
   <div class="toolbar">
-    <select class="field" id="genre" aria-label="Genre"><option value="">All genres</option></select>
     <select class="field" id="form" aria-label="Form"><option value="">All forms</option></select>
     <label>From <input class="field" id="from" type="number" placeholder="year" aria-label="From year"></label>
     <label>to <input class="field" id="to" type="number" placeholder="year" aria-label="To year"></label>
@@ -36,9 +35,23 @@
       <option value="old">Oldest first</option>
     </select>
     <button class="button plain" id="reset">Reset</button>
-    <span class="muted" id="count"></span>
   </div>
+  <div class="genre-rules">
+    <div class="rule-add">
+      <span class="rule-label">Genres</span>
+      <select class="field" id="mode" aria-label="How the genre should count">
+        <option value="any">Has</option>
+        <option value="main">Has as a main genre</option>
+        <option value="inf">Has as an influence</option>
+        <option value="not">Leave out</option>
+      </select>
+      <select class="field" id="genre" aria-label="Genre to add"><option value="">pick a genre…</option></select>
+    </div>
+    <div class="rule-chips" id="rules"></div>
+  </div>
+  <p class="muted browse-count" id="count"></p>
   <div class="grid" id="grid"></div>
+  <nav class="pager" id="pager" aria-label="Pages"></nav>
 </main>
 </div>
 <script type="module">
@@ -47,6 +60,7 @@ renderHeader();
 import { loadData, param } from "./js/data.js";
 import { esc, bookTile, formatForm, showError } from "./js/ui.js";
 
+const PER_PAGE = 99;   // 11 rows of 9 on a wide screen
 const $ = id => document.getElementById(id);
 const sorters = {
   title: (a, b) => a.title.localeCompare(b.title),
@@ -54,6 +68,9 @@ const sorters = {
   new: (a, b) => b.year - a.year,
   old: (a, b) => a.year - b.year,
 };
+const MODE_WORDS = { any: "", main: "main", inf: "influence", not: "not" };
+let rules = [];      // [{ id, mode }] - every rule must hold
+let page = 1;
 
 try {
   const db = await loadData();
@@ -63,33 +80,114 @@ try {
     `<option value="${n.id}">${"\u00a0\u00a0".repeat(db.depthOf(n.id))}${esc(n.name)}</option>`).join("");
   const forms = [...new Set(db.books.map(b => b.form))].sort();
   $("form").innerHTML += forms.map(f => `<option value="${f}">${formatForm(f)}</option>`).join("");
-  if (param("genre")) $("genre").value = param("genre");
 
-  // a book matches a genre if it has that genre or any genre below it, as primary or influence
-  const hasGenre = (book, id) => [...book.primary, ...book.influence].some(tag => {
-    for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true;
-    return false;
-  });
+  // read the filters from the address, so links (and the back button) keep them:
+  // browse.html?g=literary_and_realist_fiction,war:main,psychological_fiction:inf,-autobiography_and_memoir&page=2
+  const fromAddress = () => {
+    rules = [];
+    if (param("genre")) rules.push({ id: param("genre"), mode: "any" });   // older links
+    for (const part of (param("g") || "").split(",").filter(Boolean)) {
+      const not = part.startsWith("-");
+      const [id, how] = part.replace(/^-/, "").split(":");
+      if (db.genreById[id]) rules.push({ id, mode: not ? "not" : how === "main" ? "main" : how === "inf" ? "inf" : "any" });
+    }
+    $("form").value = param("form") || "";
+    $("from").value = param("from") || "";
+    $("to").value = param("to") || "";
+    $("sort").value = sorters[param("sort")] ? param("sort") : "title";
+    page = Math.max(1, parseInt(param("page")) || 1);
+  };
+  const toAddress = push => {
+    const q = new URLSearchParams();
+    if (rules.length) q.set("g", rules.map(r => r.mode === "not" ? "-" + r.id : r.mode === "any" ? r.id : `${r.id}:${r.mode}`).join(","));
+    for (const id of ["form", "from", "to"]) if ($(id).value) q.set(id, $(id).value);
+    if ($("sort").value !== "title") q.set("sort", $("sort").value);
+    if (page > 1) q.set("page", page);
+    const url = "browse.html" + (q.toString() ? "?" + q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":") : "");
+    history[push ? "pushState" : "replaceState"](null, "", url);
+  };
+
+  // a tag counts for a genre if it is that genre or anything below it
+  const under = (tag, id) => { for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true; return false; };
+  const matches = (book, { id, mode }) => {
+    const main = book.primary.some(t => under(t, id));
+    const inf = book.influence.some(t => under(t, id));
+    return mode === "main" ? main : mode === "inf" ? inf : mode === "not" ? !main && !inf : main || inf;
+  };
+
+  const renderRules = () => {
+    $("rules").innerHTML = rules.map((r, i) => `<span class="rule ${r.mode}">
+      ${r.mode === "not" ? `<span class="how">not</span> ` : ""}${esc(db.genreById[r.id].name)}${r.mode === "main" || r.mode === "inf" ? ` <span class="how">${MODE_WORDS[r.mode]}</span>` : ""}
+      <button type="button" data-i="${i}" aria-label="Remove ${esc(db.genreById[r.id].name)}">×</button></span>`).join("");
+  };
 
   const render = () => {
-    const genre = $("genre").value, form = $("form").value;
+    const form = $("form").value;
     const from = $("from").value === "" ? null : Number($("from").value);
     const to = $("to").value === "" ? null : Number($("to").value);
     const books = db.books
-      .filter(b => !genre || hasGenre(b, genre))
+      .filter(b => rules.every(r => matches(b, r)))
       .filter(b => !form || b.form === form)
       .filter(b => from == null || b.year >= from)
       .filter(b => to == null || b.year <= to)
       .sort(sorters[$("sort").value]);
-    $("count").textContent = `${books.length} ${books.length === 1 ? "book" : "books"}`;
-    $("grid").innerHTML = books.map(b => bookTile(b)).join("") || `<p class="muted">No books match these filters.</p>`;
+    const pages = Math.max(1, Math.ceil(books.length / PER_PAGE));
+    page = Math.min(page, pages);
+    const first = (page - 1) * PER_PAGE;
+    const shown = books.slice(first, first + PER_PAGE);
+    $("count").textContent = books.length > PER_PAGE
+      ? `${first + 1}–${first + shown.length} of ${books.length.toLocaleString("en")} books`
+      : `${books.length} ${books.length === 1 ? "book" : "books"}`;
+    $("grid").innerHTML = shown.map(b => bookTile(b)).join("") || `<p class="muted">No books match these filters.</p>`;
+    $("pager").innerHTML = pages > 1 ? pagerHtml(page, pages) : "";
+    renderRules();
   };
-  for (const id of ["genre", "form", "from", "to", "sort"]) $(id).addEventListener("input", render);
-  $("reset").addEventListener("click", () => {
-    for (const id of ["genre", "form", "from", "to"]) $(id).value = "";
-    $("sort").value = "title";
-    render();
+
+  // 1 2 3 … 9 10 11 … 21, with the current page highlighted
+  const pagerHtml = (current, total) => {
+    const nums = [...new Set([1, 2, current - 1, current, current + 1, total - 1, total])]
+      .filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+    let html = `<button class="pg" data-p="${current - 1}" ${current === 1 ? "disabled" : ""}>‹ Previous</button>`;
+    nums.forEach((n, i) => {
+      if (i && n - nums[i - 1] > 1) html += `<span class="gap">…</span>`;
+      html += `<button class="pg${n === current ? " on" : ""}" data-p="${n}" ${n === current ? 'aria-current="page"' : ""}>${n}</button>`;
+    });
+    return html + `<button class="pg" data-p="${current + 1}" ${current === total ? "disabled" : ""}>Next ›</button>`;
+  };
+
+  const changed = () => { page = 1; render(); toAddress(false); };
+  for (const id of ["form", "from", "to", "sort"]) $(id).addEventListener("input", changed);
+  $("genre").addEventListener("input", () => {
+    const id = $("genre").value, mode = $("mode").value;
+    $("genre").value = "";
+    $("mode").value = "any";   // so the next genre isn't left out by accident
+    if (!id) return;
+    rules = rules.filter(r => r.id !== id).concat({ id, mode });   // a genre appears once; adding again changes how it counts
+    changed();
   });
+  $("rules").addEventListener("click", event => {
+    const b = event.target.closest("button[data-i]");
+    if (!b) return;
+    rules.splice(+b.dataset.i, 1);
+    changed();
+  });
+  $("pager").addEventListener("click", event => {
+    const b = event.target.closest("button[data-p]");
+    if (!b || b.disabled) return;
+    page = +b.dataset.p;
+    render();
+    toAddress(true);
+    document.querySelector("h1").scrollIntoView();
+  });
+  $("reset").addEventListener("click", () => {
+    rules = [];
+    for (const id of ["form", "from", "to"]) $(id).value = "";
+    $("sort").value = "title";
+    changed();
+  });
+  window.addEventListener("popstate", () => { fromAddress(); render(); });
+
+  fromAddress();
   render();
 } catch (error) {
   showError($("grid"), error);

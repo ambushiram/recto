@@ -30,11 +30,19 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { ancestors, booksIn, children, groupBook } from "./js/genres.js";
+import { ancestors, booksIn, children, groupBook, isUnder } from "./js/genres.js";
 import { esc, cover, bookTile, genreUrl, showError } from "./js/ui.js";
 
 const box = document.getElementById("genre");
 const SHOWN = 6;  // sub-genres listed before "Show all"
+const MAIN_SHOWN = 27, INFLUENCE_SHOWN = 18;   // 3 and 2 rows of 9; the rest is one click away in Browse
+
+// a different mix of the genre's books each day (the same all day), books with covers first
+function dailyMix(books, seedText) {
+  let seed = [...(seedText + new Date().toISOString().slice(0, 10))].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  return books.map(b => ({ b, k: (b.cover ? 0 : 1) + random() })).sort((x, y) => x.k - y.k).map(x => x.b);
+}
 
 try {
   const db = await loadData();
@@ -43,6 +51,8 @@ try {
   document.title = `${genre.name} · recto`;
 
   const { main, minor } = booksIn(db, genre.id);
+  // Browse's "as an influence" also counts books that have it as a main genre too
+  const influenceCount = db.books.filter(b => b.influence.some(t => isUnder(db, t, genre.id))).length;
   const path = ancestors(db, genre.id);
   const related = (db.linked[genre.id] || []).map(id => db.genreById[id]);
   const books = n => `${n} ${n === 1 ? "book" : "books"}`;
@@ -92,13 +102,16 @@ try {
       ${side ? `<aside class="genre-side">${side}</aside>` : ""}
     </div>
     <section style="margin-top:20px">
-      <h2>Books <span class="side">${lines.length ? "this genre or one of its sub-genres as a main genre" : "as a main genre"} · <a href="browse.html?genre=${encodeURIComponent(genre.id)}">filter in Browse</a></span></h2>
-      ${main.length ? `<div class="grid">${main.map(b => bookTile(b)).join("")}</div>` : `<p class="muted">No books in the catalog have this as a main genre yet.</p>`}
+      <h2>Books <span class="side">${lines.length ? "this genre or one of its sub-genres as a main genre" : "as a main genre"}${main.length > MAIN_SHOWN ? ` · a different ${MAIN_SHOWN} every day` : ""}</span></h2>
+      ${main.length ? `<div class="grid">${dailyMix(main, genre.id).slice(0, MAIN_SHOWN).map(b => bookTile(b)).join("")}</div>
+        ${main.length > MAIN_SHOWN ? `<p class="see-all"><a class="button plain" href="browse.html?g=${encodeURIComponent(genre.id)}:main">See all ${main.length.toLocaleString("en")} in Browse ›</a></p>` : ""}`
+        : `<p class="muted">No books in the catalog have this as a main genre yet.</p>`}
     </section>
     ${minor.length ? `
     <section style="margin-top:20px">
       <h2>Also present in <span class="side">as an influence</span></h2>
-      <div class="grid">${minor.map(b => bookTile(b)).join("")}</div>
+      <div class="grid">${dailyMix(minor, genre.id + "+").slice(0, INFLUENCE_SHOWN).map(b => bookTile(b)).join("")}</div>
+      ${minor.length > INFLUENCE_SHOWN ? `<p class="see-all"><a class="button plain" href="browse.html?g=${encodeURIComponent(genre.id)}:inf">See all ${influenceCount.toLocaleString("en")} with it as an influence in Browse ›</a></p>` : ""}
     </section>` : ""}`;
 
   const more = document.getElementById("more");
