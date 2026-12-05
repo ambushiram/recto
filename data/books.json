@@ -19689,11 +19689,12 @@
     "series_id": null,
     "series_position": null,
     "tagline": "A dying Swiss police inspector sets a lifelong rival to destroy himself.",
-    "primary": [],
+    "primary": [
+      "police_procedural",
+      "philosophical_fiction"
+    ],
     "influence": [
-      "noir",
-      "existentialist_fiction",
-      "police_procedural"
+      "noir"
     ],
     "metrics": {
       "momentum": 70,
@@ -21548,10 +21549,11 @@
     "series_id": null,
     "series_position": null,
     "tagline": "Two French priests spend decades building a diocese in the New Mexico territory.",
-    "primary": [],
-    "influence": [
-      "pastoral_and_rural",
+    "primary": [
       "biographical_novel"
+    ],
+    "influence": [
+      "pastoral_and_rural"
     ],
     "metrics": {
       "momentum": 20,
@@ -42890,10 +42892,11 @@
     "series_id": 53,
     "series_position": 3,
     "tagline": "Darrow leads the Rising's final, costly war to topple the Society's Golds.",
-    "primary": [],
+    "primary": [
+      "dystopian",
+      "military_sf"
+    ],
     "influence": [
-      "military_sf",
-      "totalitarian_dystopia",
       "tragedy"
     ],
     "metrics": {
@@ -56121,11 +56124,11 @@
     "series_id": null,
     "series_position": null,
     "tagline": "The man freed in place of Christ wanders through life, unable to believe.",
-    "primary": [],
-    "influence": [
+    "primary": [
       "existentialist_fiction",
       "ancient_world_setting"
     ],
+    "influence": [],
     "metrics": {
       "momentum": 35,
       "prose_density": 30,
