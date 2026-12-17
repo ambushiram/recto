@@ -46,11 +46,11 @@
       "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
-      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./js/ui.js": "./js/ui.js?v=14eb8a9e",
       "./data/books.json": "./data/books.json?v=6fb2f382",
-      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/colors.json": "./data/colors.json?v=870a797a",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
-      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/covers.json": "./data/covers.json?v=1f3d9448",
       "./data/featured.json": "./data/featured.json?v=a86d5875",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
       "./data/genres.json": "./data/genres.json?v=160956a7",
@@ -145,7 +145,7 @@ function signUpView() {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) return;
     timer = setTimeout(async () => {
       try {
-        if (!(await usernameFree(value))) { help.textContent = `"${value}" is taken.`; help.classList.add("bad"); }
+        if (!(await usernameFree(value))) { help.textContent = `"${value}" is taken or not allowed.`; help.classList.add("bad"); }
       } catch { /* checked again on submit */ }
     }, 400);
   });

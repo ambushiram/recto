@@ -32,11 +32,11 @@
       "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
-      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./js/ui.js": "./js/ui.js?v=14eb8a9e",
       "./data/books.json": "./data/books.json?v=6fb2f382",
-      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/colors.json": "./data/colors.json?v=870a797a",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
-      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/covers.json": "./data/covers.json?v=1f3d9448",
       "./data/featured.json": "./data/featured.json?v=a86d5875",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
       "./data/genres.json": "./data/genres.json?v=160956a7",
@@ -61,7 +61,7 @@ renderHeader();
 import { loadData, param } from "./js/data.js";
 import { similarBooks, bookTraits } from "./js/engine.js";
 import { REPORT_FORM_LINK } from "./js/config.js";
-import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError, NotFound, EXPLICIT_LABEL, positionLabel } from "./js/ui.js";
+import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, positionLabel } from "./js/ui.js";
 
 const box = document.getElementById("book");
 
@@ -70,6 +70,7 @@ try {
   const book = db.bookById[Number(param("id"))];
   if (!book) throw new NotFound("There's no book with this address in the catalogue.", "Book not found");
   document.title = `${book.title} · recto`;
+  showShareAddress(`book-${book.id}.html`);
 
   const genreLinks = ids => ids.map(id => `<a href="${genreUrl(id)}">${esc(db.genreById[id].name)}</a>`).join(", ");
   const traits = bookTraits(db, book);

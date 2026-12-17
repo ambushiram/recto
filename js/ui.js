@@ -159,6 +159,14 @@ export function bookTile(book, terms = null) {
 }
 
 // For pages whose book, series, author, list, genre or reader doesn't exist:
+// Link previews: once a book, series, author, genre or list page knows its item, the address bar
+// shows that item's share page (book-38.html, from scripts/share_pages.py), so a link copied from
+// there previews with the item's own title and cover. Same folder, so relative links keep working;
+// the page has already read its ?id= by then.
+export function showShareAddress(name) {
+  if (location.search) history.replaceState(history.state, "", name + location.hash);
+}
+
 // throw new NotFound("This book isn't in the catalogue.", "Book not found")
 export class NotFound extends Error {
   constructor(message, title = "Not found") { super(message); this.title = title; }
