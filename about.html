@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>About · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page="about"></div>
+<div class="page">
+<main id="main">
+  <article class="prose">
+    <h1>About recto</h1>
+    <h2>What recto is</h2>
+    <p>recto is an alternative to the larger, more established book sites. Its focus is on complex, deep and thought-provoking books rather than on whatever is currently most popular. Many of its features are meant to help books that are less popular, but still great, find readers.</p>
+    <p>The community it aims for will most likely be small, but dedicated, mature and respectful. The rules below exist to keep it that way.</p>
+
+    <h2>How recommendations work</h2>
+    <p>Every book has a reading profile, which describes things like its pace, tone and density, and a place in a tree of genres. When you enter books you liked, recto groups them by taste, finds books that match each group, and shows what each suggestion has in common with your picks. If your picks have little in common, it says so and suggests books for each group separately.</p>
+    <p>Once you've rated five books, the Recommend page also suggests books from your own ratings.</p>
+    <p>The reading profiles and genres are currently generated from a fixed set of criteria. A later version will let readers vote on them, so they reflect the community over time.</p>
+
+    <h2>Content</h2>
+    <p>recto doesn't include works whose only purpose is sexual arousal. Works with sexual content are included when there's more to them (story, characters, ideas), and those with explicit sexual content are labelled "Explicit sex" (under Content notes on their page, and wherever they're recommended). No work that presents minors in a sexual way meant to arouse is included. Works that depict abuse as abuse are a different matter.</p>
+
+    <h2>Rules</h2>
+    <p>For reviews, comments and profiles:</p>
+    <ul>
+      <li>Disagree with opinions as much as you like, but don't attack the people who hold them.</li>
+      <li>No harassment, slurs, spam or coordinated attacks on other users.</li>
+      <li>Reviews should be about the book, not about the author's personal life, its fans or its adaptations.</li>
+      <li>Mark spoilers.</li>
+      <li>No sexual content involving minors.</li>
+      <li>Use one account per person. Don't rate books you haven't read, and don't coordinate ratings with others.</li>
+    </ul>
+    <p>Breaking these rules can lead to removed content, warnings, a temporary suspension, and for serious or repeated cases a permanent ban. To point out a review, comment or profile that breaks them, use its Report link.</p>
+
+    <h2 id="plans">Plans</h2>
+    <p>Plans further out are more likely to change.</p>
+    <ul>
+      <li><b>1.0</b>: 349 books with reading profiles, recommendations, browsing, lists, and series and author pages</li>
+      <li><b>1.1</b>: descriptions for every series and genre, and genre pages</li>
+      <li><b>2.0 (current)</b>: about 2,500 books, accounts, ratings, reviews, profiles, recommendations from your ratings and moderation</li>
+      <li><b>2.1</b>: charts by year, genre, popularity and rating</li>
+      <li><b>2.2</b>: voting on genres and reading profiles; suggesting missing books</li>
+      <li><b>3.0</b>: manga, light novels and visual novels</li>
+    </ul>
+  </article>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+
+</script>
+</body>
+</html>

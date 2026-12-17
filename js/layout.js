@@ -1,0 +1,139 @@
+// layout.js - the header every page shares: wordmark, navigation, site search, phone menu.
+// Each page has <div id="header" data-page="..."></div>; this fills it in.
+
+import { loadData } from "./data.js";
+import { esc, slugify, bookUrl, seriesUrl, authorUrl, searchItems } from "./ui.js";
+
+const PAGES = [
+  ["index.html", "Home", "home"],
+  ["start.html", "Start here", "start"],
+  ["browse.html", "Books", "browse"],
+  ["series-all.html", "Series", "series"],
+  ["genres.html", "Genres", "genres"],
+  ["lists.html", "Lists", "lists"],
+  ["recommend.html", "Recommend", "recommend"],
+  ["about.html", "About", "about"],
+];
+
+// icons for the phone menu: Tabler Icons (MIT licence, tabler.io/icons), outline style, drawn in
+// the text colour; kept here so nothing is loaded from another site
+const ICONS = {
+  home: '<path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/>',
+  start: '<path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z"/><path d="M5 21v-7"/>',
+  browse: '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',
+  series: '<path d="M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M5 8h4"/><path d="M9 16h4"/><path d="M13.8 4.56l2.18 -.53c.56 -.14 1.13 .19 1.28 .73l3.7 13.42a1.02 1.02 0 0 1 -.64 1.22l-.13 .04l-2.18 .53c-.56 .14 -1.13 -.19 -1.28 -.73l-3.7 -13.42a1.02 1.02 0 0 1 .64 -1.22z"/><path d="M14 9l4 -1"/><path d="M16 16l3.92 -.98"/>',
+  genres: '<path d="M10 3h4v4h-4z"/><path d="M3 17h4v4h-4z"/><path d="M17 17h4v4h-4z"/><path d="M7 17l5 -4l5 4"/><path d="M12 7l0 6"/>',
+  lists: '<path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/>',
+  recommend: '<path d="M8 16l2 -6l6 -2l-2 6l-6 2"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>',
+  about: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
+  account: '<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>',
+};
+const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg>`;
+
+export function renderHeader() {
+  const slot = document.getElementById("header");
+  const current = slot.dataset.page;
+  // the phone menu ("item") shows an icon before each label
+  const links = cls => PAGES.map(([href, label, key]) =>
+    `<a class="${cls}" href="${href}"${key === current ? ' aria-current="page"' : ""}>${cls === "item" ? icon(key) : ""}${label}</a>`).join("");
+
+  slot.outerHTML = `
+    <header class="top">
+      <div class="page top-row">
+        <a class="wordmark" href="index.html">recto</a>
+        <nav class="nav" aria-label="Main">${links("")}</nav>
+        <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="drawer"><span aria-hidden="true"></span>Menu</button>
+        <div class="search-wrap">
+          <input class="search" id="site-search" type="search" placeholder="Search books, authors, series" aria-label="Search books, authors, series" autocomplete="off">
+          <div class="dropdown" id="search-results" hidden></div>
+        </div>
+        <a class="account-link" id="account-link" href="account.html">Sign in</a>
+      </div>
+    </header>
+    <div class="scrim" id="scrim" hidden></div>
+    <nav class="drawer" id="drawer" aria-label="Menu" hidden>
+      <div class="drawer-head"><a class="wordmark" href="index.html">recto</a><button id="menu-close" aria-label="Close menu">×</button></div>
+      ${links("item")}
+      <a class="item" id="account-link-menu" href="account.html">${icon("account")}<span class="label">Sign in</span></a>
+    </nav>`;
+
+  // footer with the legal pages, on every page
+  document.body.insertAdjacentHTML("beforeend", `
+    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a></div></footer>`);
+
+  setUpMenu();
+  setUpSearch();
+  setUpAccount();
+}
+
+// "Sign in" becomes the reader's username once they're signed in. Loaded separately, so the
+// rest of the site keeps working even if the account service can't be reached.
+async function setUpAccount() {
+  try {
+    const { myProfile } = await import("./auth.js");
+    const me = await myProfile();
+    if (!me) return;
+    for (const id of ["account-link", "account-link-menu"]) {
+      const a = document.getElementById(id);
+      (a.querySelector(".label") || a).textContent = me.username;
+      a.href = `profile.html?u=${encodeURIComponent(me.username)}`;
+    }
+  } catch (error) {
+    console.warn("Account service not reachable:", error);
+  }
+}
+
+function setUpMenu() {
+  const drawer = document.getElementById("drawer");
+  const scrim = document.getElementById("scrim");
+  const opener = document.getElementById("menu-open");
+  const set = open => {
+    drawer.hidden = scrim.hidden = !open;
+    opener.setAttribute("aria-expanded", String(open));
+  };
+  opener.addEventListener("click", () => set(true));
+  document.getElementById("menu-close").addEventListener("click", () => set(false));
+  scrim.addEventListener("click", () => set(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+}
+
+// Site search: books, authors and series in one dropdown
+function setUpSearch() {
+  const input = document.getElementById("site-search");
+  const box = document.getElementById("search-results");
+  let db = null;
+  loadData().then(d => { db = d; }).catch(() => {});
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim();
+    if (!db || q.length < 2) { box.hidden = true; return; }
+
+    // best matches first (exact title, then starts with, then a word starts with, then anywhere)
+    const books = searchItems(db.books, q, 6, b => b.title);
+    const authors = searchItems([...new Set(db.books.map(b => b.author))], q, 4, a => a);
+    const series = searchItems(db.series, q, 4, s => s.name);
+
+    let html = "";
+    if (books.length) html += `<div class="dd-label">Books</div>` + books.map(b =>
+      `<a href="${bookUrl(b)}">${esc(b.title)} <span class="sub">${esc(b.author)}</span></a>`).join("");
+    if (authors.length) html += `<div class="dd-label">Authors</div>` + authors.map(a =>
+      `<a href="${authorUrl(a)}">${esc(a)}</a>`).join("");
+    if (series.length) html += `<div class="dd-label">Series</div>` + series.map(s =>
+      `<a href="${seriesUrl(s)}">${esc(s.name)} <span class="sub">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</span></a>`).join("");
+    box.innerHTML = html || `<div class="dd-label">Nothing found</div>`;
+    box.hidden = false;
+  });
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const first = box.querySelector("a");
+      if (first) location.href = first.getAttribute("href");
+    }
+    if (e.key === "Escape") box.hidden = true;
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".search-wrap")) box.hidden = true;
+  });
+}
+
+export { slugify };

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Start here · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page="start"></div>
+<div class="page">
+<main id="main">
+  <h1>Start here</h1>
+  <p class="lead start-lead">New to reading, or haven't picked up a book in years? These are books readers and critics love
+    that don't make you work to get into them. Answer a few questions to narrow them down, or just browse the shelf.</p>
+  <section class="quiz" id="quiz" aria-label="A short quiz, every question optional"></section>
+  <section id="shelf"></section>
+  <p class="muted start-foot">Read a few? <a href="account.html">Make an account</a> and rate them: after 5 ratings,
+    <a href="recommend.html">Recommend</a> picks books from your own taste.</p>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData } from "./js/data.js";
+import { esc, cover, bookUrl, showError } from "./js/ui.js";
+import { loadStart, QUIZ, quizPicks, quizSummary } from "./js/start.js";
+
+const quizBox = document.getElementById("quiz");
+const shelfBox = document.getElementById("shelf");
+const answers = {};
+let db, start;
+
+try {
+  db = await loadData();
+  start = await loadStart(db);
+  renderQuiz();
+  renderShelf();
+} catch (error) {
+  showError(shelfBox, error);
+}
+
+function renderQuiz() {
+  quizBox.innerHTML = QUIZ.map(q => `
+    <div class="q" role="group" aria-label="${esc(q.question)}">
+      <span class="q-text">${esc(q.question)}</span>
+      <span class="chips">${q.answers.map((a, i) =>
+        `<button type="button" class="chip" data-q="${q.id}" data-a="${i}" aria-pressed="${answers[q.id] === i}">${esc(a.label)}</button>`).join("")}</span>
+    </div>`).join("") + (Object.keys(answers).length ? `<button type="button" class="link-button quiz-reset" id="reset">Start over</button>` : "");
+}
+
+quizBox.addEventListener("click", event => {
+  if (event.target.id === "reset") { for (const k in answers) delete answers[k]; renderQuiz(); renderShelf(); return; }
+  const chip = event.target.closest(".chip");
+  if (!chip) return;
+  const q = chip.dataset.q, a = +chip.dataset.a;
+  if (answers[q] === a) delete answers[q]; else answers[q] = a;    // click again to unselect
+  renderQuiz();
+  renderShelf();
+});
+
+function tile(book) {
+  return `
+  <a href="${bookUrl(book)}">
+    ${cover(book)}
+    <span class="t">${esc(book.title)}</span>
+    <span class="s">${esc(book.author)}</span>
+    <span class="s tag">${esc(book.tagline)}</span>
+  </a>`;
+}
+
+function renderShelf() {
+  if (!Object.keys(answers).length) {
+    shelfBox.innerHTML = `<h2>Books to start with <span class="side">${start.shelf.length} books</span></h2>
+      <div class="grid start-grid">${start.shelf.map(tile).join("")}</div>`;
+    return;
+  }
+  const picks = quizPicks(db, start.pool, answers);
+  const said = quizSummary(answers);
+  shelfBox.innerHTML = `<h2>Picked for you <span class="side">${said.length ? esc(said.join(" · ")) : ""}</span></h2>
+    <div class="grid start-grid">${picks.map(tile).join("")}</div>`;
+}
+</script>
+</body>
+</html>

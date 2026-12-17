@@ -1,0 +1,175 @@
+// ui.js - small building blocks shared by all pages.
+
+import { METRIC_TERMS } from "./engine.js";
+
+// Safe way to put text into HTML (stops titles with < or & from breaking the page)
+export function esc(text) {
+  return String(text ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Same rule as make_slug in scripts/common.py
+export function slugify(text) {
+  return String(text).toLowerCase().replace(/['’]/g, "").replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+
+// ---------- search ----------
+
+// Lowercase and without accents, so "kobo abe" finds "Kōbō Abe"
+export function fold(text) {
+  return String(text ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+
+// How well a name matches what was typed (q already folded): 0 = exact, 1 = starts with it,
+// 2 = a word starts with it, 3 = somewhere inside, null = no match. A leading "the " is ignored.
+export function matchRank(name, q) {
+  const t = fold(name), bare = t.replace(/^(the|a|an) /, "");
+  if (t === q || bare === q) return 0;
+  if (t.startsWith(q) || bare.startsWith(q)) return 1;
+  if (` ${t}`.includes(` ${q}`)) return 2;
+  return t.includes(q) ? 3 : null;
+}
+
+// Best matches first; ties go to the shorter name, then A-Z.
+// key(item) gives the name; extraKey (optional) is a second name worth matching (a book's author).
+// Order: title exact / starts with / word starts with, then author word match, then title or
+// author containing it anywhere ("abe" finds Kōbō Abe's books before "Babel").
+export function searchItems(items, query, n, key, extraKey = null) {
+  const q = fold(query);
+  if (q.length < 2) return [];
+  const ranked = [];
+  for (const item of items) {
+    const t = matchRank(key(item), q);
+    const e = extraKey ? matchRank(extraKey(item), q) : null;
+    const r = t != null && t <= 2 ? t
+            : e != null && e <= 2 ? 3
+            : t != null ? 4
+            : e != null ? 5 : null;
+    if (r != null) ranked.push([r, key(item), item]);
+  }
+  ranked.sort((a, b) => a[0] - b[0] || a[1].length - b[1].length || a[1].localeCompare(b[1]));
+  return ranked.slice(0, n).map(x => x[2]);
+}
+
+export const bookUrl = book => `book.html?id=${book.id}`;
+export const seriesUrl = series => `series.html?id=${series.id}`;
+// one person under several bylines: both names lead to one author page (books keep their printed byline).
+// Keep in step with AUTHOR_SAME in scripts/sitemap.py.
+const AUTHOR_SAME = { iain_m_banks: "iain_banks" };
+export const authorKey = name => { const s = slugify(name); return AUTHOR_SAME[s] || s; };
+export const authorUrl = name => `author.html?name=${encodeURIComponent(authorKey(name))}`;
+export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
+
+// Cover image, or a plain block with the title when there's no cover.
+// covers.json has Open Library's large size (-L, ~500px wide). Small covers get the medium size
+// (-M, ~180px) and let the browser take the large one only where a cover is shown big
+// (phone grids on sharp screens). large = true (book and series pages) always uses -L.
+export function cover(book, large = false) {
+  if (book.cover && !large && /-L\.jpg$/.test(book.cover)) {
+    const medium = book.cover.replace(/-L\.jpg$/, "-M.jpg");
+    return `<img class="cover" src="${esc(medium)}" srcset="${esc(medium)} 180w, ${esc(book.cover)} 500w"
+      sizes="auto, (max-width: 600px) 45vw, 110px" alt="" loading="lazy">`;
+  }
+  if (book.cover) return `<img class="cover" src="${esc(book.cover)}" alt="" loading="lazy">`;
+  return `<span class="cover cover-empty">${esc(book.title)}</span>`;
+}
+
+export function formatYear(year) {
+  if (year == null) return "";
+  return year < 0 ? `${-year} BCE` : String(year);
+}
+
+export function formatForm(form) {
+  const text = String(form).replace(/_/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// A genre or trait in lowercase for use inside a sentence; "SF" stays in capitals ("hard SF")
+export const lowerTerm = s => String(s).toLowerCase().replace(/\bsf\b/g, "SF");
+
+// "Dark academia, psychological fiction": terms as plain text, the first capitalised.
+// midSentence = true keeps the first one lowercase too ("mostly existentialist fiction, absurdism").
+export function plainList(items, midSentence = false) {
+  return items.map((s, i) => (i || midSentence ? lowerTerm(s) : s)).join(", ");
+}
+
+// Titles sort without leading punctuation or "The/A/An": 'Salem's Lot under S, The Road under R.
+// Books and Series use the same rule.
+export const titleKey = title => title.replace(/^[^\p{L}\p{N}]+/u, "").replace(/^(the|a|an)\s+/i, "");
+export const titleCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+// A different order every day (the same all day), books with covers first. seedText gives each
+// page its own mix (genre pages use the genre id).
+export function dailyMix(books, seedText = "") {
+  let seed = [...(seedText + new Date().toISOString().slice(0, 10))].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  return books.map(b => ({ b, k: (b.cover ? 0 : 1) + random() })).sort((x, y) => x.k - y.k).map(x => x.b);
+}
+
+// Where a volume sits in its series. The number in the data only orders the volumes;
+// readers see "Book 3", "Prequel" (before book 1; "Prequel 1", "Prequel 2" when there are
+// several) or "Between books 1 and 2" for in-between numbers. positions = all of the series'.
+export function positionLabel(position, positions) {
+  if (position < 1) {
+    const prequels = positions.filter(p => p < 1).sort((a, b) => a - b);
+    return prequels.length > 1 ? `Prequel ${prequels.indexOf(position) + 1}` : "Prequel";
+  }
+  if (!Number.isInteger(position)) return `Between books ${Math.floor(position)} and ${Math.ceil(position)}`;
+  return `Book ${position}`;
+}
+// The same for volume lists: just the number for whole books ("3 · Title").
+export const positionShort = (position, positions) =>
+  Number.isInteger(position) && position >= 1 ? String(position) : positionLabel(position, positions);
+
+// The content label (content policy: shown on the book's page and wherever it's recommended)
+export const EXPLICIT_LABEL = "Explicit sex";
+export const contentLabel = book => book.explicit ? `<div class="content-label">${EXPLICIT_LABEL}</div>` : "";
+
+// One book as a row: cover, title, author and year, then an optional line of shared terms.
+// options.author = false leaves the author out (author pages); options.tagline = true adds the tagline.
+export function bookRow(book, terms = null, extra = "", options = {}) {
+  const { author = true, tagline = false, prefix = "" } = options;   // prefix: e.g. "1" or "Prequel" in volume lists
+  return `
+    <a class="row${tagline ? " big" : ""}" href="${bookUrl(book)}">
+      ${cover(book)}
+      <div>
+        ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}</span>
+        ${tagline ? `<div class="tagline">${esc(book.tagline)}</div>` : ""}
+        ${terms && terms.length ? `<div class="why">${esc(plainList(terms))}</div>` : ""}
+        ${contentLabel(book)}
+        ${extra}
+      </div>
+    </a>`;
+}
+
+// One book as a cover with title and author underneath (strips and grids).
+// Under a cover only genres are shown, never traits: up to two, joined with " · ".
+const TRAIT_NAMES = new Set(Object.values(METRIC_TERMS).flatMap(t => [t.high, t.low]));
+export function bookTile(book, terms = null) {
+  const genres = (terms || []).filter(t => !TRAIT_NAMES.has(t)).slice(0, 2);
+  return `
+    <a href="${bookUrl(book)}">
+      ${cover(book)}
+      <span class="t">${esc(book.title)}</span>
+      <span class="s">${esc(book.author)}</span>
+      ${genres.length ? `<span class="s">${esc(genres.join(" · "))}</span>` : ""}
+      ${terms && book.explicit ? `<span class="s content-label">${EXPLICIT_LABEL}</span>` : ""}
+    </a>`;
+}
+
+// For pages whose book, series, author, list, genre or reader doesn't exist:
+// throw new NotFound("This book isn't in the catalogue.", "Book not found")
+export class NotFound extends Error {
+  constructor(message, title = "Not found") { super(message); this.title = title; }
+}
+
+export function showError(container, error) {
+  if (error instanceof NotFound) {
+    document.title = `${error.title} · recto`;
+    container.innerHTML = `<h1>${esc(error.title)}</h1><p class="lead muted">${esc(error.message)} <a href="index.html">Back to the front page</a></p>`;
+    return;
+  }
+  container.innerHTML = `<p class="notice">Something went wrong: ${esc(error.message)}</p>`;
+  console.error(error);
+}

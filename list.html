@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page="lists"></div>
+<div class="page">
+<main id="main">
+  <div id="list"></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { esc, cover, bookUrl, formatYear, showError, NotFound } from "./js/ui.js";
+
+const box = document.getElementById("list");
+try {
+  const db = await loadData();
+  const list = db.listById[Number(param("id"))];
+  if (!list) throw new NotFound("There's no list with this address.", "List not found");
+  document.title = `${list.title} · recto`;
+  box.innerHTML = `
+    <p class="muted" style="margin:0"><a href="lists.html">Lists</a></p>
+    <h1>${esc(list.title)}</h1>
+    <p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>
+    <ol class="ranked" style="max-width:820px">${list.books.map(book => `
+      <li><a class="row" href="${bookUrl(book)}">
+        ${cover(book)}
+        <div>
+          <span class="t">${esc(book.title)}</span> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
+          <div style="margin-top:3px">${esc(book.tagline)}</div>
+        </div>
+      </a></li>`).join("")}</ol>`;
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

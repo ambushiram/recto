@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page=""></div>
+<div class="page">
+<main id="main">
+  <div id="book"></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { similarBooks, bookTraits } from "./js/engine.js";
+import { REPORT_FORM_LINK } from "./js/config.js";
+import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError, NotFound, EXPLICIT_LABEL, positionLabel } from "./js/ui.js";
+
+const box = document.getElementById("book");
+
+try {
+  const db = await loadData();
+  const book = db.bookById[Number(param("id"))];
+  if (!book) throw new NotFound("There's no book with this address in the catalogue.", "Book not found");
+  document.title = `${book.title} · recto`;
+
+  const genreLinks = ids => ids.map(id => `<a href="${genreUrl(id)}">${esc(db.genreById[id].name)}</a>`).join(", ");
+  const traits = bookTraits(db, book);
+
+  // the facts about the book (left) and about reading it (right), drawn as one grid so each
+  // right-hand row sits level with a facts row; on phones the right-hand rows follow the facts
+  const facts = [
+    ["Author", `<a href="${authorUrl(book.author)}">${esc(book.author)}</a>`, "desk-only"],
+    ["Published", `${formatForm(book.form)}, ${formatYear(book.year)}`, "desk-only"],
+    ["Form", formatForm(book.form), "phone-only"],
+  ];
+  if (book.series_id != null) {
+    const series = db.seriesById[book.series_id];
+    const i = series.volumes.findIndex(v => v.book_id === book.id);
+    const prev = series.volumes[i - 1], next = series.volumes[i + 1];
+    const where = positionLabel(book.series_position, series.volumes.map(v => v.position)).toLowerCase();
+    facts.push(["Series", `<a href="${seriesUrl(series)}">${esc(series.name)}</a>, ${where}${
+      prev ? ` · previous: <a href="book.html?id=${prev.book_id}">${esc(prev.title)}</a>` : ""}${
+      next ? ` · next: <a href="book.html?id=${next.book_id}">${esc(next.title)}</a>` : ""}`]);
+  }
+  facts.push(["Genres", genreLinks(book.primary)]);
+  if (book.influence.length) facts.push(["Influences", genreLinks(book.influence)]);
+  if (book.explicit) facts.push(["Content notes", `<span class="content-label">${EXPLICIT_LABEL}</span>`]);
+
+  const side = [
+    ["Rating", `<span id="score"><span class="muted">…</span></span>`],
+    ["Your rating", `<span id="my-rating"><span class="muted">…</span></span>`],
+    ...traits.map((t, i) => [i ? "" : "Traits",
+      `<span class="trait" title="${esc(t.term)}"><span class="meter"><i style="width:${t.value}%"></i></span>${esc(t.term)}</span>`]),
+  ];
+  // phones show Form instead of Author and Published (those sit beside the cover there)
+  const deskFacts = facts.filter(f => f[2] !== "phone-only"), phoneFacts = facts.filter(f => f[2] !== "desk-only");
+  const rows = Math.max(deskFacts.length, side.length);
+  const cells = [];
+  // facts take the bottom rows, so the last one ends at the cover's bottom edge even when the
+  // right-hand column has more rows (most books: 4 facts, 6 rating and trait rows)
+  const skip = rows - deskFacts.length;
+  deskFacts.forEach(([k, v, only], i) => {
+    const pr = phoneFacts.indexOf(deskFacts[i]) + 1 || "auto", r = skip + i + 1;
+    cells.push(`<div class="k ${only || ""}" style="--r:${r};--pr:${pr}">${k}</div><div class="v ${only || ""}" style="--r:${r};--pr:${pr}">${v}</div>`);
+  });
+  const formAt = phoneFacts.findIndex(f => f[2] === "phone-only") + 1;
+  cells.push(`<div class="k phone-only" style="--r:auto;--pr:${formAt}">Form</div><div class="v phone-only" style="--r:auto;--pr:${formAt}">${formatForm(book.form)}</div>`);
+  for (let i = 0; i < rows; i++) {
+    const [k, v] = side[i] || ["", ""];
+    const pr = phoneFacts.length + 1 + i, cls = `${side[i] ? "" : " empty"}${i === 0 ? " first" : ""}`;
+    cells.push(`<div class="sk${cls}" style="--r:${i + 1};--pr:${pr}">${k}</div><div class="sv${cls}" style="--r:${i + 1};--pr:${pr}">${v}</div>`);
+  }
+
+  // "Report an error": signed-in readers get recto's own report box (set up in showCommunity);
+  // everyone else gets the Google Form with this book already filled in
+  const report = REPORT_FORM_LINK
+    ? `<p class="report" id="report-book"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(`${book.title} by ${book.author} (id ${book.id})`)))}" target="_blank" rel="noopener">Report an error</a></p>`
+    : `<p class="report" id="report-book"></p>`;
+
+  // the top half takes the cover's colour, blended into the page so text stays readable
+  if (book.color) box.style.setProperty("--cover-color", book.color);
+
+  box.innerHTML = `
+    <div class="band${book.color ? " tinted" : ""}">
+      <div class="bk">
+        ${cover(book, true)}
+        <div class="mob-title"><h1>${esc(book.title)}</h1><span class="muted"><a href="${authorUrl(book.author)}">${esc(book.author)}</a>, ${formatYear(book.year)}</span></div>
+        <div class="bk-head">
+          <h1 class="desk-title">${esc(book.title)}</h1>
+          <p class="lead-line">${esc(book.tagline)}</p>
+        </div>
+        <div class="bk-grid">${cells.join("")}</div>
+      </div>
+    </div>
+    ${report}
+    <section style="margin-top:20px">
+      <h2>${book.series_id != null ? "Similar books outside this series" : "Similar books"}</h2>
+      <div class="strip">${similarBooks(db, book, 8).map(r => bookTile(r.book, r.terms)).join("")}</div>
+    </section>
+    <div class="community-cols">
+      <section class="community" id="reviews"></section>
+      <aside class="chat" id="comments"></aside>
+    </div>`;
+  showRatings(book);
+  showCommunity(book);
+} catch (error) {
+  showError(box, error);
+}
+
+// score and "your rating" come from the account service; loaded separately so the page
+// still works if it can't be reached
+async function showRatings(book) {
+  const score = document.getElementById("score");
+  const mine = document.getElementById("my-rating");
+  try {
+    const { myProfile } = await import("./js/auth.js");
+    const R = await import("./js/ratings.js");
+    const refresh = async () => { score.innerHTML = R.scoreText(await R.bookStats(book.id)); };
+    await refresh();
+    const me = await myProfile();
+    if (!me) {
+      mine.innerHTML = `<a href="account.html">Sign in</a> <span class="muted">to rate this book</span>`;
+      return;
+    }
+    R.starWidget(mine, await R.myRating(book.id), async stars => {
+      try { await R.setRating(book.id, stars); await refresh(); }
+      catch (e) {
+        const { explain } = await import("./js/auth.js");
+        mine.insertAdjacentHTML("beforeend", `<span class="msg-inline">${esc(explain(e))}</span>`);
+        throw e;
+      }
+    });
+  } catch (error) {
+    console.warn("Ratings not available:", error);
+    score.innerHTML = mine.innerHTML = `<span class="muted">Not available right now</span>`;
+  }
+}
+
+// ---------- reviews and the comment box ----------
+
+const paragraphs = text => text.trim().split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+const when = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const userLink = name => name === "deleted" ? `<span class="muted">deleted account</span>`
+  : `<a class="who" href="profile.html?u=${encodeURIComponent(name)}">${esc(name)}</a>`;
+
+async function showCommunity(book) {
+  const reviewBox = document.getElementById("reviews");
+  const commentBox = document.getElementById("comments");
+  let A, R, S, me;
+  try {
+    A = await import("./js/auth.js");
+    R = await import("./js/reviews.js");
+    S = await import("./js/ratings.js");
+    me = await A.myProfile();
+  } catch (error) {
+    console.warn("Reviews not available:", error);
+    reviewBox.innerHTML = `<h2>Reviews</h2><p class="muted">Reviews can't be loaded right now.</p>`;
+    commentBox.innerHTML = "";
+    return;
+  }
+  // reporting: loaded only for signed-in readers
+  const M = me ? await import("./js/moderation.js") : null;
+  const reportBook = document.getElementById("report-book");
+  if (M && reportBook) {
+    reportBook.innerHTML = `<button class="link-button" type="button">Report an error</button>`;
+    reportBook.querySelector("button").addEventListener("click", () => M.openReport("book", book.id, `${book.title} by ${book.author}`));
+  }
+
+  const fail = (where, e, rlsText) => {
+    const text = /row-level security/i.test(e?.message || "") ? rlsText : A.explain(e);
+    where.innerHTML = `<p class="msg" role="status">${esc(text)}</p>`;
+  };
+
+  async function renderReviews() {
+    const reviews = await R.reviewsFor(book.id);
+    const votes = await R.myVotes(reviews.map(r => r.id));
+    const mine = me && reviews.find(r => r.user_id === me.id);
+    const blockers = me && !mine ? await R.reviewBlockers(me) : [];
+    const visible = reviews.filter(r => !r.hidden || (me && (me.is_moderator || r.user_id === me.id)));
+
+    let writer = "";
+    if (!me) writer = `<p class="muted"><a href="account.html">Sign in</a> to write a review.</p>`;
+    else if (blockers.length) writer = `<p class="muted">You can write reviews once ${esc(blockers.join(" and "))}.</p>`;
+    else writer = `
+      <button class="button plain small" id="review-toggle">${mine ? "Edit your review" : "Write a review"}</button>
+      <form class="review-form" id="review-form" hidden>
+        <p class="help">Write about the book, not about people. Disagree without attacking anyone, and mark spoilers.
+          <a href="about.html">Full rules</a>. ${S ? "Your rating for this book is shown with your review; rating is optional." : ""}</p>
+        <textarea class="field" name="body" rows="9" maxlength="${R.REVIEW_MAX}" required>${mine ? esc(mine.body) : ""}</textarea>
+        <div class="form-row">
+          <label class="check-inline"><input type="checkbox" name="spoilers" ${mine && mine.has_spoilers ? "checked" : ""}> Contains spoilers</label>
+          <span class="help count" id="review-count"></span>
+        </div>
+        <div class="form-row">
+          <button class="button" type="submit">${mine ? "Save changes" : "Post review"}</button>
+          ${mine ? `<button class="link-button" type="button" id="review-delete">Delete my review</button>` : ""}
+        </div>
+        <div class="out"></div>
+      </form>`;
+
+    const item = r => {
+      const own = me && r.user_id === me.id;
+      const v = votes[r.id] || 0;
+      const canVote = me && !own;
+      return `<article class="review${r.hidden ? " is-hidden" : ""}" data-id="${r.id}">
+        <div class="review-head">${userLink(r.username)}
+          ${r.stars ? S.starsShown(r.stars) : ""}
+          <span class="muted">${when(r.created_at)}${r.edited_at ? " · edited" : ""}</span>
+          ${r.hidden ? `<span class="tag-hidden">Hidden</span>` : ""}
+        </div>
+        ${r.has_spoilers
+          ? `<div class="spoiler"><button class="link-button" data-reveal>This review contains spoilers. Show it</button><div class="review-body" hidden>${paragraphs(r.body)}</div></div>`
+          : `<div class="review-body">${paragraphs(r.body)}</div>`}
+        <div class="review-foot">
+          <span class="votes" aria-label="Review score">
+            ${canVote ? `<button class="vote${v === 1 ? " on" : ""}" data-vote="1" aria-pressed="${v === 1}" aria-label="Upvote">▲</button>` : ""}
+            <span class="num score">${r.score > 0 ? "+" : ""}${r.score}</span>
+            ${canVote ? `<button class="vote${v === -1 ? " on" : ""}" data-vote="-1" aria-pressed="${v === -1}" aria-label="Downvote">▼</button>` : ""}
+          </span>
+          ${me && me.is_moderator && !own ? `<button class="link-button" data-hide="${r.hidden ? 0 : 1}">${r.hidden ? "Show again" : "Hide"}</button>` : ""}
+          ${me && !own ? `<button class="link-button report-link" data-report="${r.id}" data-who="${esc(r.username)}">Report</button>` : ""}
+        </div>
+      </article>`;
+    };
+
+    reviewBox.innerHTML = `
+      <h2>Reviews <span class="side">${visible.length || ""}</span></h2>
+      <div class="writer">${writer}</div>
+      ${visible.length ? `<p class="help vote-note">Upvote reviews that are interesting and thought-provoking. Downvote reviews that are badly made, off topic or offensive. Not for whether you agree.</p>` : ""}
+      ${visible.length ? visible.map(item).join("") : `<p class="muted">No reviews yet.</p>`}`;
+
+    // spoilers
+    reviewBox.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
+      b.nextElementSibling.hidden = false; b.remove();
+    }));
+    // votes: clicking your current vote takes it back
+    reviewBox.querySelectorAll("[data-vote]").forEach(b => b.addEventListener("click", async () => {
+      const id = +b.closest(".review").dataset.id;
+      const value = +b.dataset.vote;
+      try { await R.vote(id, votes[id] === value ? null : value); await renderReviews(); }
+      catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "You can't vote right now."); }
+    }));
+    // moderators
+    reviewBox.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () =>
+      M.openReport("review", +b.dataset.report, `Review by ${b.dataset.who}`)));
+    reviewBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
+      const id = +b.closest(".review").dataset.id;
+      try { await R.setHidden("reviews", id, b.dataset.hide === "1"); await renderReviews(); }
+      catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "That didn't work."); }
+    }));
+    // the writing form
+    const form = document.getElementById("review-form");
+    if (!form) return;
+    const area = form.querySelector("textarea");
+    const count = document.getElementById("review-count");
+    const updateCount = () => {
+      const n = area.value.trim().length;
+      count.textContent = n < R.REVIEW_MIN ? `${n} / at least ${R.REVIEW_MIN} characters` : `${n} characters`;
+    };
+    area.addEventListener("input", updateCount); updateCount();
+    document.getElementById("review-toggle").addEventListener("click", () => { form.hidden = !form.hidden; if (!form.hidden) area.focus(); });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const out = form.querySelector(".out");
+      const body = area.value.trim();
+      if (body.length < R.REVIEW_MIN) { out.innerHTML = `<p class="msg">Reviews need at least ${R.REVIEW_MIN} characters.</p>`; return; }
+      try { await R.saveReview(book.id, body, form.spoilers.checked, mine ? mine.id : null); await renderReviews(); }
+      catch (err) { fail(out, err, "You can't post a review right now. Reviews need an account at least 3 days old with 5 ratings."); }
+    });
+    const del = document.getElementById("review-delete");
+    if (del) del.addEventListener("click", async () => {
+      if (!confirm("Delete your review of this book?")) return;
+      try { await R.deleteReview(mine.id); await renderReviews(); }
+      catch (err) { fail(form.querySelector(".out"), err, "That didn't work."); }
+    });
+  }
+
+  // the comment box: a small chat beside the reviews, newest at the top
+  const CHAT_MAX = 500;
+  const ago = t => {
+    const m = Math.round((Date.now() - new Date(t)) / 60000);
+    if (m < 1) return "now";
+    if (m < 60) return m + "m";
+    if (m < 24 * 60) return Math.round(m / 60) + "h";
+    return when(t);
+  };
+  function renderChatShell() {
+    commentBox.innerHTML = `
+      <h2>Chat <span class="side" id="chat-count"></span></h2>
+      ${me ? `<form class="chat-form" id="comment-form">
+          <textarea class="field" name="body" rows="1" maxlength="${CHAT_MAX}" placeholder="Say something about this book" required></textarea>
+          <div class="chat-row">
+            <label class="check-inline"><input type="checkbox" name="spoilers"> Spoiler</label>
+            <span class="help count" id="comment-count"></span>
+            <button class="button small" type="submit">Send</button>
+          </div>
+          <div class="out"></div>
+        </form>`
+        : `<p class="muted chat-signin"><a href="account.html">Sign in</a> to chat.</p>`}
+      <div class="chat-list" id="chat-list"></div>`;
+    const form = document.getElementById("comment-form");
+    if (!form) return;
+    const area = form.querySelector("textarea");
+    const count = document.getElementById("comment-count");
+    const grow = () => { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight, 140) + "px"; };
+    area.addEventListener("input", () => {
+      grow();
+      count.textContent = area.value.length > CHAT_MAX - 100 ? `${CHAT_MAX - area.value.length}` : "";
+    });
+    area.addEventListener("keydown", e => {   // Enter sends, Shift+Enter makes a new line
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const body = area.value.trim();
+      if (!body) return;
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        await R.addComment(book.id, body, form.spoilers.checked);
+        area.value = ""; form.spoilers.checked = false; count.textContent = ""; grow();
+        form.querySelector(".out").textContent = "";
+        await renderComments();
+      } catch (err) { fail(form.querySelector(".out"), err, "You can't send a message right now. The chat allows 20 messages a day."); }
+      button.disabled = false;
+      area.focus();
+    });
+  }
+
+  async function renderComments() {
+    const list = document.getElementById("chat-list");
+    if (!list) return;
+    const comments = await R.commentsFor(book.id);
+    const visible = comments.filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
+    document.getElementById("chat-count").textContent = visible.length || "";
+    list.innerHTML = visible.length ? visible.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
+        <span class="chat-time" title="${new Date(c.created_at).toLocaleString()}">${ago(c.created_at)}</span>
+        ${userLink(c.username)}${c.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}
+        ${c.has_spoilers
+          ? `<span class="chat-spoiler" data-reveal tabindex="0" title="Spoiler. Click to show">${esc(c.body)}</span>`
+          : `<span class="chat-text">${esc(c.body)}</span>`}
+        <span class="chat-actions">
+          ${me && c.user_id === me.id ? `<button class="link-button" data-delete>delete</button>` : ""}
+          ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "show again" : "hide"}</button>` : ""}
+          ${me && c.user_id !== me.id ? `<button class="link-button" data-report="${c.id}" data-who="${esc(c.username)}">report</button>` : ""}
+        </span>
+      </div>`).join("") : `<p class="muted chat-empty">No messages yet.</p>`;
+
+    list.querySelectorAll("[data-reveal]").forEach(b => {
+      const show = () => b.classList.add("shown");
+      b.addEventListener("click", show);
+      b.addEventListener("keydown", e => { if (e.key === "Enter") show(); });
+    });
+    list.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm("Delete your message?")) return;
+      try { await R.deleteComment(+b.closest(".comment").dataset.id); await renderComments(); } catch (e) { console.warn(e); }
+    }));
+    list.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () => {
+      const text = b.closest(".comment").querySelector(".chat-text, .chat-spoiler")?.textContent || "";
+      M.openReport("comment", +b.dataset.report, `${b.dataset.who}: ${text.slice(0, 120)}`);
+    }));
+    list.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
+      try { await R.setHidden("comments", +b.closest(".comment").dataset.id, b.dataset.hide === "1"); await renderComments(); }
+      catch (e) { console.warn(e); }
+    }));
+  }
+
+  // keep the chat fresh while the page is open and visible (every 30 seconds)
+  setInterval(() => { if (!document.hidden) renderComments().catch(e => console.warn(e)); }, 30000);
+
+  try { await renderReviews(); } catch (e) { reviewBox.innerHTML = `<h2>Reviews</h2><p class="muted">Reviews can't be loaded right now.</p>`; console.warn(e); }
+  renderChatShell();
+  try { await renderComments(); } catch (e) { document.getElementById("chat-list").innerHTML = `<p class="muted">The chat can't be loaded right now.</p>`; console.warn(e); }
+}
+</script>
+</body>
+</html>

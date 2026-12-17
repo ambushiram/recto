@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Recommend · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page="recommend"></div>
+<div class="page">
+<main id="main">
+  <h1 class="sr-only">Recommendations</h1>
+  <div class="rec-cols">
+  <section class="rec-left">
+  <div class="adder-box">
+    <h2>From books you liked</h2>
+    <p class="muted rec-help">Add a few books; recto suggests books that share what they have.</p>
+    <div class="adder">
+      <input class="field" id="add-book" type="text" placeholder="Add a book you liked…" aria-label="Add a book you liked" autocomplete="off">
+      <button class="button" id="go">Recommend</button>
+      <ul class="dropdown" id="suggestions" hidden></ul>
+    </div>
+    <div class="picks" id="picked"></div>
+    <div class="example-sets" id="sets" hidden></div>
+  </div>
+  <div id="results" class="rec-results"></div>
+  </section>
+  <section class="rec-right" id="for-you" aria-live="polite"></section>
+  </div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { recommend, forYou, FOR_YOU_MIN } from "./js/engine.js";
+import { esc, cover, bookUrl, bookRow, plainList, showError, searchItems } from "./js/ui.js";
+import { loadStart } from "./js/start.js";
+
+const field = document.getElementById("add-book");
+const suggestions = document.getElementById("suggestions");
+const pickedBox = document.getElementById("picked");
+const goButton = document.getElementById("go");
+const results = document.getElementById("results");
+const forYouBox = document.getElementById("for-you");
+
+// ready-made sets for a first visit: one click fills the picks and recommends
+const EXAMPLE_SETS = [
+  { slugs: ["the_stranger__albert_camus", "notes_from_underground__fyodor_dostoevsky", "the_trial__franz_kafka"], note: "Existentialist fiction" },
+  { slugs: ["dune__frank_herbert", "the_left_hand_of_darkness__ursula_k_le_guin", "the_martian__andy_weir"], note: "Science fiction, three different ways" },
+  { slugs: ["the_secret_history__donna_tartt", "pride_and_prejudice__jane_austen", "and_then_there_were_none__agatha_christie"], note: "Picks that point in different directions" },
+];
+const setsBox = document.getElementById("sets");
+// the right half's heading and help line, the same shape as the left half's
+const FOR_YOU_HEAD = `<h2>From your ratings</h2><p class="muted rec-help">Suggestions based on everything you've rated.</p>`;
+
+let db;
+let sets = [];
+let picked = [];
+let active = -1;
+
+try {
+  db = await loadData();
+  const ids = (param("books") || "").split(",").map(Number).filter(Boolean);
+  picked = ids.map(id => db.bookById[id]).filter(Boolean);
+  const bySlug = Object.fromEntries(db.books.map(b => [b.slug, b]));
+  sets = EXAMPLE_SETS.map(s => ({ ...s, books: s.slugs.map(slug => bySlug[slug]).filter(Boolean) })).filter(s => s.books.length);
+  setsBox.innerHTML = `<p class="muted">Or try one of these:</p>${sets.map((s, i) =>
+    `<button type="button" class="example-set" data-set="${i}"><span>${esc(s.books.map(b => b.title).join(" + "))}</span> <span class="muted">${esc(s.note)}</span></button>`).join("")}`;
+  renderPicked();
+  if (picked.length) run();
+  showForYou();
+} catch (error) {
+  showError(results, error);
+}
+
+// ---------- adding books ----------
+
+field.addEventListener("input", () => {
+  const q = field.value.trim();
+  if (q.length < 2) { suggestions.hidden = true; return; }
+  // title matches first (best first), then author matches
+  const matches = searchItems(db.books.filter(b => !picked.includes(b)), q, 8, b => b.title, b => b.author);
+  active = -1;
+  suggestions.innerHTML = matches.map(b =>
+    `<li data-id="${b.id}">${esc(b.title)} <span class="sub">${esc(b.author)}</span></li>`).join("")
+    || `<li class="sub">No match</li>`;
+  suggestions.hidden = false;
+});
+
+field.addEventListener("keydown", event => {
+  // Enter with an empty field = the Recommend button
+  if (event.key === "Enter" && (field.value.trim() === "" || suggestions.hidden)) {
+    event.preventDefault();
+    if (picked.length) run();
+    return;
+  }
+  const items = [...suggestions.querySelectorAll("li[data-id]")];
+  if (event.key === "ArrowDown") active = Math.min(active + 1, items.length - 1);
+  else if (event.key === "ArrowUp") active = Math.max(active - 1, 0);
+  else if (event.key === "Enter" && items.length) { add(items[Math.max(active, 0)].dataset.id); return; }
+  else if (event.key === "Escape") { suggestions.hidden = true; return; }
+  else return;
+  event.preventDefault();
+  items.forEach((li, i) => li.classList.toggle("active", i === active));
+});
+
+suggestions.addEventListener("click", event => {
+  const li = event.target.closest("li[data-id]");
+  if (li) add(li.dataset.id);
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest(".adder")) suggestions.hidden = true;
+});
+
+function add(id) {
+  picked.push(db.bookById[id]);
+  field.value = "";
+  suggestions.hidden = true;
+  renderPicked();
+  field.focus();
+}
+
+pickedBox.addEventListener("click", event => {
+  const button = event.target.closest("button[data-id]");
+  if (!button) return;
+  picked = picked.filter(b => b.id !== Number(button.dataset.id));
+  renderPicked();
+});
+
+function renderPicked() {
+  pickedBox.innerHTML = picked.map(b =>
+    `<span class="pick">${esc(b.title)}<button data-id="${b.id}" aria-label="Remove ${esc(b.title)}">×</button></span>`).join("");
+  setsBox.hidden = picked.length > 0 || !sets.length;
+}
+
+setsBox.addEventListener("click", event => {
+  const button = event.target.closest("button[data-set]");
+  if (!button) return;
+  picked = [...sets[+button.dataset.set].books];
+  renderPicked();
+  run();
+});
+
+// the button always looks ready; with nothing picked yet it puts you in the field
+goButton.addEventListener("click", () => picked.length ? run() : field.focus());
+
+// ---------- results ----------
+
+function run() {
+  history.replaceState(null, "", `?books=${picked.map(b => b.id).join(",")}`);
+  const result = recommend(db, picked);
+  const groups = result.groups;
+  let html = "";
+
+  if (result.summary) html += `<p class="summary">${esc(result.summary)}</p>`;
+  if (!result.oneTaste) {
+    html += `<p class="notice">Your picks point in ${groups.length} different directions, so there is no single best match.
+      Each tab has suggestions for one group, then comes what all of them have in common.</p>`;
+    // the groups are tabs (the column is narrow)
+    html += `<div class="gtabs" role="tablist">${groups.map((g, i) =>
+      `<button role="tab" data-g="${i}" aria-selected="${i === 0}">${esc(g.liked.map(b => b.title).join(" + "))}</button>`).join("")}</div>`;
+  }
+
+  html += `<div class="cols${result.oneTaste ? "" : " tabbed"}" style="--n:${Math.min(groups.length, 3)}">`;
+  groups.forEach((group, i) => {
+    html += `<div class="${i === 0 ? "on" : ""}" data-g="${i}">
+      <h2>${result.oneTaste ? "Recommended for you" : esc(group.liked.map(b => b.title).join(", "))}</h2>
+      ${group.shared.length ? `<p class="shared">In common: ${esc(plainList(group.shared, true))}</p>` : ""}
+      <div class="rows">${group.recommendations.map(r => bookRow(r.book, r.terms)).join("") || `<p class="muted">Nothing close enough yet.</p>`}</div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  if (result.commonGround) {
+    const cg = result.commonGround;
+    html += `<section><h2>Common ground <span class="side">for all ${picked.length} of your picks</span></h2>`;
+    html += cg.recommendations.length
+      ? `<p class="shared">In common: ${esc(plainList(cg.terms, true))}</p><div class="rows">${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}</div>`
+      : `<p class="muted">Your picks have almost nothing measurable in common${cg.terms.length ? ` (only: ${esc(plainList(cg.terms, true))})` : ""}.</p>`;
+    html += `</section>`;
+  }
+
+  if (result.adventurous.length) {
+    html += `<section><h2>If you're feeling adventurous <span class="side">from the other side of the fiction / nonfiction line</span></h2>
+      <div class="rows">${result.adventurous.map(r =>
+        `<div class="via">Closest to ${esc(r.via.title)}</div>${bookRow(r.book, r.terms)}`).join("")}</div></section>`;
+  }
+
+  results.innerHTML = html;
+}
+
+// ---------- For you: from the reader's own ratings ----------
+
+async function showForYou() {
+  forYouBox.innerHTML = `${FOR_YOU_HEAD}<p class="muted">…</p>`;
+  let A, S, me;
+  try {
+    A = await import("./js/auth.js");
+    S = await import("./js/ratings.js");
+    me = await A.myProfile();
+  } catch (error) {
+    console.warn("Accounts not available:", error);
+    forYouBox.innerHTML = `${FOR_YOU_HEAD}<p class="muted">These can't be loaded right now.</p>`;
+    return;
+  }
+  if (!me) {
+    forYouBox.innerHTML = `${FOR_YOU_HEAD}
+      <p class="muted"><a href="account.html">Sign in or make an account</a> and rate ${FOR_YOU_MIN} books to see them here.
+        Not sure what to rate? <a href="start.html">Start here</a>.</p>`;
+    return;
+  }
+  const rows = await S.ratingsOf(me.id);
+  const ratings = rows.map(r => ({ book: db.bookById[r.book_id], stars: r.stars })).filter(r => r.book);
+  if (ratings.length >= FOR_YOU_MIN) return renderForYou(ratings);
+
+  // locked: rate a few books right here to unlock
+  let start;
+  try { start = await loadStart(db); } catch (e) { start = { shelf: [], pool: [] }; }
+  const ratedIds = new Set(ratings.map(r => r.book.id));
+  const offer = start.shelf.filter(b => !ratedIds.has(b.id)).slice(0, 8);
+  const left = FOR_YOU_MIN - ratings.length;
+  forYouBox.innerHTML = `${FOR_YOU_HEAD}
+    <p class="unlock"><b>Rate ${left} more ${left === 1 ? "book" : "books"}</b> to see these.${offer.length ? " Read any of the books below? Rate them here." : ""}</p>
+    <div class="unlock-dots" aria-hidden="true">${Array.from({ length: FOR_YOU_MIN }, (_, i) => `<i class="${i < ratings.length ? "on" : ""}"></i>`).join("")}</div>
+    ${offer.length ? `<div class="qr-list">${offer.map(b => `<div class="qr-row">
+        <a href="${bookUrl(b)}">${cover(b)}</a>
+        <div><a class="t" href="${bookUrl(b)}">${esc(b.title)}</a> <span class="muted">${esc(b.author)}</span>
+          <div class="qr-stars" data-id="${b.id}"></div></div>
+      </div>`).join("")}</div>
+      <p class="muted qr-help">Haven't read these? <a href="start.html">Start here</a> for some good first books.</p>` : ""}`;
+  forYouBox.querySelectorAll(".qr-stars").forEach(el => {
+    S.starWidget(el, null, async stars => {
+      await S.setRating(+el.dataset.id, stars);
+      const id = +el.dataset.id, i = ratings.findIndex(r => r.book.id === id);
+      if (stars == null) { if (i >= 0) ratings.splice(i, 1); }
+      else if (i >= 0) ratings[i].stars = stars;
+      else ratings.push({ book: db.bookById[id], stars });
+      const n = ratings.length;
+      forYouBox.querySelectorAll(".unlock-dots i").forEach((d, k) => d.classList.toggle("on", k < n));
+      const line = forYouBox.querySelector(".unlock b");
+      if (n >= FOR_YOU_MIN) setTimeout(() => renderForYou(ratings), 600);
+      else line.textContent = `Rate ${FOR_YOU_MIN - n} more ${FOR_YOU_MIN - n === 1 ? "book" : "books"}`;
+    });
+  });
+}
+
+function renderForYou(ratings) {
+  const result = forYou(db, ratings);
+  const names = books => books.map(b => `<i>${esc(b.title)}</i>`);
+  const joined = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+  forYouBox.innerHTML = `<h2>From your ratings <span class="side">${ratings.length} so far</span></h2>
+    <p class="muted rec-help">Suggestions based on everything you've rated.</p>
+    ${result.groups.map(g => `<div class="fy-group">
+      <p class="because">Because you liked ${joined(names(g.because))}</p>
+      <div class="rows">${g.recommendations.map(r => bookRow(r.book, r.terms.slice(0, 3))).join("")}</div>
+    </div>`).join("")}
+    <p class="muted fy-foot">These change as you rate more books.</p>`;
+}
+
+results.addEventListener("click", event => {
+  const tab = event.target.closest(".gtabs button");
+  if (!tab) return;
+  results.querySelectorAll(".gtabs button").forEach(b => b.setAttribute("aria-selected", String(b === tab)));
+  results.querySelectorAll(".cols > div").forEach(c => c.classList.toggle("on", c.dataset.g === tab.dataset.g));
+});
+</script>
+</body>
+</html>

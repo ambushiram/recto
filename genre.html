@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="header" data-page="genres"></div>
+<div class="page">
+<main id="main">
+  <div id="genre"></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { ancestors, booksIn, children, groupBook } from "./js/genres.js";
+import { esc, cover, bookTile, genreUrl, showError, NotFound, dailyMix } from "./js/ui.js";
+
+const box = document.getElementById("genre");
+const SHOWN = 6;  // sub-genres listed before "Show all"
+const MAIN_SHOWN = 27, INFLUENCE_SHOWN = 18;   // 3 and 2 rows of 9; the rest is one click away in Books
+
+try {
+  const db = await loadData();
+  const genre = db.genreById[param("id")];
+  if (!genre) throw new NotFound("This genre isn't in the genre tree.", "Genre not found");
+  document.title = `${genre.name} · recto`;
+
+  const { main, minor } = booksIn(db, genre.id);
+  const path = ancestors(db, genre.id);
+  const related = (db.linked[genre.id] || []).map(id => db.genreById[id]);
+  const count = id => booksIn(db, id).main.length;
+
+  // three overlapping covers: the main genre's chosen book on top (if any), then its first books
+  const pick = groupBook(db, genre.id);
+  const stack = [pick, ...main, ...minor].filter((b, i, all) => b && all.indexOf(b) === i).slice(0, 3);
+
+  // sub-genres, A-Z, with their own sub-genres indented underneath
+  const lines = [];
+  const walk = (id, depth) => children(db, id).forEach(k => { lines.push({ node: k, depth }); walk(k.id, depth + 1); });
+  walk(genre.id, 0);
+  const line = ({ node, depth }, i) => `<li class="d${depth}${i >= SHOWN ? " extra" : ""}">
+    <a href="${genreUrl(node.id)}">${esc(node.name)}</a> <span class="muted num">${count(node.id) || ""}</span></li>`;
+
+  let side = "";
+  if (lines.length) {
+    side = `<h2>Sub-genres</h2><ul class="sub-list" id="subs">${lines.map(line).join("")}</ul>
+      ${lines.length > SHOWN ? `<button class="button plain small" id="more" aria-expanded="false">Show all ${lines.length}</button>` : ""}`;
+  } else if (related.length) {
+    side = `<h2>Related</h2><ul class="sub-list">${related.map((n, i) => line({ node: n, depth: 0 }, i)).join("")}</ul>`;
+  } else if (genre.parent) {
+    // no sub-genres: list the genres next to it under the same parent
+    const siblings = children(db, genre.parent).filter(n => n.id !== genre.id);
+    if (siblings.length) side = `<h2>Also in ${esc(db.genreById[genre.parent].name)}</h2>
+      <ul class="sub-list open">${siblings.map((n, i) => line({ node: n, depth: 0 }, 0)).join("")}</ul>`;
+  }
+  const relatedRow = lines.length && related.length
+    ? `<tr><th>Related</th><td>${related.map(n => `<a href="${genreUrl(n.id)}">${esc(n.name)}</a>`).join(", ")}</td></tr>` : "";
+
+  box.innerHTML = `
+    <div class="genre-head${side ? "" : " no-side"}">
+      <div class="genre-main">
+      <div class="stack${stack.length ? "" : " empty"}">${stack.map(b => cover(b)).join("")}</div>
+      <div>
+        <p class="crumbs"><a href="genres.html">Genres</a>${path.map(n => ` › <a href="${genreUrl(n.id)}">${esc(n.name)}</a>`).join("")} › <span>${esc(genre.name)}</span></p>
+        <h1>${esc(genre.name)}</h1>
+        ${genre.description ? `<p class="syn">${esc(genre.description)}</p>` : ""}
+        <table class="info">
+          ${relatedRow}
+          <tr><th>Books</th><td>${main.length.toLocaleString("en")} as a main genre${minor.length ? `, ${minor.length.toLocaleString("en")} as an influence` : ""}</td></tr>
+        </table>
+      </div>
+      </div>
+      ${side ? `<aside class="genre-side">${side}</aside>` : ""}
+    </div>
+    <section style="margin-top:20px">
+      <h2>As a main genre${main.length > MAIN_SHOWN ? ` <span class="side">${MAIN_SHOWN} of ${main.length.toLocaleString("en")}, reshuffled daily</span>` : ""}</h2>
+      ${main.length ? `<div class="grid">${dailyMix(main, genre.id).slice(0, MAIN_SHOWN).map(b => bookTile(b)).join("")}</div>
+        ${main.length > MAIN_SHOWN ? `<p class="see-all"><a class="button plain" href="browse.html?g=${encodeURIComponent(genre.id)}:main">See all ${main.length.toLocaleString("en")} in Books ›</a></p>` : ""}`
+        : `<p class="muted">No books in the catalogue have this as a main genre yet.</p>`}
+    </section>
+    ${minor.length ? `
+    <section style="margin-top:20px">
+      <h2>As an influence${minor.length > INFLUENCE_SHOWN ? ` <span class="side">${INFLUENCE_SHOWN} of ${minor.length.toLocaleString("en")}, reshuffled daily</span>` : ""}</h2>
+      <div class="grid">${dailyMix(minor, genre.id + "+").slice(0, INFLUENCE_SHOWN).map(b => bookTile(b)).join("")}</div>
+      ${minor.length > INFLUENCE_SHOWN ? `<p class="see-all"><a class="button plain" href="browse.html?g=${encodeURIComponent(genre.id)}:inf">See all ${minor.length.toLocaleString("en")} with it as an influence in Books ›</a></p>` : ""}
+    </section>` : ""}`;
+
+  const more = document.getElementById("more");
+  if (more) more.addEventListener("click", () => {
+    const open = document.getElementById("subs").classList.toggle("open");
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show fewer" : `Show all ${lines.length}`;
+  });
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>

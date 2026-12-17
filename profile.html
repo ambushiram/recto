@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta property="og:site_name" content="recto">
+  <meta property="og:title" content="recto">
+  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:url" content="https://ambushiram.github.io/recto/">
+  <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Profile · recto</title>
+  <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
+  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <script type="importmap" id="versions">
+  {
+    "imports": {
+      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/data.js": "./js/data.js?v=478f549e",
+      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
+      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/start.js": "./js/start.js?v=954f3d6d",
+      "./js/ui.js": "./js/ui.js?v=89b11054",
+      "./data/books.json": "./data/books.json?v=6fb2f382",
+      "./data/colors.json": "./data/colors.json?v=3f586c9d",
+      "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
+      "./data/covers.json": "./data/covers.json?v=09c15f79",
+      "./data/featured.json": "./data/featured.json?v=a86d5875",
+      "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=bec49821",
+      "./data/genres.json": "./data/genres.json?v=160956a7",
+      "./data/lists.json": "./data/lists.json?v=d18e7b3b",
+      "./data/series.json": "./data/series.json?v=636fec45",
+      "./data/series_descriptions.json": "./data/series_descriptions.json?v=88e3d88e",
+      "./data/start.json": "./data/start.json?v=c558491f"
+    }
+  }
+  </script>
+</head>
+</head>
+<body>
+<div id="header" data-page="profile"></div>
+<div class="page">
+<main id="main">
+  <div id="profile"><p class="muted">Loading…</p></div>
+</main>
+</div>
+<script type="module">
+import { renderHeader } from "./js/layout.js";
+renderHeader();
+import { loadData, param } from "./js/data.js";
+import { esc, cover, bookTile, bookUrl, genreUrl, showError, NotFound, searchItems } from "./js/ui.js";
+import { supabase, myProfile, explain } from "./js/auth.js";
+import { ratingsOf, starsShown, asStars } from "./js/ratings.js";
+import { readerTaste, listWords } from "./js/engine.js";
+
+const box = document.getElementById("profile");
+const RECENT = 10;        // recent ratings shown
+const REVIEWS = 5;        // recent reviews shown
+const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+try {
+  const name = param("u") || "";
+  const [db, me, { data: person, error }] = await Promise.all([
+    loadData(), myProfile(),
+    supabase.from("profiles").select("id, username, created_at, ratings_public").eq("username", name).maybeSingle(),
+  ]);
+  if (error) throw error;
+  if (!person) throw new NotFound(name ? `There's no reader called "${name}".` : "No reader was named in this address.", "Reader not found");
+  document.title = `${person.username} · recto`;
+
+  const own = me && me.id === person.id;
+  const byId = Object.fromEntries(db.books.map(b => [b.id, b]));
+  const since = new Date(person.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+  const [ratingRows, { data: reviews, error: reviewError }] = await Promise.all([
+    ratingsOf(person.id),
+    supabase.from("reviews").select("id, book_id, body, has_spoilers, created_at")
+      .eq("user_id", person.id).order("created_at", { ascending: false }).limit(REVIEWS),
+  ]);
+  if (reviewError) throw reviewError;
+  const ratings = ratingRows.filter(r => byId[r.book_id]);
+  const starsFor = Object.fromEntries(ratings.map(r => [r.book_id, r.stars]));
+  const ratingRow = r => {
+    const book = byId[r.book_id];
+    return `<li><a href="${bookUrl(book)}">${cover(book)}</a>
+      <span class="rr-text"><a class="t" href="${bookUrl(book)}">${esc(book.title)}</a><span class="muted">${esc(book.author)}</span></span>
+      <span class="rr-side">${starsShown(r.stars)}<span class="muted num">${day(r.updated_at)}</span></span></li>`;
+  };
+
+  // ---------- profile.html?u=name&view=ratings: every rating, sortable ----------
+  if (param("view") === "ratings") {
+    document.title = `${person.username}'s ratings · recto`;
+    const orders = {
+      recent: [(a, b) => new Date(b.updated_at) - new Date(a.updated_at), "Most recent"],
+      high: [(a, b) => b.stars - a.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Highest rated"],
+      low: [(a, b) => a.stars - b.stars || byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Lowest rated"],
+      title: [(a, b) => byId[a.book_id].title.localeCompare(byId[b.book_id].title), "Title"],
+      year: [(a, b) => byId[a.book_id].year - byId[b.book_id].year, "Year published"],
+    };
+    const draw = key => {
+      document.getElementById("all-ratings").innerHTML = [...ratings].sort(orders[key][0]).map(ratingRow).join("");
+    };
+    box.innerHTML = `
+      <p class="crumbs"><a class="back" href="profile.html?u=${encodeURIComponent(person.username)}">Back to ${esc(person.username)}</a></p>
+      <h1>${esc(person.username)}'s ratings</h1>
+      ${ratings.length ? `
+        <div class="toolbar" style="margin:12px 0 6px"><label>Sort by <select class="field" id="sort">
+          ${Object.entries(orders).map(([k, [, label]]) => `<option value="${k}">${label}</option>`).join("")}</select></label>
+          <span class="muted">${ratings.length} ${ratings.length === 1 ? "book" : "books"}</span></div>
+        <ol class="recent-ratings all" id="all-ratings"></ol>`
+      : `<p class="muted">${!person.ratings_public && !own ? `${esc(person.username)} keeps their ratings private.` : "No ratings yet."}</p>`}`;
+    if (ratings.length) {
+      const select = document.getElementById("sort");
+      select.addEventListener("change", () => draw(select.value));
+      draw("recent");
+    }
+  } else {
+
+  // a one-line taste from the ratings, in the same words the recommendations use
+  const taste = readerTaste(db, ratings.map(r => ({ book: byId[r.book_id], stars: r.stars })));
+  const tasteLine = !taste ? "" : `<p class="taste">${[
+    taste.words.length ? `Rates <b>${esc(listWords(taste.words))}</b> books highest.` : "",
+    taste.genres.length ? `Most-liked genres: ${taste.genres.map(g => `<a href="${genreUrl(g)}">${esc(db.genreById[g].name)}</a>`).join(", ")}.` : "",
+  ].filter(Boolean).join(" ")}</p>`;
+
+  box.innerHTML = `<div class="band profile-band" id="profile-band">
+    <h1>${esc(person.username)}</h1>
+    <p class="muted lead">Member since ${since} · ${ratings.length} ${ratings.length === 1 ? "rating" : "ratings"}${
+      own ? ` · <a href="account.html">Settings</a>` : ""}</p>
+    ${tasteLine}
+    <div class="profile-cols">
+      <div class="profile-left">
+        <section id="favourites"></section>
+        <section id="reviews"></section>
+      </div>
+      <section class="profile-right" id="ratings"></section>
+    </div>
+    ${me && !own ? `<p class="report profile-report"><button class="link-button" type="button" id="report-profile">Report this profile</button></p>` : ""}
+    ${me && me.is_moderator && !own ? `<div class="mod-tools" id="mod-tools"></div>` : ""}
+    </div>`;
+
+  if (me && !own) {
+    document.getElementById("report-profile").addEventListener("click", async () => {
+      const M = await import("./js/moderation.js");
+      M.openReport("profile", person.id, person.username);
+    });
+  }
+  // moderators can act on a profile directly
+  if (me && me.is_moderator && !own) {
+    const M = await import("./js/moderation.js");
+    person.banned_until = (await M.profileStatus([person.id]))[0]?.banned_until ?? null;
+    const tools = document.getElementById("mod-tools");
+    const draw = () => {
+      const banned = person.banned_until && new Date(person.banned_until) > new Date();
+      tools.innerHTML = `<span class="mod-label">Moderator</span>
+        ${banned ? `<span>Suspended until ${new Date(person.banned_until).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+          <button class="link-button" data-days="0">Lift suspension</button>`
+        : `<button class="link-button" data-days="7">Suspend 7 days</button> <button class="link-button" data-days="30">Suspend 30 days</button>`}
+        <button class="link-button" data-reset>Reset username</button>
+        <span class="out" aria-live="polite"></span>`;
+    };
+    draw();
+    tools.addEventListener("click", async event => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      try {
+        if (b.dataset.reset != null) {
+          if (!confirm(`Change "${person.username}" to a neutral username (user_ and some letters)? This can't be undone by them.`)) return;
+          const name = await M.resetUsername(person.id);
+          location.replace(`profile.html?u=${encodeURIComponent(name)}`);
+          return;
+        }
+        const days = +b.dataset.days;
+        await M.suspend(person.id, days, "from the profile page");
+        person.banned_until = days ? new Date(Date.now() + days * 864e5).toISOString() : null;
+        draw();
+      } catch (error) { tools.querySelector(".out").textContent = error.message; }
+    });
+  }
+
+  // the background takes its colours from the favourites' covers, left to right in favourite order
+  function paintBand(favs) {
+    const band = document.getElementById("profile-band");
+    const colors = [1, 2, 3, 4, 5].map(p => favs[p] && favs[p].color).filter(Boolean);
+    band.classList.toggle("tinted", colors.length > 0);
+    if (!colors.length) return;
+    const stops = (colors.length === 1 ? [colors[0], colors[0]] : colors)
+      .map(c => `color-mix(in srgb, ${c} 34%, var(--bg))`).join(", ");
+    band.style.setProperty("--fav-gradient", `linear-gradient(100deg, ${stops})`);
+    band.style.setProperty("--cover-color", colors[0]);
+  }
+
+  // ---------- favourites (editable on your own profile) ----------
+  const favBox = document.getElementById("favourites");
+  let editing = false;   // your own favourites show Change/Remove only after "Edit favourites"
+
+  async function loadFavourites() {
+    const { data, error } = await supabase.from("favourites").select("book_id, position").eq("user_id", person.id);
+    if (error) throw error;
+    return Object.fromEntries(data.map(f => [f.position, byId[f.book_id]]).filter(([, b]) => b));
+  }
+
+  function renderFavourites(favs) {
+    const slot = p => {
+      const book = favs[p];
+      if (!own) return book ? bookTile(book) : "";
+      // an empty box is itself the Choose button; a chosen book's Change / Remove wait for "Edit favourites"
+      return `<div class="fav-slot">
+        ${book ? `${bookTile(book)}
+        <div class="fav-actions">
+          <button class="link-button" data-pick="${p}">Change</button>
+          <button class="link-button" data-remove="${p}">Remove</button>
+        </div>` : `<button type="button" class="cover cover-empty fav-empty" data-pick="${p}" aria-label="Choose favourite ${p}"><span aria-hidden="true">+</span>Choose</button>`}
+        <div class="fav-search" id="pick-${p}" hidden>
+          <input class="field" placeholder="Title or author" aria-label="Search books for favourite ${p}" autocomplete="off">
+          <div class="dropdown" hidden></div>
+        </div>
+      </div>`;
+    };
+    paintBand(favs);
+    const filled = [1, 2, 3, 4, 5].filter(p => favs[p]).length;
+    favBox.classList.toggle("editing", editing);
+    favBox.innerHTML = `
+      <h2>Favourites${own && filled ? ` <button class="link-button side" type="button" id="edit-favs">${editing ? "Done" : "Edit favourites"}</button>` : ""}</h2>
+      ${own || filled ? `<div class="grid fav-grid">${[1, 2, 3, 4, 5].map(slot).join("")}</div>`
+                      : `<p class="muted">${esc(person.username)} hasn't chosen any favourites yet.</p>`}
+      <div class="out"></div>`;
+    if (own) {
+      favBox.querySelector("#edit-favs")?.addEventListener("click", () => { editing = !editing; renderFavourites(favs); });
+      wireFavourites();
+    }
+  }
+
+  function wireFavourites() {
+    const out = favBox.querySelector(".out");
+    const fail = e => { out.innerHTML = `<p class="msg" role="status">${esc(explain(e))}</p>`; };
+    favBox.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", async () => {
+      try {
+        const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq("position", +b.dataset.remove);
+        if (error) throw error;
+        renderFavourites(await loadFavourites());
+      } catch (e) { fail(e); }
+    }));
+    favBox.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+      const p = +b.dataset.pick;
+      const panel = document.getElementById(`pick-${p}`);
+      const input = panel.querySelector("input");
+      const list = panel.querySelector(".dropdown");
+      panel.hidden = !panel.hidden;
+      input.focus();
+      input.oninput = () => {
+        const q = input.value.trim();
+        // title matches first (best first), then author matches
+        const hits = searchItems(db.books, q, 8, x => x.title, x => x.author);
+        list.innerHTML = hits.map(x => `<a href="#" data-book="${x.id}">${esc(x.title)} <span class="sub">${esc(x.author)}</span></a>`).join("")
+          || (q.length >= 2 ? `<div class="dd-label">Nothing found</div>` : "");
+        list.hidden = !list.innerHTML;
+      };
+      list.onclick = async e => {
+        const a = e.target.closest("[data-book]");
+        if (!a) return;
+        e.preventDefault();
+        const bookId = +a.dataset.book;
+        try {
+          // one book per slot and each book once: clear both, then save
+          for (const [col, val] of [["position", p], ["book_id", bookId]]) {
+            const { error } = await supabase.from("favourites").delete().eq("user_id", me.id).eq(col, val);
+            if (error) throw error;
+          }
+          const { error } = await supabase.from("favourites").insert({ user_id: me.id, book_id: bookId, position: p });
+          if (error) throw error;
+          renderFavourites(await loadFavourites());
+        } catch (err) { fail(err); }
+      };
+    }));
+  }
+
+  renderFavourites(await loadFavourites());
+
+  // ---------- recent reviews ----------
+  const reviewBox = document.getElementById("reviews");
+  const shown = (reviews || []).filter(r => byId[r.book_id]);
+  reviewBox.innerHTML = `<h2>Recent reviews</h2>${!shown.length
+    ? `<p class="muted">${own ? "You haven't" : `${esc(person.username)} hasn't`} reviewed anything yet.</p>`
+    : shown.map(r => {
+        const book = byId[r.book_id];
+        const text = r.body.length > 320 ? r.body.slice(0, 320).replace(/\s+\S*$/, "") + "…" : r.body;
+        return `<article class="mini-review">
+          <a href="${bookUrl(book)}">${cover(book)}</a>
+          <div>
+            <a class="t" href="${bookUrl(book)}#reviews">${esc(book.title)}</a> <span class="muted">${esc(book.author)}</span>
+            <div class="meta">${starsFor[book.id] ? starsShown(starsFor[book.id]) + " · " : ""}${day(r.created_at)}</div>
+            ${r.has_spoilers ? `<p class="muted"><i>Contains spoilers.</i> <a href="${bookUrl(book)}#reviews">Read it on the book page</a></p>`
+                             : `<p>${esc(text)}</p>`}
+          </div>
+        </article>`;
+      }).join("")}`;
+
+  // ---------- ratings: distribution, then the most recent ----------
+  const ratingBox = document.getElementById("ratings");
+  if (!ratings.length) {
+    ratingBox.innerHTML = `<h2>Ratings</h2><p class="muted">${
+      !person.ratings_public && !own ? `${esc(person.username)} keeps their ratings private.`
+      : own ? "You haven't rated any books yet. Rate books on their pages." : `${esc(person.username)} hasn't rated anything yet.`}</p>`;
+  } else {
+    const counts = Array.from({ length: 10 }, (_, i) => ratings.filter(r => r.stars === i + 1).length);
+    const most = Math.max(...counts);
+    const average = ratings.reduce((sum, r) => sum + r.stars, 0) / ratings.length / 2;
+    ratingBox.innerHTML = `
+      <h2>Ratings <span class="side">${ratings.length} ${ratings.length === 1 ? "book" : "books"} · average ${average.toFixed(2)}${
+        own && !person.ratings_public ? " · only you can see these" : ""}${
+        ratings.length > RECENT ? ` · <a href="profile.html?u=${encodeURIComponent(person.username)}&view=ratings">all ratings</a>` : ""}</span></h2>
+      <div class="dist" role="img" aria-label="How many books at each rating">
+        ${counts.map((c, i) => `<div class="dist-col"><span class="dist-n num">${c || ""}</span>
+          <span class="dist-bar" style="height:${most ? Math.max(c / most * 100, c ? 4 : 0) : 0}%"></span>
+          <span class="dist-x num">${asStars(i + 1)}</span></div>`).join("")}
+      </div>
+      <h3 class="sub-head">Recent ratings</h3>
+      <ol class="recent-ratings">${ratings.slice(0, RECENT).map(ratingRow).join("")}</ol>`;
+  }
+  }  // end of the normal profile view
+} catch (error) {
+  showError(box, error);
+}
+</script>
+</body>
+</html>
