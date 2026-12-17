@@ -17,14 +17,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Series · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=f7b4bb13">
+  <link rel="stylesheet" href="style.css?v=6d15dd20">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/auth.js": "./js/auth.js?v=481b285d",
       "./js/config.js": "./js/config.js?v=f0f19600",
       "./js/data.js": "./js/data.js?v=478f549e",
-      "./js/engine.js": "./js/engine.js?v=7ff0a609",
+      "./js/engine.js": "./js/engine.js?v=1ed0d204",
+      "./js/filters.js": "./js/filters.js?v=3c3c35ac",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/layout.js": "./js/layout.js?v=4c72c0c9",
       "./js/moderation.js": "./js/moderation.js?v=5b961fde",
@@ -52,18 +53,22 @@
 <div class="page">
 <main id="main">
   <h1>Series</h1>
-  <div class="toolbar">
-    <input class="field" id="filter" type="text" placeholder="Filter by name or author" aria-label="Filter series">
-    <select class="field" id="sort" aria-label="Sort by">
-      <option value="title">Title A–Z</option>
-      <option value="author">Author A–Z</option>
-      <option value="volumes">Most volumes</option>
-      <option value="new">Newest first</option>
-      <option value="old">Oldest first</option>
-      <option value="shuffle">Shuffled daily</option>
-    </select>
-    <span class="muted" id="count"></span>
+  <div class="fbar">
+    <div class="f-row"><span class="f-label">Sort</span>
+      <select class="f-pick" id="sort" aria-label="Sort by">
+        <option value="title">Title A–Z</option>
+        <option value="author">Author A–Z</option>
+        <option value="volumes">Most volumes</option>
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="shuffle">Shuffled daily</option>
+      </select>
+      <span class="f-pair"><span class="f-label f-second">Find</span><input class="f-find" id="filter" type="text" placeholder="name or author" aria-label="Find a series by name or author"></span>
+      <span class="f-pair"><span class="f-label f-second">Published</span><span class="f-years"><input id="from" type="number" placeholder="any" aria-label="Published from year"> to <input id="to" type="number" placeholder="any" aria-label="Published up to year"></span></span>
+      <button type="button" class="f-link f-clear" id="reset">Clear all</button></div>
+    <div id="filter-rows"></div>
   </div>
+  <p class="muted browse-count" id="count"></p>
   <div class="list-cards" id="list"></div>
 </main>
 </div>
@@ -72,18 +77,30 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
 import { esc, cover, seriesUrl, showError, formatYear, dailyMix, titleKey, titleCollator } from "./js/ui.js";
+import { TRAITS, readRules, writeRules, prettyQuery, groupPasses, traitPasses, fifthCuts, levelOf, filterBar } from "./js/filters.js";
 
-const box = document.getElementById("list");
+const $ = id => document.getElementById(id);
+const box = $("list");
+const state = { genres: [], traits: [] };   // same filters as Books (filters.js)
 
 try {
   const db = await loadData();
-  // each series with what the list shows and sorts by: first book, author, years of its volumes
+  // each series with what the list shows, sorts and filters by: first book, author, years of its
+  // volumes (first to last), and its traits = the average of its volumes
   const all = db.series.map(s => {
     const first = db.bookById[db.entryPoint[s.id]];
-    const years = s.volumes.map(v => db.bookById[v.book_id].year).filter(y => y != null);
-    return { s, first, cover: first.cover, author: first.author, key: titleKey(s.name),
+    const books = s.volumes.map(v => db.bookById[v.book_id]);
+    const years = books.map(b => b.year).filter(y => y != null);
+    const metrics = {};
+    for (const key of Object.keys(TRAITS)) {
+      const vals = books.map(b => b.metrics[key]).filter(v => v != null);
+      metrics[key] = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    }
+    return { s, first, books, metrics, cover: first.cover, author: first.author, key: titleKey(s.name),
              from: years.length ? Math.min(...years) : null, to: years.length ? Math.max(...years) : null };
   });
+  // trait levels: fifths of all series (not of all books)
+  const cuts = Object.fromEntries(Object.keys(TRAITS).map(k => [k, fifthCuts(all.map(x => x.metrics[k]))]));
   const byTitle = (a, b) => titleCollator.compare(a.key, b.key);
   // series without years go last in both year orders
   const byYear = dir => (a, b) => (a.from == null) - (b.from == null) || dir * (a.from - b.from) || byTitle(a, b);
@@ -94,30 +111,56 @@ try {
     new: byYear(-1),
     old: byYear(1),
   };
-  const sort = document.getElementById("sort");
-  const asked = new URLSearchParams(location.search).get("sort");
-  sort.value = Object.hasOwn(sorters, asked) || asked === "shuffle" ? asked : "title";
+  const sort = $("sort");
+  const fromAddress = () => {
+    const q = new URLSearchParams(location.search);
+    Object.assign(state, readRules(db, q));
+    const asked = q.get("sort");
+    sort.value = Object.hasOwn(sorters, asked ?? "") || asked === "shuffle" ? asked : "title";
+    $("from").value = q.get("from") || "";
+    $("to").value = q.get("to") || "";
+  };
+  // filters and order live in the address, like Books (Title A–Z is the default and left out)
+  const toAddress = () => {
+    const q = new URLSearchParams();
+    writeRules(q, state);
+    for (const id of ["from", "to"]) if ($(id).value) q.set(id, $(id).value);
+    if (sort.value !== "title") q.set("sort", sort.value);
+    history.replaceState(null, "", "series-all.html" + (q.toString() ? "?" + prettyQuery(q) : ""));
+  };
 
   const years = x => x.from == null ? "" : ` · ${formatYear(x.from)}${x.to !== x.from ? `–${formatYear(x.to)}` : ""}`;
   const render = () => {
-    const q = document.getElementById("filter").value.trim().toLowerCase();
-    const matching = all.filter(x => x.s.name.toLowerCase().includes(q) || x.author.toLowerCase().includes(q));
+    const q = $("filter").value.trim().toLowerCase();
+    const from = $("from").value === "" ? null : Number($("from").value);
+    const to = $("to").value === "" ? null : Number($("to").value);
+    const matching = all
+      .filter(x => x.s.name.toLowerCase().includes(q) || x.author.toLowerCase().includes(q))
+      .filter(x => from == null || (x.to != null && x.to >= from))   // any volume in the range
+      .filter(x => to == null || (x.from != null && x.from <= to))
+      .filter(x => groupPasses(db, x.books, state.genres))
+      .filter(x => traitPasses(key => levelOf(cuts[key], x.metrics[key]), state.traits));
     const shown = sort.value === "shuffle" ? dailyMix(matching, "series") : matching.sort(sorters[sort.value]);
-    document.getElementById("count").textContent = `${shown.length} series`;
+    $("count").textContent = `${shown.length} series`;
     box.innerHTML = shown.map(x => {
       const n = x.s.volumes.length;
       return `<a class="row big" href="${seriesUrl(x.s)}">${cover(x.first)}<div><span class="t">${esc(x.s.name)}</span>
         <div class="muted">${esc(x.author)}</div><div class="why">${n} ${n === 1 ? "volume" : "volumes"}${years(x)}</div></div></a>`;
-    }).join("");
+    }).join("") || `<p class="muted">No series match these filters.</p>`;
+    bar.draw();
   };
-  document.getElementById("filter").addEventListener("input", render);
-  // the order lives in the address, like Books (Title A–Z is the default and left out)
-  sort.addEventListener("change", () => {
-    const url = new URL(location.href);
-    if (sort.value === "title") url.searchParams.delete("sort"); else url.searchParams.set("sort", sort.value);
-    history.replaceState(null, "", url);
-    render();
+  const changed = () => { render(); toAddress(); };
+  const bar = filterBar(db, state, changed, $("filter-rows"));
+  $("filter").addEventListener("input", render);
+  for (const id of ["sort", "from", "to"]) $(id).addEventListener("input", changed);
+  $("reset").addEventListener("click", () => {
+    state.genres = [];
+    state.traits = [];
+    for (const id of ["filter", "from", "to"]) $(id).value = "";
+    sort.value = "title";
+    changed();
   });
+  fromAddress();
   render();
 } catch (error) {
   showError(box, error);

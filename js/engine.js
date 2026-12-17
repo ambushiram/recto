@@ -552,27 +552,6 @@ function clusterLabel(db, center, group) {
 // A book's most distinctive traits: the metrics where it sits furthest from the catalogue
 // average (measured in standard deviations, so a scale where most books score low, like humor,
 // only counts when the book really stands out). Returns [{ key, term, value, high }].
-// Which third of the catalogue a book sits in on one metric: "low", "mid" or "high"
-// (null when the book has no score for it). Scores are multiples of 5, so many books share a
-// value; each cut goes where the group comes out closest to a third. Used by Browse's trait filters.
-export function traitThird(db, key, book) {
-  const value = book.metrics[key];
-  if (value == null) return null;
-  db.metricCuts ??= {};
-  if (!db.metricCuts[key]) {
-    const values = db.books.map(b => b.metrics[key]).filter(v => v != null);
-    const distinct = [...new Set(values)].sort((a, b) => a - b);
-    const third = values.length / 3;
-    const atMost = v => values.filter(x => x <= v).length, atLeast = v => values.filter(x => x >= v).length;
-    const closest = (count, options) => options.reduce((best, v) => Math.abs(count(v) - third) < Math.abs(count(best) - third) ? v : best);
-    const lowMax = closest(atMost, distinct);
-    const highMin = closest(atLeast, distinct.filter(v => v > lowMax));
-    db.metricCuts[key] = { lowMax, highMin };
-  }
-  const { lowMax, highMin } = db.metricCuts[key];
-  return value <= lowMax ? "low" : value >= highMin ? "high" : "mid";
-}
-
 export function bookTraits(db, book, n = 4) {
   if (!db.metricSpread) {
     db.metricSpread = {};
