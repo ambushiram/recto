@@ -1,7 +1,8 @@
 // The filter bar shared by Books (browse.html) and Series (series-all.html), decided 17 Dec 2026:
 // plain-text rows (Sort / Include / Exclude / Traits), genres counted "as a genre", "as an
 // influence" or either, and traits picked on a five-step scale, one level or a span.
-import { esc } from "./ui.js";
+import { esc, fold } from "./ui.js";
+import { groups, children } from "./genres.js";
 
 // Each trait's short name and the words at its two ends (the scale reads low → high).
 export const TRAITS = {
@@ -78,16 +79,28 @@ export function rangeText(key, lo, hi) {
 // Genres: g=horror,war:main,gothic:inf,-romance,-erotica:inf  ("-" = exclude; "main" = as a genre,
 // "inf" = as an influence; none = either). Same format as before, so old links keep working.
 // Traits: t=momentum:3-4,tone:0  (levels 0-4). Older links used thirds: high/mid/low/-high/-low.
-export const GENRE_HOW = [["any", "genre or influence"], ["main", "genre"], ["inf", "influence"]];
+// "genre or influence" last, so the menu doesn't read as a question (decided 18 Dec 2026)
+export const GENRE_HOW = [["main", "genre"], ["inf", "influence"], ["any", "genre or influence"]];
+
+// Fiction and Nonfiction sit above the top-level genres (genres.json nonfiction_groups says which side
+// each one is on). They aren't in the genre tree itself, but can be picked like a genre: g=-nonfiction.
+export const SIDES = { fiction: "Fiction", nonfiction: "Nonfiction" };
+const knownGenre = (db, id) => !!(db.genreById[id] || SIDES[id]);
+export const genreName = (db, id) => SIDES[id] || db.genreById[id].name;
+function sideOf(db, tag) {
+  let g = tag;
+  while (db.genreById[g]?.parent) g = db.genreById[g].parent;
+  return (db.genres.nonfiction_groups || []).includes(g) ? "nonfiction" : "fiction";
+}
 const OLD_THIRDS = { high: [3, 4], low: [0, 1], mid: [1, 3], "-high": [0, 2], "-low": [2, 4] };
 
 export function readRules(db, params) {
   const genres = [], traits = [];
-  if (params.get("genre") && db.genreById[params.get("genre")]) genres.push({ id: params.get("genre"), how: "any", out: false });
+  if (params.get("genre") && knownGenre(db, params.get("genre"))) genres.push({ id: params.get("genre"), how: "any", out: false });
   for (const part of (params.get("g") || "").split(",").filter(Boolean)) {
     const out = part.startsWith("-");
     const [id, how] = part.replace(/^-/, "").split(":");
-    if (db.genreById[id] && !genres.some(r => r.id === id)) genres.push({ id, how: how === "main" || how === "inf" ? how : "any", out });
+    if (knownGenre(db, id) && !genres.some(r => r.id === id)) genres.push({ id, how: how === "main" || how === "inf" ? how : "any", out });
   }
   for (const part of (params.get("t") || "").split(",").filter(Boolean)) {
     const [key, value = ""] = part.split(":");
@@ -106,7 +119,7 @@ export function writeRules(q, { genres, traits }) {
 export const prettyQuery = q => q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
 
 // a tag counts for a genre if it is that genre or anything below it
-const under = (db, tag, id) => { for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true; return false; };
+const under = (db, tag, id) => { if (SIDES[id]) return sideOf(db, tag) === id; for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true; return false; };
 // "influence" means as an influence and not as a genre (genre pages count the same way)
 export function hasGenre(db, book, id, how) {
   const main = book.primary.some(t => under(db, t, id));
@@ -123,7 +136,7 @@ export const traitPasses = (levelFor, rules) => rules.every(r => { const l = lev
 // A select is as wide as its longest option; make it as wide as the chosen one (plus its arrow).
 const ruler = document.createElement("canvas").getContext("2d");
 export function fitSelects(root) {
-  for (const sel of root.querySelectorAll("select.f-pick, select.f-add, select.how")) {
+  for (const sel of root.querySelectorAll("select.f-pick, select.how")) {
     const style = getComputedStyle(sel);
     ruler.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     const text = (sel.selectedOptions[0]?.textContent || "").trim();
@@ -138,19 +151,70 @@ const scale = (lo, hi, cls = "") => `<span class="scale${cls}" aria-hidden="true
 export function filterBar(db, state, changed, box) {
   box.innerHTML = rowsHtml;
   const $ = id => document.getElementById(id);
-  const options = `<option value="">+ Add a genre</option>` + db.genres.nodes.map(n =>
-    `<option value="${n.id}">${"  ".repeat(db.depthOf(n.id))}${esc(n.name)}</option>`).join("");
+  // the genre list: top-level genres (Fiction / Nonfiction), an arrow opens a genre's sub-genres,
+  // and typing searches every genre at any depth. One list serves Include and Exclude.
+  const gpop = $("genre-pop");
+  const branch = id => children(db, id).map(node).join("");
+  const node = n => {
+    const kids = children(db, n.id).length;
+    return `<li><div class="g-line"><button type="button" class="g-pick" data-id="${n.id}">${esc(n.name)}</button>${kids
+      ? `<button type="button" class="g-open" data-id="${n.id}" aria-expanded="false" aria-label="Show the sub-genres of ${esc(n.name)} (${kids})">▸</button>` : ""}</div>${
+      kids ? `<ul hidden>${branch(n.id)}</ul>` : ""}</li>`;
+  };
+  const sides = groups(db);
+  const sideNode = id => `<li><div class="g-line"><button type="button" class="g-pick" data-id="${id}">${SIDES[id]}</button><button type="button" class="g-open" data-id="${id}" aria-expanded="false" aria-label="Show the genres of ${SIDES[id]} (${sides[id].length})">▸</button></div><ul hidden>${sides[id].map(node).join("")}</ul></li>`;
+  gpop.innerHTML = `<input type="search" class="g-search" placeholder="Search genres" aria-label="Search genres" autocomplete="off">
+    <div class="g-tree"><ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul></div>
+    <div class="g-results" hidden></div>`;
+  const gsearch = gpop.querySelector(".g-search"), gtree = gpop.querySelector(".g-tree"), gresults = gpop.querySelector(".g-results");
+  const path = id => { const names = [SIDES[sideOf(db, id)]]; for (let g = db.genreById[id].parent; g; g = db.genreById[g].parent) names.splice(1, 0, db.genreById[g].name); return names.join(" › "); };
+  gsearch.addEventListener("input", () => {
+    const q = fold(gsearch.value.trim());
+    gtree.hidden = !!q; gresults.hidden = !q;
+    if (!q) return;
+    const hits = db.genres.nodes.filter(n => fold(n.name).includes(q))
+      .sort((a, b) => (fold(a.name).startsWith(q) ? 0 : 1) - (fold(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name));
+    gresults.innerHTML = hits.length ? hits.map(n => `<button type="button" class="g-pick" data-id="${n.id}">${esc(n.name)}${
+      ` <span class="g-path">in ${esc(path(n.id))}</span>`}</button>`).join("") : `<p class="g-none">No genre matches.</p>`;
+  });
+  gsearch.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); gresults.querySelector("button.g-pick")?.click(); } });
+  let addingOut = false;
+  const openGenres = (out, show) => {
+    for (const id of ["add-in", "add-out"]) $(id).setAttribute("aria-expanded", show && id === (out ? "add-out" : "add-in"));
+    if (!show) { gpop.hidden = true; return; }
+    addingOut = out;
+    $(out ? "add-out" : "add-in").closest(".f-row").append(gpop);   // sits under the row that opened it
+    gsearch.value = ""; gtree.hidden = false; gresults.hidden = true;
+    gpop.querySelectorAll(".g-tree li > ul").forEach(u => { u.hidden = true; });
+    gpop.querySelectorAll("button.g-open").forEach(b => { b.setAttribute("aria-expanded", "false"); b.textContent = "▸"; });
+    gpop.querySelectorAll("button.g-pick").forEach(b => b.classList.toggle("set", state.genres.some(r => r.id === b.dataset.id)));
+    gpop.hidden = false;
+    gtree.scrollTop = 0;
+    if (matchMedia("(hover: hover)").matches) gsearch.focus();   // no keyboard popping up on phones
+  };
   for (const [id, out] of [["add-in", false], ["add-out", true]]) {
-    $(id).innerHTML = options;
-    $(id).addEventListener("change", () => {
-      const g = $(id).value;
-      $(id).value = "";
-      if (!g) return;
-      const rule = state.genres.find(r => r.id === g);
-      if (rule) rule.out = out; else state.genres.push({ id: g, how: "any", out });
-      changed();
-    });
+    $(id).addEventListener("click", e => { e.stopPropagation(); openGenres(out, gpop.hidden || addingOut !== out); });
   }
+  gpop.addEventListener("click", e => {
+    e.stopPropagation();
+    const arrow = e.target.closest("button.g-open");
+    if (arrow) {
+      const li = arrow.closest("li"), opening = li.querySelector(":scope > ul").hidden;
+      // opening shows one level; folding closes everything below too
+      for (const [u, a] of opening ? [[li.querySelector(":scope > ul"), arrow]] : [...li.querySelectorAll("ul")].map(u => [u, u.parentElement.querySelector(":scope > .g-line > button.g-open")])) {
+        u.hidden = !opening; a.setAttribute("aria-expanded", opening); a.textContent = opening ? "▾" : "▸";
+      }
+      return;
+    }
+    const pick = e.target.closest("button.g-pick");
+    if (!pick) return;
+    const g = pick.dataset.id, rule = state.genres.find(r => r.id === g);
+    if (rule) rule.out = addingOut; else state.genres.push({ id: g, how: "main", out: addingOut });   // new picks count as a genre (decided 18 Dec 2026)
+    openGenres(addingOut, false);
+    changed();
+  });
+  document.addEventListener("click", () => { if (!gpop.hidden) openGenres(addingOut, false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !gpop.hidden) { openGenres(addingOut, false); $(addingOut ? "add-out" : "add-in").focus(); } });
   for (const box of [$("genre-in"), $("genre-out")]) {
     box.addEventListener("change", e => { const s = e.target.closest("select.how"); if (s) { state.genres[+s.dataset.i].how = s.value; changed(); } });
     box.addEventListener("click", e => { const b = e.target.closest("button.x"); if (b) { state.genres.splice(+b.dataset.i, 1); changed(); } });
@@ -207,7 +271,7 @@ export function filterBar(db, state, changed, box) {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { open(false); $("add-trait").focus(); } });
 
   const genreChip = (r, i) => {
-    const name = db.genreById[r.id].name;
+    const name = genreName(db, r.id);
     return `<span class="f-chip">${esc(name)} <select class="how" data-i="${i}" aria-label="${esc(name)}: count it as">${GENRE_HOW.map(([v, text]) =>
       `<option value="${v}"${v === r.how ? " selected" : ""}>${text}</option>`).join("")}</select><button type="button" class="x" data-i="${i}" aria-label="Remove ${esc(name)}">✕</button></span>`;
   };
@@ -237,9 +301,10 @@ export function filterBar(db, state, changed, box) {
 // The rows' HTML, the same on both pages
 const rowsHtml = `
     <div class="f-row"><span class="f-label">Include</span><span class="f-chips" id="genre-in"></span>
-      <select class="f-add" id="add-in" aria-label="Include a genre"></select></div>
+      <button type="button" class="f-link" id="add-in" aria-expanded="false">+ Add a genre</button>
+      <div class="genre-pop" id="genre-pop" hidden></div></div>
     <div class="f-row"><span class="f-label">Exclude</span><span class="f-chips" id="genre-out"></span>
-      <select class="f-add" id="add-out" aria-label="Exclude a genre"></select></div>
+      <button type="button" class="f-link" id="add-out" aria-expanded="false">+ Add a genre</button></div>
     <div class="f-row f-traits"><span class="f-label">Traits</span><span class="f-chips" id="traits"></span>
       <button type="button" class="f-link" id="add-trait" aria-expanded="false">+ Add a trait</button>
       <div class="trait-pop" id="trait-pop" hidden></div></div>`;
