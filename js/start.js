@@ -11,53 +11,68 @@ export async function loadStart(db) {
   const response = await fetch(dataUrl("start.json"));
   if (!response.ok) throw new Error("Couldn't load the Start here books.");
   const start = await response.json();
+  TAG_CACHE.db = db;
   const bySlug = Object.fromEntries(db.books.map(b => [b.slug, b]));
   const pick = slugs => [...new Set(slugs)].map(s => bySlug[s]).filter(Boolean);   // unscored books are skipped
   return { shelf: pick(start.shelf || []), pool: pick([...(start.shelf || []), ...(start.pool || [])]) };
 }
 
-// each answer nudges books by their scores (0-100) or by what they are
+// Each answer nudges books by their scores (0-100) or by what they are (notes/2026-12-18-start-quiz.md).
+// `fits` says whether a book clearly matches the answer: the quiz's book list keeps at least 10 behind each one (t35).
+// At most 5 answers per question (Iram, 18 Dec 2026). Q1 is the mood, Q2 the setting.
 export const QUIZ = [
   {
     id: "mood", question: "What are you in the mood for?",
     answers: [
-      { label: "Something gripping", note: "gripping", score: b => m(b, "momentum") },
-      { label: "Something thought-provoking", note: "thought-provoking", score: b => (m(b, "abstraction") + m(b, "interiority")) / 2 },
-      { label: "Something moving", note: "emotional", score: b => m(b, "emotional_intensity") },
-      { label: "Something funny", note: "funny", score: b => m(b, "humor") * 1.3 },
+      { label: "Can't put it down", note: "page-turners", score: b => Math.min(1, m(b, "momentum") + (has(b, "mystery_crime_and_thriller") ? 0.15 : 0)), fits: (db, b) => m(b, "momentum") >= 0.7 },
+      { label: "Makes me think", note: "to think about", score: b => (m(b, "abstraction") + m(b, "interiority")) / 2, fits: (db, b) => (m(b, "abstraction") + m(b, "interiority")) / 2 >= 0.65 },
+      { label: "Moves me", note: "moving", score: b => m(b, "emotional_intensity"), fits: (db, b) => m(b, "emotional_intensity") >= 0.75 },
+      { label: "Makes me laugh", note: "funny", score: b => m(b, "humor") * 1.3, fits: (db, b) => m(b, "humor") >= 0.55 },
+      { label: "Scares me", note: "scary", score: b => has(b, "horror") ? 1 : m(b, "tone") * m(b, "emotional_intensity"), fits: (db, b) => has(b, "horror") || (m(b, "tone") >= 0.85 && m(b, "emotional_intensity") >= 0.7) },
     ],
   },
   {
     id: "world", question: "Where should it take you?",
     answers: [
-      { label: "Everyday life", note: "real life", score: b => roots(b).has("literary_and_realist_fiction") || roots(b).has("romance") ? 1 : 0, filter: true },
-      { label: "A mystery", note: "a mystery", score: b => roots(b).has("mystery_crime_and_thriller") ? 1 : 0, filter: true },
-      { label: "Other worlds", note: "other worlds", score: b => ["science_fiction", "fantasy", "epic_and_myth"].some(r => roots(b).has(r)) ? 1 : 0, filter: true },
-      { label: "Something scary", note: "scary", score: b => roots(b).has("horror") || m(b, "tone") > 80 ? 1 : 0, filter: true },
-      { label: "A true story", note: "true", score: b => [...roots(b)].some(r => NONFICTION_ROOTS.has(r)) ? 1 : 0, filter: true },
-      { label: "Anything", note: null, score: () => 0.5 },
+      { label: "Somewhere like here", note: "like here", score: b => isHere(b) ? 1 : 0, fits: (db, b) => isHere(b), filter: true },
+      { label: "Back in time", note: "back in time", score: b => isPast(b) ? 1 : 0, fits: (db, b) => isPast(b), filter: true },
+      { label: "Another world", note: "another world", score: b => has(b, "fantasy") || has(b, "epic_and_myth") ? 1 : 0, fits: (db, b) => has(b, "fantasy") || has(b, "epic_and_myth"), filter: true },
+      { label: "The future", note: "the future", score: b => has(b, "science_fiction") ? 1 : 0, fits: (db, b) => has(b, "science_fiction"), filter: true },
+      { label: "Anywhere", note: null, score: () => 0.5 },
     ],
   },
   {
     id: "tone", question: "How dark can it get?",
     answers: [
-      { label: "Light", note: "warm", score: b => 1 - m(b, "tone") },
-      { label: "A little dark", note: null, score: b => 1 - Math.abs(m(b, "tone") - 0.5) * 2 },
-      { label: "Very dark", note: "dark", score: b => m(b, "tone") },
+      { label: "Keep it light", note: "light", score: b => 1 - m(b, "tone"), fits: (db, b) => m(b, "tone") <= 0.35 },
+      { label: "A bit of darkness is fine", note: null, score: b => 1 - Math.abs(m(b, "tone") - 0.5) * 2 },
+      { label: "As dark as it gets", note: "dark", score: b => m(b, "tone"), fits: (db, b) => m(b, "tone") >= 0.75 },
     ],
   },
   {
-    id: "length", question: "How much time do you have?",
+    id: "length", question: "How much time have you got?",
     answers: [
-      { label: "Short (a week or less)", note: "short", score: b => SHORT_FORMS.has(b.form) ? 1 : 0.15 },
-      { label: "Long", note: null, score: () => 0.5 },
+      { label: "A few evenings", note: "short", score: b => SHORT_FORMS.has(b.form) ? 1 : 0.15, fits: (db, b) => SHORT_FORMS.has(b.form) },
+      { label: "A few weeks", note: null, score: () => 0.5 },
     ],
   },
 ];
 
+// Settings. The catalogue doesn't know when a book is set, so (Iram's call, 18 Dec 2026):
+// back in time = historical fiction or war, or anything realistic, true or horror written before 1945 (Dracula, Meditations);
+// like here = realistic or true and written from 1945 on. Fantasy, SF and myth are neither; newer horror isn't "like here".
+const PAST_BEFORE = 1945;
+const FANTASTICAL = ["fantasy", "science_fiction", "epic_and_myth"];
+const REALISTIC = ["literary_and_realist_fiction", "romance", "mystery_crime_and_thriller", "adventure_and_survival", "war", "comedy"];
+const fantastical = b => FANTASTICAL.some(t => has(b, t));
+const realistic = b => REALISTIC.some(t => has(b, t));
+const trueStory = b => [...NONFICTION_ROOTS].some(t => has(b, t));
+function isPast(b) { return !fantastical(b) && (has(b, "historical_fiction") || has(b, "war") || ((realistic(b) || trueStory(b) || has(b, "horror")) && b.year < PAST_BEFORE)); }
+function isHere(b) { return !fantastical(b) && !has(b, "horror") && !isPast(b) && (realistic(b) || trueStory(b)); }
+
 // answers: { questionId: answerIndex }. Returns the best n books, each with what it matched.
 export function quizPicks(db, pool, answers, n = 12) {
-  ROOT_CACHE.db = db;
+  TAG_CACHE.db = db;
   const chosen = QUIZ.filter(q => answers[q.id] != null).map(q => ({ q, a: q.answers[answers[q.id]] }));
   const weight = { mood: 2, world: 3, tone: 1.5, length: 1.5 };
   return pool
@@ -82,12 +97,13 @@ export function quizSummary(answers) {
 
 const m = (book, key) => (book.metrics[key] ?? 50) / 100;
 
-const ROOT_CACHE = { db: null, map: new Map() };
-function roots(book) {
-  if (ROOT_CACHE.map.has(book.id)) return ROOT_CACHE.map.get(book.id);
-  const g = ROOT_CACHE.db.genreById;
-  const top = id => (g[id] && g[id].parent ? top(g[id].parent) : id);
-  const set = new Set([...(book.primary || [])].map(top));
-  ROOT_CACHE.map.set(book.id, set);
-  return set;
+const TAG_CACHE = { db: null, map: new Map() };
+// is `id` one of the book's genres (not influences), at any depth? ("is it horror?")
+function has(book, id) {
+  if (!TAG_CACHE.map.has(book.id)) {
+    const g = TAG_CACHE.db.genreById, set = new Set();
+    for (let t of book.primary || []) for (; t; t = g[t]?.parent) set.add(t);
+    TAG_CACHE.map.set(book.id, set);
+  }
+  return TAG_CACHE.map.get(book.id).has(id);
 }

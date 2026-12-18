@@ -31,7 +31,7 @@ a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .muted { color: var(--muted); }
-.num { font-variant-numeric: tabular-nums; }
+.num { }   /* plain figures: Atkinson's fixed-width ones look typewritten */
 
 .page {
   max-width: 1200px;
@@ -137,7 +137,8 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .row .pos { color: var(--muted); }
 
 /* Settings: account and privacy on the left, password and leaving on the right */
-.settings-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; align-items: start; }
+.settings-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: start; }
+.settings-cols section + section { margin-top: 20px; }
 @media (max-width: 760px) { .settings-cols { grid-template-columns: minmax(0, 1fr); } }
 /* your own favourites: Change / Remove only while editing */
 #favourites:not(.editing) .fav-actions { display: none; }
@@ -509,12 +510,13 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .chat-row { display: flex; align-items: center; gap: 10px; }
 .chat-row .count { margin-left: auto; font-size: 12px; }
 .chat-row .button { margin-left: auto; }
+.chat-row > .field { flex: 1; min-width: 0; }
 .chat-row .count + .button { margin-left: 0; }
 .chat-signin { margin: 0 0 4px; font-size: 13px; }
 .chat-list { overflow-y: auto; min-height: 0; max-height: 640px; padding-right: 4px; border-top: 1px solid var(--line); margin-top: 6px; scrollbar-width: thin; }
 .chat .comment { padding: 5px 0; border: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .chat .comment .who { font-weight: 700; margin-right: 4px; }
-.chat-time { font-size: 11px; color: var(--muted); margin-right: 5px; font-variant-numeric: tabular-nums; }
+.chat-time { font-size: 11px; color: var(--muted); margin-right: 5px; }
 .chat-text { white-space: pre-line; }
 .chat-spoiler { white-space: pre-line; background: var(--line); color: transparent; border-radius: 2px; cursor: pointer; }
 .chat-spoiler.shown { background: none; color: inherit; cursor: auto; }
