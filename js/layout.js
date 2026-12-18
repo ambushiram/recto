@@ -74,17 +74,20 @@ export function renderHeader() {
       <div class="drawer-head"><a class="wordmark" href="index.html">recto</a><button id="menu-close" aria-label="Close menu">×</button></div>
       ${links("item")}
       <a class="item" id="account-link-menu" href="account.html">${icon("account")}<span class="label">Sign in</span></a>
+      <button type="button" class="drawer-tour plain-link" data-tour-start>Tour of the site</button>
       ${themePicker()}
     </nav>`;
 
   // footer with the legal pages, on every page
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · ${themePicker()}</div></footer>`);
+    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <button type="button" class="plain-link" data-tour-start>Tour</button> · ${themePicker()}</div></footer>`);
 
   document.addEventListener("click", event => {
     const pick = event.target.closest("[data-theme-pick]");
     if (pick) setTheme(pick.dataset.themePick);
+    if (event.target.closest("[data-tour-start]")) import("./tour.js").then(m => m.startTour());
   });
+  import("./tour.js").then(m => m.resumeTour()).catch(() => {});   // the tour: offered once, carried across pages
   setUpMenu();
   setUpSearch();
   setUpAccount();
