@@ -24,6 +24,7 @@ export async function myData(me) {
     rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me).catch(() => []),
     rows("list_votes", "user_id, list_id", me).catch(() => []),
   ]);
+  const matches = await import("./matches.js").then(M => M.myMatches(me)).catch(() => []);   // before the table existed
   const ownLists = lists.filter(l => l.user_id === me.id);
   const listBooks = ownLists.length
     ? (await supabase.from("list_books").select("list_id, book_id, position, note").in("list_id", ownLists.map(l => l.id))).data || []
@@ -52,6 +53,7 @@ export async function myData(me) {
         .map(b => ({ book_id: b.book_id, ...book(b.book_id), note: b.note })) })),
     list_comments: mine(listComments).map(c => ({ list_id: c.list_id, text: c.body, written_at: c.created_at, hidden_by_moderator: c.hidden })),
     list_upvotes: mine(listVotes).map(v => ({ list_id: v.list_id })),
+    reader_matches: matches.map(m => ({ place: m.rank, username: m.username, books_in_common: m.shared, worked_out_at: m.computed_at })),
   };
 }
 

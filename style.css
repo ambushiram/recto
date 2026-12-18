@@ -185,6 +185,12 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .author-rows { grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); column-gap: 28px; }
 .row .pos { color: var(--muted); }
 
+/* ---------- Readers like you (profile; t40) ---------- */
+.match-rows { display: grid; }
+.match { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.match .t { font-weight: 700; }
+.match .why { margin-top: 2px; }
+
 /* ---------- Books List layout and Highest rated (charts.js; t39) ---------- */
 .book-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-content: start; }
 .lrow { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; }
