@@ -23,11 +23,11 @@ async function state() {
   let A;
   try { A = await import("./auth.js"); } catch { return "unreachable"; }
   try {
-    const { data, error } = await A.supabase.rpc("closed_beta");
+    // both questions at once (the header's account link asks for the profile anyway)
+    const [{ data, error }, me] = await Promise.all([A.supabase.rpc("closed_beta"), A.myProfile()]);
     if (error && /failed to fetch|network/i.test(error.message || "")) return "unreachable";
     if (!error && data === false) return "open";
     // any other error (e.g. before the SQL is run) counts as closed
-    const me = await A.myProfile();
     if (!me) return "signedout";
     return me.beta === false ? "noaccess" : "tester";
   } catch { return "unreachable"; }

@@ -1,6 +1,6 @@
 // sw.js - lets recto install as an app and open pages you've visited without a connection
-// (decided 18 Dec 2026). Only files from recto itself are kept; Supabase, covers and the
-// supabase-js library always go to the network as before.
+// (decided 18 Dec 2026). Only files from recto itself are kept (since 18 Dec 2026 that includes the
+// supabase-js library, docs/js/supabase-lib.js); Supabase and covers always go to the network.
 //   Pages (.html): network first, the kept copy only when offline.
 //   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file.
 //   Older fingerprints stay (pages kept for offline use still name them in their import map) until

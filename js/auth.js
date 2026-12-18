@@ -1,7 +1,7 @@
 // auth.js - accounts: the Supabase connection, sign-up, sign-in, the signed-in reader's profile.
 // Pages import what they need from here; layout.js uses it for the header link.
 
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { createClient } from "./supabase-lib.js";   // supabase-js 2.120.0, kept on recto (see that file)
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);

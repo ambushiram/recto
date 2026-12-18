@@ -24,13 +24,13 @@
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=45522319",
+      "./js/auth.js": "./js/auth.js?v=85286521",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=f6e9de96",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
-      "./js/gate.js": "./js/gate.js?v=2d8bdc5c",
+      "./js/gate.js": "./js/gate.js?v=18b92dec",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=bd2ffe57",
@@ -42,6 +42,7 @@
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
       "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=894347a4",
       "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
@@ -58,6 +59,29 @@
     }
   }
   </script>
+  <!-- preload (stamp.py) -->
+  <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://covers.openlibrary.org">
+  <link rel="modulepreload" href="./js/layout.js?v=bd2ffe57">
+  <link rel="modulepreload" href="./js/data.js?v=478f549e">
+  <link rel="modulepreload" href="./js/ui.js?v=089d5b56">
+  <link rel="modulepreload" href="./js/auth.js?v=85286521">
+  <link rel="modulepreload" href="./js/ratings.js?v=c6f15547">
+  <link rel="modulepreload" href="./js/engine.js?v=f6e9de96">
+  <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
+  <link rel="modulepreload" href="./js/gate.js?v=18b92dec">
+  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="preload" href="./data/books.json?v=6fb2f382" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genres.json?v=160956a7" as="fetch" crossorigin>
+  <link rel="preload" href="./data/series.json?v=636fec45" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=1f3d9448" as="fetch" crossorigin>
+  <link rel="preload" href="./data/lists.json?v=d18e7b3b" as="fetch" crossorigin>
+  <link rel="preload" href="./data/featured.json?v=a86d5875" as="fetch" crossorigin>
+  <link rel="preload" href="./data/colors.json?v=870a797a" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genre_descriptions.json?v=bec49821" as="fetch" crossorigin>
+  <link rel="preload" href="./data/series_descriptions.json?v=88e3d88e" as="fetch" crossorigin>
+  <link rel="preload" href="./data/content_labels.json?v=aeea196a" as="fetch" crossorigin>
+  <!-- /preload -->
 </head>
 </head>
 <body>

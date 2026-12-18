@@ -25,13 +25,13 @@
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=45522319",
+      "./js/auth.js": "./js/auth.js?v=85286521",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=f6e9de96",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
-      "./js/gate.js": "./js/gate.js?v=2d8bdc5c",
+      "./js/gate.js": "./js/gate.js?v=18b92dec",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=bd2ffe57",
@@ -43,6 +43,7 @@
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
       "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=894347a4",
       "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
@@ -59,6 +60,17 @@
     }
   }
   </script>
+  <!-- preload (stamp.py) -->
+  <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
+  <link rel="modulepreload" href="./js/layout.js?v=bd2ffe57">
+  <link rel="modulepreload" href="./js/auth.js?v=85286521">
+  <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
+  <link rel="modulepreload" href="./js/data.js?v=478f549e">
+  <link rel="modulepreload" href="./js/ui.js?v=089d5b56">
+  <link rel="modulepreload" href="./js/gate.js?v=18b92dec">
+  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="modulepreload" href="./js/engine.js?v=f6e9de96">
+  <!-- /preload -->
 </head>
 <body>
 <div id="header" data-page="privacy"></div>
@@ -104,10 +116,9 @@
 
     <h2>Other services</h2>
     <ul>
-      <li><strong>jsDelivr:</strong> the code that connects to Supabase is loaded from cdn.jsdelivr.net, run by Prospect One (Poland) using content delivery networks that may be outside the EU. Your browser sends it your IP address. Legal basis: Art. 6 (1) (f) GDPR. See the <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr privacy policy</a>.</li>
       <li><strong>Google Forms:</strong> if you're not signed in, "Report an error" on a book page opens a Google form run by Google Ireland Ltd. Google receives what you type and the usual technical details. It's only used if you choose to send a report. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
     </ul>
-    <p>Fonts are stored on recto itself; no font service is contacted.</p>
+    <p>Fonts and the code that connects to Supabase are stored on recto itself; no font or code service is contacted.</p>
 
     <h2>How long data is kept</h2>
     <p>Account data is kept as long as your account exists. You can delete your account at any time in Settings: your profile, ratings, reviews, comments, lists, votes, favourites, Want to read list, matches and suggestions are deleted straight away. Reports you made stay, without your name. Copies may remain in the hosting providers' backups and logs for a short time before they're overwritten. Once a week, recto also makes a backup of its database (without email addresses or passwords), stored with GitHub (see above) for 35 days and then deleted automatically, so the site can be restored after a fault.</p>
