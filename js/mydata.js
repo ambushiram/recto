@@ -12,13 +12,14 @@ const rows = async (table, columns, me) => {
 };
 
 export async function myData(me) {
-  const [db, ratings, reviews, comments, votes, favourites] = await Promise.all([
+  const [db, ratings, reviews, comments, votes, favourites, wants] = await Promise.all([
     loadData(),
     rows("ratings", "user_id, book_id, stars, updated_at", me),
     rows("reviews", "user_id, id, book_id, body, has_spoilers, created_at, edited_at, hidden", me),
     rows("comments", "user_id, id, book_id, body, has_spoilers, created_at, hidden", me),
     rows("review_votes", "user_id, review_id, value", me),
     rows("favourites", "user_id, book_id, position", me),
+    rows("want_to_read", "user_id, book_id, created_at", me).catch(() => []),   // before the list existed
   ]);
   // the database already only returns this reader's rows; the filter is a second safeguard
   const mine = list => list.filter(r => r.user_id === me.id).map(({ user_id, ...rest }) => rest);
@@ -36,6 +37,7 @@ export async function myData(me) {
       written_at: r.created_at, edited_at: r.edited_at, hidden_by_moderator: r.hidden })),
     chat_messages: mine(comments).map(c => ({ book_id: c.book_id, ...book(c.book_id), text: c.body, spoilers: c.has_spoilers,
       written_at: c.created_at, hidden_by_moderator: c.hidden })),
+    want_to_read: mine(wants).map(w => ({ book_id: w.book_id, ...book(w.book_id), added_at: w.created_at })),
     review_votes: mine(votes).map(v => ({ review_id: v.review_id, vote: v.value > 0 ? "up" : "down" })),
   };
 }

@@ -520,6 +520,10 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .chat-spoiler.shown { background: none; color: inherit; cursor: auto; }
 .chat-actions { margin-left: 4px; font-size: 11px; opacity: 0; transition: opacity .1s; }
 .chat-actions .link-button { font-size: 11px; }
+/* "Want to read" beside your stars (book page) */
+#want-slot .want { margin-left: 14px; font-size: 13px; color: var(--link); text-decoration: none; }
+#want-slot .want[aria-pressed="true"] { color: var(--fg); }
+#want-slot .want:hover { text-decoration: underline; }
 .chat .comment:hover .chat-actions, .chat .comment:focus-within .chat-actions { opacity: 1; }
 .chat-empty { font-size: 13px; padding-top: 8px; }
 @media (hover: none) { .chat-actions { opacity: 1; } }
@@ -679,6 +683,9 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
   .trait-line .t-end:not(.l) { grid-area: h; }
   .trait-line button.box { width: 24px; height: 20px; }
 }
+.count-row { display: flex; align-items: baseline; gap: 16px; margin: 4px 0 12px; }
+.count-row .browse-count { margin: 0; }
+.count-row #random { font-size: 13px; }
 .browse-count { font-size: 13px; margin: 4px 0 12px; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 26px 0 6px; }
 .pager:empty { display: none; }

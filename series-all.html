@@ -6,6 +6,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#12201a">
   <meta name="description" content="Books, reading profiles and recommendations.">
   <meta property="og:site_name" content="recto">
   <meta property="og:title" content="recto">
@@ -17,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Series · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=65c78635">
+  <link rel="stylesheet" href="style.css?v=0fda37af">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -27,10 +29,10 @@
       "./js/engine.js": "./js/engine.js?v=1ed0d204",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
-      "./js/layout.js": "./js/layout.js?v=4c72c0c9",
+      "./js/layout.js": "./js/layout.js?v=be03ea28",
       "./js/moderation.js": "./js/moderation.js?v=5b961fde",
-      "./js/mydata.js": "./js/mydata.js?v=b2e8d2b9",
-      "./js/ratings.js": "./js/ratings.js?v=d1b3d6fe",
+      "./js/mydata.js": "./js/mydata.js?v=098fd5d7",
+      "./js/ratings.js": "./js/ratings.js?v=466f8cd6",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
       "./js/ui.js": "./js/ui.js?v=14eb8a9e",
@@ -69,7 +71,7 @@
       <button type="button" class="f-link f-clear" id="reset">Clear all</button></div>
     <div id="filter-rows"></div>
   </div>
-  <p class="muted browse-count" id="count"></p>
+  <div class="count-row"><p class="muted browse-count" id="count"></p><button type="button" class="f-link" id="random">Random series</button></div>
   <div class="list-cards" id="list"></div>
 </main>
 </div>
@@ -131,6 +133,9 @@ try {
   };
 
   const years = x => x.from == null ? "" : ` · ${formatYear(x.from)}${x.to !== x.from ? `–${formatYear(x.to)}` : ""}`;
+  // "Random series": one of the series matching the filters
+  let pool = [];
+  $("random").addEventListener("click", () => { if (pool.length) location.href = seriesUrl(pool[Math.floor(Math.random() * pool.length)].s); });
   const render = () => {
     const q = $("filter").value.trim().toLowerCase();
     const from = $("from").value === "" ? null : Number($("from").value);
@@ -143,6 +148,8 @@ try {
       .filter(x => traitPasses(key => levelOf(cuts[key], x.metrics[key]), state.traits));
     const shown = sort.value === "shuffle" ? dailyMix(matching, "series") : matching.sort(sorters[sort.value]);
     $("count").textContent = `${shown.length} series`;
+    pool = matching;
+    $("random").hidden = !matching.length;
     box.innerHTML = shown.map(x => {
       const n = x.s.volumes.length;
       return `<a class="row big" href="${seriesUrl(x.s)}">${cover(x.first)}<div><span class="t">${esc(x.s.name)}</span>

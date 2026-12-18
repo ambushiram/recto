@@ -137,3 +137,8 @@ function setUpSearch() {
 }
 
 export { slugify };
+
+// installable app: the service worker (docs/sw.js) keeps visited pages for offline use
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});   // the site works without it
+}

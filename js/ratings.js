@@ -29,6 +29,29 @@ export async function setRating(bookId, stars) {
   if (error) throw error;
 }
 
+// ---------- want to read: a private list (supabase/update-want-to-read.sql) ----------
+// is this book on the signed-in reader's list? (throws if the table isn't there yet)
+export async function isWanted(bookId) {
+  const me = await myProfile();
+  const { data, error } = await supabase.from("want_to_read").select("book_id").eq("user_id", me.id).eq("book_id", bookId).maybeSingle();
+  if (error) throw error;
+  return !!data;
+}
+export async function setWanted(bookId, on) {
+  const me = await myProfile();
+  const { error } = on
+    ? await supabase.from("want_to_read").insert({ user_id: me.id, book_id: bookId })
+    : await supabase.from("want_to_read").delete().eq("user_id", me.id).eq("book_id", bookId);
+  if (error) throw error;
+}
+// the signed-in reader's whole list, newest first
+export async function wantList() {
+  const me = await myProfile();
+  const { data, error } = await supabase.from("want_to_read").select("book_id, created_at").eq("user_id", me.id).order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
 // all ratings of one reader the visitor may see (none if they're hidden)
 export async function ratingsOf(userId) {
   const { data, error } = await supabase.from("ratings").select("book_id, stars, updated_at")
