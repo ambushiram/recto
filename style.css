@@ -18,6 +18,9 @@
   --tint-soft: 34%;
   --band-link: var(--link); /* links on that tinted panel */
   --muted-2: #869386;   /* influences under covers and in rows: a step dimmer than muted, still easy to read (t36) */
+  --badge-bg: rgba(0, 0, 0, .82); /* Highest rated: the rating badge on a cover, the same in every theme */
+  --badge-fg: #f2efe6;
+  --badge-muted: #c9c4b6;
   --swatch-green: #12201a; /* the three squares of the colour switch: each theme's background */
   --swatch-light: #f2f5f0;
   --swatch-black: #0f0f0f;
@@ -181,6 +184,25 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .row .tagline { margin-top: 3px; }
 .author-rows { grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); column-gap: 28px; }
 .row .pos { color: var(--muted); }
+
+/* ---------- Books List layout and Highest rated (charts.js; t39) ---------- */
+.book-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-content: start; }
+.lrow { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; }
+.lrow.ranked { grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
+.row.big.ranked { grid-template-columns: 22px 56px minmax(0, 1fr) auto; align-items: start; }
+.lrow .why { margin-top: 2px; }
+.rank { color: var(--muted); font-size: 12.5px; text-align: right; padding-top: 1px; }
+.lscore { text-align: right; white-space: nowrap; padding-left: 6px; }
+.lscore b { display: block; font-weight: 700; }
+.lscore .n { display: block; color: var(--muted); font-size: 12.5px; }
+.cover-wrap { position: relative; display: block; margin-bottom: 5px; }
+.grid a .cover-wrap .cover { margin-bottom: 0; display: block; }
+.chart-badge { position: absolute; right: 0; bottom: 0; background: var(--badge-bg); color: var(--badge-fg);
+  padding: 3px 5px; text-align: right; line-height: 1.2; font-size: 12px; }
+.chart-badge b { display: block; font-weight: 700; }
+.chart-badge .n { display: block; color: var(--badge-muted); font-size: 11px; }
+.layout-pick button[aria-pressed="false"] { color: var(--muted); }
+@media (max-width: 760px) { .book-list { grid-template-columns: minmax(0, 1fr); } }
 
 /* Settings: account and privacy on the left, password and leaving on the right */
 .settings-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: start; }

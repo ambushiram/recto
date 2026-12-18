@@ -20,11 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Books · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=c005fa7c">
+  <link rel="stylesheet" href="style.css?v=8cbb34c1">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=f0f19600",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=7d42d91e",
@@ -39,7 +40,7 @@
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
       "./js/tour.js": "./js/tour.js?v=06a514eb",
-      "./js/ui.js": "./js/ui.js?v=55d6a669",
+      "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
@@ -68,7 +69,9 @@
         <option value="author">Author A–Z</option>
         <option value="new">Newest first</option>
         <option value="old">Oldest first</option>
+        <option value="rating">Highest rated</option>
       </select>
+      <span class="f-pair"><span class="f-label f-second">Layout</span><span class="layout-pick"><button type="button" class="f-link" data-layout="grid" aria-pressed="true">Grid</button> · <button type="button" class="f-link" data-layout="list" aria-pressed="false">List</button></span></span>
       <span class="f-pair"><span class="f-label f-second">Form</span><select class="f-pick" id="form" aria-label="Form"><option value="">All forms</option></select></span>
       <span class="f-pair"><span class="f-label f-second">Published</span><span class="f-years"><input id="from" type="number" placeholder="any" aria-label="Published from year"> to <input id="to" type="number" placeholder="any" aria-label="Published up to year"></span></span>
       <button type="button" class="f-link f-clear" id="reset">Clear all</button></div>
@@ -83,7 +86,8 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
-import { bookTile, bookUrl, formatForm, showError, dailyMix, titleKey, titleCollator } from "./js/ui.js";
+import { bookTile, bookListRow, bookUrl, formatForm, showError, dailyMix, titleKey, titleCollator } from "./js/ui.js";
+import { CHART_MIN, loadChartStats, rankBooks, chartBadge, chartScore, rankCell } from "./js/charts.js";
 import { readRules, writeRules, prettyQuery, bookPasses, traitPasses, traitLevel, filterBar } from "./js/filters.js";
 
 const PER_PAGE = 99;   // 11 rows of 9 on a wide screen
@@ -97,7 +101,11 @@ const sorters = {
   author: (a, b) => a.author.localeCompare(b.author),
   new: (a, b) => b.year - a.year,
   old: (a, b) => a.year - b.year,
+  rating: null,   // Highest rated: charts.js rankBooks, once the ratings have loaded
 };
+// Grid or List, remembered in this browser like the colour (any sort; ratings show only under Highest rated)
+let layout = localStorage.getItem("recto-layout") === "list" ? "list" : "grid";
+let chart = null, chartLoading = null;   // book id -> { score, count }, loaded the first time it's needed
 const state = { genres: [], traits: [] };   // filters.js: Include / Exclude genres, trait spans
 let page = 1;
 
@@ -136,17 +144,34 @@ try {
       .filter(b => !form || b.form === form)
       .filter(b => from == null || b.year >= from)
       .filter(b => to == null || b.year <= to);
-    const sorted = $("sort").value === "shuffle" ? dailyMix(books, "browse") : books.sort(sorters[$("sort").value]);
-    const pages = Math.max(1, Math.ceil(books.length / PER_PAGE));
+    const rating = $("sort").value === "rating";
+    for (const b of document.querySelectorAll("[data-layout]")) b.setAttribute("aria-pressed", String(b.dataset.layout === layout));
+    $("grid").className = layout === "list" ? "book-list" : "grid";
+    pool = books;
+    $("random").hidden = !books.length;
+    if (rating && !chart) {
+      $("count").textContent = "";
+      $("pager").innerHTML = "";
+      $("grid").innerHTML = `<p class="muted">Loading ratings…</p>`;
+      bar.draw();
+      chartLoading ??= loadChartStats();
+      chartLoading.then(m => { chart = m; if ($("sort").value === "rating") render(); },
+        () => { chartLoading = null; if ($("sort").value === "rating") $("grid").innerHTML = `<p class="muted">Ratings can't be loaded right now.</p>`; });
+      return;
+    }
+    const sorted = rating ? rankBooks(books, chart) : $("sort").value === "shuffle" ? dailyMix(books, "browse") : books.sort(sorters[$("sort").value]);
+    const pages = Math.max(1, Math.ceil(sorted.length / PER_PAGE));
     page = Math.min(page, pages);
     const first = (page - 1) * PER_PAGE;
     const shown = sorted.slice(first, first + PER_PAGE);
-    $("count").textContent = books.length > PER_PAGE
-      ? `${first + 1}–${first + shown.length} of ${books.length.toLocaleString("en")} books`
-      : `${books.length.toLocaleString("en")} ${books.length === 1 ? "book" : "books"}`;
-    pool = books;
-    $("random").hidden = !books.length;
-    $("grid").innerHTML = shown.map(b => bookTile(b)).join("") || `<p class="muted">No books match these filters.</p>`;
+    const what = (rating ? ` with ${CHART_MIN}+ ratings` : "");
+    $("count").textContent = sorted.length > PER_PAGE
+      ? `${first + 1}–${first + shown.length} of ${sorted.length.toLocaleString("en")} books${what}`
+      : `${sorted.length.toLocaleString("en")} ${sorted.length === 1 ? "book" : "books"}${what}`;
+    const empty = !books.length ? "No books match these filters." : `No book has ${CHART_MIN} ratings yet.`;
+    $("grid").innerHTML = shown.map((b, i) => layout === "list"
+      ? bookListRow(b, rating ? rankCell(first + i + 1) : "", rating ? chartScore(chart.get(b.id)) : "")
+      : bookTile(b, null, 2, rating ? chartBadge(chart.get(b.id)) : "")).join("") || `<p class="muted">${empty}</p>`;
     $("pager").innerHTML = pages > 1 ? pagerHtml(page, pages) : "";
     bar.draw();
   };
@@ -169,6 +194,11 @@ try {
   const changed = () => { page = 1; render(); toAddress(false); };
   const bar = filterBar(db, state, changed, $("filter-rows"));
   for (const id of ["form", "from", "to", "sort"]) $(id).addEventListener("input", changed);
+  for (const b of document.querySelectorAll("[data-layout]")) b.addEventListener("click", () => {
+    layout = b.dataset.layout;
+    localStorage.setItem("recto-layout", layout);
+    render();
+  });
   $("pager").addEventListener("click", event => {
     const b = event.target.closest("button[data-p]");
     if (!b || b.disabled) return;

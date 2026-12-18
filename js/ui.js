@@ -149,15 +149,32 @@ export function bookRow(book, terms = null, extra = "", options = {}) {
     </a>`;
 }
 
+// One book in the List layout of Books: cover, title, "author, year", its genres then influences
+// (dimmer); left and right are optional html (charts.js rankCell / chartScore under Highest rated).
+export function bookListRow(book, left = "", right = "") {
+  const terms = book.ownGenreTerms || [];
+  const year = formatYear(book.year);
+  return `
+    <a class="row lrow${left ? " ranked" : ""}" href="${bookUrl(book)}">${left}
+      ${cover(book)}
+      <div>
+        <span class="t">${esc(book.title)}</span>
+        <div class="muted">${esc(book.author)}${year ? `, ${year}` : ""}</div>
+        ${terms.length ? `<div class="why">${terms.map(t => termHtml(book, t)).join(" · ")}</div>` : ""}
+      </div>${right}
+    </a>`;
+}
+
 // One book as a cover with title and author underneath (strips and grids).
 // Under a cover only genres are shown, never traits: up to `max` (2 by default), joined with " · ";
 // influences come out dimmer (termHtml).
 const TRAIT_NAMES = new Set(Object.values(METRIC_TERMS).flatMap(t => [t.high, t.low]));
-export function bookTile(book, terms = null, max = 2) {
+// badge: html laid over the cover's bottom-right corner (charts.js chartBadge, Highest rated only)
+export function bookTile(book, terms = null, max = 2, badge = "") {
   const genres = (terms || []).filter(t => !TRAIT_NAMES.has(t)).slice(0, max);
   return `
     <a href="${bookUrl(book)}">
-      ${cover(book)}
+      ${badge ? `<span class="cover-wrap">${cover(book)}${badge}</span>` : cover(book)}
       <span class="t">${esc(book.title)}</span>
       <span class="s">${esc(book.author)}</span>
       ${genres.length ? `<span class="s">${genres.map(g => termHtml(book, g)).join(" · ")}</span>` : ""}

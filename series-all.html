@@ -20,11 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Series · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=c005fa7c">
+  <link rel="stylesheet" href="style.css?v=8cbb34c1">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=f0f19600",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=7d42d91e",
@@ -39,7 +40,7 @@
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
       "./js/tour.js": "./js/tour.js?v=06a514eb",
-      "./js/ui.js": "./js/ui.js?v=55d6a669",
+      "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
@@ -69,6 +70,7 @@
         <option value="new">Newest first</option>
         <option value="old">Oldest first</option>
         <option value="shuffle">Shuffled daily</option>
+        <option value="rating">Highest rated</option>
       </select>
       <span class="f-pair"><span class="f-label f-second">Find</span><input class="f-find" id="filter" type="text" placeholder="name or author" aria-label="Find a series by name or author"></span>
       <span class="f-pair"><span class="f-label f-second">Published</span><span class="f-years"><input id="from" type="number" placeholder="any" aria-label="Published from year"> to <input id="to" type="number" placeholder="any" aria-label="Published up to year"></span></span>
@@ -84,6 +86,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
 import { esc, cover, seriesUrl, showError, formatYear, dailyMix, titleKey, titleCollator } from "./js/ui.js";
+import { loadChartStats, seriesFigure, chartScore, rankCell } from "./js/charts.js";
 import { TRAITS, readRules, writeRules, prettyQuery, groupPasses, traitPasses, fifthCuts, levelOf, filterBar } from "./js/filters.js";
 
 const $ = id => document.getElementById(id);
@@ -117,7 +120,9 @@ try {
     volumes: (a, b) => b.s.volumes.length - a.s.volumes.length || byTitle(a, b),
     new: byYear(-1),
     old: byYear(1),
+    rating: null,   // Highest rated: charts.js seriesFigure (the average of its volumes), once ratings have loaded
   };
+  let chart = null, chartLoading = null;
   const sort = $("sort");
   const fromAddress = () => {
     const q = new URLSearchParams(location.search);
@@ -150,15 +155,30 @@ try {
       .filter(x => to == null || (x.from != null && x.from <= to))
       .filter(x => groupPasses(db, x.books, state.genres))
       .filter(x => traitPasses(key => levelOf(cuts[key], x.metrics[key]), state.traits));
-    const shown = sort.value === "shuffle" ? dailyMix(matching, "series") : matching.sort(sorters[sort.value]);
-    $("count").textContent = `${shown.length} series`;
+    const rating = sort.value === "rating";
     pool = matching;
     $("random").hidden = !matching.length;
-    box.innerHTML = shown.map(x => {
+    if (rating && !chart) {
+      $("count").textContent = "";
+      box.innerHTML = `<p class="muted">Loading ratings…</p>`;
+      bar.draw();
+      chartLoading ??= loadChartStats();
+      chartLoading.then(m => { chart = m; if (sort.value === "rating") render(); },
+        () => { chartLoading = null; if (sort.value === "rating") box.innerHTML = `<p class="muted">Ratings can't be loaded right now.</p>`; });
+      return;
+    }
+    // rows of { x, fig }: fig only under Highest rated (series without enough ratings are left out)
+    const shown = rating
+      ? matching.map(x => ({ x, fig: seriesFigure(x.books, chart) })).filter(r => r.fig)
+          .sort((a, b) => b.fig.score - a.fig.score || b.fig.count - a.fig.count || byTitle(a.x, b.x))
+      : (sort.value === "shuffle" ? dailyMix(matching, "series") : matching.sort(sorters[sort.value])).map(x => ({ x }));
+    $("count").textContent = `${shown.length} series${rating ? " with enough ratings" : ""}`;
+    const empty = matching.length && rating ? "No series has enough ratings yet." : "No series match these filters.";
+    box.innerHTML = shown.map(({ x, fig }, i) => {
       const n = x.s.volumes.length;
-      return `<a class="row big" href="${seriesUrl(x.s)}">${cover(x.first)}<div><span class="t">${esc(x.s.name)}</span>
-        <div class="muted">${esc(x.author)}</div><div class="why">${n} ${n === 1 ? "volume" : "volumes"}${years(x)}</div></div></a>`;
-    }).join("") || `<p class="muted">No series match these filters.</p>`;
+      return `<a class="row big${fig ? " ranked" : ""}" href="${seriesUrl(x.s)}">${fig ? rankCell(i + 1) : ""}${cover(x.first)}<div><span class="t">${esc(x.s.name)}</span>
+        <div class="muted">${esc(x.author)}</div><div class="why">${n} ${n === 1 ? "volume" : "volumes"}${years(x)}</div></div>${fig ? chartScore(fig) : ""}</a>`;
+    }).join("") || `<p class="muted">${empty}</p>`;
     bar.draw();
   };
   const changed = () => { render(); toAddress(); };
