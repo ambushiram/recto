@@ -122,9 +122,16 @@ export function positionLabel(position, positions) {
 export const positionShort = (position, positions) =>
   Number.isInteger(position) && position >= 1 ? String(position) : positionLabel(position, positions);
 
-// The content label (content policy: shown on the book's page and wherever it's recommended)
+// The content label: shown under Content notes on the book's own page only (Iram, 18 Dec 2026: under
+// covers and in rows it read like a genre)
 export const EXPLICIT_LABEL = "Explicit sex";
-export const contentLabel = book => book.explicit ? `<div class="content-label">${EXPLICIT_LABEL}</div>` : "";
+
+// One shared term as HTML: a genre the book only has as an influence (not as a genre or a genre's parent)
+// is wrapped in <span class="inf">, shown smaller and dimmer than genres; traits and genres stay plain.
+const isInfluence = (book, term) => book.genreNames && !TRAIT_NAMES.has(term) && !book.genreNames.has(term);
+function termHtml(book, term, text = term) {
+  return isInfluence(book, term) ? `<span class="inf">${esc(text)}</span>` : esc(text);
+}
 
 // One book as a row: cover, title, author and year, then an optional line of shared terms.
 // options.author = false leaves the author out (author pages); options.tagline = true adds the tagline.
@@ -136,25 +143,24 @@ export function bookRow(book, terms = null, extra = "", options = {}) {
       <div>
         ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}</span>
         ${tagline ? `<div class="tagline">${esc(book.tagline)}</div>` : ""}
-        ${terms && terms.length ? `<div class="why">${esc(plainList(terms))}</div>` : ""}
-        ${contentLabel(book)}
+        ${terms && terms.length ? `<div class="why">${terms.map((t, i) => termHtml(book, t, i ? lowerTerm(t) : t)).join(", ")}</div>` : ""}
         ${extra}
       </div>
     </a>`;
 }
 
 // One book as a cover with title and author underneath (strips and grids).
-// Under a cover only genres are shown, never traits: up to two, joined with " · ".
+// Under a cover only genres are shown, never traits: up to `max` (2 by default), joined with " · ";
+// influences come out dimmer (termHtml).
 const TRAIT_NAMES = new Set(Object.values(METRIC_TERMS).flatMap(t => [t.high, t.low]));
-export function bookTile(book, terms = null) {
-  const genres = (terms || []).filter(t => !TRAIT_NAMES.has(t)).slice(0, 2);
+export function bookTile(book, terms = null, max = 2) {
+  const genres = (terms || []).filter(t => !TRAIT_NAMES.has(t)).slice(0, max);
   return `
     <a href="${bookUrl(book)}">
       ${cover(book)}
       <span class="t">${esc(book.title)}</span>
       <span class="s">${esc(book.author)}</span>
-      ${genres.length ? `<span class="s">${esc(genres.join(" · "))}</span>` : ""}
-      ${terms && book.explicit ? `<span class="s content-label">${EXPLICIT_LABEL}</span>` : ""}
+      ${genres.length ? `<span class="s">${genres.map(g => termHtml(book, g)).join(" · ")}</span>` : ""}
     </a>`;
 }
 

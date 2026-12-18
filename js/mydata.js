@@ -42,7 +42,7 @@ export async function myData(me) {
       .map(r => ({ book_id: r.book_id, ...book(r.book_id), stars: r.stars / 2, rated_at: r.updated_at })),
     reviews: mine(reviews).map(r => ({ book_id: r.book_id, ...book(r.book_id), text: r.body, spoilers: r.has_spoilers,
       written_at: r.created_at, edited_at: r.edited_at, hidden_by_moderator: r.hidden })),
-    chat_messages: mine(comments).map(c => ({ book_id: c.book_id, ...book(c.book_id), text: c.body, spoilers: c.has_spoilers,
+    book_comments: mine(comments).map(c => ({ book_id: c.book_id, ...book(c.book_id), text: c.body, spoilers: c.has_spoilers,
       written_at: c.created_at, hidden_by_moderator: c.hidden })),
     want_to_read: mine(wants).map(w => ({ book_id: w.book_id, ...book(w.book_id), added_at: w.created_at })),
     review_votes: mine(votes).map(v => ({ review_id: v.review_id, vote: v.value > 0 ? "up" : "down" })),

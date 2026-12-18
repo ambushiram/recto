@@ -68,6 +68,11 @@ export function prepare(books, genres, series) {
   for (const book of books) {
     book.tagVector = buildTagVector(book, genreById, linked);
     book.ownTags = new Set(Object.keys(buildTagVector(book, genreById, {}))); // without links, for wording
+    // names of the book's genres and their parents (not influences): shared terms outside this set are
+    // shown as influences under covers and in rows (ui.js termHtml)
+    book.genreNames = new Set();
+    for (const id of book.primary) for (let g = id; g; g = genreById[g]?.parent) if (genreById[g]) book.genreNames.add(genreById[g].name);
+    book.ownGenreTerms = [...book.primary, ...book.influence].filter(id => genreById[id]).map(id => genreById[id].name);   // genres, then influences
   }
 
   // the volume we ever recommend from each series: book 1, or the first scored volume when book 1

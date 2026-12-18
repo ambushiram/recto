@@ -21,26 +21,26 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Moderation · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=19e7e184">
+  <link rel="stylesheet" href="style.css?v=c005fa7c">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/auth.js": "./js/auth.js?v=481b285d",
       "./js/config.js": "./js/config.js?v=f0f19600",
       "./js/data.js": "./js/data.js?v=478f549e",
-      "./js/engine.js": "./js/engine.js?v=1ed0d204",
+      "./js/engine.js": "./js/engine.js?v=7d42d91e",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=66e2ff7b",
-      "./js/moderation.js": "./js/moderation.js?v=3cb14d3c",
-      "./js/mydata.js": "./js/mydata.js?v=33ee3555",
+      "./js/layout.js": "./js/layout.js?v=6ac2e4d2",
+      "./js/moderation.js": "./js/moderation.js?v=3d66d80f",
+      "./js/mydata.js": "./js/mydata.js?v=1bc1941c",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
-      "./js/tour.js": "./js/tour.js?v=8a0c1644",
-      "./js/ui.js": "./js/ui.js?v=14eb8a9e",
+      "./js/tour.js": "./js/tour.js?v=06a514eb",
+      "./js/ui.js": "./js/ui.js?v=55d6a669",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
@@ -126,8 +126,8 @@ function subject(c) {
     const listId = c.type === "list" ? c.target.id : c.target.list_id;
     return `${c.type === "list" ? `List <a href="list.html?l=${listId}">${esc(c.target.title)}</a>` : `Comment on <a href="list.html?l=${listId}">a list</a>`} by ${userLink(c.author)}${hidden}`;
   }
-  if (!c.target) return `${c.type === "review" ? "Review" : "Chat message"} (already deleted by its author)`;
-  return `${c.type === "review" ? "Review" : "Chat message"} by ${userLink(c.author)} on ${bookLink}${c.target.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}`;
+  if (!c.target) return `${c.type === "review" ? "Review" : "Comment"} (already deleted by its author)`;
+  return `${c.type === "review" ? "Review" : "Comment"} by ${userLink(c.author)} on ${bookLink}${c.target.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}`;
 }
 
 async function showOpen() {

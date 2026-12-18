@@ -38,8 +38,9 @@ const THEMES = [["green", "Green"], ["light", "Light"], ["black", "Black"]];
 const THEME_KEY = "recto-theme";
 function currentTheme() { return document.documentElement.dataset.theme || "green"; }
 function themePicker() {
+  // three squares filled with each theme's colour (Iram, 18 Dec 2026); the names are for screen readers and hover
   return `<span class="theme-pick" role="group" aria-label="Colours">Colours: ${THEMES.map(([id, name]) =>
-    `<button type="button" data-theme-pick="${id}" aria-pressed="${currentTheme() === id}">${name}</button>`).join(" · ")}</span>`;
+    `<button type="button" class="swatch" data-theme-pick="${id}" aria-pressed="${currentTheme() === id}" aria-label="${name}" title="${name}"></button>`).join("")}</span>`;
 }
 export function setTheme(id) {
   if (id === "green") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = id;

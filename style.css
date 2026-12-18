@@ -17,6 +17,10 @@
   --tint: 38%;          /* how strongly a cover's colour tints the top of book pages (profiles: --tint-soft) */
   --tint-soft: 34%;
   --band-link: var(--link); /* links on that tinted panel */
+  --muted-2: #869386;   /* influences under covers and in rows: a step dimmer than muted, still easy to read (t36) */
+  --swatch-green: #12201a; /* the three squares of the colour switch: each theme's background */
+  --swatch-light: #f2f5f0;
+  --swatch-black: #0f0f0f;
   --ui: "Atkinson Hyperlegible Next", Verdana, Tahoma, "DejaVu Sans", sans-serif;
   --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the "recto" wordmark and the home headline */
   color-scheme: dark;
@@ -31,6 +35,7 @@
   --line: #c2cdbf;
   --fg: #18261e;
   --muted: #4f5f54;
+  --muted-2: #5c6b60;
   --link: #7a5a12;
   --hl: #dfe7da;
   --bad: #a3392a;
@@ -48,6 +53,7 @@
   --line: #2f2f2f;
   --fg: #e4dfd1;
   --muted: #a09e97;
+  --muted-2: #8a8983;
   --link: #d8b562;
   --hl: #1c1c1c;
   --bad: #e08a7a;
@@ -553,7 +559,9 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .chat-row .button { margin-left: auto; }
 .chat-row > .field { flex: 1; min-width: 0; }
 .chat-row .count + .button { margin-left: 0; }
-.chat-signin { margin: 0 0 4px; font-size: 13px; }
+.chat-signin { margin: 0; font-size: 14px; }   /* same size and spacing as "Sign in to write a review" */
+.chat-signin + .chat-list { border-top: 0; margin-top: 14px; }
+.chat-signin + .chat-list .chat-empty { padding-top: 0; margin-top: 0; }
 .chat-list { overflow-y: auto; min-height: 0; max-height: 640px; padding-right: 4px; border-top: 1px solid var(--line); margin-top: 6px; scrollbar-width: thin; }
 .chat .comment { padding: 5px 0; border: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .chat .comment .who { font-weight: 700; margin-right: 4px; }
@@ -575,7 +583,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 #want-slot .want[aria-pressed="true"] { color: var(--fg); }
 #want-slot .want:hover { text-decoration: underline; }
 .chat .comment:hover .chat-actions, .chat .comment:focus-within .chat-actions { opacity: 1; }
-.chat-empty { font-size: 13px; padding-top: 8px; }
+.chat-empty { font-size: 14px; padding-top: 8px; }
 @media (hover: none) { .chat-actions { opacity: 1; } }
 @media (max-width: 760px) {
   .community-cols { grid-template-columns: 1fr; gap: 8px; }
@@ -780,7 +788,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
    muted under covers so a strip of tiles doesn't get heavy */
 .content-label { color: var(--fg); font-size: 12.5px; }
 td.content-label { font-size: inherit; }
-.strip .s.content-label, .grid .s.content-label { color: var(--muted); font-weight: 400; }
+.inf { color: var(--muted-2); font-size: .92em; }   /* an influence among shared genres (ui.js termHtml) */
 
 /* footer: legal notice and privacy links */
 .site-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 14px 0 24px; font-size: 13px; color: var(--muted); }
@@ -810,7 +818,12 @@ td.content-label { font-size: inherit; }
 /* colour theme switch (footer and phone menu) */
 .theme-pick { white-space: nowrap; }
 .theme-pick button, .plain-link { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); }
-.theme-pick button[aria-pressed="true"] { color: var(--link); }
+.theme-pick .swatch { width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; border: 1px solid var(--muted); }
+.theme-pick .swatch[data-theme-pick="green"] { background: var(--swatch-green); }
+.theme-pick .swatch[data-theme-pick="light"] { background: var(--swatch-light); }
+.theme-pick .swatch[data-theme-pick="black"] { background: var(--swatch-black); }
+.theme-pick .swatch[aria-pressed="true"] { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-pick .swatch:hover { border-color: var(--fg); }
 .theme-pick button:hover, .plain-link:hover { color: var(--fg); }
 .drawer .drawer-tour { display: block; padding: 12px 16px 0; font-size: 13px; text-align: left; }
 .link-button.inline-link { font: inherit; color: var(--link); text-decoration: none; }

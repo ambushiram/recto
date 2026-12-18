@@ -1,31 +1,42 @@
 // tour.js - the tour of the site (18 Dec 2026; notes/2026-12-18-tour.md, tests t37)
-// A first visit, on whatever page, gets a small offer at the bottom of the screen. The tour is 8 steps
+// A first visit, on whatever page, gets a small offer at the bottom of the screen. The tour is 13 steps
 // across pages; each opens its page, outlines one part and explains it in a box fixed to the bottom
 // of the screen. Remembered in this browser: localStorage "recto-tour" once the offer is answered
-// (never offered again), sessionStorage "recto-tour-step" while a tour is running (so it carries on
-// across pages). "Tour" in the footer, the phone menu and About starts it again (layout.js).
+// (never offered again) and "recto-tour-step" while a tour is running, so it carries on across pages
+// (local, not session storage: a link opened from a chat app can land in another tab; a step older
+// than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and About starts it again.
 // layout.js loads this on every page: resumeTour() shows the offer or the current step.
 
 const ANSWERED = "recto-tour";
-const STEP = "recto-tour-step";
+const STEP = "recto-tour-step", STALE = 30 * 60 * 1000;
 
 // page: where the step happens; match: the address it counts as (book pages swap to book-6.html once loaded)
 const STEPS = [
   { page: "index.html", match: /\/(index\.html)?$/, target: ".hero",
-    text: "Every book on recto has a reading profile: its genres, the genres it borrows from (influences) and traits such as pace, tone and how dense the prose is. This tour shows the main pages in 8 steps." },
+    text: "recto is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour goes through each part of the site." },
   { page: "browse.html", match: /\/browse\.html$/, target: ".fbar",
-    text: "Books has the whole catalogue. Include or leave out genres and add traits to narrow it down, for example fast-paced but bleak." },
+    text: "Books has the whole catalogue, shuffled daily. The bar above it narrows it down: genres to include or leave out, when a book was published and traits such as pace or tone." },
+  { page: "browse.html?g=psychological_fiction,-war&from=2000&t=tone:3-4", match: /\/browse\.html$/, target: ".fbar",
+    text: "For example, these filters show psychological fiction published since 2000, on the bleak side, leaving out books about war." },
+  { page: "series-all.html?sort=volumes", match: /\/series-all\.html$/, target: ".fbar",
+    text: "Series has the same filters for whole series, and sorts them by title, author, number of volumes or date. Here the longest series come first." },
   { page: "book.html?id=6", match: /\/book(-\d+)?\.html$/, target: ".band",
     text: "A book page shows the book's genres, its influences (genres it only borrows from) and its traits: where it differs most from the rest of the catalogue." },
   { page: "book.html?id=6", match: /\/book(-\d+)?\.html$/, target: "#similar",
-    text: "Similar books are matched on genres and traits. Further down each book has ratings, reviews and a chat; posting needs an account." },
-  { page: "recommend.html", match: /\/recommend\.html$/, target: ".rec-left",
-    text: "Add a few books you liked and Recommend finds more like them. If your picks point in different directions, it splits them by taste. From your ratings works once you've rated 5 books." },
+    text: "Similar books are matched on genres and traits. Further down each book has ratings, reviews and comments; posting needs an account." },
+  { page: "series.html?id=66", match: /\/series(-\d+)?\.html$/, target: ".vol-rows",
+    text: "Every series has a page with its volumes in reading order, then similar series and books. Recommendations only ever suggest a series' first book." },
+  { page: "recommend.html", match: /\/recommend\.html$/, target: ".adder-box",
+    text: "Add a few books you liked and Recommend finds more like them, or try one of the ready-made sets. From your ratings, beside it, works once you've rated 5 books." },
+  { page: "recommend.html", match: /\/recommend\.html$/, act: 'button[data-set="0"]', target: "#results:not(:empty)",
+    text: "Here the first set (The Stranger, Notes from Underground and The Trial) has been run. Each suggestion lists what it shares with the picks. When picks point in different directions, they're split by taste." },
   { page: "start.html", match: /\/start\.html$/, target: "#quiz",
     text: "Not sure where to begin? Four short questions pick from a list of books that are easy to get into. Every question is optional." },
   { page: "lists.html", match: /\/lists\.html$/, target: "#lists",
     text: "Lists made by recto and by readers. With an account you can make your own and upvote others." },
-  { page: "lists.html", match: /\/lists\.html$/, target: ".site-foot",
+  { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: "#profile-band",
+    text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts." },
+  { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: ".site-foot",
     text: `That's the tour. An account lets you rate, review and make lists (<a href="account.html?mode=signup">create one</a>). Down here you can switch colours or take the tour again.` },
 ];
 
@@ -33,6 +44,10 @@ const store = {
   get: (area, key) => { try { return window[area].getItem(key); } catch { return null; } },
   set: (area, key, value) => { try { value == null ? window[area].removeItem(key) : window[area].setItem(key, value); } catch {} },
 };
+const stepNow = () => {
+  try { const { n, at } = JSON.parse(store.get("localStorage", STEP)); return Date.now() - at < STALE ? n : 0; } catch { return 0; }
+};
+const setStep = n => store.set("localStorage", STEP, n ? JSON.stringify({ n, at: Date.now() }) : null);
 const pageUrl = page => new URL("../" + page, import.meta.url).href;
 
 function clear() {
@@ -56,7 +71,7 @@ function showBox(html, focus) {
 }
 
 function offer() {
-  const box = showBox(`<p class="tour-text">New to recto? A short tour of the main pages, about 2 minutes.</p>
+  const box = showBox(`<p class="tour-text">New to recto? A short tour of the site, about 4 minutes.</p>
     <div class="tour-bar"><button type="button" class="button">Start tour</button><button type="button" class="link-button">No thanks</button></div>`);
   const [start, no] = box.querySelectorAll("button");
   start.addEventListener("click", startTour);
@@ -65,40 +80,53 @@ function offer() {
 
 function endTour() {
   store.set("localStorage", ANSWERED, "taken");
-  store.set("sessionStorage", STEP, null);
+  setStep(0);
   clear();
 }
 
 function go(n) {
-  store.set("sessionStorage", STEP, String(n));
-  const step = STEPS[n - 1];
-  if (step.match.test(location.pathname)) showStep(n, true);
+  const from = STEPS[stepNow() - 1], step = STEPS[n - 1];
+  setStep(n);
+  if (from && from.page === step.page && step.match.test(location.pathname)) showStep(n, true);   // same page: no reload
   else location.href = pageUrl(step.page);
 }
 
-// wait for the part to appear (book pages draw after the data loads), then scroll it near the top
+// the box shows at once; the part is outlined and scrolled to as soon as the page has drawn it
+// (book and profile pages draw after their data loads), and again if the page redraws it
 async function showStep(n, focus) {
-  const step = STEPS[n - 1];
-  let target = null;
-  for (let i = 0; i < 100 && !(target = document.querySelector(step.target)); i++) await new Promise(r => setTimeout(r, 100));
-  if (String(n) !== store.get("sessionStorage", STEP)) return;   // ended or moved on while waiting
-  const last = n === STEPS.length;
+  const step = STEPS[n - 1], last = n === STEPS.length;
   const box = showBox(`<p class="tour-text">${step.text}</p>
     <div class="tour-bar"><span class="tour-count">${n} of ${STEPS.length}</span>
       ${n > 1 ? `<button type="button" class="link-button" data-go="back">Back</button>` : ""}
       <button type="button" class="button" data-go="next">${last ? "Finish" : "Next"}</button>
-      <button type="button" class="link-button" data-go="end">End tour</button></div>`, focus);
+      ${last ? "" : `<button type="button" class="link-button" data-go="end">End tour</button>`}</div>`, focus);
   box.addEventListener("click", event => {
     const which = event.target.closest("[data-go]")?.dataset.go;
     if (which === "back") go(n - 1);
     else if (which === "next") last ? endTour() : go(n + 1);
     else if (which === "end") endTour();
   });
-  if (!target) return;
-  target.classList.add("tour-mark");
   const header = document.querySelector(".top");
-  const topRoom = (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 24;
-  window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - topRoom), behavior: "instant" });
+  const topRoom = () => (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 24;
+  // while the page is still loading, the part can move (the footer, once a profile has drawn): scroll again,
+  // for 5 seconds, unless the reader has started scrolling themselves
+  let acted = !step.act, readerMoved = false;                               // a step can click something first (a ready-made set)
+  const moved = () => { readerMoved = true; };
+  for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, moved, { once: true, passive: true });
+  const scrollTo = target => window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - topRoom()), behavior: "instant" });
+  for (let i = 0; i < 150 && box.isConnected; i++) {                      // up to 15 seconds
+    if (!acted) { const button = document.querySelector(step.act); if (button) { button.click(); acted = true; } }
+    const target = document.querySelector(step.target);
+    if (target && !target.classList.contains("tour-mark")) {
+      document.querySelectorAll(".tour-mark").forEach(el => el.classList.remove("tour-mark"));
+      target.classList.add("tour-mark");
+      scrollTo(target);
+    } else if (target && i < 50 && !readerMoved && Math.abs(target.getBoundingClientRect().top - topRoom()) > 40) {
+      scrollTo(target);   // at the end of the page this goes as far as it can
+    }
+    await new Promise(r => setTimeout(r, 100));
+  }
+  for (const type of ["wheel", "touchstart", "keydown"]) removeEventListener(type, moved);
 }
 
 // "Tour" links (footer, phone menu, About)
@@ -111,10 +139,10 @@ export function startTour() {
 
 // on every page load: carry on a running tour, or offer it once
 export function resumeTour() {
-  const n = Number(store.get("sessionStorage", STEP));
+  const n = stepNow();
   if (n >= 1 && n <= STEPS.length) {
     if (STEPS[n - 1].match.test(location.pathname)) showStep(n, true);
-    else store.set("sessionStorage", STEP, null);   // the reader went elsewhere: the tour ends quietly
+    else setStep(0);   // the reader went elsewhere: the tour ends quietly
     return;
   }
   if (!store.get("localStorage", ANSWERED) && document.getElementById("header")?.dataset.page !== "mod") offer();

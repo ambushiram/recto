@@ -1,4 +1,4 @@
-// moderation.js - reporting reviews, chat messages, profiles and book pages, and the moderator's tools.
+// moderation.js - reporting reviews, comments, profiles and book pages, and the moderator's tools.
 // Anyone signed in can report (up to 30 a day, checked by the database); only moderators can read reports.
 
 import { supabase, myProfile } from "./auth.js";
@@ -22,7 +22,7 @@ export const REASONS = {
   list:    ["Spam", "Offensive or hateful", "Offensive title or description", "Other"],
   list_comment: ["Spam", "Offensive or hateful", "Spoilers", "Other"],
 };
-const WHAT = { review: "review", comment: "message", profile: "profile", book: "book page", list: "list", list_comment: "comment" };
+const WHAT = { review: "review", comment: "comment", profile: "profile", book: "book page", list: "list", list_comment: "comment" };
 // what each reportable thing is stored in (for loading and hiding)
 const TABLE = { review: "reviews", comment: "comments", list: "reader_lists", list_comment: "list_comments" };
 
