@@ -12,7 +12,8 @@ const PAGES = [
   ["genres.html", "Genres", "genres"],
   ["lists.html", "Lists", "lists"],
   ["recommend.html", "Recommend", "recommend"],
-  ["about.html", "About", "about"],
+  ["suggest.html", "Suggest", "suggest"],
+  ["info.html", "Info", "info"],
 ];
 
 // icons for the phone menu: Tabler Icons (MIT licence, tabler.io/icons), outline style, drawn in
@@ -25,7 +26,8 @@ const ICONS = {
   genres: '<path d="M10 3h4v4h-4z"/><path d="M3 17h4v4h-4z"/><path d="M17 17h4v4h-4z"/><path d="M7 17l5 -4l5 4"/><path d="M12 7l0 6"/>',
   lists: '<path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/>',
   recommend: '<path d="M8 16l2 -6l6 -2l-2 6l-6 2"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>',
-  about: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
+  suggest: '<path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/>',
+  info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
   account: '<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>',
 };
 const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg>`;
@@ -148,7 +150,7 @@ function setUpSearch() {
       `<a href="${authorUrl(a)}">${esc(a)}</a>`).join("");
     if (series.length) html += `<div class="dd-label">Series</div>` + series.map(s =>
       `<a href="${seriesUrl(s)}">${esc(s.name)} <span class="sub">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</span></a>`).join("");
-    box.innerHTML = html || `<div class="dd-label">Nothing found</div>`;
+    box.innerHTML = html || `<div class="dd-label">Nothing found</div><a href="suggest.html?title=${encodeURIComponent(q)}">Suggest "${esc(q)}" <span class="sub">as a missing book</span></a>`;
     box.hidden = false;
   });
 

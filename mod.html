@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Moderation · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=46b2222b">
+  <link rel="stylesheet" href="style.css?v=1bd81cc3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -33,15 +33,16 @@
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=6ac2e4d2",
+      "./js/layout.js": "./js/layout.js?v=ab201864",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=3d66d80f",
-      "./js/mydata.js": "./js/mydata.js?v=3fff4115",
+      "./js/moderation.js": "./js/moderation.js?v=8af29afb",
+      "./js/mydata.js": "./js/mydata.js?v=1420d03c",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
-      "./js/tour.js": "./js/tour.js?v=06a514eb",
+      "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/tour.js": "./js/tour.js?v=894347a4",
       "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
@@ -67,6 +68,7 @@
     <button role="tab" data-tab="open" aria-selected="true">Open reports</button>
     <button role="tab" data-tab="closed" aria-selected="false">Closed</button>
     <button role="tab" data-tab="log" aria-selected="false">Log</button>
+    <button role="tab" data-tab="suggestions" aria-selected="false">Suggestions</button>
   </div>
   <div id="mod"><p class="muted">…</p></div>
 </main>
@@ -110,6 +112,7 @@ async function show() {
   try {
     if (tab === "open") await showOpen();
     else if (tab === "closed") await showClosed();
+    else if (tab === "suggestions") await showSuggestions();
     else await showLog();
   } catch (error) {
     box.innerHTML = `<p class="msg">${esc(error.message || "Something went wrong.")}</p>`;
@@ -177,6 +180,50 @@ async function showOpen() {
       }
       el.classList.add("closed");
       el.querySelector(".case-actions").innerHTML = `<span class="muted">Done.</span>`;
+    } catch (error) {
+      el.querySelector(".out").textContent = error.message || "That didn't work.";
+      el.querySelectorAll("button").forEach(x => x.disabled = false);
+    }
+  }));
+}
+
+// suggestions from readers: waiting ones to decide (the same book from several readers as one case),
+// then accepted books not on recto yet, ready to paste into data/books.csv
+async function showSuggestions() {
+  const S = await import("./js/suggest.js");
+  const [waiting, accepted] = await Promise.all([S.suggestionsFor(["waiting"]), S.suggestionsFor(["accepted"])]);
+  const ids = [...new Set(waiting.map(s => s.user_id))];
+  const names = await S.usernames(ids);
+  const groups = S.groupSuggestions(waiting);
+  const lines = S.csvLines(db, accepted), series = S.notYetAdded(db, accepted, "series");
+  box.innerHTML = (groups.length ? `<p class="muted">${groups.length} waiting, most asked for first.</p>` : `<p class="muted mod-empty">No suggestions waiting.</p>`) +
+    groups.map((g, i) => {
+      const s = g.first, many = g.items.length > 1, book = s.kind === "book" || s.kind === "series";
+      const who = many ? `${g.items.length} readers` : esc(names[s.user_id] || "deleted");
+      return `<article class="case sug-case" data-i="${i}">
+        <p class="case-what">${S.what(s)} <span class="muted">· ${book ? S.KINDS[s.kind] + " · " : ""}${who}, ${when(s.created_at)}</span></p>
+        ${book ? g.items.filter(x => x.note).map(x => `<blockquote class="case-text">${esc(x.note)}</blockquote>`).join("") : s.note.length > 160 ? `<blockquote class="case-text">${esc(s.note)}</blockquote>` : ""}
+        <div class="case-actions"><button class="button small" data-act="accepted">Accept</button>
+          ${book ? `<button class="button plain small" data-act="already_there">Already on recto</button>` : ""}
+          <button class="button plain small" data-act="turned_down">Turn down</button><span class="out" aria-live="polite"></span></div>
+      </article>`;
+    }).join("") +
+    `<h2 class="sug-head">Accepted, not on recto yet</h2>
+     ${lines.length ? `<p class="muted">Lines for data/books.csv (the scorer picks the form):</p><textarea class="field sug-csv" id="sug-csv" rows="${Math.min(12, lines.length + 1)}" readonly>${esc(lines.join("\n"))}</textarea>
+       <p><button class="button plain small" type="button" id="sug-copy">Copy</button></p>` : `<p class="muted">No accepted books waiting to be added.</p>`}
+     ${series.length ? `<p class="muted">Series to add by hand: ${series.map(s => `${esc(s.title)} (${esc(s.author)})`).join(", ")}</p>` : ""}`;
+  document.getElementById("sug-copy")?.addEventListener("click", () => navigator.clipboard?.writeText(document.getElementById("sug-csv").value));
+  box.querySelectorAll(".sug-case").forEach(el => el.addEventListener("click", async e => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const g = groups[+el.dataset.i], act = b.dataset.act;
+    let reason = "";
+    if (act === "turned_down") { reason = prompt("Why? The reader sees this (optional).", "") ; if (reason === null) return; }
+    el.querySelectorAll("button").forEach(x => x.disabled = true);
+    try {
+      await S.decide(g.items.map(x => x.id), act, reason.trim().slice(0, 500));
+      el.classList.add("closed");
+      el.querySelector(".case-actions").innerHTML = `<span class="muted">${act === "accepted" ? "Accepted." : act === "already_there" ? "Marked as already on recto." : "Turned down."}</span>`;
     } catch (error) {
       el.querySelector(".out").textContent = error.message || "That didn't work.";
       el.querySelectorAll("button").forEach(x => x.disabled = false);

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta http-equiv="refresh" content="0; url=info.html">
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -9,8 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
-  <meta name="description" content="Books, reading profiles and recommendations.">
-  <meta property="og:site_name" content="recto">
+    <meta property="og:site_name" content="recto">
   <meta property="og:title" content="recto">
   <meta property="og:description" content="Books, reading profiles and recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
@@ -18,9 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <title>About · recto</title>
+  <title>Info · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=46b2222b">
+  <link rel="stylesheet" href="style.css?v=1bd81cc3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -32,15 +33,16 @@
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=6ac2e4d2",
+      "./js/layout.js": "./js/layout.js?v=ab201864",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=3d66d80f",
-      "./js/mydata.js": "./js/mydata.js?v=3fff4115",
+      "./js/moderation.js": "./js/moderation.js?v=8af29afb",
+      "./js/mydata.js": "./js/mydata.js?v=1420d03c",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
-      "./js/tour.js": "./js/tour.js?v=06a514eb",
+      "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/tour.js": "./js/tour.js?v=894347a4",
       "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
@@ -58,53 +60,8 @@
   </script>
 </head>
 <body>
-<div id="header" data-page="about"></div>
-<div class="page">
-<main id="main">
-  <article class="prose">
-    <h1>About recto</h1>
-    <h2>What recto is</h2>
-    <p>recto is an alternative to the larger, more established book sites. Its focus is on complex, deep and thought-provoking books rather than on whatever is currently most popular. Many of its features are meant to help books that are less popular, but still great, find readers.</p>
-    <p>The community it aims for will most likely be small, but dedicated, mature and respectful. The rules below exist to keep it that way.</p>
-    <p>New here? The <button type="button" class="link-button inline-link" data-tour-start>tour of the site</button> goes through each part of the site in about 4 minutes.</p>
-
-    <h2>How recommendations work</h2>
-    <p>Every book has a reading profile, which describes things like its pace, tone and density, and a place in a tree of genres. When you enter books you liked, recto groups them by taste, finds books that match each group and shows what each suggestion has in common with your picks. If your picks have little in common, it says so and suggests books for each group separately.</p>
-    <p>Once you've rated 5 books, the Recommend page also suggests books from your own ratings. Once you've rated 20 books, your profile also lists readers whose taste is close to yours, which only you can see (you can switch this off in Settings).</p>
-    <p>The reading profiles and genres are currently generated from a fixed set of criteria. A later version will let readers vote on them, so they reflect the community over time.</p>
-
-    <h2>Content</h2>
-    <p>recto doesn't include works whose only purpose is sexual arousal. Works with sexual content are included when there's more to them (story, characters, ideas), and those with explicit sexual content are labelled "Explicit sex" (under Content notes on their page). No work that presents minors in a sexual way meant to arouse is included. Works that depict abuse as abuse are a different matter.</p>
-
-    <h2>Rules</h2>
-    <p>For reviews, comments, lists and profiles:</p>
-    <ul>
-      <li>Disagree with opinions as much as you like, but don't attack the people who hold them.</li>
-      <li>No harassment, slurs, spam or coordinated attacks on other users.</li>
-      <li>Reviews should be about the book, not about the author's personal life, its fans or its adaptations.</li>
-      <li>Mark spoilers.</li>
-      <li>No sexual content involving minors.</li>
-      <li>Use one account per person. Don't rate books you haven't read, and don't coordinate ratings with others.</li>
-    </ul>
-    <p>Breaking these rules can lead to removed content, warnings, a temporary suspension and, for serious or repeated cases, a permanent ban. To point out a review, comment, list or profile that breaks them, use its Report link.</p>
-
-    <h2 id="plans">Plans</h2>
-    <p>Plans further out are more likely to change.</p>
-    <ul>
-      <li><b>1.0</b>: 349 books with reading profiles, recommendations, browsing, lists, series pages and author pages</li>
-      <li><b>1.1</b>: descriptions for every series and genre, and genre pages</li>
-      <li><b>2.0 (current)</b>: about 2,500 books, accounts, ratings, reviews, profiles, recommendations from your ratings, reader-made lists, importing ratings and moderation</li>
-      <li><b>2.1</b>: charts by year, genre, popularity and rating</li>
-      <li><b>2.2</b>: voting on genres and reading profiles; suggesting missing books</li>
-      <li><b>3.0</b>: manga, light novels and visual novels</li>
-    </ul>
-  </article>
-</main>
-</div>
-<script type="module">
-import { renderHeader } from "./js/layout.js";
-renderHeader();
-
-</script>
+<!-- About was renamed Info on 18 Dec 2026; old links (and their #section) land there. -->
+<script>location.replace("info.html" + location.hash);</script>
+<p>This page has moved to <a href="info.html">Info</a>.</p>
 </body>
 </html>

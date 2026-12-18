@@ -34,7 +34,7 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=46b2222b">
+  <link rel="stylesheet" href="style.css?v=1bd81cc3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -46,15 +46,16 @@
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=6ac2e4d2",
+      "./js/layout.js": "./js/layout.js?v=ab201864",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=3d66d80f",
-      "./js/mydata.js": "./js/mydata.js?v=3fff4115",
+      "./js/moderation.js": "./js/moderation.js?v=8af29afb",
+      "./js/mydata.js": "./js/mydata.js?v=1420d03c",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=18a41da5",
-      "./js/tour.js": "./js/tour.js?v=06a514eb",
+      "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/tour.js": "./js/tour.js?v=894347a4",
       "./js/ui.js": "./js/ui.js?v=089d5b56",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=870a797a",
@@ -136,7 +137,7 @@ function signUpView() {
       <label>Email <input class="field" name="email" type="email" autocomplete="email" required></label>
       <label>Password <input class="field" name="password" type="password" autocomplete="new-password" minlength="8" required>
         <span class="help">At least 8 characters, with letters and digits.</span></label>
-      <p class="help">By creating an account you agree to the <a href="about.html">rules on the About page</a>. How your data is handled is in the <a href="privacy.html">privacy policy</a>. You must be at least 16.</p>
+      <p class="help">By creating an account you agree to the <a href="info.html">rules on the Info page</a>. How your data is handled is in the <a href="privacy.html">privacy policy</a>. You must be at least 16.</p>
       <button class="button" type="submit">Create account</button>
       <div class="out"></div>
     </form>
@@ -233,7 +234,7 @@ function settingsView(me, note = "") {
 
     <section>
       <h2>Your data</h2>
-      <p class="help">One file (JSON) with your account details, ratings, reviews, comments, lists, votes, favourites, Want to read list and matches.</p>
+      <p class="help">One file (JSON) with your account details, ratings, reviews, comments, lists, votes, favourites, Want to read list, matches and suggestions.</p>
       <p><button class="button plain" id="download-data" type="button">Download my data</button></p>
       <div class="out" id="download-out"></div>
       <p class="help import-help">Import ratings from a CSV file: many book sites let you export your library as one.
@@ -243,6 +244,11 @@ function settingsView(me, note = "") {
     </section>
     </div>
     <div>
+    <section id="suggestions" hidden>
+      <h2>Your suggestions</h2>
+      <div id="suggestion-rows"></div>
+    </section>
+
     <section>
       <h2>Password</h2>
       <form class="form" id="password">
@@ -256,7 +262,7 @@ function settingsView(me, note = "") {
       <h2>Sign out or delete</h2>
       <p><button class="button plain" id="signout">Sign out</button></p>
       <form class="form" id="delete">
-        <p class="help">Deleting your account removes your profile, ratings, reviews, comments, lists, votes, favourites, Want to read list and matches for good.</p>
+        <p class="help">Deleting your account removes your profile, ratings, reviews, comments, lists, votes, favourites, Want to read list, matches and suggestions for good.</p>
         <label>Type your username to confirm <input class="field" name="confirm" autocomplete="off" required></label>
         <button class="button danger" type="submit">Delete my account</button>
         <div class="out"></div>
@@ -312,12 +318,41 @@ function settingsView(me, note = "") {
       });
     } catch (error) { box.innerHTML = message(explain(error)); }
   });
+  showSuggestions(me);
   document.getElementById("signout").addEventListener("click", async () => { await signOut(); go(""); });
   form("delete", async data => {
     if (data.get("confirm").trim() !== me.username) throw new Error("That isn't your username.");
     await deleteAccount();
     signInView(message("Your account has been deleted.", true));
   });
+}
+
+// "Your suggestions": hidden while the table doesn't exist yet (before the SQL is run)
+async function showSuggestions(me) {
+  const section = document.getElementById("suggestions"), list = document.getElementById("suggestion-rows");
+  let S, rows, db;
+  try {
+    const [mod, D] = await Promise.all([import("./js/suggest.js"), import("./js/data.js")]);
+    S = mod;
+    [rows, db] = await Promise.all([S.mySuggestions(me), D.loadData()]);
+  } catch { return; }
+  section.hidden = false;
+  const draw = () => {
+    list.innerHTML = rows.length ? rows.map(s => `<div class="sug-row" data-id="${s.id}"><span class="sug-what">${S.what(s)}</span>
+        <span class="sug-status">${S.statusHtml(db, s)}${s.status === "waiting" ? ` <button class="link-button" type="button">Take back</button>` : ""}</span></div>`).join("")
+        + `<p class="help"><a href="suggest.html">Suggest something else</a></p>`
+      : `<p class="help">You haven't suggested anything yet. <a href="suggest.html">Suggest a book or an idea</a></p>`;
+  };
+  draw();
+  list.addEventListener("click", async e => {
+    const b = e.target.closest(".sug-row button");
+    if (!b || !confirm("Take back this suggestion?")) return;
+    const id = +b.closest(".sug-row").dataset.id;
+    b.disabled = true;
+    try { await S.takeBack(id); rows = rows.filter(s => s.id !== id); draw(); }
+    catch (error) { b.disabled = false; b.insertAdjacentHTML("afterend", `<span class="msg-inline">${esc(explain(error))}</span>`); }
+  });
+  if (location.hash === "#suggestions") section.scrollIntoView();
 }
 
 try {

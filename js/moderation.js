@@ -15,7 +15,7 @@ const check = ({ data, error }) => { if (error) throw error; return data; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export const REASONS = {
-  review:  ["Spam", "Offensive or hateful", "Spoilers without a warning", "Not about the book", "Other"],
+  review:  ["Spam", "Offensive or hateful", "Spoilers without a warning", "Not about the book", "Belongs in Comments", "Other"],
   comment: ["Spam", "Offensive or hateful", "Spoilers without a warning", "Other"],
   profile: ["Offensive username", "Spam account", "Other"],
   book:    ["Wrong cover", "Wrong details or description", "Duplicate book", "Other"],

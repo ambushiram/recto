@@ -4,7 +4,7 @@
 // of the screen. Remembered in this browser: localStorage "recto-tour" once the offer is answered
 // (never offered again) and "recto-tour-step" while a tour is running, so it carries on across pages
 // (local, not session storage: a link opened from a chat app can land in another tab; a step older
-// than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and About starts it again.
+// than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and Info starts it again.
 // layout.js loads this on every page: resumeTour() shows the offer or the current step.
 
 const ANSWERED = "recto-tour";
@@ -129,7 +129,7 @@ async function showStep(n, focus) {
   for (const type of ["wheel", "touchstart", "keydown"]) removeEventListener(type, moved);
 }
 
-// "Tour" links (footer, phone menu, About)
+// "Tour" links (footer, phone menu, Info)
 export function startTour() {
   store.set("localStorage", ANSWERED, "taken");
   const opener = document.getElementById("menu-open");
