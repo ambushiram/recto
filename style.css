@@ -218,6 +218,9 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 @media (max-width: 760px) { .book-list { grid-template-columns: minmax(0, 1fr); } }
 
 /* Settings: account and privacy on the left, password and leaving on the right */
+/* Settings is wider than the sign-in forms (.account, 520px) so each column has room; a long email wraps */
+.account.settings { max-width: 960px; }
+.account.settings .info td { overflow-wrap: anywhere; }
 .settings-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: start; }
 .settings-cols section + section { margin-top: 20px; }
 @media (max-width: 760px) { .settings-cols { grid-template-columns: minmax(0, 1fr); } }

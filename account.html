@@ -34,7 +34,7 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=8c712a33">
+  <link rel="stylesheet" href="style.css?v=3abde0de">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -211,6 +211,7 @@ function newPasswordView() {
 
 function settingsView(me, note = "") {
   document.title = "Settings · recto";
+  box.classList.add("settings");   // two columns need more room than the narrow sign-in forms
   const since = new Date(me.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   show(`
     <h1>Settings</h1>
