@@ -62,10 +62,13 @@ export const authorUrl = name => `author.html?name=${encodeURIComponent(authorKe
 export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 
 // Cover image, or a plain block with the title when there's no cover.
-// covers.json has Open Library's large size (-L, ~500px wide). Small covers get the medium size
-// (-M, ~180px) and let the browser take the large one only where a cover is shown big
-// (phone grids on sharp screens). large = true (book and series pages) always uses -L.
+// Since 18 Dec 2026 covers are kept on recto itself (covers/38.webp?v=..., 400px wide; see
+// scripts/host_covers.py). A cover not saved yet still comes from Open Library: its large size
+// (-L, ~500px wide) for big covers, the medium size (-M, ~180px) for small ones, with the large
+// one where a cover is shown big (phone grids on sharp screens). large = true: book and series pages.
 export function cover(book, large = false) {
+  if (book.cover && book.cover.startsWith("covers/"))
+    return `<img class="cover" src="${esc(book.cover)}" alt="" loading="lazy" decoding="async">`;
   if (book.cover && !large && /-L\.jpg$/.test(book.cover)) {
     const medium = book.cover.replace(/-L\.jpg$/, "-M.jpg");
     return `<img class="cover" src="${esc(medium)}" srcset="${esc(medium)} 180w, ${esc(book.cover)} 500w"

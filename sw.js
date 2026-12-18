@@ -1,19 +1,21 @@
 // sw.js - lets recto install as an app and open pages you've visited without a connection
 // (decided 18 Dec 2026). Only files from recto itself are kept (since 18 Dec 2026 that includes the
-// supabase-js library, docs/js/supabase-lib.js); Supabase and covers always go to the network.
+// supabase-js library and the covers kept on recto); Supabase and Open Library always go to the network.
 //   Pages (.html): network first, the kept copy only when offline.
 //   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file.
+//   Covers (covers/38.webp?v=..., host_covers.py): the same, in their own store of up to MAX_COVERS,
+//   so browsing many covers never pushes the site's scripts and data out.
 //   Older fingerprints stay (pages kept for offline use still name them in their import map) until
 //   the cache holds MAX_FILES files; then the oldest kept go first.
 //   Anything else of ours: network first.
 // To switch this off for everyone: replace this file with one that only calls
 // self.registration.unregister() and deletes its caches, then publish.
-const PAGES = "recto-pages-v1", FILES = "recto-files-v1", MAX_PAGES = 80, MAX_FILES = 400;
+const PAGES = "recto-pages-v1", FILES = "recto-files-v1", COVERS = "recto-covers-v1", MAX_PAGES = 80, MAX_FILES = 400, MAX_COVERS = 800;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    for (const name of await caches.keys()) if (name.startsWith("recto-") && ![PAGES, FILES].includes(name)) await caches.delete(name);
+    for (const name of await caches.keys()) if (name.startsWith("recto-") && ![PAGES, FILES, COVERS].includes(name)) await caches.delete(name);
     await self.clients.claim();
   })());
 });
@@ -21,19 +23,19 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
-  if (url.searchParams.has("v")) event.respondWith(versioned(req));
+  if (url.searchParams.has("v")) event.respondWith(url.pathname.includes("/covers/") ? versioned(req, COVERS, MAX_COVERS) : versioned(req));
   else event.respondWith(networkFirst(req, req.mode === "navigate" || url.pathname.endsWith(".html") ? PAGES : FILES));
 });
 
-async function versioned(req) {
-  const cache = await caches.open(FILES);
+async function versioned(req, name = FILES, max = MAX_FILES) {
+  const cache = await caches.open(name);
   const kept = await cache.match(req);
   if (kept) return kept;
   const res = await fetch(req);
   if (res.ok) {
     await cache.put(req, res.clone());
     const all = await cache.keys();                     // oldest first
-    for (const old of all.slice(0, Math.max(0, all.length - MAX_FILES))) await cache.delete(old);
+    for (const old of all.slice(0, Math.max(0, all.length - max))) await cache.delete(old);
   }
   return res;
 }
