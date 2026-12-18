@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Moderation · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=0fda37af">
+  <link rel="stylesheet" href="style.css?v=b4b096c3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -30,10 +30,12 @@
       "./js/engine.js": "./js/engine.js?v=1ed0d204",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=be03ea28",
-      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
-      "./js/mydata.js": "./js/mydata.js?v=098fd5d7",
+      "./js/moderation.js": "./js/moderation.js?v=3cb14d3c",
+      "./js/mydata.js": "./js/mydata.js?v=2a498180",
       "./js/ratings.js": "./js/ratings.js?v=466f8cd6",
+      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
       "./js/ui.js": "./js/ui.js?v=14eb8a9e",
@@ -116,6 +118,12 @@ function subject(c) {
   const bookLink = book ? `<a href="${bookUrl(book)}${c.type === "review" ? "#reviews" : c.type === "comment" ? "#comments" : ""}">${esc(book.title)}</a>` : "";
   if (c.type === "book") return `Book page: ${bookLink || `id ${esc(c.id)} (not in the catalogue)`}`;
   if (c.type === "profile") return `Profile: ${userLink(c.author)}`;
+  if (c.type === "list" || c.type === "list_comment") {
+    const hidden = c.target?.hidden ? ` <span class="tag-hidden">Hidden</span>` : "";
+    if (!c.target) return `${c.type === "list" ? "List" : "List comment"} (already deleted)`;
+    const listId = c.type === "list" ? c.target.id : c.target.list_id;
+    return `${c.type === "list" ? `List <a href="list.html?l=${listId}">${esc(c.target.title)}</a>` : `Comment on <a href="list.html?l=${listId}">a list</a>`} by ${userLink(c.author)}${hidden}`;
+  }
   if (!c.target) return `${c.type === "review" ? "Review" : "Chat message"} (already deleted by its author)`;
   return `${c.type === "review" ? "Review" : "Chat message"} by ${userLink(c.author)} on ${bookLink}${c.target.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}`;
 }
@@ -127,7 +135,7 @@ async function showOpen() {
     cases.map((c, i) => {
       const banned = c.author && c.author.banned_until && new Date(c.author.banned_until) > new Date();
       const actions = [];
-      if ((c.type === "review" || c.type === "comment") && c.target && !c.target.hidden) actions.push(`<button class="button small" data-act="hide">Hide it</button>`);
+      if (["review", "comment", "list", "list_comment"].includes(c.type) && c.target && !c.target.hidden) actions.push(`<button class="button small" data-act="hide">Hide it</button>`);
       if (c.type === "book") actions.push(`<button class="button small" data-act="done">Fixed it</button>`);
       if (c.author && c.author.id !== me.id) {
         if (banned) actions.push(`<span class="muted">Suspended until ${new Date(c.author.banned_until).toLocaleDateString("en-GB")}</span>`);
@@ -137,7 +145,7 @@ async function showOpen() {
       actions.push(`<button class="button plain small" data-act="dismiss">Nothing wrong, dismiss</button>`);
       return `<article class="case" data-i="${i}">
         <p class="case-what">${subject(c)} <span class="case-count">${c.reports.length} ${c.reports.length === 1 ? "report" : "reports"}</span></p>
-        ${c.target ? `<blockquote class="case-text">${esc(c.target.body.length > 600 ? c.target.body.slice(0, 600) + "…" : c.target.body)}</blockquote>` : ""}
+        ${c.target ? (t => `<blockquote class="case-text">${esc(t.length > 600 ? t.slice(0, 600) + "…" : t)}</blockquote>`)(c.target.body ?? [c.target.title, c.target.description].filter(Boolean).join("\n\n")) : ""}
         <ul class="case-reports">${c.reports.map(r => `<li><b>${esc(r.reason)}</b>${r.note ? `: ${esc(r.note)}` : ""}
           <span class="muted">· ${esc(r.reporterName)}, ${when(r.created_at)}</span></li>`).join("")}</ul>
         <div class="case-actions">${actions.join(" ")}<span class="out" aria-live="polite"></span></div>

@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=0fda37af">
+  <link rel="stylesheet" href="style.css?v=b4b096c3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -29,10 +29,12 @@
       "./js/engine.js": "./js/engine.js?v=1ed0d204",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=be03ea28",
-      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
-      "./js/mydata.js": "./js/mydata.js?v=098fd5d7",
+      "./js/moderation.js": "./js/moderation.js?v=3cb14d3c",
+      "./js/mydata.js": "./js/mydata.js?v=2a498180",
       "./js/ratings.js": "./js/ratings.js?v=466f8cd6",
+      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
       "./js/ui.js": "./js/ui.js?v=14eb8a9e",
@@ -62,29 +64,157 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
-import { esc, cover, bookUrl, formatYear, showError, NotFound, showShareAddress } from "./js/ui.js";
+import { esc, cover, bookUrl, formatYear, showError, NotFound, showShareAddress, searchItems } from "./js/ui.js";
 
 const box = document.getElementById("list");
+const when = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const bookLine = (book, note, tools = "") => `
+  <li${tools ? ` data-book="${book.id}"` : ""}><a class="row" href="${bookUrl(book)}">
+    ${cover(book)}
+    <div>
+      <span class="t">${esc(book.title)}</span> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
+      <div style="margin-top:3px">${esc(book.tagline)}</div>
+      ${note ? `<p class="lb-note">${esc(note)}</p>` : ""}
+    </div>
+  </a>${tools}</li>`;
+
 try {
   const db = await loadData();
-  const list = db.listById[Number(param("id"))];
-  if (!list) throw new NotFound("There's no list with this address.", "List not found");
-  document.title = `${list.title} · recto`;
-  showShareAddress(`list-${list.id}.html`);
-  box.innerHTML = `
-    <p class="muted" style="margin:0"><a href="lists.html">Lists</a></p>
-    <h1>${esc(list.title)}</h1>
-    <p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>
-    <ol class="ranked" style="max-width:820px">${list.books.map(book => `
-      <li><a class="row" href="${bookUrl(book)}">
-        ${cover(book)}
-        <div>
-          <span class="t">${esc(book.title)}</span> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
-          <div style="margin-top:3px">${esc(book.tagline)}</div>
-        </div>
-      </a></li>`).join("")}</ol>`;
+  if (param("l")) await readerList(db, Number(param("l")));
+  else {
+    // recto's own lists (data/lists.json)
+    const list = db.listById[Number(param("id"))];
+    if (!list) throw new NotFound("There's no list with this address.", "List not found");
+    document.title = `${list.title} · recto`;
+    showShareAddress(`list-${list.id}.html`);
+    box.innerHTML = `
+      <p class="muted" style="margin:0"><a href="lists.html">Lists</a> › recto lists</p>
+      <h1>${esc(list.title)}</h1>
+      <p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>
+      <ol class="ranked list-books" style="max-width:820px">${list.books.map(b => bookLine(b, "")).join("")}</ol>`;
+  }
 } catch (error) {
   showError(box, error);
+}
+
+// a list a reader made: upvotes and comments for others, editing for its owner
+async function readerList(db, id) {
+  const [L, { myProfile }, M] = await Promise.all([import("./js/readerlists.js"), import("./js/auth.js"), import("./js/moderation.js")]);
+  const [list, me] = await Promise.all([L.getList(id), myProfile()]);
+  if (!list) throw new NotFound("There's no list with this address. It may have been deleted.", "List not found");
+  const own = me && me.id === list.user_id;
+  let editing = own && param("edit") === "1";
+  let [votes, voted] = await Promise.all([L.voteCount(id), L.myVote(id)]);
+  document.title = `${list.title} · recto`;
+
+  function render() {
+    const books = list.books.filter(b => db.bookById[b.book_id]);
+    const tools = (b, i) => editing ? `<div class="lb-tools">
+        <button class="link-button lb-up" type="button" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+        <button class="link-button lb-down" type="button" ${i === books.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+        <button class="link-button lb-note-edit" type="button">${b.note ? "Edit note" : "Add a note"}</button>
+        <button class="link-button lb-remove" type="button">Remove</button></div>` : "";
+    box.innerHTML = `
+      <p class="muted" style="margin:0"><a href="lists.html">Lists</a> › Readers' lists</p>
+      ${editing ? `<form id="list-meta" class="new-list-form">
+          <label>Title <input class="field" id="edit-title" required minlength="3" maxlength="${L.TITLE_MAX}" value="${esc(list.title)}"></label>
+          <label>Description <textarea class="field" id="edit-desc" rows="2" maxlength="${L.DESC_MAX}">${esc(list.description)}</textarea></label>
+          <p><button class="button" type="submit">Save</button> <span class="out" id="meta-out"></span></p></form>`
+        : `<h1>${esc(list.title)}</h1>${list.description ? `<p class="list-desc">${esc(list.description)}</p>` : ""}`}
+      <p class="muted list-by">by <a href="profile.html?u=${encodeURIComponent(list.username)}">${esc(list.username)}</a> ·
+        ${books.length} ${books.length === 1 ? "book" : "books"} · updated ${when(list.updated_at)}${list.hidden ? ` · <span class="tag-hidden">Hidden</span>` : ""}</p>
+      <p class="list-actions">
+        ${own ? `<button class="link-button" type="button" id="edit-list">${editing ? "Done editing" : "Edit list"}</button>`
+              : me ? `<button class="button plain small" type="button" id="list-vote" aria-pressed="${voted}">${voted ? "Upvoted" : "Upvote"}</button>` : ""}
+        <span class="muted" id="vote-count">${votes > 0 ? `${votes} ${votes === 1 ? "upvote" : "upvotes"}` : ""}</span>
+        ${me && !own ? `<button class="link-button side" type="button" id="report-list">Report</button>` : ""}
+      </p>
+      ${editing ? `<div class="lb-add-row"><input class="field" id="lb-add" placeholder="Add a book: title or author" autocomplete="off"
+          ${books.length >= L.LIST_BOOKS_MAX ? "disabled" : ""}><div class="lb-hits" id="lb-hits"></div></div>` : ""}
+      <ol class="ranked list-books" style="max-width:820px">${books.map((b, i) => bookLine(db.bookById[b.book_id], b.note, tools(b, i) || " ")).join("")}</ol>
+      ${!books.length ? `<p class="muted">${own ? "No books yet. Add some above." : "No books yet."}</p>` : ""}
+      ${editing ? `<p><button class="link-button danger" type="button" id="delete-list">Delete this list</button></p>` : ""}
+      <section class="list-comments-wrap"><h2>Comments</h2>
+        ${me ? `<form class="chat-form" id="list-comment-form"><div class="chat-row">
+            <input class="field" id="list-comment-text" maxlength="${L.LIST_COMMENT_MAX}" placeholder="Write a comment" required>
+            <button class="button small" type="submit">Send</button></div><p class="out" id="comment-out"></p></form>`
+            : `<p class="muted"><a href="account.html">Sign in</a> to comment.</p>`}
+        <div id="list-comments"></div></section>`;
+    wire(books);
+    renderComments();
+  }
+
+  async function renderComments() {
+    const out = document.getElementById("list-comments");
+    const rows = (await L.listComments(id)).filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
+    out.innerHTML = rows.length ? rows.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
+        <span class="chat-time">${when(c.created_at)}</span>
+        <a href="profile.html?u=${encodeURIComponent(c.username)}">${esc(c.username)}</a>${c.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}
+        <span class="chat-text">${esc(c.body)}</span>
+        <span class="chat-actions">
+          ${me && (c.user_id === me.id || own || me.is_moderator) ? `<button class="link-button" data-delete>delete</button>` : ""}
+          ${me && c.user_id !== me.id ? `<button class="link-button" data-report data-who="${esc(c.username)}">report</button>` : ""}
+        </span></div>`).join("") : `<p class="muted chat-empty">No comments yet.</p>`;
+    out.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", async () => {
+      await L.deleteListComment(Number(b.closest("[data-id]").dataset.id)); renderComments();
+    }));
+    out.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () =>
+      M.openReport("list_comment", b.closest("[data-id]").dataset.id, `Comment by ${b.dataset.who} on "${list.title}"`)));
+  }
+
+  function wire(books) {
+    const $ = x => document.getElementById(x);
+    $("edit-list")?.addEventListener("click", () => { editing = !editing; render(); });
+    $("report-list")?.addEventListener("click", () => M.openReport("list", id, `"${list.title}" by ${list.username}`));
+    $("list-vote")?.addEventListener("click", async e => {
+      e.currentTarget.disabled = true;
+      await L.setVote(id, !voted);
+      votes += voted ? -1 : 1; voted = !voted; render();
+    });
+    $("list-comment-form")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      try { await L.addListComment(id, $("list-comment-text").value); $("list-comment-text").value = ""; renderComments(); }
+      catch (error) { $("comment-out").textContent = error.message; }
+    });
+    $("list-meta")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const changes = { title: $("edit-title").value.trim(), description: $("edit-desc").value.trim() };
+      try { await L.saveList(id, changes); Object.assign(list, changes); $("meta-out").textContent = "Saved."; document.title = `${list.title} · recto`; }
+      catch (error) { $("meta-out").textContent = error.message; }
+    });
+    $("delete-list")?.addEventListener("click", async () => {
+      if (!confirm(`Delete "${list.title}"? Its comments and upvotes go with it. This can't be undone.`)) return;
+      await L.deleteList(id); location.href = "lists.html";
+    });
+    const add = $("lb-add"), hits = $("lb-hits");
+    add?.addEventListener("input", () => {
+      const q = add.value.trim();
+      const have = new Set(list.books.map(b => b.book_id));
+      const found = q.length < 2 ? [] : searchItems(db.books.filter(b => !have.has(b.id)), q, 8, x => x.title, x => x.author);
+      hits.innerHTML = found.map(b => `<button type="button" class="lb-hit" data-id="${b.id}">${esc(b.title)} <span class="muted">${esc(b.author)}</span></button>`).join("");
+    });
+    hits?.addEventListener("click", async e => {
+      const b = e.target.closest(".lb-hit"); if (!b) return;
+      const position = Math.max(0, ...list.books.map(x => x.position)) + 1;
+      await L.addBook(id, Number(b.dataset.id), position);
+      list.books.push({ book_id: Number(b.dataset.id), position, note: "" });
+      render(); document.getElementById("lb-add")?.focus();
+    });
+    document.querySelectorAll(".list-books li[data-book]").forEach((li, i) => {
+      const entry = books[i];
+      li.querySelector(".lb-remove")?.addEventListener("click", async () => {
+        await L.removeBook(id, entry.book_id); list.books = list.books.filter(b => b !== entry); render();
+      });
+      li.querySelector(".lb-up")?.addEventListener("click", async () => { await L.swapBooks(id, entry, books[i - 1]); list.books.sort((a, b) => a.position - b.position); render(); });
+      li.querySelector(".lb-down")?.addEventListener("click", async () => { await L.swapBooks(id, entry, books[i + 1]); list.books.sort((a, b) => a.position - b.position); render(); });
+      li.querySelector(".lb-note-edit")?.addEventListener("click", async () => {
+        const note = prompt("A short note about this book (up to 300 characters; empty removes it):", entry.note || "");
+        if (note === null) return;
+        await L.setNote(id, entry.book_id, note.slice(0, L.NOTE_MAX)); entry.note = note.trim().slice(0, L.NOTE_MAX); render();
+      });
+    });
+  }
+  render();
 }
 </script>
 </body>

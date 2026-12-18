@@ -12,7 +12,7 @@ const rows = async (table, columns, me) => {
 };
 
 export async function myData(me) {
-  const [db, ratings, reviews, comments, votes, favourites, wants] = await Promise.all([
+  const [db, ratings, reviews, comments, votes, favourites, wants, lists, listComments, listVotes] = await Promise.all([
     loadData(),
     rows("ratings", "user_id, book_id, stars, updated_at", me),
     rows("reviews", "user_id, id, book_id, body, has_spoilers, created_at, edited_at, hidden", me),
@@ -20,7 +20,14 @@ export async function myData(me) {
     rows("review_votes", "user_id, review_id, value", me),
     rows("favourites", "user_id, book_id, position", me),
     rows("want_to_read", "user_id, book_id, created_at", me).catch(() => []),   // before the list existed
+    rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me).catch(() => []),
+    rows("list_comments", "user_id, list_id, body, created_at, hidden", me).catch(() => []),
+    rows("list_votes", "user_id, list_id", me).catch(() => []),
   ]);
+  const ownLists = lists.filter(l => l.user_id === me.id);
+  const listBooks = ownLists.length
+    ? (await supabase.from("list_books").select("list_id, book_id, position, note").in("list_id", ownLists.map(l => l.id))).data || []
+    : [];
   // the database already only returns this reader's rows; the filter is a second safeguard
   const mine = list => list.filter(r => r.user_id === me.id).map(({ user_id, ...rest }) => rest);
   const book = id => { const b = db.bookById[id]; return b ? { title: b.title, author: b.author } : { title: null, author: null }; };
@@ -39,6 +46,12 @@ export async function myData(me) {
       written_at: c.created_at, hidden_by_moderator: c.hidden })),
     want_to_read: mine(wants).map(w => ({ book_id: w.book_id, ...book(w.book_id), added_at: w.created_at })),
     review_votes: mine(votes).map(v => ({ review_id: v.review_id, vote: v.value > 0 ? "up" : "down" })),
+    lists: mine(ownLists).map(l => ({ list_id: l.id, title: l.title, description: l.description, made_at: l.created_at,
+      updated_at: l.updated_at, hidden_by_moderator: l.hidden,
+      books: listBooks.filter(b => b.list_id === l.id).sort((a, b) => a.position - b.position)
+        .map(b => ({ book_id: b.book_id, ...book(b.book_id), note: b.note })) })),
+    list_comments: mine(listComments).map(c => ({ list_id: c.list_id, text: c.body, written_at: c.created_at, hidden_by_moderator: c.hidden })),
+    list_upvotes: mine(listVotes).map(v => ({ list_id: v.list_id })),
   };
 }
 

@@ -33,7 +33,7 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=0fda37af">
+  <link rel="stylesheet" href="style.css?v=b4b096c3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -43,10 +43,12 @@
       "./js/engine.js": "./js/engine.js?v=1ed0d204",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=be03ea28",
-      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
-      "./js/mydata.js": "./js/mydata.js?v=098fd5d7",
+      "./js/moderation.js": "./js/moderation.js?v=3cb14d3c",
+      "./js/mydata.js": "./js/mydata.js?v=2a498180",
       "./js/ratings.js": "./js/ratings.js?v=466f8cd6",
+      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
       "./js/ui.js": "./js/ui.js?v=14eb8a9e",
@@ -229,6 +231,10 @@ function settingsView(me, note = "") {
       <p class="help">One file (JSON) with your account details, ratings, reviews, chat messages, votes, favourites and want-to-read list.</p>
       <p><button class="button plain" id="download-data" type="button">Download my data</button></p>
       <div class="out" id="download-out"></div>
+      <p class="help import-help">Import ratings from a CSV file: many book sites let you export your library as one.
+        Ratings you already have here are kept, and books marked "to read" go to your Want to read list. Up to 3,000 books, once a week.</p>
+      <label class="button plain file-pick">Choose a CSV file <input type="file" id="import-file" accept=".csv,text/csv"></label>
+      <div class="import-preview" id="import-preview" aria-live="polite"></div>
     </section>
     </div>
     <div>
@@ -268,6 +274,38 @@ function settingsView(me, note = "") {
     try { await (await import("./js/mydata.js")).downloadMyData(me); }
     catch (error) { out.innerHTML = message(explain(error)); }
     finally { button.disabled = false; }
+  });
+  // import from a CSV file: read and match in the browser, show what will happen, then one call
+  document.getElementById("import-file").addEventListener("change", async e => {
+    const file = e.target.files[0], box = document.getElementById("import-preview");
+    e.target.value = "";
+    if (!file) return;
+    box.innerHTML = `<p class="muted">Reading ${esc(file.name)}…</p>`;
+    try {
+      const [I, R, { loadData }] = await Promise.all([import("./js/importer.js"), import("./js/ratings.js"), import("./js/data.js")]);
+      const entries = I.readExport(I.parseCsv(await file.text()));
+      const m = I.matchBooks(await loadData(), entries);
+      const rated = new Set((await R.ratingsOf(me.id)).map(r => r.book_id));
+      const listed = new Set(await R.wantList().then(l => l.map(w => w.book_id)).catch(() => []));
+      const items = m.ratings.filter(r => !rated.has(r.book_id)).slice(0, 3000);
+      const wants = m.wants.filter(id => !rated.has(id) && !listed.has(id)).slice(0, 1000);
+      const already = m.ratings.length - m.ratings.filter(r => !rated.has(r.book_id)).length;
+      const n = (k, one, many = one + "s") => `${k.toLocaleString("en")} ${k === 1 ? one : many}`;
+      const what = [items.length ? n(items.length, "rating") : "", wants.length ? `${wants.length.toLocaleString("en")} to read` : ""].filter(Boolean).join(" and ");
+      box.innerHTML = `<p>The file has ${n(entries.length, "book")}: ${entries.filter(x => x.stars).length.toLocaleString("en")} rated,
+        ${entries.filter(x => !x.stars && (x.shelf === "to-read" || x.shelf === "want-to-read")).length.toLocaleString("en")} to read.
+        ${n(m.found.length, "is", "are")} on recto${already ? `; ${n(already, "you've already rated", "you've already rated")} here (your ratings here are kept)` : ""}.
+        ${m.unmatched.length ? `${m.unmatched.length.toLocaleString("en")} ${m.unmatched.length === 1 ? "isn't" : "aren't"} on recto.` : ""}</p>
+        ${m.unmatched.length ? `<details><summary>Show the ${m.unmatched.length.toLocaleString("en")} not found</summary><ul class="import-missing">${
+          m.unmatched.slice(0, 500).map(x => `<li>${esc(x.title)} <span class="muted">${esc(x.author)}</span></li>`).join("")}</ul></details>` : ""}
+        ${what ? `<p><button class="button" type="button" id="import-go">Import ${what}</button></p>` : `<p class="muted">Nothing new to import.</p>`}`;
+      document.getElementById("import-go")?.addEventListener("click", async ev => {
+        ev.currentTarget.disabled = true;
+        const { data, error } = await supabase.rpc("import_ratings", { items, wants });
+        if (error) { box.innerHTML = message(explain(error)); return; }
+        box.innerHTML = message(`Added ${n(data.ratings, "rating")}${data.want_to_read ? ` and ${n(data.want_to_read, "book")} to Want to read` : ""}.`, true);
+      });
+    } catch (error) { box.innerHTML = message(explain(error)); }
   });
   document.getElementById("signout").addEventListener("click", async () => { await signOut(); go(""); });
   form("delete", async data => {

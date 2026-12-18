@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=0fda37af">
+  <link rel="stylesheet" href="style.css?v=b4b096c3">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -29,10 +29,12 @@
       "./js/engine.js": "./js/engine.js?v=1ed0d204",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
+      "./js/importer.js": "./js/importer.js?v=2ca2d042",
       "./js/layout.js": "./js/layout.js?v=be03ea28",
-      "./js/moderation.js": "./js/moderation.js?v=5b961fde",
-      "./js/mydata.js": "./js/mydata.js?v=098fd5d7",
+      "./js/moderation.js": "./js/moderation.js?v=3cb14d3c",
+      "./js/mydata.js": "./js/mydata.js?v=2a498180",
       "./js/ratings.js": "./js/ratings.js?v=466f8cd6",
+      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=954f3d6d",
       "./js/ui.js": "./js/ui.js?v=14eb8a9e",
@@ -147,6 +149,7 @@ try {
       <div class="profile-left">
         <section id="favourites"></section>
         <section id="reviews"></section>
+        <section id="lists"></section>
         ${own ? `<section id="want"></section>` : ""}
       </div>
       <section class="profile-right" id="ratings"></section>
@@ -311,6 +314,20 @@ try {
           </div>
         </article>`;
       }).join("")}`;
+
+  // ---------- lists this reader made (public) ----------
+  const listBox = document.getElementById("lists");
+  try {
+    const { overview } = await import("./js/readerlists.js");
+    const theirs = ((await overview()) || []).filter(l => l.user_id === person.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+    if (!theirs.length && !own) listBox.remove();
+    else listBox.innerHTML = `<h2>Lists</h2>${theirs.length ? `<div class="list-cards">${theirs.map(l => `
+      <a class="listcard" href="list.html?l=${l.id}">
+        <div class="covers">${(l.first_books || []).map(id => byId[id]).filter(Boolean).map(b => cover(b)).join("")}</div>
+        <b>${esc(l.title)}</b>
+        <span class="muted">${l.books} ${l.books === 1 ? "book" : "books"}${l.votes > 0 ? ` · ${l.votes} ${l.votes === 1 ? "upvote" : "upvotes"}` : ""}${l.hidden ? " · hidden by a moderator" : ""}</span>
+      </a>`).join("")}</div>` : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
+  } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
 
   // ---------- want to read (your own profile only; nobody else can read the list) ----------
   if (own) {

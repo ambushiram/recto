@@ -19,8 +19,12 @@ export const REASONS = {
   comment: ["Spam", "Offensive or hateful", "Spoilers without a warning", "Other"],
   profile: ["Offensive username", "Spam account", "Other"],
   book:    ["Wrong cover", "Wrong details or description", "Duplicate book", "Other"],
+  list:    ["Spam", "Offensive or hateful", "Offensive title or description", "Other"],
+  list_comment: ["Spam", "Offensive or hateful", "Spoilers", "Other"],
 };
-const WHAT = { review: "review", comment: "message", profile: "profile", book: "book page" };
+const WHAT = { review: "review", comment: "message", profile: "profile", book: "book page", list: "list", list_comment: "comment" };
+// what each reportable thing is stored in (for loading and hiding)
+const TABLE = { review: "reviews", comment: "comments", list: "reader_lists", list_comment: "list_comments" };
 
 export async function fileReport(type, id, reason, note) {
   const me = await myProfile();
@@ -96,11 +100,9 @@ export async function openCases() {
   }
   const list = [...cases.values()];
   const ids = type => list.filter(c => c.type === type).map(c => Number(c.id) || c.id);
-  const [reviews, comments] = await Promise.all([
-    ids("review").length ? supabase.from("reviews").select("*").in("id", ids("review")).then(check) : [],
-    ids("comment").length ? supabase.from("comments").select("*").in("id", ids("comment")).then(check) : [],
-  ]);
-  const content = new Map([...reviews.map(r => ["review:" + r.id, r]), ...comments.map(c => ["comment:" + c.id, c])]);
+  const loaded = await Promise.all(Object.entries(TABLE).map(async ([type, table]) =>
+    ids(type).length ? (await supabase.from(table).select("*").in("id", ids(type)).then(check)).map(r => [`${type}:${r.id}`, r]) : []));
+  const content = new Map(loaded.flat());
   const people = new Set(reports.map(r => r.reporter));
   for (const c of list) {
     c.target = content.get(`${c.type}:${c.id}`) || null;
@@ -125,7 +127,7 @@ export async function closeCase(c, status, action) {
 }
 
 export async function hideContent(c) {
-  check(await supabase.from(c.type === "review" ? "reviews" : "comments").update({ hidden: true }).eq("id", Number(c.id)));
+  check(await supabase.from(TABLE[c.type]).update({ hidden: true }).eq("id", Number(c.id)));
   await closeCase(c, "done", "hide");
 }
 
