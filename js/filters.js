@@ -158,11 +158,11 @@ export function filterBar(db, state, changed, box) {
   const node = n => {
     const kids = children(db, n.id).length;
     return `<li><div class="g-line"><button type="button" class="g-pick" data-id="${n.id}">${esc(n.name)}</button>${kids
-      ? `<button type="button" class="g-open" data-id="${n.id}" aria-expanded="false" aria-label="Show the sub-genres of ${esc(n.name)} (${kids})">▸</button>` : ""}</div>${
+      ? `<button type="button" class="g-open" tabindex="-1" data-id="${n.id}" aria-expanded="false" aria-label="Show the sub-genres of ${esc(n.name)} (${kids})">▸</button>` : ""}</div>${
       kids ? `<ul hidden>${branch(n.id)}</ul>` : ""}</li>`;
   };
   const sides = groups(db);
-  const sideNode = id => `<li><div class="g-line"><button type="button" class="g-pick" data-id="${id}">${SIDES[id]}</button><button type="button" class="g-open" data-id="${id}" aria-expanded="false" aria-label="Show the genres of ${SIDES[id]} (${sides[id].length})">▸</button></div><ul hidden>${sides[id].map(node).join("")}</ul></li>`;
+  const sideNode = id => `<li><div class="g-line"><button type="button" class="g-pick" data-id="${id}">${SIDES[id]}</button><button type="button" class="g-open" tabindex="-1" data-id="${id}" aria-expanded="false" aria-label="Show the genres of ${SIDES[id]} (${sides[id].length})">▸</button></div><ul hidden>${sides[id].map(node).join("")}</ul></li>`;
   gpop.innerHTML = `<input type="search" class="g-search" placeholder="Search genres" aria-label="Search genres" autocomplete="off">
     <div class="g-tree"><ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul></div>
     <div class="g-results" hidden></div>`;
@@ -178,6 +178,33 @@ export function filterBar(db, state, changed, box) {
       ` <span class="g-path">in ${esc(path(n.id))}</span>`}</button>`).join("") : `<p class="g-none">No genre matches.</p>`;
   });
   gsearch.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); gresults.querySelector("button.g-pick")?.click(); } });
+  // keyboard: Down/Up through the genres on screen, Right opens a genre or steps into it, Left folds it
+  // or steps back to its parent, Up from the top returns to the search box (Enter picks, as a button)
+  const visible = () => [...gpop.querySelectorAll(gtree.hidden ? ".g-results button.g-pick" : ".g-tree button.g-pick")].filter(b => b.offsetParent);
+  const arrowOf = pick => pick.parentElement.querySelector("button.g-open");
+  const toggle = (arrow, opening) => { if (arrow && (arrow.getAttribute("aria-expanded") === "true") !== opening) arrow.click(); };
+  gpop.addEventListener("keydown", e => {
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    const here = e.target, list = visible();
+    if (here === gsearch) {
+      if (e.key !== "ArrowDown") return;
+      e.preventDefault(); list[0]?.focus(); return;
+    }
+    if (!here.matches("button.g-pick")) return;
+    e.preventDefault();
+    const i = list.indexOf(here), arrow = arrowOf(here);
+    if (e.key === "ArrowDown") list[i + 1]?.focus();
+    else if (e.key === "ArrowUp") (i > 0 ? list[i - 1] : gsearch).focus();
+    else if (gtree.hidden) return;
+    else if (e.key === "ArrowRight") {
+      if (!arrow) return;
+      if (arrow.getAttribute("aria-expanded") === "true") here.closest("li").querySelector(":scope > ul button.g-pick")?.focus();
+      else toggle(arrow, true);
+    } else {
+      if (arrow?.getAttribute("aria-expanded") === "true") toggle(arrow, false);
+      else here.closest("ul").closest("li")?.querySelector(":scope > .g-line > button.g-pick")?.focus();
+    }
+  });
   let addingOut = false;
   const openGenres = (out, show) => {
     for (const id of ["add-in", "add-out"]) $(id).setAttribute("aria-expanded", show && id === (out ? "add-out" : "add-in"));
