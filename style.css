@@ -765,3 +765,4 @@ td.content-label { font-size: inherit; }
 .list-comments-wrap { max-width: 820px; margin-top: 24px; }
 .link-button.danger { color: #d98c7a; }
 .lb-add-row .field { width: 100%; box-sizing: border-box; }
+.new-list-row > p { margin: 0; }

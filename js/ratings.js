@@ -52,12 +52,22 @@ export async function wantList() {
   return data || [];
 }
 
+// Supabase sends at most 1,000 rows per request; this asks page by page until a short page comes back.
+// query(from, to) builds the request for one page.
+export async function allRows(query) {
+  const PAGE = 1000, rows = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await query(from, from + PAGE - 1);
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (!data || data.length < PAGE) return rows;
+  }
+}
+
 // all ratings of one reader the visitor may see (none if they're hidden)
 export async function ratingsOf(userId) {
-  const { data, error } = await supabase.from("ratings").select("book_id, stars, updated_at")
-    .eq("user_id", userId).order("updated_at", { ascending: false });
-  if (error) throw error;
-  return data;
+  return allRows((from, to) => supabase.from("ratings").select("book_id, stars, updated_at")
+    .eq("user_id", userId).order("updated_at", { ascending: false }).order("book_id").range(from, to));
 }
 
 // "3.9 from 12 ratings" / "Not enough ratings yet (2)" / "No ratings yet"

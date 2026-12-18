@@ -3,13 +3,13 @@
 // Reports a reader filed aren't included: the database lets only moderators read reports.
 
 import { supabase } from "./auth.js";
+import { allRows } from "./ratings.js";
 import { loadData } from "./data.js";
 
-const rows = async (table, columns, me) => {
-  const { data, error } = await supabase.from(table).select(columns).eq("user_id", me.id);
-  if (error) throw error;
-  return data || [];
-};
+// every row, past Supabase's 1,000-row pages (an import can bring thousands of ratings);
+// pages follow the second column, which is unique per reader in every table asked for here
+const rows = (table, columns, me) =>
+  allRows((from, to) => supabase.from(table).select(columns).eq("user_id", me.id).order(columns.split(",")[1].trim()).range(from, to));
 
 export async function myData(me) {
   const [db, ratings, reviews, comments, votes, favourites, wants, lists, listComments, listVotes] = await Promise.all([
@@ -21,7 +21,7 @@ export async function myData(me) {
     rows("favourites", "user_id, book_id, position", me),
     rows("want_to_read", "user_id, book_id, created_at", me).catch(() => []),   // before the list existed
     rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me).catch(() => []),
-    rows("list_comments", "user_id, list_id, body, created_at, hidden", me).catch(() => []),
+    rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me).catch(() => []),
     rows("list_votes", "user_id, list_id", me).catch(() => []),
   ]);
   const ownLists = lists.filter(l => l.user_id === me.id);

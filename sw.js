@@ -2,12 +2,13 @@
 // (decided 18 Dec 2026). Only files from recto itself are kept; Supabase, covers and the
 // supabase-js library always go to the network as before.
 //   Pages (.html): network first, the kept copy only when offline.
-//   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file,
-//   and older copies of the same file are dropped.
+//   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file.
+//   Older fingerprints stay (pages kept for offline use still name them in their import map) until
+//   the cache holds MAX_FILES files; then the oldest kept go first.
 //   Anything else of ours: network first.
 // To switch this off for everyone: replace this file with one that only calls
 // self.registration.unregister() and deletes its caches, then publish.
-const PAGES = "recto-pages-v1", FILES = "recto-files-v1", MAX_PAGES = 80;
+const PAGES = "recto-pages-v1", FILES = "recto-files-v1", MAX_PAGES = 80, MAX_FILES = 400;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => {
@@ -20,21 +21,19 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
-  if (url.searchParams.has("v")) event.respondWith(versioned(req, url));
+  if (url.searchParams.has("v")) event.respondWith(versioned(req));
   else event.respondWith(networkFirst(req, req.mode === "navigate" || url.pathname.endsWith(".html") ? PAGES : FILES));
 });
 
-async function versioned(req, url) {
+async function versioned(req) {
   const cache = await caches.open(FILES);
   const kept = await cache.match(req);
   if (kept) return kept;
   const res = await fetch(req);
   if (res.ok) {
     await cache.put(req, res.clone());
-    for (const old of await cache.keys()) {             // older fingerprints of the same file
-      const o = new URL(old.url);
-      if (o.pathname === url.pathname && o.search !== url.search) await cache.delete(old);
-    }
+    const all = await cache.keys();                     // oldest first
+    for (const old of all.slice(0, Math.max(0, all.length - MAX_FILES))) await cache.delete(old);
   }
   return res;
 }
