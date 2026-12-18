@@ -21,19 +21,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Moderation · recto</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=1bd81cc3">
+  <link rel="stylesheet" href="style.css?v=8c712a33">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/auth.js": "./js/auth.js?v=45522319",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
-      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=f6e9de96",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
+      "./js/gate.js": "./js/gate.js?v=2d8bdc5c",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=ab201864",
+      "./js/layout.js": "./js/layout.js?v=bd2ffe57",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
       "./js/mydata.js": "./js/mydata.js?v=1420d03c",
@@ -69,6 +70,7 @@
     <button role="tab" data-tab="closed" aria-selected="false">Closed</button>
     <button role="tab" data-tab="log" aria-selected="false">Log</button>
     <button role="tab" data-tab="suggestions" aria-selected="false">Suggestions</button>
+    <button role="tab" data-tab="invites" aria-selected="false">Invites</button>
   </div>
   <div id="mod"><p class="muted">…</p></div>
 </main>
@@ -113,6 +115,7 @@ async function show() {
     if (tab === "open") await showOpen();
     else if (tab === "closed") await showClosed();
     else if (tab === "suggestions") await showSuggestions();
+    else if (tab === "invites") await showInvites();
     else await showLog();
   } catch (error) {
     box.innerHTML = `<p class="msg">${esc(error.message || "Something went wrong.")}</p>`;
@@ -245,6 +248,53 @@ async function showLog() {
     ${rows.map(r => `<tr><td>${when(r.created_at)}</td><td>${esc(r.moderatorName)}</td><td>${esc(r.action)}</td>
       <td>${esc(r.target_type)} ${esc(r.target_id.slice(0, 12))}</td><td>${esc(r.reason || "")}</td></tr>`).join("")}</table>`
     : `<p class="muted">Nothing logged yet.</p>`;
+}
+
+// the closed beta (supabase/update-closed-beta.sql): invite codes, each good for one account.
+// A code can be sent as it is or as a link that fills it in on the sign-up form.
+async function showInvites() {
+  const { supabase } = A;
+  const check = ({ data, error }) => { if (error) throw error; return data; };
+  const rows = check(await supabase.from("beta_invites").select("code, note, created_at, used_by, used_at").order("created_at", { ascending: false }));
+  const ids = [...new Set(rows.map(r => r.used_by).filter(Boolean))];
+  const names = ids.length ? Object.fromEntries(check(await supabase.from("profiles").select("id, username").in("id", ids)).map(p => [p.id, p.username])) : {};
+  const link = code => A.here(`account.html?mode=signup&invite=${encodeURIComponent(code)}`);
+  const unused = rows.filter(r => !r.used_at).length;
+  box.innerHTML = `<p class="muted">Each code makes one account. Send a tester the code, or the link, which fills it in on the sign-up form.</p>
+    <form class="invite-make" id="invite-make">
+      <label>How many <input class="field" type="number" name="n" min="1" max="50" value="1"></label>
+      <label>Who they're for (only moderators see this) <input class="field" type="text" name="note" maxlength="200"></label>
+      <button class="button" type="submit">Make codes</button><span class="out" aria-live="polite"></span>
+    </form>
+    ${rows.length ? `<p class="muted">${rows.length} ${rows.length === 1 ? "code" : "codes"}, ${unused} not used yet.</p>
+    <table class="invite-rows"><tr><th>Code</th><th>For</th><th>Made</th><th>Used by</th><th></th></tr>
+    ${rows.map(r => `<tr data-code="${esc(r.code)}"><td><code>${esc(r.code)}</code></td><td>${esc(r.note)}</td><td>${when(r.created_at)}</td>
+      <td>${r.used_at ? `${r.used_by ? userLink({ username: names[r.used_by] || "?" }) : `<span class="muted">deleted account</span>`} <span class="muted">· ${when(r.used_at)}</span>` : `<span class="muted">not yet</span>`}</td>
+      <td>${r.used_at ? "" : `<button class="link-button" type="button" data-act="copy">Copy link</button> · <button class="link-button" type="button" data-act="delete">Delete</button>`}</td></tr>`).join("")}
+    </table>` : `<p class="muted mod-empty">No invite codes yet.</p>`}`;
+
+  document.getElementById("invite-make").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.currentTarget, data = new FormData(f), out = f.querySelector(".out");
+    f.querySelector("button").disabled = true;
+    try {
+      check(await supabase.rpc("make_invites", { how_many: +data.get("n"), for_whom: data.get("note").trim() }));
+      await showInvites();
+    } catch (error) { out.textContent = error.message || "That didn't work."; f.querySelector("button").disabled = false; }
+  });
+  box.querySelector(".invite-rows")?.addEventListener("click", async e => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const code = b.closest("tr").dataset.code;
+    if (b.dataset.act === "copy") {
+      try { await navigator.clipboard.writeText(link(code)); b.textContent = "Copied"; }
+      catch { prompt("Copy this link:", link(code)); }
+    } else if (confirm(`Delete the code ${code}? Nobody will be able to use it.`)) {
+      b.disabled = true;
+      try { check(await supabase.from("beta_invites").delete().eq("code", code)); await showInvites(); }
+      catch (error) { b.disabled = false; b.insertAdjacentHTML("afterend", ` <span class="msg-inline">${esc(error.message || "That didn't work.")}</span>`); }
+    }
+  });
 }
 </script>
 </body>

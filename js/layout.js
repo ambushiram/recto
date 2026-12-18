@@ -3,6 +3,7 @@
 
 import { loadData } from "./data.js";
 import { esc, slugify, bookUrl, seriesUrl, authorUrl, searchItems } from "./ui.js";
+import { startGate, showWelcome, welcomeOnce } from "./gate.js";
 
 const PAGES = [
   ["index.html", "Home", "home"],
@@ -83,17 +84,27 @@ export function renderHeader() {
 
   // footer with the legal pages, on every page
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <button type="button" class="plain-link" data-tour-start>Tour</button> · ${themePicker()}</div></footer>`);
+    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <span class="tour-foot"><button type="button" class="plain-link" data-tour-start>Tour</button> · </span><span class="beta-foot" hidden><button type="button" class="plain-link" data-beta-info>Closed beta</button> · </span>${themePicker()}</div></footer>`);
 
   document.addEventListener("click", event => {
     const pick = event.target.closest("[data-theme-pick]");
     if (pick) setTheme(pick.dataset.themePick);
     if (event.target.closest("[data-tour-start]")) import("./tour.js").then(m => m.startTour());
+    if (event.target.closest("[data-beta-info]")) showWelcome();
   });
-  import("./tour.js").then(m => m.resumeTour()).catch(() => {});   // the tour: offered once, carried across pages
   setUpMenu();
   setUpSearch();
   setUpAccount();
+  // the closed beta (gate.js): visitors who aren't testers see a "closed beta" page instead; testers
+  // get the welcome note once, then the tour offer (offered once, carried across pages)
+  startGate(current).then(async state => {
+    if (state !== "tester" && state !== "open") return;
+    if (state === "tester") {
+      document.querySelectorAll(".beta-foot").forEach(el => { el.hidden = false; });
+      if (current !== "mod") await welcomeOnce();
+    }
+    import("./tour.js").then(m => m.resumeTour()).catch(() => {});
+  });
 }
 
 // "Sign in" becomes the reader's username once they're signed in. Loaded separately, so the

@@ -31,10 +31,22 @@ export async function usernameFree(name) {
   return data;
 }
 
-export async function signUp(email, password, username) {
+// the closed beta (update-closed-beta.sql): true while sign-ups need an invite code. Any answer
+// but a clear "no" counts as yes, like the database does.
+export async function closedBeta() {
+  const { data, error } = await supabase.rpc("closed_beta");
+  return error ? true : data !== false;
+}
+export async function inviteOk(code) {
+  const { data, error } = await supabase.rpc("invite_ok", { code });
+  if (error) throw error;
+  return data === true;
+}
+
+export async function signUp(email, password, username, invite = "") {
   const { error } = await supabase.auth.signUp({
     email, password,
-    options: { data: { username }, emailRedirectTo: here("account.html?mode=confirmed") },
+    options: { data: invite ? { username, invite } : { username }, emailRedirectTo: here("account.html?mode=confirmed") },
   });
   if (error) throw error;
 }
@@ -48,6 +60,7 @@ export async function signIn(email, password) {
 export async function signOut() {
   await supabase.auth.signOut();
   forgetProfile();
+  try { localStorage.removeItem("recto-beta"); } catch {}   // gate.js: this browser no longer has a tester
 }
 
 export async function sendPasswordReset(email) {
@@ -78,6 +91,7 @@ export function explain(error) {
   if (/invalid login credentials/i.test(m)) return "The email or password is wrong.";
   if (/email not confirmed/i.test(m)) return "Confirm your email first: open the link in the email we sent you.";
   if (/signups? not allowed|signup.*disabled/i.test(m)) return "Sign-ups are closed during the private beta.";
+  if (/database error saving new user|invite code is needed/i.test(m)) return "The account couldn't be made: the invite code isn't valid or has already been used.";
   if (/already registered|already been registered/i.test(m)) return "There's already an account with this email. Sign in instead.";
   if (/password should be at least|weak password/i.test(m)) return "The password is too short or too simple. Use at least 8 characters with letters and digits.";
   if (/rate limit|too many/i.test(m)) return "Too many attempts. Wait a few minutes and try again.";

@@ -892,3 +892,32 @@ td.content-label { font-size: inherit; }
 .drawer .theme-pick { display: block; padding: 12px 16px; color: var(--muted); font-size: 13px; }
 .lb-add-row .field { width: 100%; box-sizing: border-box; }
 .new-list-row > p { margin: 0; }
+
+/* ---------- closed beta (18 Dec 2026; js/gate.js, t42) ---------- */
+
+/* each page's content stays invisible until gate.js has checked the visitor (it adds .gate-open at
+   once on pages open to all, for known testers and when previewing locally); the header, the menu
+   and the footer show straight away */
+html:not(.gate-open) body > :not(.top):not(.drawer):not(.scrim):not(.site-foot):not(.gate-panel):not(#header) { visibility: hidden; }
+/* not a tester: only the gate page, the wordmark, Sign in and the footer */
+html.gate-closed body > :not(.top):not(.drawer):not(.scrim):not(.site-foot):not(.gate-panel):not(#header) { display: none; }
+html.gate-closed .top .nav, html.gate-closed .top .search-wrap, html.gate-closed .menu-btn, html.gate-closed .site-foot .tour-foot { display: none; }
+.gate-panel main { display: block; max-width: 520px; padding: 40px 0 20px; }
+.gate-panel main > h1 { margin: 0 0 12px; }
+.gate-panel main p { margin: 0 0 10px; }
+.gate-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px !important; }
+a.button { display: inline-block; text-decoration: none; }
+a.button.plain:hover { color: var(--fg); }
+.beta-welcome { max-width: 520px; }
+.beta-welcome h2 { margin: 0 0 10px; border: 0; padding: 0; font-size: 17px; }
+.beta-welcome p, .beta-welcome li { font-size: 14px; line-height: 1.5; }
+.beta-welcome p { margin: 0 0 10px; }
+.beta-welcome ul { margin: 0 0 10px; padding-left: 20px; }
+.beta-welcome li { margin-bottom: 4px; }
+.invite-make { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin: 6px 0 16px; }
+.invite-make label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.invite-make input[type="number"] { width: 70px; }
+.invite-make input[type="text"] { width: 240px; }
+.invite-rows td, .invite-rows th { padding: 5px 12px 5px 0; text-align: left; font-size: 13.5px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.invite-rows th { color: var(--muted); font-weight: 400; }
+.invite-rows code { font: 700 13.5px var(--ui); letter-spacing: .03em; }

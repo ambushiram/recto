@@ -34,19 +34,20 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=1bd81cc3">
+  <link rel="stylesheet" href="style.css?v=8c712a33">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=481b285d",
+      "./js/auth.js": "./js/auth.js?v=45522319",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
-      "./js/config.js": "./js/config.js?v=f0f19600",
+      "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=f6e9de96",
       "./js/filters.js": "./js/filters.js?v=4cd3b2d0",
+      "./js/gate.js": "./js/gate.js?v=2d8bdc5c",
       "./js/genres.js": "./js/genres.js?v=2e01ff7c",
       "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=ab201864",
+      "./js/layout.js": "./js/layout.js?v=bd2ffe57",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
       "./js/mydata.js": "./js/mydata.js?v=1420d03c",
@@ -86,7 +87,7 @@ renderHeader();
 import { param } from "./js/data.js";
 import { esc } from "./js/ui.js";
 import { supabase, myProfile, forgetProfile, usernameFree, signUp, signIn, signOut, sendPasswordReset,
-         setPassword, saveSettings, deleteAccount, explain } from "./js/auth.js";
+         setPassword, saveSettings, deleteAccount, explain, closedBeta, inviteOk } from "./js/auth.js";
 
 const box = document.getElementById("account");
 const show = html => { box.innerHTML = html; };
@@ -126,11 +127,15 @@ function signInView(note = "") {
   });
 }
 
-function signUpView() {
+// during the closed beta (js/gate.js) a new account needs an invite code; a link can bring it
+// (account.html?mode=signup&invite=ABCDE-FGHJK, from the moderators' Invites tab)
+function signUpView(needInvite) {
   document.title = "Create an account · recto";
   show(`
     <h1>Create an account</h1>
     <form class="form" id="signup">
+      ${needInvite ? `<label>Invite code <input class="field" name="invite" autocomplete="off" required maxlength="40" value="${esc(param("invite") || "")}">
+        <span class="help">recto is in a closed beta, so a new account needs an invite code. Each code works once.</span></label>` : ""}
       <label>Username <input class="field" name="username" autocomplete="username" required
              pattern="[A-Za-z0-9_]{3,20}" maxlength="20" aria-describedby="name-help">
         <span class="help" id="name-help">3–20 letters, digits or underscores. It can't be changed later.</span></label>
@@ -162,8 +167,10 @@ function signUpView() {
 
   form("signup", async (data, out) => {
     const username = data.get("username").trim();
+    const invite = needInvite ? data.get("invite").trim() : "";
+    if (needInvite && !(await inviteOk(invite))) throw new Error("This invite code isn't valid or has already been used.");
     if (!(await usernameFree(username))) throw new Error(`The username "${username}" is taken or not allowed.`);
-    await signUp(data.get("email").trim(), data.get("password"), username);
+    await signUp(data.get("email").trim(), data.get("password"), username, invite);
     show(`<h1>Check your email</h1>
       ${message(`We sent a link to ${data.get("email").trim()}. Open it to confirm your address; then you're signed in.`, true)}
       <p class="help">Nothing there after a few minutes? Check your spam folder.</p>`);
@@ -367,7 +374,7 @@ try {
   }
   const me = await myProfile();
   if (mode === "newpassword") me ? newPasswordView() : signInView(message("This reset link has expired. Ask for a new one.", false));
-  else if (mode === "signup") me ? settingsView(me) : signUpView();
+  else if (mode === "signup") me ? settingsView(me) : signUpView(await closedBeta());
   else if (mode === "forgot") forgotView();
   else if (me) settingsView(me, mode === "confirmed" ? message("Your email is confirmed. Welcome to recto.", true) : "");
   else signInView(mode === "confirmed" ? message("Your email is confirmed. Sign in to continue.", true) : "");

@@ -13,3 +13,7 @@ export const REPORT_FORM_LINK = "https://docs.google.com/forms/d/e/1FAIpQLScrQ2I
 // security rules (supabase/schema.sql). The secret key never goes here.
 export const SUPABASE_URL = "https://nmvzfqxnhmliulusadbi.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc";
+
+// The closed beta: the invite link to the testers' Discord server (https://discord.gg/...).
+// The welcome note testers see links to it; while this is empty it leaves the Discord line out.
+export const DISCORD_INVITE = "https://discord.gg/YhrNxCp6h";
