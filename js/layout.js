@@ -30,6 +30,25 @@ const ICONS = {
 };
 const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg>`;
 
+// Colour themes (18 Dec 2026): green is the site's own and the default; light and black are chosen
+// in the footer or the phone menu and remembered in this browser only. Each page's <head> applies a
+// stored choice before the stylesheet loads (no flash of green); this keeps the switch and the
+// phone's top bar (theme-color) in step.
+const THEMES = [["green", "Green"], ["light", "Light"], ["black", "Black"]];
+const THEME_KEY = "recto-theme";
+function currentTheme() { return document.documentElement.dataset.theme || "green"; }
+function themePicker() {
+  return `<span class="theme-pick" role="group" aria-label="Colours">Colours: ${THEMES.map(([id, name]) =>
+    `<button type="button" data-theme-pick="${id}" aria-pressed="${currentTheme() === id}">${name}</button>`).join(" · ")}</span>`;
+}
+export function setTheme(id) {
+  if (id === "green") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = id;
+  try { if (id === "green") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, id); } catch {}
+  const bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelectorAll("[data-theme-pick]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themePick === id)));
+}
+
 export function renderHeader() {
   const slot = document.getElementById("header");
   const current = slot.dataset.page;
@@ -55,12 +74,17 @@ export function renderHeader() {
       <div class="drawer-head"><a class="wordmark" href="index.html">recto</a><button id="menu-close" aria-label="Close menu">×</button></div>
       ${links("item")}
       <a class="item" id="account-link-menu" href="account.html">${icon("account")}<span class="label">Sign in</span></a>
+      ${themePicker()}
     </nav>`;
 
   // footer with the legal pages, on every page
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a></div></footer>`);
+    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · ${themePicker()}</div></footer>`);
 
+  document.addEventListener("click", event => {
+    const pick = event.target.closest("[data-theme-pick]");
+    if (pick) setTheme(pick.dataset.themePick);
+  });
   setUpMenu();
   setUpSearch();
   setUpAccount();

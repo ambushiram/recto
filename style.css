@@ -1,5 +1,5 @@
 /* style.css - one stylesheet for every page.
-   Colors and fonts live in the variables below, so restyling starts here.
+   Colours and fonts live in the variables below, so restyling starts here.
    Look: reading-room green, warm off-white text, brass links, square edges, dense rows. */
 
 :root {
@@ -11,8 +11,48 @@
   --muted: #9aa799;     /* secondary text */
   --link: #d8b562;      /* links and the one accent */
   --hl: #213a2d;        /* row hover / current item */
+  --bad: #e08a7a;       /* error text, "delete" links */
+  --danger: #9e4231;    /* the delete-account button */
+  --on-danger: #f3ece4; /* text on that button */
+  --tint: 38%;          /* how strongly a cover's colour tints the top of book pages (profiles: --tint-soft) */
+  --tint-soft: 34%;
+  --band-link: var(--link); /* links on that tinted panel */
   --ui: "Atkinson Hyperlegible Next", Verdana, Tahoma, "DejaVu Sans", sans-serif;
   --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the "recto" wordmark and the home headline */
+  color-scheme: dark;
+}
+/* The other two themes (18 Dec 2026): picked in the footer, remembered in the browser (layout.js),
+   applied in each page's <head> before this file loads. Same layout and fonts; only these change.
+   Light: cool, slightly green white, never cream. Black: near-black greys, never pure black. */
+:root[data-theme="light"] {
+  --bg: #f2f5f0;
+  --panel: #e7ece4;
+  --panel-2: #d9e1d5;
+  --line: #c2cdbf;
+  --fg: #18261e;
+  --muted: #4f5f54;
+  --link: #7a5a12;
+  --hl: #dfe7da;
+  --bad: #a3392a;
+  --danger: #a3392a;
+  --on-danger: #fbf8f2;
+  --tint: 20%;          /* weaker, and darker links, so every cover colour stays readable (t36) */
+  --tint-soft: 18%;
+  --band-link: #5d4a16;
+  color-scheme: light;
+}
+:root[data-theme="black"] {
+  --bg: #0f0f0f;
+  --panel: #171717;
+  --panel-2: #212121;
+  --line: #2f2f2f;
+  --fg: #e4dfd1;
+  --muted: #a09e97;
+  --link: #d8b562;
+  --hl: #1c1c1c;
+  --bad: #e08a7a;
+  --danger: #9e4231;
+  --on-danger: #f3ece4;
   color-scheme: dark;
 }
 
@@ -261,7 +301,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .band.tinted {
   background:
     linear-gradient(to bottom, transparent 55%, var(--bg)),
-    color-mix(in srgb, var(--cover-color) 38%, var(--bg));
+    color-mix(in srgb, var(--cover-color) var(--tint), var(--bg));
   border-color: color-mix(in srgb, var(--cover-color) 45%, var(--line));
 }
 .band.tinted .info th, .band.tinted .muted { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
@@ -282,6 +322,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   border-color: transparent;
 }
 .profile-band.tinted .muted, .profile-band.tinted .lead { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
+:where(.band.tinted, .profile-band.tinted) a { color: var(--band-link); }   /* :where = no extra weight, so tiles keep their own colour */
 .band.tinted .report a { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 
@@ -430,11 +471,11 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .form .field { width: 100%; }
 .form .button { justify-self: start; }
 .help { font-size: 12px; color: var(--muted); margin: 0; }
-.help.bad { color: #e08a7a; }
-.msg { margin: 0; padding: 7px 10px; border-left: 3px solid #e08a7a; background: var(--panel); font-size: 13.5px; }
+.help.bad { color: var(--bad); }
+.msg { margin: 0; padding: 7px 10px; border-left: 3px solid var(--bad); background: var(--panel); font-size: 13.5px; }
 .msg.ok { border-left-color: var(--link); }
 .links { font-size: 13px; color: var(--muted); margin: 0; }
-.button.danger { background: #b5533f; color: var(--fg); }
+.button.danger { background: var(--danger); color: var(--on-danger); }
 
 .fav-slot { display: grid; gap: 6px; align-content: start; position: relative; }
 .fav-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 2 / 3; width: 100%;
@@ -457,7 +498,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .stars-label { margin: 0 8px; font-size: 13px; color: var(--muted); }
 .stars.small { font-size: 13px; letter-spacing: 0; }
 .link-button { background: none; border: 0; padding: 0; font: 12px var(--ui); color: var(--muted); text-decoration: underline; cursor: pointer; }
-.msg-inline { margin-left: 8px; font-size: 12px; color: #e08a7a; }
+.msg-inline { margin-left: 8px; font-size: 12px; color: var(--bad); }
 
 /* profile page: favourites and reviews on the left, ratings on the right */
 .profile-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -726,7 +767,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .case { border: 1px solid var(--line); padding: 12px 14px; margin: 12px 0; max-width: 820px; }
 .case.closed { opacity: .5; }
 .case-what { margin: 0; font-weight: 700; }
-.case-count { font-weight: 400; font-size: 12px; color: #e08b7d; margin-left: 6px; }
+.case-count { font-weight: 400; font-size: 12px; color: var(--bad); margin-left: 6px; }
 .case-text { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--line); white-space: pre-line; font-size: 14px; }
 .case-reports { margin: 8px 0; padding-left: 18px; font-size: 13.5px; }
 .case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
@@ -765,6 +806,12 @@ td.content-label { font-size: inherit; }
 .lb-hit { text-align: left; background: var(--panel); color: var(--fg); border: 0; border-bottom: 1px solid var(--line); padding: 6px 10px; cursor: pointer; font: inherit; }
 .lb-hit:hover, .lb-hit:focus { background: var(--panel-2, #1e3529); }
 .list-comments-wrap { max-width: 820px; margin-top: 24px; }
-.link-button.danger { color: #d98c7a; }
+.link-button.danger { color: var(--bad); }
+/* colour theme switch (footer and phone menu) */
+.theme-pick { white-space: nowrap; }
+.theme-pick button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); }
+.theme-pick button[aria-pressed="true"] { color: var(--link); }
+.theme-pick button:hover { color: var(--fg); }
+.drawer .theme-pick { display: block; padding: 12px 16px; color: var(--muted); font-size: 13px; }
 .lb-add-row .field { width: 100%; box-sizing: border-box; }
 .new-list-row > p { margin: 0; }
