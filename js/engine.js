@@ -32,6 +32,8 @@ export const SETTINGS = {
   maxTerms: 5,            // how many shared terms to show per recommendation
   adventurousResults: 2,  // "if you're feeling adventurous" picks from across the fiction/nonfiction line
   adventurousMinScore: 0.3, // ...and how good a match they must be without any genre link
+  genreTypicalKeep: 0.4,  // For you and a reader's taste line: how much of a trait level their genres explain still counts (see genreBaselines)
+  baselineShrink: 5,      // a genre's trait averages are pulled toward its parent genre's as if it had this many more books like that
 };
 
 // How a metric is named when a book (or a group of books) sits clearly high or low on it.
@@ -100,6 +102,64 @@ export function prepare(books, genres, series) {
   };
 }
 
+// What a book's genres alone would lead you to expect, so traits that come with a genre don't
+// read as a reader's taste. Someone who rates a lot of grimdark isn't necessarily a fan of bleak
+// books: bleakness is what grimdark is. Each genre's average of every trait counts all books in it
+// and its sub-genres (weighted like the tag vectors: genre 1, influence 0.4, parents half), and is
+// pulled toward its parent genre's average (a top-level genre toward the catalogue's) as if it had
+// baselineShrink more books there, so a genre of 5 books isn't taken at its word. The book itself is
+// left out, so a small genre doesn't simply echo it. A book's expected trait is the mix of its own
+// genres and influences (1 and 0.4). book.tasteMetrics keeps genreTypicalKeep of the genre-typical
+// part and all of the rest:
+//   taste = value - (1 - keep) * (expected - catalogue average)
+// For you and readerTaste compare books on these; everything else uses the real scores.
+// Worked out on first use (about 60 ms), so pages that never need it don't wait for it.
+export function prepareTaste(db) {
+  if (!db.tasteReady) genreBaselines(db.books, db.genreById, db.metricMeans);
+  db.tasteReady = true;
+}
+
+function genreBaselines(books, genreById, metricMeans) {
+  const sums = {};   // genre id -> metric -> { sum, weight }
+  const own = new Map(books.map(b => [b, buildTagVector(b, genreById, {})]));
+  for (const book of books) {
+    for (const [id, w] of Object.entries(own.get(book))) {
+      const g = sums[id] ||= {};
+      for (const key of ALL_METRICS) {
+        const v = book.metrics[key];
+        if (v == null) continue;
+        const cell = g[key] ||= { sum: 0, weight: 0 };
+        cell.sum += w * v; cell.weight += w;
+      }
+    }
+  }
+  const k = SETTINGS.baselineShrink, keep = SETTINGS.genreTypicalKeep;
+  // a genre's average for this metric, without `book` (whose weight in each genre is in `mine`)
+  const baseline = (id, key, v, mine) => {
+    const parent = genreById[id].parent;
+    const prior = parent ? baseline(parent, key, v, mine) : metricMeans[key];
+    const cell = sums[id]?.[key] || { sum: 0, weight: 0 };
+    const w = mine[id] || 0;
+    return (cell.sum - w * v + k * prior) / (cell.weight - w + k);
+  };
+  for (const book of books) {
+    const mine = own.get(book);
+    const direct = [...book.primary.map(id => [id, SETTINGS.primaryWeight]),
+                    ...book.influence.map(id => [id, SETTINGS.influenceWeight])].filter(([id]) => genreById[id]);
+    book.expectedMetrics = {};
+    book.tasteMetrics = {};
+    for (const key of ALL_METRICS) {
+      const v = book.metrics[key];
+      if (v == null) { book.tasteMetrics[key] = null; continue; }
+      let total = 0, weight = 0;
+      for (const [id, w] of direct) { total += w * baseline(id, key, v, mine); weight += w; }
+      const expected = weight ? total / weight : metricMeans[key];
+      book.expectedMetrics[key] = expected;
+      book.tasteMetrics[key] = v - (1 - keep) * (expected - metricMeans[key]);
+    }
+  }
+}
+
 // { genre id: weight } for a book, with parents inheriting a shrinking share
 function buildTagVector(book, genreById, linked) {
   const vector = {};
@@ -124,10 +184,11 @@ function buildTagVector(book, genreById, linked) {
 // Raw closeness is rescaled: any two random books are already ~0.74 close, because most
 // scores sit in the middle of the scale. Everything at or below the baseline counts as 0,
 // so metrics actually separate books instead of making everything look similar.
-export function metricSimilarity(a, b) {
+// field "tasteMetrics" compares the scores with genre-typical levels partly taken out (For you).
+export function metricSimilarity(a, b, field = "metrics") {
   let total = 0, count = 0;
   for (const key of ALL_METRICS) {
-    const x = a.metrics[key], y = b.metrics[key];
+    const x = a[field][key], y = b[field][key];
     if (x == null || y == null) continue;
     total += Math.abs(x - y);
     count++;
@@ -148,9 +209,9 @@ export function tagSimilarity(a, b) {
   return normA && normB ? dot / Math.sqrt(normA * normB) : 0;
 }
 
-export function similarity(a, b) {
+export function similarity(a, b, field = "metrics") {
   const m = SETTINGS.metricWeight;
-  return m * metricSimilarity(a, b) + (1 - m) * tagSimilarity(a, b);
+  return m * metricSimilarity(a, b, field) + (1 - m) * tagSimilarity(a, b);
 }
 
 // ---------- clustering the books a user liked ----------
@@ -189,18 +250,21 @@ export function clusterBooks(books, db = null) {
   return clusters;
 }
 
-// an "average book" of a cluster: mean metrics and mean tag weights
+// an "average book" of a cluster: mean metrics (real and taste) and mean tag weights
 function centroid(group) {
-  const metrics = {};
-  for (const key of ALL_METRICS) {
-    const values = group.map(b => b.metrics[key]).filter(v => v != null);
-    metrics[key] = values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
-  }
+  const mean = field => {
+    const out = {};
+    for (const key of ALL_METRICS) {
+      const values = group.map(b => b[field]?.[key]).filter(v => v != null);
+      out[key] = values.length ? values.reduce((s, v) => s + v, 0) / values.length : null;
+    }
+    return out;
+  };
   const tagVector = {};
   for (const b of group) {
     for (const [id, w] of Object.entries(b.tagVector)) tagVector[id] = (tagVector[id] || 0) + w / group.length;
   }
-  return { metrics, tagVector };
+  return { metrics: mean("metrics"), tasteMetrics: mean("tasteMetrics"), tagVector };
 }
 
 
@@ -266,12 +330,15 @@ export function recommend(db, likedBooks) {
 // ratings: [{ book, stars }] with stars 1-10. Books rated above the reader's own average are
 // their taste; books rated well below it push similar books down. The liked books are split into
 // tastes like on the Recommend page, so a reader of Kafka and of fantasy gets both, not a blend.
+// Books are matched on tasteMetrics: a trait level the reader's genres already explain (bleakness
+// for grimdark) counts for less, so it doesn't pull in bleak books from every other genre.
 // Returns null below FOR_YOU_MIN ratings, else { groups: [ { because: [books], recommendations } ] }.
 export const FOR_YOU_MIN = 5;
 
 export function forYou(db, ratings, total = 12) {
   const rated = ratings.filter(r => r.book);
   if (rated.length < FOR_YOU_MIN) return null;
+  prepareTaste(db);
   const mean = rated.reduce((s, r) => s + r.stars, 0) / rated.length;
   const byStars = [...rated].sort((a, b) => b.stars - a.stars);   // stable: equal stars keep the given order
 
@@ -290,12 +357,12 @@ export function forYou(db, ratings, total = 12) {
   const pool = candidates(db, rated.map(r => r.book));
   const used = new Set();
 
-  const penalty = book => disliked.length ? 0.4 * Math.max(...disliked.map(d => similarity(d, book))) : 0;
+  const penalty = book => disliked.length ? 0.4 * Math.max(...disliked.map(d => similarity(d, book, "tasteMetrics"))) : 0;
   const groups = clusters.map(({ group, weight }) => {
     const n = clusters.length === 1 ? total : Math.max(3, Math.round(total * weight / totalWeight));
     const center = centroid(group);
     const picks = pool.filter(b => !used.has(b.id))
-      .map(b => ({ book: b, score: similarity(center, b) - penalty(b) }))
+      .map(b => ({ book: b, score: similarity(center, b, "tasteMetrics") - penalty(b) }))
       .sort((x, y) => y.score - x.score)
       .slice(0, n);
     picks.forEach(p => used.add(p.book.id));
@@ -553,6 +620,8 @@ function clusterLabel(db, center, group) {
 
 // ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than
 // the reader's own average they liked it, so "rates bleak books highest" means what it says.
+// Traits are read from tasteMetrics, so a level the book's genres explain counts for less: a reader
+// who rates grimdark above romance is "bleak" only as far as their grimdark is bleak for grimdark.
 // Returns { words: ["bleak", ...], genres: [genre ids] } or null with too few ratings.
 // A book's most distinctive traits: the metrics where it sits furthest from the catalogue
 // average (measured in standard deviations, so a scale where most books score low, like humor,
@@ -580,6 +649,7 @@ export function bookTraits(db, book, n = 4) {
 
 export function readerTaste(db, ratings, minRatings = 5) {
   if (ratings.length < minRatings) return null;
+  prepareTaste(db);
   const mean = ratings.reduce((s, r) => s + r.stars, 0) / ratings.length;
   let weighted = ratings.map(r => ({ ...r, w: r.stars - mean }));
   if (weighted.every(r => r.w === 0)) weighted = weighted.map(r => ({ ...r, w: 1 }));  // all rated the same
@@ -588,7 +658,7 @@ export function readerTaste(db, ratings, minRatings = 5) {
   for (const key of ALL_METRICS) {
     let sum = 0, total = 0;
     for (const { book, w } of weighted) {
-      const v = book.metrics[key];
+      const v = book.tasteMetrics[key];
       if (v == null) continue;
       sum += w * (v - db.metricMeans[key]);
       total += Math.abs(w);
