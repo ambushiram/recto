@@ -62,14 +62,14 @@ function showGate(now) {
   const html = document.documentElement;
   html.classList.remove("gate-open");
   html.classList.add("gate-closed");
-  document.title = "Closed beta · recto";
+  document.title = "Closed beta · incunable";
   const text = {
-    signedout: `<p>recto is in a closed beta: for now, only invited readers can use it.</p>
+    signedout: `<p>incunable is in a closed beta: for now, only invited readers can use it.</p>
       <p>If you have an invite code, create an account with it. If you already have an account, sign in.</p>
       <p class="gate-actions"><a class="button" href="account.html">Sign in</a> <a class="button plain" href="account.html?mode=signup">Create an account</a></p>`,
-    noaccess: `<p>recto is in a closed beta, and this account doesn't have access to it at the moment.</p>
+    noaccess: `<p>incunable is in a closed beta, and this account doesn't have access to it at the moment.</p>
       <p class="gate-actions"><button class="button plain" type="button" id="gate-signout">Sign out</button></p>`,
-    unreachable: `<p>recto is in a closed beta. The account service can't be reached right now, so it can't check whether you're signed in. Try again in a moment.</p>`,
+    unreachable: `<p>incunable is in a closed beta. The account service can't be reached right now, so it can't check whether you're signed in. Try again in a moment.</p>`,
   }[now];
   document.querySelector(".gate-panel")?.remove();
   document.querySelector(".site-foot").insertAdjacentHTML("beforebegin",
@@ -85,10 +85,10 @@ function showGate(now) {
 
 export function welcomeText() {
   const discord = DISCORD_INVITE
-    ? `<p>There's a Discord server for testers, where you can report problems, ask questions and talk to me and the other testers: <a href="${esc(DISCORD_INVITE)}" target="_blank" rel="noopener">join the recto Discord</a>.</p>`
+    ? `<p>There's a Discord server for testers, where you can report problems, ask questions and talk to me and the other testers: <a href="${esc(DISCORD_INVITE)}" target="_blank" rel="noopener">join the incunable Discord</a>.</p>`
     : "";
   return `<h2 id="beta-title">Welcome to the closed beta</h2>
-    <p>recto isn't open to the public yet. You're one of a small group of readers using it before it opens, to find what's broken, confusing or missing.</p>
+    <p>incunable isn't open to the public yet. You're one of a small group of readers using it before it opens, to find what's broken, confusing or missing.</p>
     <p>What helps most:</p>
     <ul>
       <li>Use it as you normally would: rate books you've read, write reviews and comments, make lists and pick your favourites. You can bring your ratings from another site in Settings &gt; Your data.</li>

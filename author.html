@@ -10,41 +10,41 @@
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
   <meta name="description" content="Books, reading profiles and recommendations.">
-  <meta property="og:site_name" content="recto">
-  <meta property="og:title" content="recto">
+  <meta property="og:site_name" content="incunable">
+  <meta property="og:title" content="incunable">
   <meta property="og:description" content="Books, reading profiles and recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <title>recto</title>
+  <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=3abde0de">
+  <link rel="stylesheet" href="style.css?v=f418615c">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=85286521",
+      "./js/auth.js": "./js/auth.js?v=f28178f1",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=e227bfd7",
       "./js/filters.js": "./js/filters.js?v=e248ad2f",
-      "./js/gate.js": "./js/gate.js?v=18b92dec",
+      "./js/gate.js": "./js/gate.js?v=6af92dc8",
       "./js/genres.js": "./js/genres.js?v=4a39c1d6",
-      "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=bd2ffe57",
+      "./js/importer.js": "./js/importer.js?v=82e64bc7",
+      "./js/layout.js": "./js/layout.js?v=118bee0c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
-      "./js/mydata.js": "./js/mydata.js?v=1420d03c",
+      "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=c274a1ae",
-      "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/suggest.js": "./js/suggest.js?v=b3071846",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=894347a4",
-      "./js/ui.js": "./js/ui.js?v=b74685ab",
+      "./js/tour.js": "./js/tour.js?v=8187960f",
+      "./js/ui.js": "./js/ui.js?v=2329eab9",
       "./data/books.json": "./data/books.json?v=38631368",
       "./data/colors.json": "./data/colors.json?v=387eb175",
       "./data/content_labels.json": "./data/content_labels.json?v=48f40466",
@@ -61,13 +61,13 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=bd2ffe57">
+  <link rel="modulepreload" href="./js/layout.js?v=118bee0c">
   <link rel="modulepreload" href="./js/data.js?v=478f549e">
-  <link rel="modulepreload" href="./js/ui.js?v=b74685ab">
+  <link rel="modulepreload" href="./js/ui.js?v=2329eab9">
   <link rel="modulepreload" href="./js/engine.js?v=e227bfd7">
-  <link rel="modulepreload" href="./js/auth.js?v=85286521">
+  <link rel="modulepreload" href="./js/auth.js?v=f28178f1">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
-  <link rel="modulepreload" href="./js/gate.js?v=18b92dec">
+  <link rel="modulepreload" href="./js/gate.js?v=6af92dc8">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
   <link rel="preload" href="./data/books.json?v=38631368" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=26c795ef" as="fetch" crossorigin>
@@ -106,7 +106,7 @@ try {
   const bylines = [...new Set(works.map(b => b.author))];
   const name = bylines.find(n => slugify(n) === slug) || bylines[0];
   const others = bylines.filter(n => n !== name);
-  document.title = `${name} · recto`;
+  document.title = `${name} · incunable`;
   showShareAddress(`author-${slug}.html`);
 
   // the genres this author is tagged with most often

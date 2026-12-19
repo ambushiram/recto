@@ -34,7 +34,7 @@ export async function myData(me) {
   const mine = list => list.filter(r => r.user_id === me.id).map(({ user_id, ...rest }) => rest);
   const book = id => { const b = db.bookById[id]; return b ? { title: b.title, author: b.author } : { title: null, author: null }; };
   return {
-    about: "Everything you created on recto (ambushiram.github.io/recto), as of the date in the file name. " +
+    about: "Everything you created on incunable (ambushiram.github.io/recto), as of the date in the file name. " +
       "Ratings are in stars (0.5-5). Book ids match the site's addresses (book.html?id=38).",
     exported_at: new Date().toISOString(),
     account: { username: me.username, email: me.email, created_at: me.created_at,
@@ -65,7 +65,7 @@ export async function downloadMyData(me) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `recto-data-${me.username}-${data.exported_at.slice(0, 10)}.json`;
+  a.download = `incunable-data-${me.username}-${data.exported_at.slice(0, 10)}.json`;
   document.body.append(a);
   a.click();
   a.remove();

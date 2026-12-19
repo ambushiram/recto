@@ -1,6 +1,6 @@
 {
-  "name": "recto",
-  "short_name": "recto",
+  "name": "incunable",
+  "short_name": "incunable",
   "description": "Books, reading profiles and recommendations.",
   "start_url": "./",
   "scope": "./",

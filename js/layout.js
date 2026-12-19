@@ -63,7 +63,7 @@ export function renderHeader() {
   slot.outerHTML = `
     <header class="top">
       <div class="page top-row">
-        <a class="wordmark" href="index.html">recto</a>
+        <a class="wordmark" href="index.html">incunable</a>
         <nav class="nav" aria-label="Main">${links("")}</nav>
         <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="drawer"><span aria-hidden="true"></span>Menu</button>
         <div class="search-wrap">
@@ -75,7 +75,7 @@ export function renderHeader() {
     </header>
     <div class="scrim" id="scrim" hidden></div>
     <nav class="drawer" id="drawer" aria-label="Menu" hidden>
-      <div class="drawer-head"><a class="wordmark" href="index.html">recto</a><button id="menu-close" aria-label="Close menu">×</button></div>
+      <div class="drawer-head"><a class="wordmark" href="index.html">incunable</a><button id="menu-close" aria-label="Close menu">×</button></div>
       ${links("item")}
       <a class="item" id="account-link-menu" href="account.html">${icon("account")}<span class="label">Sign in</span></a>
       <button type="button" class="drawer-tour plain-link" data-tour-start>Tour of the site</button>

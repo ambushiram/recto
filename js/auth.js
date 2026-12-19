@@ -1,7 +1,7 @@
 // auth.js - accounts: the Supabase connection, sign-up, sign-in, the signed-in reader's profile.
 // Pages import what they need from here; layout.js uses it for the header link.
 
-import { createClient } from "./supabase-lib.js";   // supabase-js 2.120.0, kept on recto (see that file)
+import { createClient } from "./supabase-lib.js";   // supabase-js 2.120.0, kept on incunable (see that file)
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -85,7 +85,7 @@ export async function deleteAccount() {
   await signOut();
 }
 
-// Supabase's English error messages, in recto's words
+// Supabase's English error messages, in incunable's words
 export function explain(error) {
   const m = String(error?.message || error || "");
   if (/invalid login credentials/i.test(m)) return "The email or password is wrong.";

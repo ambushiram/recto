@@ -62,7 +62,7 @@ export const authorUrl = name => `author.html?name=${encodeURIComponent(authorKe
 export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 
 // Cover image, or a plain block with the title when there's no cover.
-// Since 18 Dec 2026 covers are kept on recto itself (covers/38.webp?v=..., 400px wide; see
+// Since 18 Dec 2026 covers are kept on incunable itself (covers/38.webp?v=..., 400px wide; see
 // scripts/host_covers.py). A cover not saved yet still comes from Open Library: its large size
 // (-L, ~500px wide) for big covers, the medium size (-M, ~180px) for small ones, with the large
 // one where a cover is shown big (phone grids on sharp screens). large = true: book and series pages.
@@ -225,7 +225,7 @@ export class NotFound extends Error {
 
 export function showError(container, error) {
   if (error instanceof NotFound) {
-    document.title = `${error.title} · recto`;
+    document.title = `${error.title} · incunable`;
     container.innerHTML = `<h1>${esc(error.title)}</h1><p class="lead muted">${esc(error.message)} <a href="index.html">Back to the front page</a></p>`;
     return;
   }

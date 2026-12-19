@@ -1,6 +1,6 @@
-// sw.js - lets recto install as an app and open pages you've visited without a connection
-// (decided 18 Dec 2026). Only files from recto itself are kept (since 18 Dec 2026 that includes the
-// supabase-js library and the covers kept on recto); Supabase and Open Library always go to the network.
+// sw.js - lets incunable install as an app and open pages you've visited without a connection
+// (decided 18 Dec 2026). Only files from incunable itself are kept (since 18 Dec 2026 that includes the
+// supabase-js library and the covers kept on incunable); Supabase and Open Library always go to the network.
 //   Pages (.html): network first, the kept copy only when offline.
 //   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file.
 //   Covers (covers/38.webp?v=..., host_covers.py): the same, in their own store of up to MAX_COVERS,
@@ -61,7 +61,7 @@ async function networkFirst(req, name) {
 }
 
 const OFFLINE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Offline · recto</title><body style="background:#12201a;color:#e4dfd1;font:16px system-ui,sans-serif;padding:40px 24px">
+<title>Offline · incunable</title><body style="background:#12201a;color:#e4dfd1;font:16px system-ui,sans-serif;padding:40px 24px">
 <h1 style="font:bold 22px Georgia,serif">You're offline</h1>
 <p>This page hasn't been opened on this device before, so there's no copy of it. Pages you've visited still work.</p>
 <p><a href="./" style="color:#d8b562">Front page</a></p></body>`;

@@ -11,41 +11,41 @@
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
   <meta name="description" content="Books, reading profiles and recommendations.">
-  <meta property="og:site_name" content="recto">
-  <meta property="og:title" content="recto">
+  <meta property="og:site_name" content="incunable">
+  <meta property="og:title" content="incunable">
   <meta property="og:description" content="Books, reading profiles and recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Moderation · recto</title>
+  <title>Moderation · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=3abde0de">
+  <link rel="stylesheet" href="style.css?v=f418615c">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=85286521",
+      "./js/auth.js": "./js/auth.js?v=f28178f1",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=478f549e",
       "./js/engine.js": "./js/engine.js?v=e227bfd7",
       "./js/filters.js": "./js/filters.js?v=e248ad2f",
-      "./js/gate.js": "./js/gate.js?v=18b92dec",
+      "./js/gate.js": "./js/gate.js?v=6af92dc8",
       "./js/genres.js": "./js/genres.js?v=4a39c1d6",
-      "./js/importer.js": "./js/importer.js?v=2ca2d042",
-      "./js/layout.js": "./js/layout.js?v=bd2ffe57",
+      "./js/importer.js": "./js/importer.js?v=82e64bc7",
+      "./js/layout.js": "./js/layout.js?v=118bee0c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
-      "./js/mydata.js": "./js/mydata.js?v=1420d03c",
+      "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
       "./js/ratings.js": "./js/ratings.js?v=c6f15547",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/start.js": "./js/start.js?v=c274a1ae",
-      "./js/suggest.js": "./js/suggest.js?v=1f71742b",
+      "./js/suggest.js": "./js/suggest.js?v=b3071846",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=894347a4",
-      "./js/ui.js": "./js/ui.js?v=b74685ab",
+      "./js/tour.js": "./js/tour.js?v=8187960f",
+      "./js/ui.js": "./js/ui.js?v=2329eab9",
       "./data/books.json": "./data/books.json?v=38631368",
       "./data/colors.json": "./data/colors.json?v=387eb175",
       "./data/content_labels.json": "./data/content_labels.json?v=48f40466",
@@ -62,12 +62,12 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=bd2ffe57">
+  <link rel="modulepreload" href="./js/layout.js?v=118bee0c">
   <link rel="modulepreload" href="./js/data.js?v=478f549e">
-  <link rel="modulepreload" href="./js/ui.js?v=b74685ab">
-  <link rel="modulepreload" href="./js/auth.js?v=85286521">
+  <link rel="modulepreload" href="./js/ui.js?v=2329eab9">
+  <link rel="modulepreload" href="./js/auth.js?v=f28178f1">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
-  <link rel="modulepreload" href="./js/gate.js?v=18b92dec">
+  <link rel="modulepreload" href="./js/gate.js?v=6af92dc8">
   <link rel="modulepreload" href="./js/engine.js?v=e227bfd7">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
   <link rel="preload" href="./data/books.json?v=38631368" as="fetch" crossorigin>
@@ -213,7 +213,7 @@ async function showOpen() {
 }
 
 // suggestions from readers: waiting ones to decide (the same book from several readers as one case),
-// then accepted books not on recto yet, ready to paste into data/books.csv
+// then accepted books not on incunable yet, ready to paste into data/books.csv
 async function showSuggestions() {
   const S = await import("./js/suggest.js");
   const [waiting, accepted] = await Promise.all([S.suggestionsFor(["waiting"]), S.suggestionsFor(["accepted"])]);
@@ -229,11 +229,11 @@ async function showSuggestions() {
         <p class="case-what">${S.what(s)} <span class="muted">· ${book ? S.KINDS[s.kind] + " · " : ""}${who}, ${when(s.created_at)}</span></p>
         ${book ? g.items.filter(x => x.note).map(x => `<blockquote class="case-text">${esc(x.note)}</blockquote>`).join("") : s.note.length > 160 ? `<blockquote class="case-text">${esc(s.note)}</blockquote>` : ""}
         <div class="case-actions"><button class="button small" data-act="accepted">Accept</button>
-          ${book ? `<button class="button plain small" data-act="already_there">Already on recto</button>` : ""}
+          ${book ? `<button class="button plain small" data-act="already_there">Already on incunable</button>` : ""}
           <button class="button plain small" data-act="turned_down">Turn down</button><span class="out" aria-live="polite"></span></div>
       </article>`;
     }).join("") +
-    `<h2 class="sug-head">Accepted, not on recto yet</h2>
+    `<h2 class="sug-head">Accepted, not on incunable yet</h2>
      ${lines.length ? `<p class="muted">Lines for data/books.csv (the scorer picks the form):</p><textarea class="field sug-csv" id="sug-csv" rows="${Math.min(12, lines.length + 1)}" readonly>${esc(lines.join("\n"))}</textarea>
        <p><button class="button plain small" type="button" id="sug-copy">Copy</button></p>` : `<p class="muted">No accepted books waiting to be added.</p>`}
      ${series.length ? `<p class="muted">Series to add by hand: ${series.map(s => `${esc(s.title)} (${esc(s.author)})`).join(", ")}</p>` : ""}`;
@@ -248,7 +248,7 @@ async function showSuggestions() {
     try {
       await S.decide(g.items.map(x => x.id), act, reason.trim().slice(0, 500));
       el.classList.add("closed");
-      el.querySelector(".case-actions").innerHTML = `<span class="muted">${act === "accepted" ? "Accepted." : act === "already_there" ? "Marked as already on recto." : "Turned down."}</span>`;
+      el.querySelector(".case-actions").innerHTML = `<span class="muted">${act === "accepted" ? "Accepted." : act === "already_there" ? "Marked as already on incunable." : "Turned down."}</span>`;
     } catch (error) {
       el.querySelector(".out").textContent = error.message || "That didn't work.";
       el.querySelectorAll("button").forEach(x => x.disabled = false);

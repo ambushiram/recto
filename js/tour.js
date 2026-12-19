@@ -13,7 +13,7 @@ const STEP = "recto-tour-step", STALE = 30 * 60 * 1000;
 // page: where the step happens; match: the address it counts as (book pages swap to book-6.html once loaded)
 const STEPS = [
   { page: "index.html", match: /\/(index\.html)?$/, target: ".hero",
-    text: "recto is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour goes through each part of the site." },
+    text: "incunable is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour goes through each part of the site." },
   { page: "browse.html", match: /\/browse\.html$/, target: ".fbar",
     text: "Books has the whole catalogue, shuffled daily. The bar above it narrows it down: genres to include or leave out, when a book was published and traits such as pace or tone." },
   { page: "browse.html?g=psychological_fiction,-war&from=2000&t=tone:3-4", match: /\/browse\.html$/, target: ".fbar",
@@ -33,7 +33,7 @@ const STEPS = [
   { page: "start.html", match: /\/start\.html$/, target: "#quiz",
     text: "Not sure where to begin? Four short questions pick from a list of books that are easy to get into. Every question is optional." },
   { page: "lists.html", match: /\/lists\.html$/, target: "#lists",
-    text: "Lists made by recto and by readers. With an account you can make your own and upvote others." },
+    text: "Lists made by incunable and by readers. With an account you can make your own and upvote others." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: "#profile-band",
     text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: ".site-foot",
@@ -62,7 +62,7 @@ function showBox(html, focus) {
   const box = document.createElement("div");
   box.className = "tour";
   box.setAttribute("role", "dialog");
-  box.setAttribute("aria-label", "Tour of recto");
+  box.setAttribute("aria-label", "Tour of incunable");
   box.innerHTML = html;
   document.body.append(box);
   document.body.style.paddingBottom = box.offsetHeight + 24 + "px";
@@ -71,7 +71,7 @@ function showBox(html, focus) {
 }
 
 function offer() {
-  const box = showBox(`<p class="tour-text">New to recto? A short tour of the site, about 4 minutes.</p>
+  const box = showBox(`<p class="tour-text">New to incunable? A short tour of the site, about 4 minutes.</p>
     <div class="tour-bar"><button type="button" class="button">Start tour</button><button type="button" class="link-button">No thanks</button></div>`);
   const [start, no] = box.querySelectorAll("button");
   start.addEventListener("click", startTour);

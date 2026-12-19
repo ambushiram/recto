@@ -15,7 +15,7 @@ const key = t => fold(titleKey(String(t || ""))).replace(/[^\p{L}\p{N}]+/gu, "")
 const surname = a => fold(a).split(/[\s.]+/).filter(Boolean).pop() || "";
 const sameAuthor = (a, b) => !!surname(a) && surname(a) === surname(b);
 
-// the book or series already on recto that this suggestion names, or null
+// the book or series already on incunable that this suggestion names, or null
 export function findInCatalogue(db, kind, title, author) {
   const k = key(title);
   if (!k) return null;
@@ -71,7 +71,7 @@ export function statusHtml(db, s) {
   const link = label => found ? `<a href="${catalogueUrl(s.kind, found)}">${label}</a>` : label;
   if (s.status === "waiting") return "Waiting";
   if (s.status === "turned_down") return `Turned down${s.reason ? `: ${esc(s.reason)}` : ""}`;
-  if (s.status === "already_there") return link("Already on recto");
+  if (s.status === "already_there") return link("Already on incunable");
   if (s.kind === "idea" || s.kind === "other") return "Accepted";
   return found ? link("Added") : "Accepted: it'll be added with the next batch of books.";
 }
@@ -106,14 +106,14 @@ export async function decide(ids, status, reason = "") {
   if (error) throw error;
 }
 
-// accepted suggestions not on recto yet (the same one from several readers once)
+// accepted suggestions not on incunable yet (the same one from several readers once)
 export function notYetAdded(db, rows, kind) {
   const seen = new Set();
   return rows.filter(s => s.status === "accepted" && s.kind === kind && !findInCatalogue(db, s.kind, s.title, s.author))
     .filter(s => { const k = `${key(s.title)}|${surname(s.author)}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-// accepted books not on recto yet, as lines for data/books.csv (title,author,series,series_number,form;
+// accepted books not on incunable yet, as lines for data/books.csv (title,author,series,series_number,form;
 // "choose" lets the scorer pick the form). Series are several books each: they're listed apart.
 export function csvLines(db, rows) {
   const cell = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;

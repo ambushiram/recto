@@ -25,7 +25,7 @@
   --swatch-light: #f2f5f0;
   --swatch-black: #0f0f0f;
   --ui: "Atkinson Hyperlegible Next", Verdana, Tahoma, "DejaVu Sans", sans-serif;
-  --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the "recto" wordmark and the home headline */
+  --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the "incunable" wordmark and the home headline */
   color-scheme: dark;
 }
 /* The other two themes (18 Dec 2026): picked in the footer, remembered in the browser (layout.js),
@@ -126,6 +126,13 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
   .top-row .account-link { margin-left: auto; }
   .top-row .search-wrap { order: 9; width: 100%; margin-left: 0; }
   .nav a { padding: 6px 8px; }
+}
+/* the longer "incunable" wordmark (19 Dec 2026): keep the menu and Sign in / username on one line down to 761px */
+@media (min-width: 761px) and (max-width: 900px) {
+  .top-row { column-gap: 12px; }
+  .wordmark { font-size: 24px; }
+  .nav { gap: 0; }
+  .nav a { padding: 6px 4px; }
 }
 .search {
   width: 100%; font: 13px var(--ui); background: var(--panel); color: var(--fg);

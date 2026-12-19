@@ -1,7 +1,7 @@
 // importer.js - importing ratings from a CSV file another book site exported (Settings > Your data).
 // Decided 18 Dec 2026: up to 3,000 ratings per import, once a week (the database function
 // import_ratings checks both); books on a "to-read" shelf go to Want to read. Ratings already on
-// recto are kept. Never name the other sites on the page.
+// incunable are kept. Never name the other sites on the page.
 
 import { fold } from "./ui.js";
 
