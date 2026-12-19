@@ -185,7 +185,7 @@
   },
   "melodrama": {
     "name": "Melodrama",
-    "text": "Melodrama is a subgenre of romance in which love is tested by heightened emotion, sharp moral contrasts and sudden reversals of fortune. Plots turn on separation, secrets, sacrifice, betrayal and illness, and feeling is given full, open expression rather than restraint. Compared with the wider romance genre, the emphasis falls less on courtship than on the suffering and endurance that surround it."
+    "text": "Melodrama heightens everything: emotion runs high, virtue and villainy are clearly drawn, and plots turn on secrets, coincidences, separations and sudden reversals of fortune. Feeling is expressed openly rather than held back. The mode grew from the popular stage of the late eighteenth and nineteenth centuries and spread to the novel, where it sits beside love stories, adventure and Gothic tales."
   },
   "paranormal_romance": {
     "name": "Paranormal romance",
@@ -293,7 +293,7 @@
   },
   "military_sf": {
     "name": "Military SF",
-    "text": "Military SF centres on armed conflict in a science-fictional setting, usually involving interstellar or interplanetary war, advanced weaponry and the structures of military life. Narratives tend to follow soldiers, officers or cadets, and attend to training, command, logistics and tactics. Compared with wider space opera, it gives more weight to the institutions of war and the moral costs of fighting."
+    "text": "Military SF centres on armed conflict in a science-fictional setting, usually involving interstellar or interplanetary war, advanced weaponry and the structures of military life. Narratives tend to follow soldiers, officers or cadets, and attend to training, command, logistics and tactics, as well as the moral costs of fighting."
   },
   "first_contact": {
     "name": "First contact",
@@ -489,7 +489,7 @@
   },
   "epic_and_myth": {
     "name": "Epic & myth",
-    "text": "Epic and myth are narratives rooted in traditional storytelling: long poems on heroic or cosmic themes, accounts of gods and the origins of the world, and tales passed down through communities. The category spans ancient texts, medieval and early modern poems, and modern fiction that adapts or reworks inherited stories. Its sub-genres are Epic, Mythology and Folklore."
+    "text": "Epic and myth are narratives rooted in traditional storytelling: long poems on heroic or cosmic themes, accounts of gods and the origins of the world, and tales passed down through communities. The category spans ancient texts, medieval and early modern poems, modern fiction that reworks inherited stories, and studies of myth itself."
   },
   "epic": {
     "name": "Epic",
@@ -507,37 +507,21 @@
     "name": "Fairy tale",
     "text": "Fairy tales are short narratives in which magic is treated as an ordinary part of the world. They typically feature archetypal figures such as princes, witches, talking animals and youngest sons, along with trials in threes, transformations and a formal opening and close. Derived from oral folklore, they differ from myth and legend in being set outside any specific historical time or place. Literary authors have since adapted and reworked the form."
   },
-  "children_s_and_young_adult": {
-    "name": "Children's & young adult",
-    "text": "Fiction written primarily for readers from early childhood through the late teens, usually grouped by age range. The sub-genres run from picture books and early readers, through middle grade for roughly eight to twelve-year-olds, to young adult for teenagers. Protagonists tend to be close to the age of the intended audience, and themes such as identity, family, friendship and the transition to adulthood recur across all three levels."
-  },
-  "children_s": {
-    "name": "Children's",
-    "text": "Children's literature covers books written primarily for readers from early childhood up to about the age of twelve, including picture books, verse, fables and novels. Language and structure are generally accessible, and protagonists are often young themselves. The category spans many genres and tones, and it differs from Young Adult in its younger audience and its typically gentler treatment of themes such as growing up, family and loss."
-  },
-  "middle_grade": {
-    "name": "Middle grade",
-    "text": "Middle grade is fiction written for readers of roughly eight to twelve, sitting between early chapter books and young adult fiction. Protagonists are usually around that age, and stories centre on school, family, friendship and the first encounters with larger moral questions. Content and themes are kept gentler than in young adult fiction, and romance is minimal or absent."
-  },
-  "young_adult": {
-    "name": "Young adult",
-    "text": "Young adult fiction is written for and about readers roughly between twelve and eighteen, though its audience extends well beyond that range. Its protagonists are typically teenagers, and its plots centre on identity, family, friendship, first romance and the move toward independence. It spans realism, fantasy, dystopia and romance, and differs from children's fiction in its darker themes and more mature treatment of them."
-  },
   "philosophy": {
     "name": "Philosophy",
     "text": "Philosophy is the systematic study of knowledge, existence, ethics, reason and the organisation of society. Works range from formal treatises and dialogues to aphorisms, meditations and religious-philosophical poems, drawn from Western and Eastern traditions across antiquity to the present. Unlike science, which tests claims empirically, philosophy proceeds largely through argument, definition and conceptual analysis."
   },
   "ancient_and_classical": {
-    "name": "Ancient & classical",
+    "name": "Ancient & classical philosophy",
     "text": "Ancient and classical philosophy covers the writings of thinkers in Greece and Rome from roughly the sixth century BCE to late antiquity. Its subjects include ethics, politics, metaphysics, logic and the nature of knowledge. The texts take the form of dialogues, treatises, letters and personal notebooks, and many survive only in fragments or through later commentary."
   },
   "eastern": {
-    "name": "Eastern",
+    "name": "Eastern philosophy",
     "text": "Eastern philosophy covers the intellectual traditions that developed in Asia, chiefly in India, China, Japan and Tibet. Its main strands include Hindu, Buddhist, Confucian, Daoist and Jain thought. These traditions often join metaphysics to ethics and spiritual practice, and they transmit their ideas through scriptures, commentaries and dialogues rather than through the systematic treatises common in Western philosophy."
   },
   "modern": {
-    "name": "Modern",
-    "text": "Modern philosophy covers Western thought from roughly the seventeenth century to the end of the nineteenth, a period that begins with Descartes and ends around the time of Nietzsche. It is concerned with the limits and sources of knowledge, the nature of the self, and the grounds of morality, politics and religion, often in systematic form. Compared with ancient and medieval philosophy, it places the individual thinking subject and the authority of reason at the centre of inquiry."
+    "name": "Modern philosophy",
+    "text": "Modern philosophy covers Western thought from the seventeenth century to the present, beginning with Descartes. It is concerned with the limits and sources of knowledge, the self, language and mind, and the grounds of morality, politics and religion. Compared with ancient and medieval philosophy, it places the individual thinking subject and the authority of reason at the centre of inquiry."
   },
   "existentialism": {
     "name": "Existentialism",
@@ -564,8 +548,8 @@
     "text": "Scripture and sacred texts are the foundational writings of religious traditions, regarded by their communities as divinely inspired, revealed or authoritative. They include narrative, law, poetry, prophecy, hymns and philosophical dialogue, often composed and compiled over long periods by many hands. Unlike works of theology or commentary, which interpret these writings, books here present the texts themselves, usually in translation."
   },
   "theology_and_mysticism": {
-    "name": "Theology & mysticism",
-    "text": "Theology & mysticism covers writing that reasons systematically about the divine and writing that records direct or contemplative experience of it. Theology tends toward doctrine, argument and scriptural interpretation, while mystical works are more often devotional, poetic or autobiographical. The genre spans many traditions, including Christian, Hindu, Jewish, Islamic and Buddhist thought, and ranges from philosophical treatises to visionary verse and spiritual memoir."
+    "name": "Spirituality & mysticism",
+    "text": "Spirituality and mysticism covers writing on the spiritual life that is not tied to one tradition, or that draws on several. It includes contemplative and mystical writing, spiritual memoir and reflection on prayer, meditation and the sacred. Works rooted in a single faith are listed under that tradition."
   },
   "secularism_and_atheism": {
     "name": "Secularism & atheism",
@@ -618,10 +602,6 @@
   "science_and_nature": {
     "name": "Science & nature",
     "text": "Science and nature writing is nonfiction about the natural world and the methods used to study it. Its range includes the physical and life sciences, medicine and health, and the environment, along with accounts of how scientific ideas developed. Works in the category vary from broad syntheses for general readers to closely argued studies of a single field or problem."
-  },
-  "popular_science": {
-    "name": "Popular science",
-    "text": "Popular science presents findings, methods and debates from the natural and social sciences to non-specialist audiences, usually in narrative prose with minimal technical notation. Authors may be working researchers, journalists or historians of science. Unlike textbooks, which aim at systematic coverage, these books tend to follow a single question, discovery or theme. Unlike the wider Science & nature category, the focus is on explanation and interpretation rather than field guides or reference material."
   },
   "medicine_and_health": {
     "name": "Medicine & health",
@@ -698,5 +678,185 @@
   "how_to_and_skills": {
     "name": "How-to & skills",
     "text": "How-to & skills books give step-by-step instruction in a defined practical activity, such as woodworking, cooking, writing, public speaking or home repair. They concentrate on technique, tools and procedure, and are usually organised so that skills build in sequence. Unlike the wider self-help category, they address a particular craft or task rather than personal change or wellbeing."
+  },
+  "gothic_fiction": {
+    "name": "Gothic fiction",
+    "text": "Gothic fiction builds its stories from gloom and confinement: old houses, family secrets, madness, buried crimes and the hint of something supernatural. Unlike Gothic horror, it uses these trappings for atmosphere and psychological pressure rather than to frighten. The tradition began in late eighteenth-century Britain and runs through the Victorian novel to the present."
+  },
+  "postcolonial_fiction": {
+    "name": "Postcolonial fiction",
+    "text": "Postcolonial fiction deals with colonialism and its aftermath, usually from the side of the colonised. Common subjects are the meeting of colonial and local cultures, independence and its disappointments, language, land and identity. It grew in the decades after the Second World War, as writers from former colonies answered the way empire had been written about."
+  },
+  "diaspora_and_immigrant_fiction": {
+    "name": "Diaspora & immigrant fiction",
+    "text": "Diaspora and immigrant fiction follows people who have left one country for another, and the generations that come after them. Recurring concerns are belonging, language, family expectations, memory of a lost home and life between two cultures. The stories range from the first arrival to the lives of children and grandchildren born abroad."
+  },
+  "lgbtq_fiction": {
+    "name": "LGBTQ+ fiction",
+    "text": "LGBTQ+ fiction puts lesbian, gay, bisexual, transgender and queer lives at the centre of the story. Subjects include identity, desire, coming out, family, community and the pressures of the surrounding society. The label crosses other genres, so books in it may also be romances, coming-of-age novels, literary fiction or speculative fiction."
+  },
+  "feminist_fiction": {
+    "name": "Feminist fiction",
+    "text": "Feminist fiction is centrally concerned with women's lives under patriarchy: marriage, work, the body, violence, voice and freedom. It explores or argues a feminist position through character and situation rather than essay. The tradition is long, and books range from realist novels to satire, dystopia and myth."
+  },
+  "historical_mystery": {
+    "name": "Historical mystery",
+    "text": "Historical mysteries set a crime and its investigation in a period well before the time of writing. The period shapes the puzzle: the detective works with the knowledge, institutions and social limits of the age. Settings run from the ancient world and the Middle Ages to the early twentieth century."
+  },
+  "climate_fiction": {
+    "name": "Climate fiction",
+    "text": "Climate fiction is centrally about climate change and its consequences: rising seas, heat, drought, migration and the politics of response. It ranges from near-future realism to post-collapse worlds and stories about the people trying to slow the damage. The term came into wide use in the early twenty-first century."
+  },
+  "science_fantasy": {
+    "name": "Science fantasy",
+    "text": "Science fantasy mixes science fiction and fantasy so that neither clearly wins. Far-future worlds may hold magic, swords sit beside spaceships, and technology is often old enough to look like sorcery. The setting matters more than any scientific explanation."
+  },
+  "historical_fantasy": {
+    "name": "Historical fantasy",
+    "text": "Historical fantasy places magic or the supernatural in a real historical period, or in a thinly disguised version of one. The history is treated with some care, and the fantasy grows out of the beliefs, politics and folklore of the age. It differs from alternate history in that the change is magical rather than a different turn of events."
+  },
+  "cosy_fantasy": {
+    "name": "Cosy fantasy",
+    "text": "Cosy fantasy keeps the stakes low and the tone warm. Stories turn on community, friendship, work and small kindnesses in a fantasy setting, with little violence and few world-ending threats. The label became common in the 2020s."
+  },
+  "comic_fantasy": {
+    "name": "Comic fantasy",
+    "text": "Comic fantasy plays fantasy mainly for laughs. It often parodies the conventions of the genre, and uses its invented worlds to satirise politics, religion and everyday life. Plots are frequently brisk and episodic."
+  },
+  "weird_fiction": {
+    "name": "Weird fiction",
+    "text": "Weird fiction mixes fantasy, horror and science fiction into strange worlds that resist easy classification. It favours the uncanny, the grotesque and the unexplained over neat systems of magic or science. The term covers the early twentieth-century pulp tradition and the New Weird that emerged around 2000."
+  },
+  "ghost_story": {
+    "name": "Ghost story",
+    "text": "Ghost stories turn on the return of the dead: hauntings, apparitions and the unfinished business of the past. Many build unease slowly and leave the supernatural uncertain. The form flourished in Victorian and Edwardian Britain, often as short fiction, and differs from the haunted-house story in that the haunting need not be tied to a building."
+  },
+  "myth_retelling": {
+    "name": "Myth retelling",
+    "text": "Myth retellings are modern novels that rework a myth or epic, often from the point of view of a minor or overlooked character. They keep the shape of the old story while changing its emphasis, voice or moral. Greek myth and the Homeric epics are the most common sources."
+  },
+  "poetry": {
+    "name": "Poetry",
+    "text": "Poetry is writing arranged in lines, where rhythm, sound and image carry meaning alongside sense. The range covers short lyrics and long narratives, devotional and political verse, and traditions from every period and language. Its sub-genres divide it by kind and subject; ancient epics sit under Epic."
+  },
+  "lyric_poetry": {
+    "name": "Lyric poetry",
+    "text": "Lyric poetry is short verse in a personal voice, concerned with feeling, thought and perception rather than story. It is the most common kind of poetry, and most collections by a single poet belong to it. The lyric often addresses a person, a place or the self."
+  },
+  "confessional_poetry": {
+    "name": "Confessional poetry",
+    "text": "Confessional poetry takes the poet's own private life as its subject: illness, trauma, desire, family and mental states. The name comes from the mid-twentieth-century American movement, but it also covers later poetry written in the same manner."
+  },
+  "devotional_and_mystical_poetry": {
+    "name": "Devotional & mystical poetry",
+    "text": "Devotional and mystical poetry addresses God or the divine, or records spiritual longing and experience. It includes hymns, prayers in verse and the poetry of mystics from many traditions. The language is often intimate, with love and desire used as images for the soul's relation to the sacred."
+  },
+  "nature_and_pastoral_poetry": {
+    "name": "Nature & pastoral poetry",
+    "text": "Nature and pastoral poetry takes the natural world, the countryside and rural life as its subject. The pastoral tradition idealises shepherds and simple living; later nature poetry looks closely at landscape, animals and seasons, and at the human place among them."
+  },
+  "narrative_poetry": {
+    "name": "Narrative poetry & verse novels",
+    "text": "Narrative poetry tells a story in verse at length, from ballads and romances to modern verse novels. Character and plot matter as much as image and sound. Ancient and medieval epics are listed under Epic."
+  },
+  "classical_chinese_and_japanese_poetry": {
+    "name": "Classical Chinese & Japanese poetry",
+    "text": "Classical Chinese and Japanese poetry covers the verse traditions of premodern China and Japan, from the Tang masters to haiku and waka. Poems are usually short and compressed, built on images of nature, seasons, travel, friendship and parting, with strict conventions of form."
+  },
+  "political_poetry": {
+    "name": "Political & protest poetry",
+    "text": "Political and protest poetry addresses power, injustice, war and public life. It ranges from satire and elegy to direct calls for change, and often speaks for a group as much as for the poet."
+  },
+  "ethics": {
+    "name": "Ethics",
+    "text": "Ethics is the part of philosophy that asks how to live and what makes actions right or wrong. It covers theories of virtue, duty and consequences, and questions about happiness, justice and moral responsibility. Works range from systematic treatises to essays and dialogues."
+  },
+  "metaphysics_and_epistemology": {
+    "name": "Metaphysics & epistemology",
+    "text": "Metaphysics asks what exists and what reality is ultimately like; epistemology asks what knowledge is and how it can be justified. Together they cover questions of being, time, causation, mind and world, certainty and doubt."
+  },
+  "philosophy_of_mind_and_language": {
+    "name": "Philosophy of mind & language",
+    "text": "Philosophy of mind studies consciousness, thought and the relation between mind and body; philosophy of language studies meaning, reference and how words connect to the world. The two fields grew closely together in twentieth-century philosophy."
+  },
+  "aesthetics": {
+    "name": "Aesthetics",
+    "text": "Aesthetics is the philosophy of art and beauty. It asks what art is, how it is judged, what taste and the sublime are, and why beauty matters."
+  },
+  "philosophy_of_religion": {
+    "name": "Philosophy of religion",
+    "text": "Philosophy of religion examines religious belief by argument: the existence and nature of God, faith and reason, evil, miracles and life after death. It differs from theology in that it does not start from a tradition's teachings."
+  },
+  "christianity": {
+    "name": "Christianity",
+    "text": "Writing on Christianity covers theology, spiritual guidance, apologetics and the lives and experience of Christians. It spans the early Church, medieval scholasticism and mysticism, the Reformation and modern faith and doubt."
+  },
+  "islam": {
+    "name": "Islam",
+    "text": "Writing on Islam covers theology, law, philosophy, Sufi mysticism and the history and practice of the faith, from the classical period to the present."
+  },
+  "judaism": {
+    "name": "Judaism",
+    "text": "Writing on Judaism covers Jewish thought, law, mysticism and spiritual practice, from rabbinic commentary and medieval philosophy to modern theology."
+  },
+  "buddhism": {
+    "name": "Buddhism",
+    "text": "Writing on Buddhism covers its teachings, meditation practice and philosophy across its traditions, including Theravada, Mahayana, Zen and Tibetan schools, from early texts to modern introductions."
+  },
+  "hinduism": {
+    "name": "Hinduism",
+    "text": "Writing on Hinduism covers its philosophies, devotional traditions and spiritual practice, including the schools of Vedanta and Yoga, from ancient commentaries to modern teachers."
+  },
+  "taoism_and_chinese_religion": {
+    "name": "Taoism & Chinese religion",
+    "text": "Writing on Taoism and Chinese religion covers Daoist thought and practice and the wider religious life of China, often alongside Confucian ideas. Many of its founding texts are short, aphoristic and open to many readings."
+  },
+  "cultural_and_intellectual_history": {
+    "name": "Cultural & intellectual history",
+    "text": "Cultural and intellectual history studies how people in the past thought, believed and made things: ideas, art, manners, religion and everyday mentalities. It treats culture as something with its own history rather than as a backdrop to politics and war."
+  },
+  "world_history": {
+    "name": "World & big history",
+    "text": "World and big history tells the human story on the largest scale, across continents, millennia or the whole span of the species. It looks for long-term patterns in geography, technology, economy and society rather than the detail of single events."
+  },
+  "gender_and_feminism": {
+    "name": "Gender & feminism",
+    "text": "Books on gender and feminism examine how sex and gender shape lives, institutions and ideas. They include feminist theory and history, studies of masculinity and sexuality, and arguments for women's rights and equality."
+  },
+  "race_and_ethnicity": {
+    "name": "Race & ethnicity",
+    "text": "Books on race and ethnicity examine how racial and ethnic categories are made and how they shape power, law, opportunity and identity. They include history, sociology, theory and personal argument."
+  },
+  "language_and_linguistics": {
+    "name": "Language & linguistics",
+    "text": "Books on language and linguistics study how languages work, how they are learned and how they change, and what language reveals about the mind and society."
+  },
+  "law": {
+    "name": "Law",
+    "text": "Books on law cover how legal systems work, the ideas behind them, and the trials, cases and institutions that shape them, written for general readers as well as students."
+  },
+  "physics_and_cosmology": {
+    "name": "Physics & cosmology",
+    "text": "Physics and cosmology covers the basic laws of matter, energy, space and time, and the origin and structure of the universe. Books range from founding works of the field to accounts written for general readers."
+  },
+  "biology_and_evolution": {
+    "name": "Biology & evolution",
+    "text": "Biology and evolution covers living things and how they came to be: genetics, evolution, animal behaviour, ecology of species and the history of life."
+  },
+  "mind_and_brain": {
+    "name": "Mind & brain",
+    "text": "Mind and brain covers the science of the nervous system and the mind: neuroscience, cognition, perception, memory and behaviour. It differs from Psychology, which treats the mind as a social science, in its focus on the brain and the body."
+  },
+  "mathematics": {
+    "name": "Mathematics",
+    "text": "Mathematics covers numbers, structures, space and proof, and how mathematicians reason. Books range from accounts of famous problems and their solutions to the history of mathematical ideas and the people who developed them."
+  },
+  "technology_and_ai": {
+    "name": "Technology & AI",
+    "text": "Technology and AI covers machines, computing and artificial intelligence, and what they do to work, society and the human future."
+  },
+  "history_and_philosophy_of_science": {
+    "name": "History & philosophy of science",
+    "text": "History and philosophy of science studies how science developed and how it works: discovery, method, evidence, revolutions in thought and the limits of scientific knowledge."
   }
 }

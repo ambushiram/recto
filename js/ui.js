@@ -83,10 +83,15 @@ export function formatYear(year) {
   return year < 0 ? `${-year} BCE` : String(year);
 }
 
+// one form or a book's list of them: "Novel", ["life_writing", "comics"] -> "Life writing, comics"
 export function formatForm(form) {
-  const text = String(form).replace(/_/g, " ");
+  const text = [].concat(form).map(f => FORM_NAMES[f] || String(f).replace(/_/g, " ")).join(", ").toLowerCase();
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+const FORM_NAMES = { short_stories: "Short stories", general_nonfiction: "General nonfiction" };
+
+// who a book was written for (books.json audience); adult books show nothing
+export const AUDIENCE_NAMES = { young_adult: "Young adult", middle_grade: "Middle grade", children: "Children's" };
 
 // A genre or trait in lowercase for use inside a sentence; "SF" stays in capitals ("hard SF")
 export const lowerTerm = s => String(s).toLowerCase().replace(/\bsf\b/g, "SF");

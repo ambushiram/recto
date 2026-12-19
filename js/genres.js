@@ -20,13 +20,14 @@ export function children(db, id) {
   return db.genres.nodes.filter(n => n.parent === id).sort(byName);
 }
 
-// the 21 main genres, split into fiction and nonfiction (genres.json: nonfiction_groups), each A-Z
+// the top-level genres, split into fiction and nonfiction (genres.json: nonfiction_groups), each A-Z;
+// shared ones (genres.json: shared_groups, e.g. War) appear on both sides
 export function groups(db) {
-  const nonfiction = new Set(db.genres.nonfiction_groups || []);
+  const nonfiction = new Set(db.genres.nonfiction_groups || []), shared = new Set(db.genres.shared_groups || []);
   const roots = db.genres.nodes.filter(n => n.parent === null).sort(byName);
   return {
-    fiction: roots.filter(n => !nonfiction.has(n.id)),
-    nonfiction: roots.filter(n => nonfiction.has(n.id)),
+    fiction: roots.filter(n => !nonfiction.has(n.id) || shared.has(n.id)),
+    nonfiction: roots.filter(n => nonfiction.has(n.id) || shared.has(n.id)),
   };
 }
 

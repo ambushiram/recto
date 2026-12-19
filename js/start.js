@@ -3,9 +3,8 @@
 
 import { dataUrl } from "./data.js";
 
-const NONFICTION_ROOTS = new Set(["philosophy", "religion_and_spirituality", "history", "social_sciences",
-  "science_and_nature", "life_writing", "narrative_nonfiction", "essays_criticism_and_culture", "self_help_and_practical"]);
 const SHORT_FORMS = new Set(["novella", "short_stories", "play", "picture_book", "poetry"]);
+const isShort = b => b.forms.some(f => SHORT_FORMS.has(f));
 
 export async function loadStart(db) {
   const response = await fetch(dataUrl("start.json"));
@@ -52,7 +51,7 @@ export const QUIZ = [
   {
     id: "length", question: "How much time have you got?",
     answers: [
-      { label: "A few evenings", note: "short", score: b => SHORT_FORMS.has(b.form) ? 1 : 0.15, fits: (db, b) => SHORT_FORMS.has(b.form) },
+      { label: "A few evenings", note: "short", score: b => isShort(b) ? 1 : 0.15, fits: (db, b) => isShort(b) },
       { label: "A few weeks", note: null, score: () => 0.5 },
     ],
   },
@@ -60,14 +59,15 @@ export const QUIZ = [
 
 // Settings. The catalogue doesn't know when a book is set, so (Iram's call, 18 Dec 2026):
 // back in time = historical fiction or war, or anything realistic, true or horror written before 1945 (Dracula, Meditations);
+// Old horror counts even when it is also SF (Frankenstein, tagged science fiction since the 19 Dec retag).
 // like here = realistic or true and written from 1945 on. Fantasy, SF and myth are neither; newer horror isn't "like here".
 const PAST_BEFORE = 1945;
 const FANTASTICAL = ["fantasy", "science_fiction", "epic_and_myth"];
 const REALISTIC = ["literary_and_realist_fiction", "romance", "mystery_crime_and_thriller", "adventure_and_survival", "war", "comedy"];
 const fantastical = b => FANTASTICAL.some(t => has(b, t));
 const realistic = b => REALISTIC.some(t => has(b, t));
-const trueStory = b => [...NONFICTION_ROOTS].some(t => has(b, t));
-function isPast(b) { return !fantastical(b) && (has(b, "historical_fiction") || has(b, "war") || ((realistic(b) || trueStory(b) || has(b, "horror")) && b.year < PAST_BEFORE)); }
+const trueStory = b => b.side === "nonfiction";   // from the book's forms (engine prepare)
+function isPast(b) { return (has(b, "horror") && b.year < PAST_BEFORE) || (!fantastical(b) && (has(b, "historical_fiction") || has(b, "war") || ((realistic(b) || trueStory(b)) && b.year < PAST_BEFORE))); }
 function isHere(b) { return !fantastical(b) && !has(b, "horror") && !isPast(b) && (realistic(b) || trueStory(b)); }
 
 // answers: { questionId: answerIndex }. Returns the best n books, each with what it matched.

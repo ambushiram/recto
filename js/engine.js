@@ -67,7 +67,13 @@ export function prepare(books, genres, series) {
     (linked[a] ||= []).push(b);
     (linked[b] ||= []).push(a);
   }
+  // fiction or nonfiction comes from a book's forms (a memoir is nonfiction whatever its genres;
+  // comics, manga and the like alone count as fiction). validate.py book_side works the same way.
+  const nonfictionForms = new Set(genres.nonfiction_forms || []);
   for (const book of books) {
+    book.forms ||= book.form ? [book.form] : [];   // older data had one form as a string
+    book.audience ||= "adult";
+    book.side = book.forms.some(f => nonfictionForms.has(f)) ? "nonfiction" : "fiction";
     book.tagVector = buildTagVector(book, genreById, linked);
     book.ownTags = new Set(Object.keys(buildTagVector(book, genreById, {}))); // without links, for wording
     // names of the book's genres and their parents (not influences): shared terms outside this set are
@@ -443,8 +449,7 @@ export function similarBooks(db, book, n = 6) {
 
 // ---------- adventurous picks ----------
 
-const FICTION_FORMS = new Set(["novel", "novella", "short_stories", "play", "poetry", "picture_book"]);
-const isFiction = book => FICTION_FORMS.has(book.form);
+const isFiction = book => book.side === "fiction";   // from the book's forms (prepare)
 
 // Picks from the other side of the fiction / nonfiction line, ranked by how well they match
 // the liked books (genre links let a psychological novel reach psychology, and so on).

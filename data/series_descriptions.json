@@ -270,5 +270,393 @@
   "alice": {
     "name": "Alice",
     "text": "The Alice books by Lewis Carroll follow a young English girl who passes into fantasy worlds governed by their own illogical rules. In the first volume she falls down a rabbit hole and meets talking animals, shifting proportions, and officials who speak in riddles, wordplay and parody. The books share a protagonist and a dreamlike structure, in which logic and language are repeatedly turned on their heads."
+  },
+  "aristotle_and_dante": {
+    "name": "Aristotle and Dante",
+    "text": "Set in El Paso, Texas, in the late 1980s, the series by Benjamin Alire Sáenz follows two Mexican American teenagers, the withdrawn, guarded Aristotle and the open, artistic Dante, who meet at a swimming pool one summer. Their friendship develops through family life, school and the pressures of growing up in a Mexican American community. The books also deal with identity, sexuality and the silences within families."
+  },
+  "gilead": {
+    "name": "Gilead",
+    "text": "Marilynne Robinson's Gilead novels are set in the small Iowa town of Gilead in the 1950s and follow two families, the Ames and the Boughtons, whose heads are both Presbyterian ministers. The books revisit overlapping events from different perspectives: Reverend John Ames's letter to his young son, the return of the Boughtons' wayward son Jack, and the earlier life of Ames's wife, Lila. Faith, forgiveness and inheritance run through all three."
+  },
+  "the_border_trilogy": {
+    "name": "The Border Trilogy",
+    "text": "The Border Trilogy by Cormac McCarthy is set along the Texas, New Mexico and Mexican borderlands in the middle of the twentieth century. The first two volumes follow separate young men who ride south into Mexico, one in search of a cowboy's life and the other in a series of journeys that cost him his family. The third brings the two together as ranch hands in New Mexico, where the old ranching world is passing."
+  },
+  "gentleman_bastard": {
+    "name": "Gentleman Bastard",
+    "text": "Scott Lynch's Gentleman Bastard series is set in a secondary world modelled loosely on Renaissance Italy, centred on the canal city of Camorr. It follows Locke Lamora, an orphan raised as a thief, and the Gentlemen Bastards, a small gang of confidence tricksters who target the city's nobility. The first volume pits the gang against a rival power in the criminal underworld."
+  },
+  "the_dark_is_rising": {
+    "name": "The Dark Is Rising",
+    "text": "Susan Cooper's series draws on Arthurian legend, Celtic myth and English folklore, setting an ancient struggle between the Light and the Dark in the modern British landscape. Its central figure in the second volume is Will Stanton, who discovers on his eleventh birthday that he is the last of the Old Ones, immortal servants of the Light. The books follow him and other young characters as they seek objects and signs needed to hold back the Dark."
+  },
+  "chronicles_of_barsetshire": {
+    "name": "Chronicles of Barsetshire",
+    "text": "Anthony Trollope's Chronicles of Barsetshire are set in a fictional English county in the mid-nineteenth century, centred on the cathedral city of Barchester and its clergy, gentry and their families. The series opens with the quiet warden of an almshouse, Septimus Harding, whose position is called into question by a reformer. Church politics, money, marriage and social ambition recur across the volumes, treated with gentle satire."
+  },
+  "the_dartagnan_romances": {
+    "name": "The d'Artagnan Romances",
+    "text": "The d'Artagnan Romances follow a young Gascon nobleman who travels to Paris in the 1620s to join the King's Musketeers. He falls in with the inseparable trio of Athos, Porthos and Aramis and becomes entangled in the rivalries of Louis XIII's court, where Cardinal Richelieu's agents and the queen's secret affairs shape events. Alexandre Dumas based the cycle on a historical memoir and spread it across several decades."
+  },
+  "fafhrd_and_the_gray_mouser": {
+    "name": "Fafhrd and the Gray Mouser",
+    "text": "Fritz Leiber's series follows two thieves and swordsmen, Fafhrd, a towering barbarian from the northern wastes, and the Gray Mouser, a small, quick-witted former apprentice to a wizard. Their stories are set on the world of Nehwon, chiefly in the sprawling, corrupt city of Lankhmar. The opening volume traces how each man arrives there, suffers a personal loss and then meets the other, forming a partnership that links the later tales."
+  },
+  "southern_reach": {
+    "name": "Southern Reach",
+    "text": "Jeff VanderMeer's Southern Reach series is set around Area X, a stretch of coastline sealed off from the rest of the country after an unexplained event. The books follow the government agency that monitors the zone and the people sent into it or put in charge of studying it. They are told from differing viewpoints and combine fieldwork, institutional secrecy and an ecology that resists explanation."
+  },
+  "dublin_murder_squad": {
+    "name": "Dublin Murder Squad",
+    "text": "The Dublin Murder Squad series by Tana French follows detectives attached to the murder squad of the Irish police in Dublin. Each volume centres on a different member of the squad, who is drawn into a new case that bears on their own past or personal circumstances. The first book concerns a detective, once a child involved in an unsolved disappearance, who investigates the killing of a girl in the same woodland."
+  },
+  "maddaddam": {
+    "name": "MaddAddam",
+    "text": "Margaret Atwood's MaddAddam series is set in a near-future world dominated by corporate compounds, genetic engineering and widening divides between the privileged and everyone else. The first volume follows Snowman, apparently the last human survivor, who looks after a community of gentle engineered beings while recalling his friendship with Crake, a gifted scientist, and the project that ended human civilisation. Later volumes revisit the same events and world through other characters."
+  },
+  "the_roads_to_freedom": {
+    "name": "The Roads to Freedom",
+    "text": "Jean-Paul Sartre's The Roads to Freedom is a sequence of novels set in France in the late 1930s and during the Second World War. It follows a circle of Parisian friends, among them the philosophy teacher Mathieu Delarue, as they weigh personal liberty against commitment while European politics moves towards war. The first volume covers a few days in Paris in June 1938, in which Mathieu tries to raise money for his lover Marcelle's abortion without surrendering his independence."
+  },
+  "the_emigrants": {
+    "name": "The Emigrants",
+    "text": "Vilhelm Moberg's series follows a group of peasants from the Småland region of Sweden who leave in the 1840s and 1850s, driven by poor harvests, heavy debt and the rigid authority of church and landowners. The first volume centres on the farmer Karl Oskar Nilsson and his wife Kristina, and on the Atlantic crossing. The series continues with their settlement in Minnesota."
+  },
+  "rabbit_angstrom": {
+    "name": "Rabbit Angstrom",
+    "text": "John Updike's series follows Harry \"Rabbit\" Angstrom, a former high-school basketball star in the Pennsylvania town of Brewer, across several decades of adult life. Each volume is set in a different decade, beginning with his flight from his marriage in 1959 and continuing through the late 1960s and 1970s. Marriage, work, sex, religion and family are examined against shifting American politics and culture."
+  },
+  "philip_marlowe": {
+    "name": "Philip Marlowe",
+    "text": "Raymond Chandler's series follows Philip Marlowe, a private investigator working in Los Angeles in the 1930s and 1940s. Hired for jobs that begin as routine, such as blackmail, missing persons or a favour for a friend, Marlowe is drawn into murder and the corruption of wealthy families, police and criminals. Marlowe narrates each volume in the first person, and the books are set in the same city."
+  },
+  "sprawl": {
+    "name": "Sprawl",
+    "text": "The Sprawl series by William Gibson is set in a near-future world of corporate dominance, orbital habitats and the Boston-Atlanta Metropolitan Axis, a vast urban corridor on the American east coast. The first volume follows Case, a hacker whose ability to work in cyberspace has been taken from him, and the mercenary team that recruits him for a dangerous intrusion into an artificial intelligence. Later volumes revisit the same world through new characters."
+  },
+  "the_turbulent_stream": {
+    "name": "The Turbulent Stream",
+    "text": "The Turbulent Stream, by Ba Jin, follows the Gao family, a large gentry household in Chengdu in the early 1920s, as it declines under the rule of its patriarch. The first volume centres on three brothers who respond differently to arranged marriages, rigid hierarchy and the pressures of the New Culture Movement. The trilogy was written in the 1930s and 1940s."
+  },
+  "foundation": {
+    "name": "Foundation",
+    "text": "Isaac Asimov's series is set in a far-future galactic empire whose decline is predicted by the mathematician Hari Seldon, founder of the science of psychohistory. Seldon establishes the Foundation, a community of scholars on a remote world, to preserve knowledge and shorten the dark age that follows the collapse. The volumes follow its history across centuries, with each part centred on a different crisis and a different generation of characters."
+  },
+  "the_trilogy_beckett": {
+    "name": "The Trilogy (Beckett)",
+    "text": "Samuel Beckett's Trilogy comprises three linked novels, Molloy, Malone Dies and The Unnamable, first written in French in the late 1940s and early 1950s. Each is narrated by a speaker who is progressively more immobile and less certain of his own identity. The sequence moves from physical wandering to a bedridden old man telling himself stories, and finally to a voice with no fixed body, place or name."
+  },
+  "the_culture": {
+    "name": "The Culture",
+    "text": "Iain M. Banks's Culture novels are set in a far-future, post-scarcity civilisation of humanoids and artificial minds, administered by vast sentient starships and free of money, law and want. Each volume stands alone, following an outsider or agent whose work for the Culture takes them into wars, rival empires and morally compromised interventions. The books examine the ethics of a utopia acting on the wider galaxy."
+  },
+  "the_magicians": {
+    "name": "The Magicians",
+    "text": "Lev Grossman's series follows Quentin Coldwater, a clever and discontented Brooklyn teenager who gains admission to Brethren, a secret college of magic in upstate New York. Its early volumes take the conventions of school and portal fantasy, including a hidden world, a childhood fantasy novel and a rigorous magical education, and set them against the lives of adults who find that magic does not resolve their dissatisfaction."
+  },
+  "hyperion_cantos": {
+    "name": "Hyperion Cantos",
+    "text": "The Hyperion Cantos, by Dan Simmons, is set in the far-future Hegemony of Man, a network of worlds linked by farcasters and threatened by war with the Ousters. Seven pilgrims travel to the Time Tombs on Hyperion to petition the Shrike, a lethal being tied to time. Each tells how they came to be there, a frame borrowed from Chaucer, and the series draws on Keats."
+  },
+  "outline_trilogy": {
+    "name": "Outline Trilogy",
+    "text": "Rachel Cusk's Outline Trilogy follows Faye, a writer and mother, across a series of journeys, beginning with a teaching stay in Athens. Each volume is built from conversations with acquaintances and strangers, who recount their marriages, losses and ambitions at length. Faye's own circumstances emerge mainly through what others say to her, and the narration remains spare and observational."
+  },
+  "legacy_of_or_sha": {
+    "name": "Legacy of Orïsha",
+    "text": "The Legacy of Orïsha is an epic fantasy series by Tomi Adeyemi, set in a West African-inspired kingdom in which magic has been suppressed. Eleven years before the first volume opens, the king ordered the killing of the maji, the magic-wielding class, and the gods' gifts disappeared with them. Zélie Adebola, a young divîner whose mother was among the dead, sets out with a runaway princess to restore magic to the land."
+  },
+  "karla_trilogy": {
+    "name": "Karla Trilogy",
+    "text": "The Karla Trilogy by John le Carré follows George Smiley, a veteran officer of the British Secret Service known as the Circus, in his long contest with Karla, the head of Soviet intelligence. The first volume opens with Smiley forced out of retirement to identify a Soviet mole at the highest level of his own service. The books depict espionage as slow, bureaucratic and morally compromised work."
+  },
+  "legend": {
+    "name": "Legend",
+    "text": "Marie Lu's Legend is set in the Republic, a militarised future state occupying the western United States and locked in war with its neighbours. The story follows two Los Angeles teenagers: June, a prodigy soldier from a privileged family, and Day, a wanted street thief. Their paths cross during a murder investigation, which exposes the Republic's concealed practices."
+  },
+  "xenogenesis": {
+    "name": "Xenogenesis",
+    "text": "Xenogenesis, by Octavia E. Butler, is set after a nuclear war has left Earth nearly uninhabitable. The Oankali, an alien species that travels the stars trading genetic material with other life forms, have kept a small number of human survivors in suspended animation. They offer to restore the planet and return the survivors to it, on condition that humans and Oankali interbreed. Lilith Iyapo, one of the first people woken, is made to prepare other survivors for the choice."
+  },
+  "before_the_coffee_gets_cold": {
+    "name": "Before the Coffee Gets Cold",
+    "text": "The series is set in Funiculi Funicula, a small basement café in Tokyo that has operated for more than a century. Customers can return to the past by sitting in one particular seat, but they must follow strict rules, the most important being that they must finish their coffee before it goes cold. Toshikazu Kawaguchi's volumes follow the café's staff and visitors, each of whom has a reason for wanting to revisit a moment in their life."
+  },
+  "my_struggle": {
+    "name": "My Struggle",
+    "text": "My Struggle is Karl Ove Knausgård's autobiographical novel sequence, narrated in the first person by a Norwegian writer who recounts his own life in close, unhurried detail. It begins with the death of his father and the childhood and family history that surround it, then moves through his early years on the island of Tromøya and his adult experience of marriage, fatherhood and the pursuit of writing. Ordinary daily events receive as much attention as major ones."
+  },
+  "the_broken_earth": {
+    "name": "The Broken Earth",
+    "text": "N.K. Jemisin's trilogy is set on the Stillness, a single continent repeatedly devastated by seismic catastrophes known as Seasons, which can last for generations. Society is organised around surviving them, and it relies on orogenes, people who can control seismic forces and are feared and exploited for it. The first volume follows Essun, an orogene who goes in search of her daughter after the girl is taken."
+  },
+  "susan_ryeland": {
+    "name": "Susan Ryeland",
+    "text": "Anthony Horowitz's series follows Susan Ryeland, a London book editor whose work with a bestselling crime novelist draws her into real investigations. Each volume nests a classic whodunit manuscript inside a modern mystery, so that a fictional detective story and a genuine case run in parallel. In the first book, a missing final chapter of a manuscript leads Ryeland to question the circumstances of its author's death."
+  },
+  "sherlock_holmes": {
+    "name": "Sherlock Holmes",
+    "text": "Arthur Conan Doyle's series follows Sherlock Holmes, a consulting detective in Victorian London, and his friend and chronicler Dr John Watson, who shares his rooms at 221B Baker Street. The first volume sets out their meeting and Holmes's method of observation and deduction. Later volumes pair novel-length investigations with collections of shorter cases, ranging from London streets to the English countryside."
+  },
+  "the_cairo_trilogy": {
+    "name": "The Cairo Trilogy",
+    "text": "Naguib Mahfouz's Cairo Trilogy follows the household of Ahmad Abd al-Jawad, a Cairo merchant who rules his wife and children with strict authority while keeping a separate social life outside the home. The three volumes trace the family across three generations, from the 1919 revolution to the years of the Second World War. Each takes its title from a Cairo street or district associated with the family."
+  },
+  "on_the_calculation_of_volume": {
+    "name": "On the Calculation of Volume",
+    "text": "On the Calculation of Volume is a series by Solvej Balle, a Danish author, narrated by Tara Selter, a dealer in antiquarian books. In the first volume, she wakes on a November morning to find that the day is repeating, while her husband remembers nothing of the previous iterations. She keeps a diary of the repetitions, using it to work out how to live inside a single day."
+  },
+  "seasonal_quartet": {
+    "name": "Seasonal Quartet",
+    "text": "Ali Smith's Seasonal Quartet is a sequence of novels, each named for a season, written in response to contemporary British life. The first volume is set after the 2016 EU referendum, as Elisabeth Demand visits her elderly former neighbour, Daniel Gluck, who lies asleep in a care home. Her memories of their friendship move between past and present, in a fragmentary, experimental style."
+  },
+  "the_stormlight_archive": {
+    "name": "The Stormlight Archive",
+    "text": "The Stormlight Archive by Brandon Sanderson is set on Roshar, a world swept by violent highstorms that shape its ecology, architecture and politics. The first volume follows a slave, a scholar and a soldier as a long war between rival kingdoms and the legacy of a vanished order of knights draw them together. Magic in the series is tied to the storms and to oaths sworn by its practitioners."
+  },
+  "gormenghast": {
+    "name": "Gormenghast",
+    "text": "Gormenghast is set in an enormous, crumbling castle ruled by the Groan family, whose days are governed by elaborate, centuries-old rituals that few remember the reasons for. The series follows Titus, the infant and later young Earl of Groan, and Steerpike, an ambitious kitchen boy who manoeuvres through the castle's hierarchy. Mervyn Peake renders the castle and its eccentric inhabitants in dense, ornate prose."
+  },
+  "shades_of_magic": {
+    "name": "Shades of Magic",
+    "text": "Shades of Magic by V.E. Schwab is set in four parallel Londons that differ in their relationship to magic, from a world without it to one where it has been lost entirely. Kell, one of the last Antari, can travel between them as a royal envoy while smuggling objects across the borders. The series follows the consequences of that trade, including his entanglement with a thief, Lila Bard, and a dangerous magical artifact."
+  },
+  "the_buru_quartet": {
+    "name": "The Buru Quartet",
+    "text": "The Buru Quartet is set in the Dutch East Indies at the turn of the twentieth century and follows Minke, a young Javanese man educated in a Dutch colonial school. Pramoedya Ananta Toer drew the character from the early nationalist journalist Tirto Adhi Soerjo. Across the volumes, Minke's personal losses, his writing and his political activity trace the rise of Indonesian nationalism under colonial rule."
+  },
+  "wolf_hall_trilogy": {
+    "name": "Wolf Hall Trilogy",
+    "text": "Hilary Mantel's trilogy follows Thomas Cromwell, a blacksmith's son who becomes Henry VIII's chief minister, through the court politics of Tudor England. It covers the king's break with Rome, the annulment of his marriage to Katherine of Aragon, and the rise and fall of Anne Boleyn. The narrative stays close to Cromwell's perspective, written in the present tense."
+  },
+  "the_regeneration_trilogy": {
+    "name": "The Regeneration Trilogy",
+    "text": "Pat Barker's trilogy is set during the First World War and draws on real figures, chiefly the psychiatrist W. H. R. Rivers, who treats shell-shocked officers at Craiglockhart War Hospital, among them the poet Siegfried Sassoon. Invented characters, notably the officer Billy Prior, share the narrative with historical ones. The volumes follow the war's psychological toll across hospital wards, wartime London and the front in 1918, and the conflict between healing soldiers and returning them to battle."
+  },
+  "the_deptford_trilogy": {
+    "name": "The Deptford Trilogy",
+    "text": "Robertson Davies's Deptford Trilogy is set mainly in Canada, beginning in the small Ontario village of Deptford, and follows several linked lives across much of the twentieth century. The first volume is narrated by Dunstan Ramsay, a schoolmaster whose life is shaped by a childhood incident involving a snowball. Hagiography, stage magic and Jungian psychology recur throughout the books."
+  },
+  "imperial_radch": {
+    "name": "Imperial Radch",
+    "text": "Ann Leckie's Imperial Radch series is set in a far-future empire that expands by annexing other worlds and converting their populations into subjects. It follows Breq, once the troop carrier Justice of Toren and its many linked ancillary bodies, now confined to a single human form and pursuing a long-planned act of vengeance. The books examine identity, personhood, class and imperial power, with attention to how the Radch language handles gender."
+  },
+  "the_alexandria_quartet": {
+    "name": "The Alexandria Quartet",
+    "text": "Lawrence Durrell's series is set in Alexandria in the years surrounding the Second World War, and follows an English schoolteacher and writer, Darley, and the circle of lovers, diplomats and intriguers around him. The first volume recounts his affair with Justine, the wife of a wealthy Coptic banker. Later volumes revisit the same events from other perspectives, revising earlier accounts."
+  },
+  "earthsea": {
+    "name": "Earthsea",
+    "text": "Ursula K. Le Guin's Earthsea is set in an archipelago of islands where magic works through knowing the true names of things, and where wizards are trained at a school on the isle of Roke. The series follows the mage Ged, who as a proud young student looses a shadow into the world and must pursue it across the sea. Each volume centres on a different protagonist's growth, using the archipelago's geography, religions and cultures as a shared backdrop."
+  },
+  "malazan_book_of_the_fallen": {
+    "name": "Malazan Book of the Fallen",
+    "text": "The Malazan Book of the Fallen, by Steven Erikson, is set across several continents in a world shaped by long-dead civilisations, ascendant gods and an expanding Malazan Empire. The first volume follows imperial soldiers and mages as the empire's campaign against the free city of Darujhistan draws in rival powers, human and divine. Many characters and plotlines run in parallel across the series, which draws on the author's background in archaeology and anthropology."
+  },
+  "neapolitan_novels": {
+    "name": "Neapolitan Novels",
+    "text": "The Neapolitan Novels by Elena Ferrante follow the friendship of Elena Greco and Raffaella \"Lila\" Cerullo, who grow up in a poor, violent neighbourhood of postwar Naples. The first volume sets out their childhood bond and rivalry at school and in the streets. The narrative is told by Elena and extends across decades of marriage, education, work and motherhood against a changing Italy."
+  },
+  "kristin_lavransdatter": {
+    "name": "Kristin Lavransdatter",
+    "text": "Sigrid Undset's trilogy follows Kristin Lavransdatter through her life in fourteenth-century Norway, from a sheltered childhood on her father's estate to marriage, motherhood and old age. The first volume sets her betrothal against her desire for another man, and the later volumes trace how that choice shapes her marriage, her household and her relationship to the Church. The books place close attention on domestic life, inheritance and conscience."
+  },
+  "bas_lag": {
+    "name": "Bas-Lag",
+    "text": "China Miéville's Bas-Lag novels are set in a secondary world where magic, steam-age technology and experimental \"thaumaturgy\" coexist. The series centres on New Crobuzon, a vast, industrial and politically repressive city-state inhabited by humans and many other species. Each volume follows different protagonists and explores class conflict, labour and state power, with the first beginning when a scientist's experiment goes disastrously wrong."
+  },
+  "the_witcher": {
+    "name": "The Witcher",
+    "text": "The Witcher, by Andrzej Sapkowski, follows Geralt of Rivia, a mutant trained from childhood to kill monsters for payment. He travels a war-prone continent where kings, sorceresses and ordinary people are often more dangerous than the creatures he is hired to destroy. The first volume tells linked stories that rework fairy tales and folklore, and sets up the relationships that tie the series together."
+  },
+  "l_a_quartet": {
+    "name": "L.A. Quartet",
+    "text": "The L.A. Quartet by James Ellroy is a set of historical crime novels set in Los Angeles in the late 1940s and 1950s. Each volume follows police officers working within a department marked by corruption, racial prejudice and political pressure. The series begins with two LAPD detectives, former boxers, who become obsessed with the 1947 murder of a Hollywood starlet."
+  },
+  "the_murderbot_diaries": {
+    "name": "The Murderbot Diaries",
+    "text": "The Murderbot Diaries, by Martha Wells, follows a security construct that has hacked its own governor module and now answers to no one, though it conceals this from the humans it is contracted to protect. Narrated in the first person, the series is set in a corporate-dominated future where legal protection for clients is sold as a commodity. The first volume sends the construct to guard a scientific survey team on a remote planet, where the mission goes wrong."
+  },
+  "the_expanse": {
+    "name": "The Expanse",
+    "text": "Set in a future where humanity has settled the Moon, Mars and the Asteroid Belt, The Expanse follows the tensions between Earth, Mars and the Belt's outer-planet workers. The series opens with Jim Holden, an officer on an ice hauler, and Josephus Miller, a Belt detective searching for a missing woman. Their separate investigations converge on a secret that threatens to turn political rivalry into open war. The series is by James S.A. Corey."
+  },
+  "a_dance_to_the_music_of_time": {
+    "name": "A Dance to the Music of Time",
+    "text": "A Dance to the Music of Time, by Anthony Powell, follows the narrator Nick Jenkins from his schooldays in the 1920s through Oxford and into London society. The first volume sets up a circle of school and university acquaintances, whose paths cross and diverge over the following decades. Social ambition, art, money and marriage recur across the volumes, observed in a restrained, ironic tone."
+  },
+  "a_series_of_unfortunate_events": {
+    "name": "A Series of Unfortunate Events",
+    "text": "Lemony Snicket's series follows the three Baudelaire children, Violet, Klaus and Sunny, after a fire kills their parents and leaves them with a large inheritance. Placed in the care of a succession of distant relatives and guardians, they are pursued by Count Olaf, a scheming actor intent on seizing their fortune. A narrator who shares the author's pen name addresses the reader directly, commenting wryly on the misfortunes he records."
+  },
+  "mars_trilogy": {
+    "name": "Mars Trilogy",
+    "text": "The series follows the human settlement of Mars over several generations, beginning with the first hundred colonists sent to the planet in the 2020s. Kim Stanley Robinson draws on geology, engineering and political economy to examine how a new society takes shape, with the colonists divided over whether to terraform the planet or preserve its original landscape."
+  },
+  "ibis_trilogy": {
+    "name": "Ibis Trilogy",
+    "text": "Set in the late 1830s, on the eve of the First Opium War, Amitav Ghosh's Ibis Trilogy follows Indians and Westerners brought together by the opium trade and the schooner Ibis. In the first volume, the ship sails from Calcutta carrying indentured labourers and convicts of differing caste, class and nationality. The narrative mixes English with Indian languages and sailors' slang."
+  },
+  "kingsbridge": {
+    "name": "Kingsbridge",
+    "text": "Set in the fictional English town of Kingsbridge, the series follows the town and its cathedral across several centuries, with each volume centred on a different period and a new cast of characters. The first volume takes place in the twelfth century, during the civil war between Stephen and Matilda, and follows a master builder, a prior and a noble family whose fortunes are bound up with the cathedral's construction. Ken Follett wrote the series."
+  },
+  "diary_of_a_wimpy_kid": {
+    "name": "Diary of a Wimpy Kid",
+    "text": "Jeff Kinney's series follows Greg Heffley, a self-absorbed middle schooler who records his daily life in a journal. The first volume covers his first year of junior high, in which he schemes to gain popularity, quarrels with his family, and keeps close to his loyal friend Rowley. Text is interspersed with simple hand-drawn cartoons, and the books are presented as Greg's own notebook."
+  },
+  "the_first_law": {
+    "name": "The First Law",
+    "text": "The First Law is a fantasy series by Joe Abercrombie set in the Union, a kingdom threatened by war with the Northmen to the north and the Gurkish empire to the south. It follows a loosely connected group that includes Glokta, a crippled inquisitor, Logen Ninefingers, a northern warrior, and Jezal dan Luthar, a self-regarding young officer. A wizard's search for an old power draws them together. The tone is bleak and morally ambiguous, with violence treated unsparingly."
+  },
+  "wayfarers": {
+    "name": "Wayfarers",
+    "text": "Becky Chambers's Wayfarers series follows the crews and passengers of the Galactic Commons, a multi-species interstellar society, and the ordinary lives lived within it. The first volume centres on the Wayfarer, a tunnelling ship whose mismatched crew is hired to build a hyperspace route to a distant planet. The books favour character, culture and everyday work over large-scale warfare, with each volume following a different set of characters."
+  },
+  "parker": {
+    "name": "Parker",
+    "text": "Richard Stark's Parker novels follow a professional thief who plans and carries out heists with small crews of specialists. The first volume sets the pattern: Parker, betrayed by his associates and left for dead, returns to New York to recover his share of the money. Narration is spare and unsentimental, and the books treat robbery as a trade with its own rules and risks."
+  },
+  "alex_cross": {
+    "name": "Alex Cross",
+    "text": "The series follows Alex Cross, a Washington, D.C. detective and forensic psychologist who investigates serial killers and other violent offenders. James Patterson introduces him in the first volume, in which he pursues a kidnapper who has taken two children from an exclusive school. Cross's home life in the capital and his work with the police and the FBI recur across the books."
+  },
+  "remembrance_of_earths_past": {
+    "name": "Remembrance of Earth's Past",
+    "text": "Liu Cixin's series follows humanity's encounter with Trisolaris, an alien civilisation from an unstable three-star system that learns of Earth through a signal sent during China's Cultural Revolution. The volumes track the response to the coming invasion fleet across several centuries, drawing on physics, game theory and speculation about the structure of the universe, with a large cast of scientists, politicians and military planners."
+  },
+  "martin_beck": {
+    "name": "Martin Beck",
+    "text": "The Martin Beck series, written by Maj Sjöwall and Per Wahlöö, follows a team of detectives in the Stockholm police's homicide division, led by the withdrawn and often unwell Martin Beck. The first volume begins with the body of an unidentified woman found in a canal and the slow, methodical work of establishing who she was. Each case is handled as routine police labour, set against a changing Swedish society."
+  },
+  "the_wheel_of_time": {
+    "name": "The Wheel of Time",
+    "text": "The Wheel of Time, by Robert Jordan, is set in a world where history turns in repeating Ages and the Dark One, an imprisoned evil, is stirring again. It begins in the rural Two Rivers, where a group of young villagers is driven from home by an attack and travels with an Aes Sedai, a woman who wields magic. The story follows them across many nations as the conflict approaches."
+  },
+  "your_face_tomorrow": {
+    "name": "Your Face Tomorrow",
+    "text": "Javier Marías's series follows Jaime Deza, a Spanish translator and interpreter living in London, whose gift for reading people's character and intentions draws him into a small, informal intelligence group. The narration is long, digressive and meditative, dwelling on interpretation, secrecy, loyalty, violence and the ways language conceals and reveals. Espionage supplies the setting, but the books concentrate on thought and conversation rather than action."
+  },
+  "the_vampire_chronicles": {
+    "name": "The Vampire Chronicles",
+    "text": "Anne Rice's The Vampire Chronicles follows a group of vampires across several centuries, from eighteenth-century Louisiana and Paris to the modern day. The first volume is framed as a long interview in which Louis de Pointe du Lac recounts his transformation and his life alongside the vampire Lestat. The series treats vampirism as a moral and philosophical problem as much as a supernatural one."
+  },
+  "the_cemetery_of_forgotten_books": {
+    "name": "The Cemetery of Forgotten Books",
+    "text": "Carlos Ruiz Zafón's series is set in Barcelona in the decades after the Spanish Civil War, around a hidden library where rare and forgotten books are kept and each visitor is allowed to adopt one. The first volume follows Daniel Sempere, a bookseller's son who chooses a novel by an obscure author and finds that someone is destroying every copy of that author's work. The volumes combine mystery with gothic atmosphere and coming-of-age storylines."
+  },
+  "artemis_fowl": {
+    "name": "Artemis Fowl",
+    "text": "The series follows Artemis Fowl II, a twelve-year-old heir to an Irish crime family, who sets out to restore its fortunes by seizing gold from the fairies living in a hidden civilisation beneath the earth. His plan brings him into conflict with Holly Short, an officer of the fairy police, and with the technology-driven People. Eoin Colfer combines heist plotting with fantasy and humour."
+  },
+  "the_dark_tower": {
+    "name": "The Dark Tower",
+    "text": "Stephen King's The Dark Tower follows Roland Deschain, the last gunslinger of a world that has \"moved on\", as he travels through a decaying, desolate landscape that blends Western frontier imagery with fantasy. In the first volume he pursues a sorcerer known as the man in black across a vast desert. The series joins elements of several genres and gradually links to other worlds."
+  },
+  "farseer": {
+    "name": "Farseer",
+    "text": "Robin Hobb's Farseer follows FitzChivalry, the illegitimate son of a prince, who is raised in the royal keep of the Six Duchies and trained in secret as the king's assassin. Narrated by Fitz in later life, the story traces his education, the court rivalries around the throne, and the raids of the Red-Ships along the coast. The Skill, a magic of mind-to-mind communication, and the Wit, a despised bond with animals, shape his place in the realm."
+  },
+  "jack_reacher": {
+    "name": "Jack Reacher",
+    "text": "The series follows Jack Reacher, a former US Army military police major who left the service and now travels the United States with no fixed address and few possessions. Wherever he stops, he becomes involved in local crimes and conspiracies, which he investigates and confronts largely on his own. In the first volume, he is arrested in a small Georgia town after a murder. Written by Lee Child."
+  },
+  "earthseed": {
+    "name": "Earthseed",
+    "text": "Octavia E. Butler's Earthseed series is set in a near-future United States undone by climate change, economic collapse and widespread violence. It follows Lauren Olamina, a young woman with hyperempathy, a condition that makes her physically feel the pain of others. After her walled community in California is destroyed, she travels north and develops Earthseed, a belief system founded on the idea that God is change."
+  },
+  "jason_bourne": {
+    "name": "Jason Bourne",
+    "text": "The series follows Jason Bourne, a man pulled from the Mediterranean with bullet wounds, no memory and a set of unexplained combat and language skills. As he searches for his past, he learns that he was a covert operative and that powerful organisations want him dead. Written by Robert Ludlum, the books combine espionage, conspiracy and pursuit across Europe."
+  },
+  "teixcalaan": {
+    "name": "Teixcalaan",
+    "text": "Arkady Martine's Teixcalaan series is set in and around the Teixcalaanli Empire, a vast interstellar state whose culture, poetry and bureaucracy exert a pull on the polities at its edges. The first volume follows Mahit Dzmare, ambassador from the independent Lsel Station, who arrives at the imperial capital to find her predecessor dead and a succession crisis under way. The series examines empire, language and cultural assimilation through diplomacy and intrigue."
+  },
+  "the_sea_of_fertility": {
+    "name": "The Sea of Fertility",
+    "text": "The Sea of Fertility, by Yukio Mishima, follows the decades of twentieth-century Japan through a chain of linked lives. The first volume opens in the Taisho era, with the doomed love of Kiyoaki Matsugae, a pampered aristocrat's son, for Satoko Ayakura, a court noble's daughter. Kiyoaki's school friend Honda watches the affair unfold, and the idea of reincarnation connects the volumes."
+  },
+  "beartown": {
+    "name": "Beartown",
+    "text": "Set in a small, isolated forest town in northern Sweden, the Beartown series by Fredrik Backman centres on a community whose economy and identity depend on its junior ice hockey team. The first volume follows the town after a star player is accused of rape, and the accusation divides families, friends and the club itself. The series traces how individual characters and the wider community respond to the consequences."
+  },
+  "u_s_a": {
+    "name": "U.S.A.",
+    "text": "John Dos Passos's U.S.A. follows a group of ordinary Americans through the first decades of the twentieth century, among them labourers, activists, secretaries and ambitious young men who move between cities and trades. Their stories are interleaved with newsreel collages of headlines and song lyrics, short biographies of public figures, and fragments of autobiographical prose. The sections together form a broad portrait of American society across class and region."
+  },
+  "the_raven_cycle": {
+    "name": "The Raven Cycle",
+    "text": "The Raven Cycle by Maggie Stiefvater is set in Henrietta, Virginia, where Blue Sargent lives among clairvoyants without having any gift of her own. She joins four students from the local boarding school, Aglionby Academy, who are searching along ley lines for the buried Welsh king Owen Glendower. The series follows the quest alongside the characters' family histories."
+  },
+  "the_thursday_murder_club": {
+    "name": "The Thursday Murder Club",
+    "text": "Richard Osman's series is set in Coopers Chase, a retirement village in rural Kent, where four residents meet weekly to examine unsolved murder cases from police files. Elizabeth, Joyce, Ibrahim and Ron are drawn into a live investigation when a killing occurs close to home. The volumes combine puzzle-driven plotting with ensemble comedy and reflections on ageing, friendship and loss."
+  },
+  "slough_house": {
+    "name": "Slough House",
+    "text": "Mick Herron's Slough House series follows a group of MI5 officers who have been demoted after failures or misconduct and assigned to a run-down London annex, a posting regarded as the end of a career. Under the sour, manipulative Jackson Lamb, they handle dull administrative work, but the first volume draws them into a kidnapping plot that offers a chance to restore their standing. The series mixes espionage with workplace comedy."
+  },
+  "uglies": {
+    "name": "Uglies",
+    "text": "Scott Westerfeld's series is set in a future society where every citizen undergoes surgery at sixteen to become \"pretty\", conforming to a single standard of beauty. The first volume follows Tally Youngblood, who is weeks from her operation when a friend's flight to a hidden settlement draws her into an effort to expose what the procedure conceals. The series examines conformity, authority and the pressure to be a particular kind of body."
+  },
+  "maigret": {
+    "name": "Maigret",
+    "text": "Georges Simenon's series follows Jules Maigret, a commissaire of the Paris Police Judiciaire, as he investigates murders in Paris and the French provinces. Maigret relies less on forensic method than on absorbing the settings and habits of the people involved, aiming to understand a crime by understanding those who committed it. The first volume opens with the pursuit of an international criminal who seems to have a double."
+  },
+  "the_trilogy_sienkiewicz": {
+    "name": "The Trilogy (Sienkiewicz)",
+    "text": "Set in seventeenth-century Poland-Lithuania, the series follows a group of nobles and soldiers through the wars that threatened the Commonwealth in the middle of the century. The first volume opens during the Cossack uprising of 1648 and centres on a young knight whose private loyalties and sense of honour are tested by the conflict. Henryk Sienkiewicz combines battles, sieges and romance with real historical events and figures."
+  },
+  "winternight": {
+    "name": "Winternight",
+    "text": "Set in medieval Russia, the Winternight series by Katherine Arden follows Vasilisa Petrovna, a girl raised on the edge of the northern forest who can see the household spirits and woodland creatures of Russian folklore. The setting draws on Slavic myth, the pressures of a changing Church, and the politics of a Rus' divided among rival princes. The first volume opens with her village's old customs under threat from a new priest and a rising supernatural danger."
+  },
+  "a_scots_quair": {
+    "name": "A Scots Quair",
+    "text": "A Scots Quair follows Chris Guthrie, a young woman raised on a farm in the Mearns, in north-east Scotland, in the early twentieth century. Beginning with her upbringing among crofting families, the volumes trace her life across the First World War and its aftermath, as the rural community and its customs change. The narration blends standard English with Scots idiom and the voice of the community."
+  },
+  "the_roots_of_chaos": {
+    "name": "The Roots of Chaos",
+    "text": "The Roots of Chaos is an epic fantasy series by Samantha Shannon, set in a world divided between two opposed religious and cultural traditions. In the West, a monarchy descended from a legendary slayer of the Nameless One maintains a fragile peace, while in the East, dragons are revered and ridden by trained warriors. The first volume follows a queen, a court lady, a dragonrider and a hidden mage as the long-sleeping wyrm begins to stir."
+  },
+  "cormoran_strike": {
+    "name": "Cormoran Strike",
+    "text": "The series follows Cormoran Strike, a London private detective and former Royal Military Police investigator who lost part of a leg in Afghanistan and works from a cramped Denmark Street office with little money. In the first volume he takes on the case of a supermodel's death, ruled a suicide, with the help of his temporary secretary, Robin Ellacott. Written by Robert Galbraith, the books combine procedural detection with the pair's developing working relationship."
+  },
+  "mickey_haller": {
+    "name": "Mickey Haller",
+    "text": "Michael Connelly's Mickey Haller series follows a Los Angeles criminal defence attorney who runs his practice from the back seat of a Lincoln Town Car, driven between courthouses by a chauffeur. Haller mostly represents guilty clients and has a pragmatic, often cynical view of the justice system. The first volume begins when a wealthy client's case turns out to hold complications that threaten Haller himself."
+  },
+  "inkworld": {
+    "name": "Inkworld",
+    "text": "Inkworld is a fantasy series by Cornelia Funke in which fictional characters and creatures can pass into the real world, and people from this world can be drawn into stories. It opens with Meggie, the daughter of a bookbinder, who learns that her father, Mo, has the ability to read characters out of the pages of a book. The volumes follow the consequences of this gift for her family and for the figures who emerge."
+  },
+  "the_locked_tomb": {
+    "name": "The Locked Tomb",
+    "text": "The Locked Tomb, by Tamsyn Muir, is set in a decaying interstellar empire ruled by an immortal necromancer emperor, whose power rests on nine noble Houses, each with its own necromantic tradition. In the first volume, Gideon Nav, an indentured swordswoman, is conscripted to serve as cavalier to Harrowhark Nonagesimus, heir to the Ninth House. The two travel to a derelict, haunted complex, where the Houses' heirs and cavaliers must solve a series of lethal puzzles."
+  },
+  "the_ripliad": {
+    "name": "The Ripliad",
+    "text": "The Ripliad, by Patricia Highsmith, follows Tom Ripley, a young American of modest means and flexible morals who drifts into a life of fraud, impersonation and murder. The first volume is set in Italy, where Ripley kills a wealthy acquaintance and takes over his identity. The series is told largely from Ripley's own perspective, as he moves between the United States and Europe and keeps finding ways to avoid exposure."
+  },
+  "elric": {
+    "name": "Elric",
+    "text": "Michael Moorcock's Elric series follows the last emperor of Melniboné, a decadent and ancient island realm that once ruled the world through sorcery and the aid of supernatural patrons. Elric is an albino, physically frail and dependent on drugs and magic, and he wields Stormbringer, a black sword that drinks the souls of those it kills. The books are set within a wider cosmic struggle between the forces of Law and Chaos."
+  },
+  "villains": {
+    "name": "Villains",
+    "text": "The Villains series by V.E. Schwab is set in a version of the contemporary United States where a small number of people acquire extraordinary abilities after near-death experiences. The first volume follows two former college roommates who study the phenomenon, one of whom becomes the other's enemy after an experiment goes wrong. Moral ambiguity runs through the books, and neither side of the conflict is presented as straightforwardly heroic."
+  },
+  "the_black_company": {
+    "name": "The Black Company",
+    "text": "Glen Cook's series follows the Black Company, one of the last free mercenary companies, as it takes service under the Lady, a sorceress who rules a northern empire. The story is told in the first person by Croaker, the company's physician and annalist, who records its campaigns, losses and moral compromises. Soldiers' routine and the politics of employers they distrust drive the narrative."
+  },
+  "jack_ryan": {
+    "name": "Jack Ryan",
+    "text": "The series follows Jack Ryan, a former Marine and historian who becomes an analyst at the Central Intelligence Agency and is drawn into Cold War crises involving the Soviet Union and the United States. Tom Clancy grounds each plot in detailed military and intelligence procedure, with extended attention to weapons systems, tactics and the workings of government. The first volume centres on the possible defection of a Soviet submarine captain."
   }
 }
