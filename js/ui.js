@@ -136,6 +136,26 @@ function termHtml(book, term, text = term) {
   return isInfluence(book, term) ? `<span class="inf">${esc(text)}</span>` : esc(text);
 }
 
+// A series' own genres, then its influences, for rows on series pages (like a book's ownGenreTerms):
+// genres any volume has, most common first (up to 3), then influences no volume has as a genre.
+// Returns an object bookRow can take in place of a book for the dimming of influences.
+export function seriesGenreTerms(db, series) {
+  const count = (key) => {
+    const n = new Map();
+    for (const v of series.volumes) for (const id of db.bookById[v.book_id]?.[key] || []) if (db.genreById[id]) n.set(id, (n.get(id) || 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  };
+  const primary = count("primary");
+  const influence = count("influence").filter(id => !primary.includes(id));
+  const genreNames = new Set();
+  for (const id of primary) for (let g = id; g; g = db.genreById[g]?.parent) if (db.genreById[g]) genreNames.add(db.genreById[g].name);
+  // capped at 6, the most a book can show (3 genres, 3 influences)
+  return { genreNames, terms: [...primary.slice(0, 3), ...influence].slice(0, 6).map(id => db.genreById[id].name) };
+}
+
+// A line of terms (genres plain, influences dimmer), first one capitalised as in bookRow.
+export const termLine = (owner, terms) => terms.map((t, i) => termHtml(owner, t, i ? lowerTerm(t) : t)).join(", ");
+
 // One book as a row: cover, title, author and year, then an optional line of shared terms.
 // options.author = false leaves the author out (author pages); options.tagline = true adds the tagline.
 export function bookRow(book, terms = null, extra = "", options = {}) {

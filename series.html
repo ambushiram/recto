@@ -44,7 +44,7 @@
       "./js/suggest.js": "./js/suggest.js?v=1f71742b",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=894347a4",
-      "./js/ui.js": "./js/ui.js?v=89d4bc85",
+      "./js/ui.js": "./js/ui.js?v=55878a2b",
       "./data/books.json": "./data/books.json?v=6fb2f382",
       "./data/colors.json": "./data/colors.json?v=387eb175",
       "./data/content_labels.json": "./data/content_labels.json?v=aeea196a",
@@ -64,7 +64,7 @@
   <link rel="modulepreload" href="./js/layout.js?v=bd2ffe57">
   <link rel="modulepreload" href="./js/data.js?v=478f549e">
   <link rel="modulepreload" href="./js/engine.js?v=f6e9de96">
-  <link rel="modulepreload" href="./js/ui.js?v=89d4bc85">
+  <link rel="modulepreload" href="./js/ui.js?v=55878a2b">
   <link rel="modulepreload" href="./js/auth.js?v=85286521">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
   <link rel="modulepreload" href="./js/gate.js?v=18b92dec">
@@ -93,7 +93,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
 import { similarSeries, booksLikeSeries } from "./js/engine.js";
-import { esc, cover, bookRow, bookTile, seriesUrl, authorUrl, formatYear, showError, NotFound, showShareAddress, positionShort } from "./js/ui.js";
+import { esc, cover, bookRow, bookTile, seriesUrl, authorUrl, formatYear, showError, NotFound, showShareAddress, positionShort, seriesGenreTerms, termLine } from "./js/ui.js";
 
 const box = document.getElementById("series");
 
@@ -138,13 +138,14 @@ try {
         <h2>Similar series</h2>
         <div class="rows">${similarSeries(db, series, 5).map(({ series: s }) => {
           const first = db.bookById[db.entryPoint[s.id]];
+          const g = seriesGenreTerms(db, s);
           return `<a class="row" href="${seriesUrl(s)}">${cover(first)}<div><span class="t">${esc(s.name)}</span>
-            <span class="muted">${esc(first.author)}</span><div class="why">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</div></div></a>`;
+            <span class="muted">${esc(first.author)}, ${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</span>${g.terms.length ? `<div class="why">${termLine(g, g.terms)}</div>` : ""}</div></a>`;
         }).join("")}</div>
       </section>
       <section>
         <h2>Similar books outside this series</h2>
-        <div class="rows">${booksLikeSeries(db, series, 5).map(r => bookRow(r.book, r.terms)).join("")}</div>
+        <div class="rows">${booksLikeSeries(db, series, 5).map(r => bookRow(r.book, r.book.ownGenreTerms)).join("")}</div>
       </section>
     </div>`;
 } catch (error) {
