@@ -217,7 +217,17 @@ async function showRatings(book) {
       btn.addEventListener("click", async () => {
         btn.disabled = true;
         try { await R.setWanted(book.id, !wanted); paintWant(!wanted); }
-        catch (e) { const { explain } = await import("./js/auth.js"); slot.insertAdjacentHTML("beforeend", `<span class="msg-inline">${esc(explain(e))}</span>`); }
+        catch (e) {
+          console.warn("Want to read:", e);
+          const m = e?.message || "";
+          const text = /row-level security/i.test(m) ? "Your Want to read list is full (1,000 books)."
+            : /failed to fetch|network/i.test(m) ? "Couldn't reach the server. Try again."
+            : "That didn't save. Try again later.";
+          slot.querySelector(".msg-inline")?.remove();   // one note at a time, gone after a few seconds
+          slot.insertAdjacentHTML("beforeend", `<span class="msg-inline">${esc(text)}</span>`);
+          const note = slot.lastElementChild;
+          setTimeout(() => note.remove(), 6000);
+        }
         finally { btn.disabled = false; }
       });
     } catch (e) { console.warn("Want to read not available:", e); }
