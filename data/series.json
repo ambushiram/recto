@@ -2608,5 +2608,269 @@
         "title": "The Hunt for Red October"
       }
     ]
+  },
+  {
+    "id": 166,
+    "slug": "the_broken_empire",
+    "name": "The Broken Empire",
+    "volumes": [
+      {
+        "book_id": 2505,
+        "position": 1,
+        "title": "Prince of Thorns"
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "slug": "lady_astronaut",
+    "name": "Lady Astronaut",
+    "volumes": [
+      {
+        "book_id": 2506,
+        "position": 1,
+        "title": "The Calculating Stars"
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "slug": "devils_night",
+    "name": "Devil's Night",
+    "volumes": [
+      {
+        "book_id": 2512,
+        "position": 1,
+        "title": "Corrupt"
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "slug": "kikis_delivery_service",
+    "name": "Kiki's Delivery Service",
+    "volumes": [
+      {
+        "book_id": 2516,
+        "position": 1,
+        "title": "Kiki's Delivery Service"
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "slug": "miss_marple",
+    "name": "Miss Marple",
+    "volumes": [
+      {
+        "book_id": 2526,
+        "position": 1,
+        "title": "The Murder at the Vicarage"
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "slug": "the_dark_duet",
+    "name": "The Dark Duet",
+    "volumes": [
+      {
+        "book_id": 2533,
+        "position": 1,
+        "title": "Captive in the Dark"
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "slug": "emily_wilde",
+    "name": "Emily Wilde",
+    "volumes": [
+      {
+        "book_id": 2536,
+        "position": 1,
+        "title": "Emily Wilde's Encyclopaedia of Faeries"
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "slug": "the_no_1_ladies_detective_agency",
+    "name": "The No. 1 Ladies' Detective Agency",
+    "volumes": [
+      {
+        "book_id": 2537,
+        "position": 1,
+        "title": "The No. 1 Ladies' Detective Agency"
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "slug": "the_poppy_war",
+    "name": "The Poppy War",
+    "volumes": [
+      {
+        "book_id": 2546,
+        "position": 1,
+        "title": "The Poppy War"
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "slug": "the_ruinous_love_trilogy",
+    "name": "The Ruinous Love Trilogy",
+    "volumes": [
+      {
+        "book_id": 2548,
+        "position": 1,
+        "title": "Butcher & Blackbird"
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "slug": "ruritania",
+    "name": "Ruritania",
+    "volumes": [
+      {
+        "book_id": 2551,
+        "position": 1,
+        "title": "The Prisoner of Zenda"
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "slug": "flavia_de_luce",
+    "name": "Flavia de Luce",
+    "volumes": [
+      {
+        "book_id": 2554,
+        "position": 1,
+        "title": "The Sweetness at the Bottom of the Pie"
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "slug": "books_of_blood",
+    "name": "Books of Blood",
+    "volumes": [
+      {
+        "book_id": 2555,
+        "position": 1,
+        "title": "Books of Blood: Volume One"
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "slug": "takeshi_kovacs",
+    "name": "Takeshi Kovacs",
+    "volumes": [
+      {
+        "book_id": 2563,
+        "position": 1,
+        "title": "Altered Carbon"
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "slug": "a_nomad_of_the_time_streams",
+    "name": "A Nomad of the Time Streams",
+    "volumes": [
+      {
+        "book_id": 2565,
+        "position": 1,
+        "title": "The Warlord of the Air"
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "slug": "the_clockwork_century",
+    "name": "The Clockwork Century",
+    "volumes": [
+      {
+        "book_id": 2566,
+        "position": 1,
+        "title": "Boneshaker"
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "slug": "all_souls_trilogy",
+    "name": "All Souls Trilogy",
+    "volumes": [
+      {
+        "book_id": 2580,
+        "position": 1,
+        "title": "A Discovery of Witches"
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "slug": "mar_d_audran",
+    "name": "Marîd Audran",
+    "volumes": [
+      {
+        "book_id": 2582,
+        "position": 1,
+        "title": "When Gravity Fails"
+      }
+    ]
+  },
+  {
+    "id": 184,
+    "slug": "the_last_werewolf_trilogy",
+    "name": "The Last Werewolf Trilogy",
+    "volumes": [
+      {
+        "book_id": 2584,
+        "position": 1,
+        "title": "The Last Werewolf"
+      }
+    ]
+  },
+  {
+    "id": 185,
+    "slug": "daemon",
+    "name": "Daemon",
+    "volumes": [
+      {
+        "book_id": 2585,
+        "position": 1,
+        "title": "Daemon"
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "slug": "mortal_engines_quartet",
+    "name": "Mortal Engines Quartet",
+    "volumes": [
+      {
+        "book_id": 2586,
+        "position": 1,
+        "title": "Mortal Engines"
+      }
+    ]
+  },
+  {
+    "id": 187,
+    "slug": "game_changers",
+    "name": "Game Changers",
+    "volumes": [
+      {
+        "book_id": 2588,
+        "position": 2,
+        "title": "Heated Rivalry"
+      }
+    ]
   }
 ]
