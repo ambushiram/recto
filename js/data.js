@@ -32,6 +32,7 @@ async function load() {
      "genre_descriptions.json", "series_descriptions.json", "content_labels.json"].map(get)
   );
   const explicit = new Set(labels.explicit || []);   // book ids labelled "Explicit sex"
+  const minors = new Set(labels.minors || []);       // book ids with the note about minors (book page only, never a filter)
   // short descriptions (from scripts/describe.py), keyed by genre id and series slug
   for (const node of genres.nodes) node.description = genreTexts[node.id]?.text || "";
   for (const s of series) s.description = seriesTexts[s.slug]?.text || "";
@@ -39,6 +40,7 @@ async function load() {
     book.cover = covers[book.id] || null;
     book.color = colors[book.id] || null;   // most noticeable cover colour, if known
     book.explicit = explicit.has(book.id);
+    book.minors = minors.has(book.id);
   }
   books.sort((a, b) => a.title.localeCompare(b.title));
   const cached = prepare(books, genres, series);
