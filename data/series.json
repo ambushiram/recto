@@ -45,6 +45,16 @@
         "book_id": 1643,
         "position": 3,
         "title": "A Storm of Swords"
+      },
+      {
+        "book_id": 2600,
+        "position": 4,
+        "title": "A Feast for Crows"
+      },
+      {
+        "book_id": 2601,
+        "position": 5,
+        "title": "A Dance with Dragons"
       }
     ]
   },
@@ -109,6 +119,26 @@
         "book_id": 805,
         "position": 2,
         "title": "Dune Messiah"
+      },
+      {
+        "book_id": 2602,
+        "position": 3,
+        "title": "Children of Dune"
+      },
+      {
+        "book_id": 2603,
+        "position": 4,
+        "title": "God Emperor of Dune"
+      },
+      {
+        "book_id": 2604,
+        "position": 5,
+        "title": "Heretics of Dune"
+      },
+      {
+        "book_id": 2605,
+        "position": 6,
+        "title": "Chapterhouse: Dune"
       }
     ]
   },
@@ -121,6 +151,11 @@
         "book_id": 16,
         "position": 1,
         "title": "Catch-22"
+      },
+      {
+        "book_id": 2606,
+        "position": 2,
+        "title": "Closing Time"
       }
     ]
   },
@@ -180,6 +215,11 @@
         "book_id": 102,
         "position": 4,
         "title": "Breaking Dawn"
+      },
+      {
+        "book_id": 2607,
+        "position": 5,
+        "title": "Midnight Sun"
       }
     ]
   },
@@ -327,6 +367,16 @@
         "book_id": 201,
         "position": 5,
         "title": "The Last Olympian"
+      },
+      {
+        "book_id": 2608,
+        "position": 6,
+        "title": "The Chalice of the Gods"
+      },
+      {
+        "book_id": 2609,
+        "position": 7,
+        "title": "Wrath of the Triple Goddess"
       }
     ]
   },
@@ -366,6 +416,26 @@
         "book_id": 68,
         "position": 2,
         "title": "The Da Vinci Code"
+      },
+      {
+        "book_id": 2610,
+        "position": 3,
+        "title": "The Lost Symbol"
+      },
+      {
+        "book_id": 2611,
+        "position": 4,
+        "title": "Inferno"
+      },
+      {
+        "book_id": 2612,
+        "position": 5,
+        "title": "Origin"
+      },
+      {
+        "book_id": 2613,
+        "position": 6,
+        "title": "The Secret of Secrets"
       }
     ]
   },
@@ -388,6 +458,26 @@
         "book_id": 651,
         "position": 3,
         "title": "The Voyage of the Dawn Treader"
+      },
+      {
+        "book_id": 2614,
+        "position": 4,
+        "title": "The Silver Chair"
+      },
+      {
+        "book_id": 2615,
+        "position": 5,
+        "title": "The Horse and His Boy"
+      },
+      {
+        "book_id": 2616,
+        "position": 6,
+        "title": "The Magician's Nephew"
+      },
+      {
+        "book_id": 2617,
+        "position": 7,
+        "title": "The Last Battle"
       }
     ]
   },
@@ -400,6 +490,16 @@
         "book_id": 62,
         "position": 1,
         "title": "Fifty Shades of Grey"
+      },
+      {
+        "book_id": 2618,
+        "position": 2,
+        "title": "Fifty Shades Darker"
+      },
+      {
+        "book_id": 2619,
+        "position": 3,
+        "title": "Fifty Shades Freed"
       }
     ]
   },
@@ -412,6 +512,21 @@
         "book_id": 63,
         "position": 1,
         "title": "The Giver"
+      },
+      {
+        "book_id": 2620,
+        "position": 2,
+        "title": "Gathering Blue"
+      },
+      {
+        "book_id": 2621,
+        "position": 3,
+        "title": "Messenger"
+      },
+      {
+        "book_id": 2622,
+        "position": 4,
+        "title": "Son"
       }
     ]
   },
@@ -488,6 +603,16 @@
         "book_id": 70,
         "position": 1,
         "title": "Little Women"
+      },
+      {
+        "book_id": 2623,
+        "position": 2,
+        "title": "Little Men"
+      },
+      {
+        "book_id": 2624,
+        "position": 3,
+        "title": "Jo's Boys"
       }
     ]
   },
@@ -510,6 +635,21 @@
         "book_id": 231,
         "position": 3,
         "title": "City of Glass"
+      },
+      {
+        "book_id": 2625,
+        "position": 4,
+        "title": "City of Fallen Angels"
+      },
+      {
+        "book_id": 2626,
+        "position": 5,
+        "title": "City of Lost Souls"
+      },
+      {
+        "book_id": 2627,
+        "position": 6,
+        "title": "City of Heavenly Fire"
       }
     ]
   },
@@ -527,6 +667,21 @@
         "book_id": 766,
         "position": 2,
         "title": "The Restaurant at the End of the Universe"
+      },
+      {
+        "book_id": 2628,
+        "position": 3,
+        "title": "Life, the Universe and Everything"
+      },
+      {
+        "book_id": 2629,
+        "position": 4,
+        "title": "So Long, and Thanks for All the Fish"
+      },
+      {
+        "book_id": 2630,
+        "position": 5,
+        "title": "Mostly Harmless"
       }
     ]
   },
@@ -544,6 +699,16 @@
         "book_id": 1309,
         "position": 2,
         "title": "Eldest"
+      },
+      {
+        "book_id": 2631,
+        "position": 3,
+        "title": "Brisingr"
+      },
+      {
+        "book_id": 2632,
+        "position": 4,
+        "title": "Inheritance"
       }
     ]
   },
@@ -556,6 +721,16 @@
         "book_id": 99,
         "position": 1,
         "title": "A Good Girl's Guide to Murder"
+      },
+      {
+        "book_id": 2633,
+        "position": 2,
+        "title": "Good Girl, Bad Blood"
+      },
+      {
+        "book_id": 2634,
+        "position": 3,
+        "title": "As Good as Dead"
       }
     ]
   },
@@ -595,6 +770,11 @@
         "book_id": 1960,
         "position": 2,
         "title": "After You"
+      },
+      {
+        "book_id": 2635,
+        "position": 3,
+        "title": "Still Me"
       }
     ]
   },
@@ -607,6 +787,26 @@
         "book_id": 113,
         "position": 1,
         "title": "The Selection"
+      },
+      {
+        "book_id": 2636,
+        "position": 2,
+        "title": "The Elite"
+      },
+      {
+        "book_id": 2637,
+        "position": 3,
+        "title": "The One"
+      },
+      {
+        "book_id": 2638,
+        "position": 4,
+        "title": "The Heir"
+      },
+      {
+        "book_id": 2639,
+        "position": 5,
+        "title": "The Crown"
       }
     ]
   },
@@ -624,6 +824,16 @@
         "book_id": 210,
         "position": 2,
         "title": "Twisted Games"
+      },
+      {
+        "book_id": 2640,
+        "position": 3,
+        "title": "Twisted Hate"
+      },
+      {
+        "book_id": 2641,
+        "position": 4,
+        "title": "Twisted Lies"
       }
     ]
   },
@@ -636,6 +846,11 @@
         "book_id": 118,
         "position": 1,
         "title": "The Shining"
+      },
+      {
+        "book_id": 2642,
+        "position": 2,
+        "title": "Doctor Sleep"
       }
     ]
   },
@@ -653,6 +868,11 @@
         "book_id": 1446,
         "position": 2,
         "title": "The Scorch Trials"
+      },
+      {
+        "book_id": 2643,
+        "position": 3,
+        "title": "The Death Cure"
       }
     ]
   },
@@ -692,6 +912,16 @@
         "book_id": 740,
         "position": 2,
         "title": "Speaker for the Dead"
+      },
+      {
+        "book_id": 2644,
+        "position": 3,
+        "title": "Xenocide"
+      },
+      {
+        "book_id": 2645,
+        "position": 4,
+        "title": "Children of the Mind"
       }
     ]
   },
@@ -704,6 +934,21 @@
         "book_id": 139,
         "position": 1,
         "title": "The Deal"
+      },
+      {
+        "book_id": 2646,
+        "position": 2,
+        "title": "The Mistake"
+      },
+      {
+        "book_id": 2647,
+        "position": 3,
+        "title": "The Score"
+      },
+      {
+        "book_id": 2648,
+        "position": 4,
+        "title": "The Goal"
       }
     ]
   },
@@ -713,9 +958,19 @@
     "name": "We Were Liars",
     "volumes": [
       {
+        "book_id": 2649,
+        "position": 0,
+        "title": "Family of Liars"
+      },
+      {
         "book_id": 141,
         "position": 1,
         "title": "We Were Liars"
+      },
+      {
+        "book_id": 2650,
+        "position": 2,
+        "title": "We Fell Apart"
       }
     ]
   },
@@ -733,6 +988,11 @@
         "book_id": 221,
         "position": 2,
         "title": "House of Sky and Breath"
+      },
+      {
+        "book_id": 2651,
+        "position": 3,
+        "title": "House of Flame and Shadow"
       }
     ]
   },
@@ -745,6 +1005,16 @@
         "book_id": 150,
         "position": 1,
         "title": "Icebreaker"
+      },
+      {
+        "book_id": 2652,
+        "position": 2,
+        "title": "Wildfire"
+      },
+      {
+        "book_id": 2653,
+        "position": 3,
+        "title": "Daydream"
       }
     ]
   },
@@ -757,6 +1027,11 @@
         "book_id": 153,
         "position": 1,
         "title": "Holes"
+      },
+      {
+        "book_id": 2654,
+        "position": 2,
+        "title": "Small Steps"
       }
     ]
   },
@@ -769,6 +1044,31 @@
         "book_id": 160,
         "position": 1,
         "title": "Miss Peregrine's Home for Peculiar Children"
+      },
+      {
+        "book_id": 2655,
+        "position": 2,
+        "title": "Hollow City"
+      },
+      {
+        "book_id": 2656,
+        "position": 3,
+        "title": "Library of Souls"
+      },
+      {
+        "book_id": 2657,
+        "position": 4,
+        "title": "A Map of Days"
+      },
+      {
+        "book_id": 2658,
+        "position": 5,
+        "title": "The Conference of the Birds"
+      },
+      {
+        "book_id": 2659,
+        "position": 6,
+        "title": "The Desolations of Devil's Acre"
       }
     ]
   },
@@ -781,6 +1081,11 @@
         "book_id": 166,
         "position": 1,
         "title": "Ready Player One"
+      },
+      {
+        "book_id": 2660,
+        "position": 2,
+        "title": "Ready Player Two"
       }
     ]
   },
@@ -793,6 +1098,31 @@
         "book_id": 169,
         "position": 1,
         "title": "Shatter Me"
+      },
+      {
+        "book_id": 2661,
+        "position": 2,
+        "title": "Unravel Me"
+      },
+      {
+        "book_id": 2662,
+        "position": 3,
+        "title": "Ignite Me"
+      },
+      {
+        "book_id": 2663,
+        "position": 4,
+        "title": "Restore Me"
+      },
+      {
+        "book_id": 2664,
+        "position": 5,
+        "title": "Defy Me"
+      },
+      {
+        "book_id": 2665,
+        "position": 6,
+        "title": "Imagine Me"
       }
     ]
   },
@@ -805,6 +1135,26 @@
         "book_id": 173,
         "position": 1,
         "title": "A Wrinkle in Time"
+      },
+      {
+        "book_id": 2666,
+        "position": 2,
+        "title": "A Wind in the Door"
+      },
+      {
+        "book_id": 2667,
+        "position": 3,
+        "title": "A Swiftly Tilting Planet"
+      },
+      {
+        "book_id": 2668,
+        "position": 4,
+        "title": "Many Waters"
+      },
+      {
+        "book_id": 2669,
+        "position": 5,
+        "title": "An Acceptable Time"
       }
     ]
   },
@@ -817,6 +1167,21 @@
         "book_id": 192,
         "position": 1,
         "title": "Red Queen"
+      },
+      {
+        "book_id": 2670,
+        "position": 2,
+        "title": "Glass Sword"
+      },
+      {
+        "book_id": 2671,
+        "position": 3,
+        "title": "King's Cage"
+      },
+      {
+        "book_id": 2672,
+        "position": 4,
+        "title": "War Storm"
       }
     ]
   },
@@ -841,6 +1206,16 @@
         "book_id": 195,
         "position": 1,
         "title": "The Tattooist of Auschwitz"
+      },
+      {
+        "book_id": 2673,
+        "position": 2,
+        "title": "Cilka's Journey"
+      },
+      {
+        "book_id": 2674,
+        "position": 3,
+        "title": "Three Sisters"
       }
     ]
   },
@@ -870,6 +1245,16 @@
         "book_id": 199,
         "position": 1,
         "title": "The Summer I Turned Pretty"
+      },
+      {
+        "book_id": 2675,
+        "position": 2,
+        "title": "It's Not Summer Without You"
+      },
+      {
+        "book_id": 2676,
+        "position": 3,
+        "title": "We'll Always Have Summer"
       }
     ]
   },
@@ -882,6 +1267,46 @@
         "book_id": 207,
         "position": 1,
         "title": "Outlander"
+      },
+      {
+        "book_id": 2677,
+        "position": 2,
+        "title": "Dragonfly in Amber"
+      },
+      {
+        "book_id": 2678,
+        "position": 3,
+        "title": "Voyager"
+      },
+      {
+        "book_id": 2679,
+        "position": 4,
+        "title": "Drums of Autumn"
+      },
+      {
+        "book_id": 2680,
+        "position": 5,
+        "title": "The Fiery Cross"
+      },
+      {
+        "book_id": 2681,
+        "position": 6,
+        "title": "A Breath of Snow and Ashes"
+      },
+      {
+        "book_id": 2682,
+        "position": 7,
+        "title": "An Echo in the Bone"
+      },
+      {
+        "book_id": 2683,
+        "position": 8,
+        "title": "Written in My Own Heart's Blood"
+      },
+      {
+        "book_id": 2684,
+        "position": 9,
+        "title": "Go Tell the Bees That I Am Gone"
       }
     ]
   },
@@ -899,6 +1324,16 @@
         "book_id": 1918,
         "position": 2,
         "title": "The Hawthorne Legacy"
+      },
+      {
+        "book_id": 2685,
+        "position": 3,
+        "title": "The Final Gambit"
+      },
+      {
+        "book_id": 2686,
+        "position": 4,
+        "title": "The Brothers Hawthorne"
       }
     ]
   },
@@ -911,6 +1346,41 @@
         "book_id": 215,
         "position": 1,
         "title": "Anne of Green Gables"
+      },
+      {
+        "book_id": 2687,
+        "position": 2,
+        "title": "Anne of Avonlea"
+      },
+      {
+        "book_id": 2688,
+        "position": 3,
+        "title": "Anne of the Island"
+      },
+      {
+        "book_id": 2689,
+        "position": 4,
+        "title": "Anne of Windy Poplars"
+      },
+      {
+        "book_id": 2690,
+        "position": 5,
+        "title": "Anne's House of Dreams"
+      },
+      {
+        "book_id": 2691,
+        "position": 6,
+        "title": "Anne of Ingleside"
+      },
+      {
+        "book_id": 2692,
+        "position": 7,
+        "title": "Rainbow Valley"
+      },
+      {
+        "book_id": 2693,
+        "position": 8,
+        "title": "Rilla of Ingleside"
       }
     ]
   },
@@ -945,6 +1415,11 @@
         "book_id": 220,
         "position": 1,
         "title": "The House in the Cerulean Sea"
+      },
+      {
+        "book_id": 2694,
+        "position": 2,
+        "title": "Somewhere Beyond the Sea"
       }
     ]
   },
@@ -967,6 +1442,21 @@
         "book_id": 1191,
         "position": 3,
         "title": "Morning Star"
+      },
+      {
+        "book_id": 2695,
+        "position": 4,
+        "title": "Iron Gold"
+      },
+      {
+        "book_id": 2696,
+        "position": 5,
+        "title": "Dark Age"
+      },
+      {
+        "book_id": 2697,
+        "position": 6,
+        "title": "Light Bringer"
       }
     ]
   },
@@ -979,6 +1469,21 @@
         "book_id": 223,
         "position": 1,
         "title": "Bridget Jones's Diary"
+      },
+      {
+        "book_id": 2698,
+        "position": 2,
+        "title": "Bridget Jones: The Edge of Reason"
+      },
+      {
+        "book_id": 2699,
+        "position": 3,
+        "title": "Bridget Jones: Mad About the Boy"
+      },
+      {
+        "book_id": 2700,
+        "position": 4,
+        "title": "Bridget Jones's Baby"
       }
     ]
   },
@@ -991,6 +1496,11 @@
         "book_id": 224,
         "position": 1,
         "title": "Quicksilver"
+      },
+      {
+        "book_id": 2701,
+        "position": 2,
+        "title": "Brimstone"
       }
     ]
   },
@@ -1008,6 +1518,16 @@
         "book_id": 1882,
         "position": 2,
         "title": "Scarlet"
+      },
+      {
+        "book_id": 2702,
+        "position": 3,
+        "title": "Cress"
+      },
+      {
+        "book_id": 2703,
+        "position": 4,
+        "title": "Winter"
       }
     ]
   },
@@ -1020,6 +1540,11 @@
         "book_id": 240,
         "position": 1,
         "title": "Haunting Adeline"
+      },
+      {
+        "book_id": 2704,
+        "position": 2,
+        "title": "Hunting Adeline"
       }
     ]
   },
@@ -1032,6 +1557,16 @@
         "book_id": 241,
         "position": 1,
         "title": "Caraval"
+      },
+      {
+        "book_id": 2705,
+        "position": 2,
+        "title": "Legendary"
+      },
+      {
+        "book_id": 2706,
+        "position": 3,
+        "title": "Finale"
       }
     ]
   },
@@ -1044,6 +1579,16 @@
         "book_id": 246,
         "position": 1,
         "title": "Things We Never Got Over"
+      },
+      {
+        "book_id": 2707,
+        "position": 2,
+        "title": "Things We Hide from the Light"
+      },
+      {
+        "book_id": 2708,
+        "position": 3,
+        "title": "Things We Left Behind"
       }
     ]
   },
@@ -1056,6 +1601,11 @@
         "book_id": 247,
         "position": 1,
         "title": "The Name of the Wind"
+      },
+      {
+        "book_id": 2709,
+        "position": 2,
+        "title": "The Wise Man's Fear"
       }
     ]
   },
@@ -1068,6 +1618,16 @@
         "book_id": 248,
         "position": 1,
         "title": "Powerless"
+      },
+      {
+        "book_id": 2710,
+        "position": 2,
+        "title": "Reckless"
+      },
+      {
+        "book_id": 2711,
+        "position": 3,
+        "title": "Fearless"
       }
     ]
   },
@@ -1080,6 +1640,16 @@
         "book_id": 249,
         "position": 1,
         "title": "One of Us Is Lying"
+      },
+      {
+        "book_id": 2712,
+        "position": 2,
+        "title": "One of Us Is Next"
+      },
+      {
+        "book_id": 2713,
+        "position": 3,
+        "title": "One of Us Is Back"
       }
     ]
   },
@@ -1092,6 +1662,16 @@
         "book_id": 252,
         "position": 1,
         "title": "To All the Boys I've Loved Before"
+      },
+      {
+        "book_id": 2714,
+        "position": 2,
+        "title": "P.S. I Still Love You"
+      },
+      {
+        "book_id": 2715,
+        "position": 3,
+        "title": "Always and Forever, Lara Jean"
       }
     ]
   },
@@ -1131,6 +1711,26 @@
         "book_id": 1430,
         "position": 3,
         "title": "The Hero of Ages"
+      },
+      {
+        "book_id": 2716,
+        "position": 4,
+        "title": "The Alloy of Law"
+      },
+      {
+        "book_id": 2717,
+        "position": 5,
+        "title": "Shadows of Self"
+      },
+      {
+        "book_id": 2718,
+        "position": 6,
+        "title": "The Bands of Mourning"
+      },
+      {
+        "book_id": 2719,
+        "position": 7,
+        "title": "The Lost Metal"
       }
     ]
   },
@@ -1229,6 +1829,11 @@
         "book_id": 350,
         "position": 1,
         "title": "Aristotle and Dante Discover the Secrets of the Universe"
+      },
+      {
+        "book_id": 2720,
+        "position": 2,
+        "title": "Aristotle and Dante Dive into the Waters of the World"
       }
     ]
   },
@@ -1251,6 +1856,11 @@
         "book_id": 389,
         "position": 3,
         "title": "Lila"
+      },
+      {
+        "book_id": 2721,
+        "position": 4,
+        "title": "Jack"
       }
     ]
   },
@@ -1285,6 +1895,16 @@
         "book_id": 376,
         "position": 1,
         "title": "The Lies of Locke Lamora"
+      },
+      {
+        "book_id": 2722,
+        "position": 2,
+        "title": "Red Seas Under Red Skies"
+      },
+      {
+        "book_id": 2723,
+        "position": 3,
+        "title": "The Republic of Thieves"
       }
     ]
   },
@@ -1294,9 +1914,29 @@
     "name": "The Dark Is Rising",
     "volumes": [
       {
+        "book_id": 2724,
+        "position": 1,
+        "title": "Over Sea, Under Stone"
+      },
+      {
         "book_id": 398,
         "position": 2,
         "title": "The Dark Is Rising"
+      },
+      {
+        "book_id": 2725,
+        "position": 3,
+        "title": "Greenwitch"
+      },
+      {
+        "book_id": 2726,
+        "position": 4,
+        "title": "The Grey King"
+      },
+      {
+        "book_id": 2727,
+        "position": 5,
+        "title": "Silver on the Tree"
       }
     ]
   },
@@ -1314,6 +1954,26 @@
         "book_id": 899,
         "position": 2,
         "title": "Barchester Towers"
+      },
+      {
+        "book_id": 2728,
+        "position": 3,
+        "title": "Doctor Thorne"
+      },
+      {
+        "book_id": 2729,
+        "position": 4,
+        "title": "Framley Parsonage"
+      },
+      {
+        "book_id": 2730,
+        "position": 5,
+        "title": "The Small House at Allington"
+      },
+      {
+        "book_id": 2731,
+        "position": 6,
+        "title": "The Last Chronicle of Barset"
       }
     ]
   },
@@ -1326,6 +1986,16 @@
         "book_id": 455,
         "position": 1,
         "title": "The Three Musketeers"
+      },
+      {
+        "book_id": 2732,
+        "position": 2,
+        "title": "Twenty Years After"
+      },
+      {
+        "book_id": 2733,
+        "position": 3,
+        "title": "The Vicomte de Bragelonne"
       }
     ]
   },
@@ -1338,6 +2008,31 @@
         "book_id": 459,
         "position": 1,
         "title": "Swords and Deviltry"
+      },
+      {
+        "book_id": 2734,
+        "position": 2,
+        "title": "Swords Against Death"
+      },
+      {
+        "book_id": 2735,
+        "position": 3,
+        "title": "Swords in the Mist"
+      },
+      {
+        "book_id": 2736,
+        "position": 4,
+        "title": "Swords Against Wizardry"
+      },
+      {
+        "book_id": 2737,
+        "position": 5,
+        "title": "The Swords of Lankhmar"
+      },
+      {
+        "book_id": 2738,
+        "position": 6,
+        "title": "Swords and Ice Magic"
       }
     ]
   },
@@ -1355,6 +2050,16 @@
         "book_id": 837,
         "position": 2,
         "title": "Authority"
+      },
+      {
+        "book_id": 2739,
+        "position": 3,
+        "title": "Acceptance"
+      },
+      {
+        "book_id": 2740,
+        "position": 4,
+        "title": "Absolution"
       }
     ]
   },
@@ -1367,6 +2072,31 @@
         "book_id": 476,
         "position": 1,
         "title": "In the Woods"
+      },
+      {
+        "book_id": 2741,
+        "position": 2,
+        "title": "The Likeness"
+      },
+      {
+        "book_id": 2742,
+        "position": 3,
+        "title": "Faithful Place"
+      },
+      {
+        "book_id": 2743,
+        "position": 4,
+        "title": "Broken Harbour"
+      },
+      {
+        "book_id": 2744,
+        "position": 5,
+        "title": "The Secret Place"
+      },
+      {
+        "book_id": 2745,
+        "position": 6,
+        "title": "The Trespasser"
       }
     ]
   },
@@ -1379,6 +2109,16 @@
         "book_id": 478,
         "position": 1,
         "title": "Oryx and Crake"
+      },
+      {
+        "book_id": 2746,
+        "position": 2,
+        "title": "The Year of the Flood"
+      },
+      {
+        "book_id": 2747,
+        "position": 3,
+        "title": "MaddAddam"
       }
     ]
   },
@@ -1391,6 +2131,16 @@
         "book_id": 490,
         "position": 1,
         "title": "The Age of Reason"
+      },
+      {
+        "book_id": 2748,
+        "position": 2,
+        "title": "The Reprieve"
+      },
+      {
+        "book_id": 2749,
+        "position": 3,
+        "title": "Troubled Sleep"
       }
     ]
   },
@@ -1403,6 +2153,21 @@
         "book_id": 495,
         "position": 1,
         "title": "The Emigrants"
+      },
+      {
+        "book_id": 2750,
+        "position": 2,
+        "title": "Unto a Good Land"
+      },
+      {
+        "book_id": 2751,
+        "position": 3,
+        "title": "The Settlers"
+      },
+      {
+        "book_id": 2752,
+        "position": 4,
+        "title": "The Last Letter Home"
       }
     ]
   },
@@ -1425,6 +2190,11 @@
         "book_id": 819,
         "position": 3,
         "title": "Rabbit Is Rich"
+      },
+      {
+        "book_id": 2753,
+        "position": 4,
+        "title": "Rabbit at Rest"
       }
     ]
   },
@@ -1439,9 +2209,34 @@
         "title": "The Big Sleep"
       },
       {
+        "book_id": 2754,
+        "position": 2,
+        "title": "Farewell, My Lovely"
+      },
+      {
+        "book_id": 2755,
+        "position": 3,
+        "title": "The High Window"
+      },
+      {
+        "book_id": 2756,
+        "position": 4,
+        "title": "The Lady in the Lake"
+      },
+      {
+        "book_id": 2757,
+        "position": 5,
+        "title": "The Little Sister"
+      },
+      {
         "book_id": 537,
         "position": 6,
         "title": "The Long Goodbye"
+      },
+      {
+        "book_id": 2758,
+        "position": 7,
+        "title": "Playback"
       }
     ]
   },
@@ -1454,6 +2249,16 @@
         "book_id": 552,
         "position": 1,
         "title": "Neuromancer"
+      },
+      {
+        "book_id": 2759,
+        "position": 2,
+        "title": "Count Zero"
+      },
+      {
+        "book_id": 2760,
+        "position": 3,
+        "title": "Mona Lisa Overdrive"
       }
     ]
   },
@@ -1466,6 +2271,16 @@
         "book_id": 559,
         "position": 1,
         "title": "Family"
+      },
+      {
+        "book_id": 2761,
+        "position": 2,
+        "title": "Spring"
+      },
+      {
+        "book_id": 2762,
+        "position": 3,
+        "title": "Autumn"
       }
     ]
   },
@@ -1483,6 +2298,31 @@
         "book_id": 564,
         "position": 2,
         "title": "Foundation and Empire"
+      },
+      {
+        "book_id": 2763,
+        "position": 3,
+        "title": "Second Foundation"
+      },
+      {
+        "book_id": 2764,
+        "position": 4,
+        "title": "Foundation's Edge"
+      },
+      {
+        "book_id": 2765,
+        "position": 5,
+        "title": "Foundation and Earth"
+      },
+      {
+        "book_id": 2766,
+        "position": 6,
+        "title": "Prelude to Foundation"
+      },
+      {
+        "book_id": 2767,
+        "position": 7,
+        "title": "Forward the Foundation"
       }
     ]
   },
@@ -1527,6 +2367,41 @@
         "book_id": 622,
         "position": 3,
         "title": "Use of Weapons"
+      },
+      {
+        "book_id": 2768,
+        "position": 4,
+        "title": "The State of the Art"
+      },
+      {
+        "book_id": 2769,
+        "position": 5,
+        "title": "Excession"
+      },
+      {
+        "book_id": 2770,
+        "position": 6,
+        "title": "Inversions"
+      },
+      {
+        "book_id": 2771,
+        "position": 7,
+        "title": "Look to Windward"
+      },
+      {
+        "book_id": 2772,
+        "position": 8,
+        "title": "Matter"
+      },
+      {
+        "book_id": 2773,
+        "position": 9,
+        "title": "Surface Detail"
+      },
+      {
+        "book_id": 2774,
+        "position": 10,
+        "title": "The Hydrogen Sonata"
       }
     ]
   },
@@ -1539,6 +2414,16 @@
         "book_id": 591,
         "position": 1,
         "title": "The Magicians"
+      },
+      {
+        "book_id": 2775,
+        "position": 2,
+        "title": "The Magician King"
+      },
+      {
+        "book_id": 2776,
+        "position": 3,
+        "title": "The Magician's Land"
       }
     ]
   },
@@ -1556,6 +2441,16 @@
         "book_id": 596,
         "position": 2,
         "title": "The Fall of Hyperion"
+      },
+      {
+        "book_id": 2777,
+        "position": 3,
+        "title": "Endymion"
+      },
+      {
+        "book_id": 2778,
+        "position": 4,
+        "title": "The Rise of Endymion"
       }
     ]
   },
@@ -1590,6 +2485,16 @@
         "book_id": 645,
         "position": 1,
         "title": "Children of Blood and Bone"
+      },
+      {
+        "book_id": 2779,
+        "position": 2,
+        "title": "Children of Virtue and Vengeance"
+      },
+      {
+        "book_id": 2780,
+        "position": 3,
+        "title": "Children of Anguish and Anarchy"
       }
     ]
   },
@@ -1602,6 +2507,16 @@
         "book_id": 673,
         "position": 1,
         "title": "Tinker Tailor Soldier Spy"
+      },
+      {
+        "book_id": 2781,
+        "position": 2,
+        "title": "The Honourable Schoolboy"
+      },
+      {
+        "book_id": 2782,
+        "position": 3,
+        "title": "Smiley's People"
       }
     ]
   },
@@ -1614,6 +2529,21 @@
         "book_id": 680,
         "position": 1,
         "title": "Legend"
+      },
+      {
+        "book_id": 2783,
+        "position": 2,
+        "title": "Prodigy"
+      },
+      {
+        "book_id": 2784,
+        "position": 3,
+        "title": "Champion"
+      },
+      {
+        "book_id": 2785,
+        "position": 4,
+        "title": "Rebel"
       }
     ]
   },
@@ -1626,6 +2556,16 @@
         "book_id": 700,
         "position": 1,
         "title": "Dawn"
+      },
+      {
+        "book_id": 2786,
+        "position": 2,
+        "title": "Adulthood Rites"
+      },
+      {
+        "book_id": 2787,
+        "position": 3,
+        "title": "Imago"
       }
     ]
   },
@@ -1638,6 +2578,26 @@
         "book_id": 705,
         "position": 1,
         "title": "Before the Coffee Gets Cold"
+      },
+      {
+        "book_id": 2788,
+        "position": 2,
+        "title": "Tales from the Cafe"
+      },
+      {
+        "book_id": 2789,
+        "position": 3,
+        "title": "Before Your Memory Fades"
+      },
+      {
+        "book_id": 2790,
+        "position": 4,
+        "title": "Before We Say Goodbye"
+      },
+      {
+        "book_id": 2791,
+        "position": 5,
+        "title": "Before We Forget Kindness"
       }
     ]
   },
@@ -1660,6 +2620,21 @@
         "book_id": 1701,
         "position": 3,
         "title": "Boyhood Island"
+      },
+      {
+        "book_id": 2792,
+        "position": 4,
+        "title": "Dancing in the Dark"
+      },
+      {
+        "book_id": 2793,
+        "position": 5,
+        "title": "Some Rain Must Fall"
+      },
+      {
+        "book_id": 2794,
+        "position": 6,
+        "title": "The End"
       }
     ]
   },
@@ -1694,6 +2669,16 @@
         "book_id": 755,
         "position": 1,
         "title": "Magpie Murders"
+      },
+      {
+        "book_id": 2795,
+        "position": 2,
+        "title": "Moonflower Murders"
+      },
+      {
+        "book_id": 2796,
+        "position": 3,
+        "title": "Marble Hall Murders"
       }
     ]
   },
@@ -1718,9 +2703,34 @@
         "title": "The Adventures of Sherlock Holmes"
       },
       {
+        "book_id": 2797,
+        "position": 4,
+        "title": "The Memoirs of Sherlock Holmes"
+      },
+      {
         "book_id": 1625,
         "position": 5,
         "title": "The Hound of the Baskervilles"
+      },
+      {
+        "book_id": 2798,
+        "position": 6,
+        "title": "The Return of Sherlock Holmes"
+      },
+      {
+        "book_id": 2799,
+        "position": 7,
+        "title": "The Valley of Fear"
+      },
+      {
+        "book_id": 2800,
+        "position": 8,
+        "title": "His Last Bow"
+      },
+      {
+        "book_id": 2801,
+        "position": 9,
+        "title": "The Case-Book of Sherlock Holmes"
       }
     ]
   },
@@ -1755,6 +2765,26 @@
         "book_id": 768,
         "position": 1,
         "title": "On the Calculation of Volume I"
+      },
+      {
+        "book_id": 2802,
+        "position": 2,
+        "title": "On the Calculation of Volume II"
+      },
+      {
+        "book_id": 2803,
+        "position": 3,
+        "title": "On the Calculation of Volume III"
+      },
+      {
+        "book_id": 2804,
+        "position": 4,
+        "title": "On the Calculation of Volume IV"
+      },
+      {
+        "book_id": 2805,
+        "position": 5,
+        "title": "On the Calculation of Volume V"
       }
     ]
   },
@@ -1767,6 +2797,21 @@
         "book_id": 771,
         "position": 1,
         "title": "Autumn"
+      },
+      {
+        "book_id": 2806,
+        "position": 2,
+        "title": "Winter"
+      },
+      {
+        "book_id": 2807,
+        "position": 3,
+        "title": "Spring"
+      },
+      {
+        "book_id": 2808,
+        "position": 4,
+        "title": "Summer"
       }
     ]
   },
@@ -1779,6 +2824,26 @@
         "book_id": 808,
         "position": 1,
         "title": "The Way of Kings"
+      },
+      {
+        "book_id": 2809,
+        "position": 2,
+        "title": "Words of Radiance"
+      },
+      {
+        "book_id": 2810,
+        "position": 3,
+        "title": "Oathbringer"
+      },
+      {
+        "book_id": 2811,
+        "position": 4,
+        "title": "Rhythm of War"
+      },
+      {
+        "book_id": 2812,
+        "position": 5,
+        "title": "Wind and Truth"
       }
     ]
   },
@@ -1796,6 +2861,11 @@
         "book_id": 1392,
         "position": 2,
         "title": "Gormenghast"
+      },
+      {
+        "book_id": 2813,
+        "position": 3,
+        "title": "Titus Alone"
       }
     ]
   },
@@ -1808,6 +2878,16 @@
         "book_id": 813,
         "position": 1,
         "title": "A Darker Shade of Magic"
+      },
+      {
+        "book_id": 2814,
+        "position": 2,
+        "title": "A Gathering of Shadows"
+      },
+      {
+        "book_id": 2815,
+        "position": 3,
+        "title": "A Conjuring of Light"
       }
     ]
   },
@@ -1830,6 +2910,11 @@
         "book_id": 818,
         "position": 3,
         "title": "Footsteps"
+      },
+      {
+        "book_id": 2816,
+        "position": 4,
+        "title": "House of Glass"
       }
     ]
   },
@@ -1886,6 +2971,16 @@
         "book_id": 856,
         "position": 1,
         "title": "Fifth Business"
+      },
+      {
+        "book_id": 2817,
+        "position": 2,
+        "title": "The Manticore"
+      },
+      {
+        "book_id": 2818,
+        "position": 3,
+        "title": "World of Wonders"
       }
     ]
   },
@@ -1898,6 +2993,16 @@
         "book_id": 886,
         "position": 1,
         "title": "Ancillary Justice"
+      },
+      {
+        "book_id": 2819,
+        "position": 2,
+        "title": "Ancillary Sword"
+      },
+      {
+        "book_id": 2820,
+        "position": 3,
+        "title": "Ancillary Mercy"
       }
     ]
   },
@@ -1915,6 +3020,16 @@
         "book_id": 1158,
         "position": 2,
         "title": "Balthazar"
+      },
+      {
+        "book_id": 2821,
+        "position": 3,
+        "title": "Mountolive"
+      },
+      {
+        "book_id": 2822,
+        "position": 4,
+        "title": "Clea"
       }
     ]
   },
@@ -1932,6 +3047,26 @@
         "book_id": 1110,
         "position": 2,
         "title": "The Tombs of Atuan"
+      },
+      {
+        "book_id": 2823,
+        "position": 3,
+        "title": "The Farthest Shore"
+      },
+      {
+        "book_id": 2824,
+        "position": 4,
+        "title": "Tehanu"
+      },
+      {
+        "book_id": 2825,
+        "position": 5,
+        "title": "Tales from Earthsea"
+      },
+      {
+        "book_id": 2826,
+        "position": 6,
+        "title": "The Other Wind"
       }
     ]
   },
@@ -1944,6 +3079,51 @@
         "book_id": 931,
         "position": 1,
         "title": "Gardens of the Moon"
+      },
+      {
+        "book_id": 2827,
+        "position": 2,
+        "title": "Deadhouse Gates"
+      },
+      {
+        "book_id": 2828,
+        "position": 3,
+        "title": "Memories of Ice"
+      },
+      {
+        "book_id": 2829,
+        "position": 4,
+        "title": "House of Chains"
+      },
+      {
+        "book_id": 2830,
+        "position": 5,
+        "title": "Midnight Tides"
+      },
+      {
+        "book_id": 2831,
+        "position": 6,
+        "title": "The Bonehunters"
+      },
+      {
+        "book_id": 2832,
+        "position": 7,
+        "title": "Reaper's Gale"
+      },
+      {
+        "book_id": 2833,
+        "position": 8,
+        "title": "Toll the Hounds"
+      },
+      {
+        "book_id": 2834,
+        "position": 9,
+        "title": "Dust of Dreams"
+      },
+      {
+        "book_id": 2835,
+        "position": 10,
+        "title": "The Crippled God"
       }
     ]
   },
@@ -1966,6 +3146,11 @@
         "book_id": 1509,
         "position": 3,
         "title": "Those Who Leave and Those Who Stay"
+      },
+      {
+        "book_id": 2836,
+        "position": 4,
+        "title": "The Story of the Lost Child"
       }
     ]
   },
@@ -2000,6 +3185,16 @@
         "book_id": 960,
         "position": 1,
         "title": "Perdido Street Station"
+      },
+      {
+        "book_id": 2837,
+        "position": 2,
+        "title": "The Scar"
+      },
+      {
+        "book_id": 2838,
+        "position": 3,
+        "title": "Iron Council"
       }
     ]
   },
@@ -2012,6 +3207,46 @@
         "book_id": 992,
         "position": 1,
         "title": "The Last Wish"
+      },
+      {
+        "book_id": 2839,
+        "position": 2,
+        "title": "Sword of Destiny"
+      },
+      {
+        "book_id": 2840,
+        "position": 3,
+        "title": "Blood of Elves"
+      },
+      {
+        "book_id": 2841,
+        "position": 4,
+        "title": "The Time of Contempt"
+      },
+      {
+        "book_id": 2842,
+        "position": 5,
+        "title": "Baptism of Fire"
+      },
+      {
+        "book_id": 2843,
+        "position": 6,
+        "title": "The Tower of the Swallow"
+      },
+      {
+        "book_id": 2844,
+        "position": 7,
+        "title": "The Lady of the Lake"
+      },
+      {
+        "book_id": 2845,
+        "position": 8,
+        "title": "Season of Storms"
+      },
+      {
+        "book_id": 2846,
+        "position": 9,
+        "title": "Crossroads of Ravens"
       }
     ]
   },
@@ -2026,9 +3261,19 @@
         "title": "The Black Dahlia"
       },
       {
+        "book_id": 2847,
+        "position": 2,
+        "title": "The Big Nowhere"
+      },
+      {
         "book_id": 997,
         "position": 3,
         "title": "L.A. Confidential"
+      },
+      {
+        "book_id": 2848,
+        "position": 4,
+        "title": "White Jazz"
       }
     ]
   },
@@ -2041,6 +3286,41 @@
         "book_id": 1019,
         "position": 1,
         "title": "All Systems Red"
+      },
+      {
+        "book_id": 2849,
+        "position": 2,
+        "title": "Artificial Condition"
+      },
+      {
+        "book_id": 2850,
+        "position": 3,
+        "title": "Rogue Protocol"
+      },
+      {
+        "book_id": 2851,
+        "position": 4,
+        "title": "Exit Strategy"
+      },
+      {
+        "book_id": 2852,
+        "position": 5,
+        "title": "Network Effect"
+      },
+      {
+        "book_id": 2853,
+        "position": 6,
+        "title": "Fugitive Telemetry"
+      },
+      {
+        "book_id": 2854,
+        "position": 7,
+        "title": "System Collapse"
+      },
+      {
+        "book_id": 2855,
+        "position": 8,
+        "title": "Platform Decay"
       }
     ]
   },
@@ -2053,6 +3333,46 @@
         "book_id": 1036,
         "position": 1,
         "title": "Leviathan Wakes"
+      },
+      {
+        "book_id": 2856,
+        "position": 2,
+        "title": "Caliban's War"
+      },
+      {
+        "book_id": 2857,
+        "position": 3,
+        "title": "Abaddon's Gate"
+      },
+      {
+        "book_id": 2858,
+        "position": 4,
+        "title": "Cibola Burn"
+      },
+      {
+        "book_id": 2859,
+        "position": 5,
+        "title": "Nemesis Games"
+      },
+      {
+        "book_id": 2860,
+        "position": 6,
+        "title": "Babylon's Ashes"
+      },
+      {
+        "book_id": 2861,
+        "position": 7,
+        "title": "Persepolis Rising"
+      },
+      {
+        "book_id": 2862,
+        "position": 8,
+        "title": "Tiamat's Wrath"
+      },
+      {
+        "book_id": 2863,
+        "position": 9,
+        "title": "Leviathan Falls"
       }
     ]
   },
@@ -2075,6 +3395,51 @@
         "book_id": 1699,
         "position": 3,
         "title": "The Acceptance World"
+      },
+      {
+        "book_id": 2864,
+        "position": 4,
+        "title": "At Lady Molly's"
+      },
+      {
+        "book_id": 2865,
+        "position": 5,
+        "title": "Casanova's Chinese Restaurant"
+      },
+      {
+        "book_id": 2866,
+        "position": 6,
+        "title": "The Kindly Ones"
+      },
+      {
+        "book_id": 2867,
+        "position": 7,
+        "title": "The Valley of Bones"
+      },
+      {
+        "book_id": 2868,
+        "position": 8,
+        "title": "The Soldier's Art"
+      },
+      {
+        "book_id": 2869,
+        "position": 9,
+        "title": "The Military Philosophers"
+      },
+      {
+        "book_id": 2870,
+        "position": 10,
+        "title": "Books Do Furnish a Room"
+      },
+      {
+        "book_id": 2871,
+        "position": 11,
+        "title": "Temporary Kings"
+      },
+      {
+        "book_id": 2872,
+        "position": 12,
+        "title": "Hearing Secret Harmonies"
       }
     ]
   },
@@ -2087,6 +3452,66 @@
         "book_id": 1072,
         "position": 1,
         "title": "The Bad Beginning"
+      },
+      {
+        "book_id": 2873,
+        "position": 2,
+        "title": "The Reptile Room"
+      },
+      {
+        "book_id": 2874,
+        "position": 3,
+        "title": "The Wide Window"
+      },
+      {
+        "book_id": 2875,
+        "position": 4,
+        "title": "The Miserable Mill"
+      },
+      {
+        "book_id": 2876,
+        "position": 5,
+        "title": "The Austere Academy"
+      },
+      {
+        "book_id": 2877,
+        "position": 6,
+        "title": "The Ersatz Elevator"
+      },
+      {
+        "book_id": 2878,
+        "position": 7,
+        "title": "The Vile Village"
+      },
+      {
+        "book_id": 2879,
+        "position": 8,
+        "title": "The Hostile Hospital"
+      },
+      {
+        "book_id": 2880,
+        "position": 9,
+        "title": "The Carnivorous Carnival"
+      },
+      {
+        "book_id": 2881,
+        "position": 10,
+        "title": "The Slippery Slope"
+      },
+      {
+        "book_id": 2882,
+        "position": 11,
+        "title": "The Grim Grotto"
+      },
+      {
+        "book_id": 2883,
+        "position": 12,
+        "title": "The Penultimate Peril"
+      },
+      {
+        "book_id": 2884,
+        "position": 13,
+        "title": "The End"
       }
     ]
   },
@@ -2099,6 +3524,16 @@
         "book_id": 1076,
         "position": 1,
         "title": "Red Mars"
+      },
+      {
+        "book_id": 2885,
+        "position": 2,
+        "title": "Green Mars"
+      },
+      {
+        "book_id": 2886,
+        "position": 3,
+        "title": "Blue Mars"
       }
     ]
   },
@@ -2111,6 +3546,16 @@
         "book_id": 1108,
         "position": 1,
         "title": "Sea of Poppies"
+      },
+      {
+        "book_id": 2887,
+        "position": 2,
+        "title": "River of Smoke"
+      },
+      {
+        "book_id": 2888,
+        "position": 3,
+        "title": "Flood of Fire"
       }
     ]
   },
@@ -2120,9 +3565,29 @@
     "name": "Kingsbridge",
     "volumes": [
       {
+        "book_id": 2889,
+        "position": 0,
+        "title": "The Evening and the Morning"
+      },
+      {
         "book_id": 1162,
         "position": 1,
         "title": "The Pillars of the Earth"
+      },
+      {
+        "book_id": 2890,
+        "position": 2,
+        "title": "World Without End"
+      },
+      {
+        "book_id": 2891,
+        "position": 3,
+        "title": "A Column of Fire"
+      },
+      {
+        "book_id": 2892,
+        "position": 4,
+        "title": "The Armour of Light"
       }
     ]
   },
@@ -2135,6 +3600,106 @@
         "book_id": 1163,
         "position": 1,
         "title": "Diary of a Wimpy Kid"
+      },
+      {
+        "book_id": 2893,
+        "position": 2,
+        "title": "Rodrick Rules"
+      },
+      {
+        "book_id": 2894,
+        "position": 3,
+        "title": "The Last Straw"
+      },
+      {
+        "book_id": 2895,
+        "position": 4,
+        "title": "Dog Days"
+      },
+      {
+        "book_id": 2896,
+        "position": 5,
+        "title": "The Ugly Truth"
+      },
+      {
+        "book_id": 2897,
+        "position": 6,
+        "title": "Cabin Fever"
+      },
+      {
+        "book_id": 2898,
+        "position": 7,
+        "title": "The Third Wheel"
+      },
+      {
+        "book_id": 2899,
+        "position": 8,
+        "title": "Hard Luck"
+      },
+      {
+        "book_id": 2900,
+        "position": 9,
+        "title": "The Long Haul"
+      },
+      {
+        "book_id": 2901,
+        "position": 10,
+        "title": "Old School"
+      },
+      {
+        "book_id": 2902,
+        "position": 11,
+        "title": "Double Down"
+      },
+      {
+        "book_id": 2903,
+        "position": 12,
+        "title": "The Getaway"
+      },
+      {
+        "book_id": 2904,
+        "position": 13,
+        "title": "The Meltdown"
+      },
+      {
+        "book_id": 2905,
+        "position": 14,
+        "title": "Wrecking Ball"
+      },
+      {
+        "book_id": 2906,
+        "position": 15,
+        "title": "The Deep End"
+      },
+      {
+        "book_id": 2907,
+        "position": 16,
+        "title": "Big Shot"
+      },
+      {
+        "book_id": 2908,
+        "position": 17,
+        "title": "Diper Överlöde"
+      },
+      {
+        "book_id": 2909,
+        "position": 18,
+        "title": "No Brainer"
+      },
+      {
+        "book_id": 2910,
+        "position": 19,
+        "title": "Hot Mess"
+      },
+      {
+        "book_id": 2911,
+        "position": 20,
+        "title": "Partypooper"
+      },
+      {
+        "book_id": 2912,
+        "position": 21,
+        "title": "Fight or Flight"
       }
     ]
   },
@@ -2147,6 +3712,16 @@
         "book_id": 1180,
         "position": 1,
         "title": "The Blade Itself"
+      },
+      {
+        "book_id": 2913,
+        "position": 2,
+        "title": "Before They Are Hanged"
+      },
+      {
+        "book_id": 2914,
+        "position": 3,
+        "title": "Last Argument of Kings"
       }
     ]
   },
@@ -2159,6 +3734,21 @@
         "book_id": 1186,
         "position": 1,
         "title": "The Long Way to a Small, Angry Planet"
+      },
+      {
+        "book_id": 2915,
+        "position": 2,
+        "title": "A Closed and Common Orbit"
+      },
+      {
+        "book_id": 2916,
+        "position": 3,
+        "title": "Record of a Spaceborn Few"
+      },
+      {
+        "book_id": 2917,
+        "position": 4,
+        "title": "The Galaxy, and the Ground Within"
       }
     ]
   },
@@ -2171,6 +3761,121 @@
         "book_id": 1203,
         "position": 1,
         "title": "The Hunter"
+      },
+      {
+        "book_id": 2918,
+        "position": 2,
+        "title": "The Man with the Getaway Face"
+      },
+      {
+        "book_id": 2919,
+        "position": 3,
+        "title": "The Outfit"
+      },
+      {
+        "book_id": 2920,
+        "position": 4,
+        "title": "The Mourner"
+      },
+      {
+        "book_id": 2921,
+        "position": 5,
+        "title": "The Score"
+      },
+      {
+        "book_id": 2922,
+        "position": 6,
+        "title": "The Jugger"
+      },
+      {
+        "book_id": 2923,
+        "position": 7,
+        "title": "The Seventh"
+      },
+      {
+        "book_id": 2924,
+        "position": 8,
+        "title": "The Handle"
+      },
+      {
+        "book_id": 2925,
+        "position": 9,
+        "title": "The Rare Coin Score"
+      },
+      {
+        "book_id": 2926,
+        "position": 10,
+        "title": "The Green Eagle Score"
+      },
+      {
+        "book_id": 2927,
+        "position": 11,
+        "title": "The Black Ice Score"
+      },
+      {
+        "book_id": 2928,
+        "position": 12,
+        "title": "The Sour Lemon Score"
+      },
+      {
+        "book_id": 2929,
+        "position": 13,
+        "title": "Deadly Edge"
+      },
+      {
+        "book_id": 2930,
+        "position": 14,
+        "title": "Slayground"
+      },
+      {
+        "book_id": 2931,
+        "position": 15,
+        "title": "Plunder Squad"
+      },
+      {
+        "book_id": 2932,
+        "position": 16,
+        "title": "Butcher's Moon"
+      },
+      {
+        "book_id": 2933,
+        "position": 17,
+        "title": "Comeback"
+      },
+      {
+        "book_id": 2934,
+        "position": 18,
+        "title": "Backflash"
+      },
+      {
+        "book_id": 2935,
+        "position": 19,
+        "title": "Flashfire"
+      },
+      {
+        "book_id": 2936,
+        "position": 20,
+        "title": "Firebreak"
+      },
+      {
+        "book_id": 2937,
+        "position": 21,
+        "title": "Breakout"
+      },
+      {
+        "book_id": 2938,
+        "position": 22,
+        "title": "Nobody Runs Forever"
+      },
+      {
+        "book_id": 2939,
+        "position": 23,
+        "title": "Ask the Parrot"
+      },
+      {
+        "book_id": 2940,
+        "position": 24,
+        "title": "Dirty Money"
       }
     ]
   },
@@ -2183,6 +3888,171 @@
         "book_id": 1208,
         "position": 1,
         "title": "Along Came a Spider"
+      },
+      {
+        "book_id": 2941,
+        "position": 2,
+        "title": "Kiss the Girls"
+      },
+      {
+        "book_id": 2942,
+        "position": 3,
+        "title": "Jack & Jill"
+      },
+      {
+        "book_id": 2943,
+        "position": 4,
+        "title": "Cat & Mouse"
+      },
+      {
+        "book_id": 2944,
+        "position": 5,
+        "title": "Pop Goes the Weasel"
+      },
+      {
+        "book_id": 2945,
+        "position": 6,
+        "title": "Roses Are Red"
+      },
+      {
+        "book_id": 2946,
+        "position": 7,
+        "title": "Violets Are Blue"
+      },
+      {
+        "book_id": 2947,
+        "position": 8,
+        "title": "Four Blind Mice"
+      },
+      {
+        "book_id": 2948,
+        "position": 9,
+        "title": "The Big Bad Wolf"
+      },
+      {
+        "book_id": 2949,
+        "position": 10,
+        "title": "London Bridges"
+      },
+      {
+        "book_id": 2950,
+        "position": 11,
+        "title": "Mary, Mary"
+      },
+      {
+        "book_id": 2951,
+        "position": 12,
+        "title": "Cross"
+      },
+      {
+        "book_id": 2952,
+        "position": 13,
+        "title": "Double Cross"
+      },
+      {
+        "book_id": 2953,
+        "position": 14,
+        "title": "Cross Country"
+      },
+      {
+        "book_id": 2954,
+        "position": 15,
+        "title": "Alex Cross's Trial"
+      },
+      {
+        "book_id": 2955,
+        "position": 16,
+        "title": "I, Alex Cross"
+      },
+      {
+        "book_id": 2956,
+        "position": 17,
+        "title": "Cross Fire"
+      },
+      {
+        "book_id": 2957,
+        "position": 18,
+        "title": "Kill Alex Cross"
+      },
+      {
+        "book_id": 2958,
+        "position": 19,
+        "title": "Merry Christmas, Alex Cross"
+      },
+      {
+        "book_id": 2959,
+        "position": 20,
+        "title": "Alex Cross, Run"
+      },
+      {
+        "book_id": 2960,
+        "position": 21,
+        "title": "Cross My Heart"
+      },
+      {
+        "book_id": 2961,
+        "position": 22,
+        "title": "Hope to Die"
+      },
+      {
+        "book_id": 2962,
+        "position": 23,
+        "title": "Cross Justice"
+      },
+      {
+        "book_id": 2963,
+        "position": 24,
+        "title": "Cross the Line"
+      },
+      {
+        "book_id": 2964,
+        "position": 25,
+        "title": "The People vs. Alex Cross"
+      },
+      {
+        "book_id": 2965,
+        "position": 26,
+        "title": "Target: Alex Cross"
+      },
+      {
+        "book_id": 2966,
+        "position": 27,
+        "title": "Criss Cross"
+      },
+      {
+        "book_id": 2967,
+        "position": 28,
+        "title": "Deadly Cross"
+      },
+      {
+        "book_id": 2968,
+        "position": 29,
+        "title": "Fear No Evil"
+      },
+      {
+        "book_id": 2969,
+        "position": 30,
+        "title": "Triple Cross"
+      },
+      {
+        "book_id": 2970,
+        "position": 31,
+        "title": "Alex Cross Must Die"
+      },
+      {
+        "book_id": 2971,
+        "position": 32,
+        "title": "The House of Cross"
+      },
+      {
+        "book_id": 2972,
+        "position": 33,
+        "title": "Return of the Spider"
+      },
+      {
+        "book_id": 2973,
+        "position": 34,
+        "title": "The Family Cross"
       }
     ]
   },
@@ -2217,6 +4087,51 @@
         "book_id": 1245,
         "position": 1,
         "title": "Roseanna"
+      },
+      {
+        "book_id": 2974,
+        "position": 2,
+        "title": "The Man Who Went Up in Smoke"
+      },
+      {
+        "book_id": 2975,
+        "position": 3,
+        "title": "The Man on the Balcony"
+      },
+      {
+        "book_id": 2976,
+        "position": 4,
+        "title": "The Laughing Policeman"
+      },
+      {
+        "book_id": 2977,
+        "position": 5,
+        "title": "The Fire Engine That Disappeared"
+      },
+      {
+        "book_id": 2978,
+        "position": 6,
+        "title": "Murder at the Savoy"
+      },
+      {
+        "book_id": 2979,
+        "position": 7,
+        "title": "The Abominable Man"
+      },
+      {
+        "book_id": 2980,
+        "position": 8,
+        "title": "The Locked Room"
+      },
+      {
+        "book_id": 2981,
+        "position": 9,
+        "title": "Cop Killer"
+      },
+      {
+        "book_id": 2982,
+        "position": 10,
+        "title": "The Terrorists"
       }
     ]
   },
@@ -2226,9 +4141,79 @@
     "name": "The Wheel of Time",
     "volumes": [
       {
+        "book_id": 2983,
+        "position": 0,
+        "title": "New Spring"
+      },
+      {
         "book_id": 1308,
         "position": 1,
         "title": "The Eye of the World"
+      },
+      {
+        "book_id": 2984,
+        "position": 2,
+        "title": "The Great Hunt"
+      },
+      {
+        "book_id": 2985,
+        "position": 3,
+        "title": "The Dragon Reborn"
+      },
+      {
+        "book_id": 2986,
+        "position": 4,
+        "title": "The Shadow Rising"
+      },
+      {
+        "book_id": 2987,
+        "position": 5,
+        "title": "The Fires of Heaven"
+      },
+      {
+        "book_id": 2988,
+        "position": 6,
+        "title": "Lord of Chaos"
+      },
+      {
+        "book_id": 2989,
+        "position": 7,
+        "title": "A Crown of Swords"
+      },
+      {
+        "book_id": 2990,
+        "position": 8,
+        "title": "The Path of Daggers"
+      },
+      {
+        "book_id": 2991,
+        "position": 9,
+        "title": "Winter's Heart"
+      },
+      {
+        "book_id": 2992,
+        "position": 10,
+        "title": "Crossroads of Twilight"
+      },
+      {
+        "book_id": 2993,
+        "position": 11,
+        "title": "Knife of Dreams"
+      },
+      {
+        "book_id": 2994,
+        "position": 12,
+        "title": "The Gathering Storm"
+      },
+      {
+        "book_id": 2995,
+        "position": 13,
+        "title": "Towers of Midnight"
+      },
+      {
+        "book_id": 2996,
+        "position": 14,
+        "title": "A Memory of Light"
       }
     ]
   },
@@ -2241,6 +4226,16 @@
         "book_id": 1341,
         "position": 1,
         "title": "Your Face Tomorrow: Fever and Spear"
+      },
+      {
+        "book_id": 2997,
+        "position": 2,
+        "title": "Your Face Tomorrow: Dance and Dream"
+      },
+      {
+        "book_id": 2998,
+        "position": 3,
+        "title": "Your Face Tomorrow: Poison, Shadow and Farewell"
       }
     ]
   },
@@ -2253,6 +4248,56 @@
         "book_id": 1346,
         "position": 1,
         "title": "Interview with the Vampire"
+      },
+      {
+        "book_id": 2999,
+        "position": 2,
+        "title": "The Vampire Lestat"
+      },
+      {
+        "book_id": 3000,
+        "position": 3,
+        "title": "The Queen of the Damned"
+      },
+      {
+        "book_id": 3001,
+        "position": 4,
+        "title": "The Tale of the Body Thief"
+      },
+      {
+        "book_id": 3002,
+        "position": 5,
+        "title": "Memnoch the Devil"
+      },
+      {
+        "book_id": 3003,
+        "position": 7,
+        "title": "Merrick"
+      },
+      {
+        "book_id": 3004,
+        "position": 8,
+        "title": "Blood and Gold"
+      },
+      {
+        "book_id": 3005,
+        "position": 10,
+        "title": "Blood Canticle"
+      },
+      {
+        "book_id": 3006,
+        "position": 11,
+        "title": "Prince Lestat"
+      },
+      {
+        "book_id": 3007,
+        "position": 12,
+        "title": "Prince Lestat and the Realms of Atlantis"
+      },
+      {
+        "book_id": 3008,
+        "position": 13,
+        "title": "Blood Communion"
       }
     ]
   },
@@ -2265,6 +4310,21 @@
         "book_id": 1371,
         "position": 1,
         "title": "The Shadow of the Wind"
+      },
+      {
+        "book_id": 3009,
+        "position": 2,
+        "title": "The Angel's Game"
+      },
+      {
+        "book_id": 3010,
+        "position": 3,
+        "title": "The Prisoner of Heaven"
+      },
+      {
+        "book_id": 3011,
+        "position": 4,
+        "title": "The Labyrinth of the Spirits"
       }
     ]
   },
@@ -2277,6 +4337,41 @@
         "book_id": 1387,
         "position": 1,
         "title": "Artemis Fowl"
+      },
+      {
+        "book_id": 3012,
+        "position": 2,
+        "title": "The Arctic Incident"
+      },
+      {
+        "book_id": 3013,
+        "position": 3,
+        "title": "The Eternity Code"
+      },
+      {
+        "book_id": 3014,
+        "position": 4,
+        "title": "The Opal Deception"
+      },
+      {
+        "book_id": 3015,
+        "position": 5,
+        "title": "The Lost Colony"
+      },
+      {
+        "book_id": 3016,
+        "position": 6,
+        "title": "The Time Paradox"
+      },
+      {
+        "book_id": 3017,
+        "position": 7,
+        "title": "The Atlantis Complex"
+      },
+      {
+        "book_id": 3018,
+        "position": 8,
+        "title": "The Last Guardian"
       }
     ]
   },
@@ -2289,6 +4384,41 @@
         "book_id": 1440,
         "position": 1,
         "title": "The Gunslinger"
+      },
+      {
+        "book_id": 3019,
+        "position": 2,
+        "title": "The Drawing of the Three"
+      },
+      {
+        "book_id": 3020,
+        "position": 3,
+        "title": "The Waste Lands"
+      },
+      {
+        "book_id": 3021,
+        "position": 4,
+        "title": "Wizard and Glass"
+      },
+      {
+        "book_id": 3022,
+        "position": 4.5,
+        "title": "The Wind Through the Keyhole"
+      },
+      {
+        "book_id": 3023,
+        "position": 5,
+        "title": "Wolves of the Calla"
+      },
+      {
+        "book_id": 3024,
+        "position": 6,
+        "title": "Song of Susannah"
+      },
+      {
+        "book_id": 3025,
+        "position": 7,
+        "title": "The Dark Tower"
       }
     ]
   },
@@ -2306,6 +4436,11 @@
         "book_id": 1853,
         "position": 2,
         "title": "Royal Assassin"
+      },
+      {
+        "book_id": 3026,
+        "position": 3,
+        "title": "Assassin's Quest"
       }
     ]
   },
@@ -2318,6 +4453,156 @@
         "book_id": 1486,
         "position": 1,
         "title": "Killing Floor"
+      },
+      {
+        "book_id": 3027,
+        "position": 2,
+        "title": "Die Trying"
+      },
+      {
+        "book_id": 3028,
+        "position": 3,
+        "title": "Tripwire"
+      },
+      {
+        "book_id": 3029,
+        "position": 4,
+        "title": "Running Blind"
+      },
+      {
+        "book_id": 3030,
+        "position": 5,
+        "title": "Echo Burning"
+      },
+      {
+        "book_id": 3031,
+        "position": 6,
+        "title": "Without Fail"
+      },
+      {
+        "book_id": 3032,
+        "position": 7,
+        "title": "Persuader"
+      },
+      {
+        "book_id": 3033,
+        "position": 8,
+        "title": "The Enemy"
+      },
+      {
+        "book_id": 3034,
+        "position": 9,
+        "title": "One Shot"
+      },
+      {
+        "book_id": 3035,
+        "position": 10,
+        "title": "The Hard Way"
+      },
+      {
+        "book_id": 3036,
+        "position": 11,
+        "title": "Bad Luck and Trouble"
+      },
+      {
+        "book_id": 3037,
+        "position": 12,
+        "title": "Nothing to Lose"
+      },
+      {
+        "book_id": 3038,
+        "position": 13,
+        "title": "Gone Tomorrow"
+      },
+      {
+        "book_id": 3039,
+        "position": 14,
+        "title": "61 Hours"
+      },
+      {
+        "book_id": 3040,
+        "position": 15,
+        "title": "Worth Dying For"
+      },
+      {
+        "book_id": 3041,
+        "position": 16,
+        "title": "The Affair"
+      },
+      {
+        "book_id": 3042,
+        "position": 17,
+        "title": "A Wanted Man"
+      },
+      {
+        "book_id": 3043,
+        "position": 18,
+        "title": "Never Go Back"
+      },
+      {
+        "book_id": 3044,
+        "position": 19,
+        "title": "Personal"
+      },
+      {
+        "book_id": 3045,
+        "position": 20,
+        "title": "Make Me"
+      },
+      {
+        "book_id": 3046,
+        "position": 21,
+        "title": "Night School"
+      },
+      {
+        "book_id": 3047,
+        "position": 22,
+        "title": "The Midnight Line"
+      },
+      {
+        "book_id": 3048,
+        "position": 23,
+        "title": "Past Tense"
+      },
+      {
+        "book_id": 3049,
+        "position": 24,
+        "title": "Blue Moon"
+      },
+      {
+        "book_id": 3050,
+        "position": 25,
+        "title": "The Sentinel"
+      },
+      {
+        "book_id": 3051,
+        "position": 26,
+        "title": "Better Off Dead"
+      },
+      {
+        "book_id": 3052,
+        "position": 27,
+        "title": "No Plan B"
+      },
+      {
+        "book_id": 3053,
+        "position": 28,
+        "title": "The Secret"
+      },
+      {
+        "book_id": 3054,
+        "position": 29,
+        "title": "In Too Deep"
+      },
+      {
+        "book_id": 3055,
+        "position": 30,
+        "title": "Exit Strategy"
+      },
+      {
+        "book_id": 3056,
+        "position": 31,
+        "title": "Chain Reaction"
       }
     ]
   },
@@ -2330,6 +4615,11 @@
         "book_id": 1491,
         "position": 1,
         "title": "Parable of the Sower"
+      },
+      {
+        "book_id": 3057,
+        "position": 2,
+        "title": "Parable of the Talents"
       }
     ]
   },
@@ -2342,6 +4632,16 @@
         "book_id": 1494,
         "position": 1,
         "title": "The Bourne Identity"
+      },
+      {
+        "book_id": 3058,
+        "position": 2,
+        "title": "The Bourne Supremacy"
+      },
+      {
+        "book_id": 3059,
+        "position": 3,
+        "title": "The Bourne Ultimatum"
       }
     ]
   },
@@ -2354,6 +4654,11 @@
         "book_id": 1526,
         "position": 1,
         "title": "A Memory Called Empire"
+      },
+      {
+        "book_id": 3060,
+        "position": 2,
+        "title": "A Desolation Called Peace"
       }
     ]
   },
@@ -2366,6 +4671,21 @@
         "book_id": 1548,
         "position": 1,
         "title": "Spring Snow"
+      },
+      {
+        "book_id": 3061,
+        "position": 2,
+        "title": "Runaway Horses"
+      },
+      {
+        "book_id": 3062,
+        "position": 3,
+        "title": "The Temple of Dawn"
+      },
+      {
+        "book_id": 3063,
+        "position": 4,
+        "title": "The Decay of the Angel"
       }
     ]
   },
@@ -2378,6 +4698,16 @@
         "book_id": 1608,
         "position": 1,
         "title": "Beartown"
+      },
+      {
+        "book_id": 3064,
+        "position": 2,
+        "title": "Us Against You"
+      },
+      {
+        "book_id": 3065,
+        "position": 3,
+        "title": "The Winners"
       }
     ]
   },
@@ -2390,6 +4720,16 @@
         "book_id": 1663,
         "position": 1,
         "title": "The 42nd Parallel"
+      },
+      {
+        "book_id": 3066,
+        "position": 2,
+        "title": "1919"
+      },
+      {
+        "book_id": 3067,
+        "position": 3,
+        "title": "The Big Money"
       }
     ]
   },
@@ -2402,6 +4742,21 @@
         "book_id": 1666,
         "position": 1,
         "title": "The Raven Boys"
+      },
+      {
+        "book_id": 3068,
+        "position": 2,
+        "title": "The Dream Thieves"
+      },
+      {
+        "book_id": 3069,
+        "position": 3,
+        "title": "Blue Lily, Lily Blue"
+      },
+      {
+        "book_id": 3070,
+        "position": 4,
+        "title": "The Raven King"
       }
     ]
   },
@@ -2414,6 +4769,26 @@
         "book_id": 1722,
         "position": 1,
         "title": "The Thursday Murder Club"
+      },
+      {
+        "book_id": 3071,
+        "position": 2,
+        "title": "The Man Who Died Twice"
+      },
+      {
+        "book_id": 3072,
+        "position": 3,
+        "title": "The Bullet That Missed"
+      },
+      {
+        "book_id": 3073,
+        "position": 4,
+        "title": "The Last Devil to Die"
+      },
+      {
+        "book_id": 3074,
+        "position": 5,
+        "title": "The Impossible Fortune"
       }
     ]
   },
@@ -2426,6 +4801,46 @@
         "book_id": 1726,
         "position": 1,
         "title": "Slow Horses"
+      },
+      {
+        "book_id": 3075,
+        "position": 2,
+        "title": "Dead Lions"
+      },
+      {
+        "book_id": 3076,
+        "position": 3,
+        "title": "Real Tigers"
+      },
+      {
+        "book_id": 3077,
+        "position": 4,
+        "title": "Spook Street"
+      },
+      {
+        "book_id": 3078,
+        "position": 5,
+        "title": "London Rules"
+      },
+      {
+        "book_id": 3079,
+        "position": 6,
+        "title": "Joe Country"
+      },
+      {
+        "book_id": 3080,
+        "position": 7,
+        "title": "Slough House"
+      },
+      {
+        "book_id": 3081,
+        "position": 8,
+        "title": "Bad Actors"
+      },
+      {
+        "book_id": 3082,
+        "position": 9,
+        "title": "Clown Town"
       }
     ]
   },
@@ -2438,6 +4853,21 @@
         "book_id": 1753,
         "position": 1,
         "title": "Uglies"
+      },
+      {
+        "book_id": 3083,
+        "position": 2,
+        "title": "Pretties"
+      },
+      {
+        "book_id": 3084,
+        "position": 3,
+        "title": "Specials"
+      },
+      {
+        "book_id": 3085,
+        "position": 4,
+        "title": "Extras"
       }
     ]
   },
@@ -2450,6 +4880,376 @@
         "book_id": 1766,
         "position": 1,
         "title": "Pietr the Latvian"
+      },
+      {
+        "book_id": 3086,
+        "position": 2,
+        "title": "The Late Monsieur Gallet"
+      },
+      {
+        "book_id": 3087,
+        "position": 3,
+        "title": "The Hanged Man of Saint-Pholien"
+      },
+      {
+        "book_id": 3088,
+        "position": 4,
+        "title": "The Carter of La Providence"
+      },
+      {
+        "book_id": 3089,
+        "position": 5,
+        "title": "The Yellow Dog"
+      },
+      {
+        "book_id": 3090,
+        "position": 6,
+        "title": "Night at the Crossroads"
+      },
+      {
+        "book_id": 3091,
+        "position": 7,
+        "title": "A Crime in Holland"
+      },
+      {
+        "book_id": 3092,
+        "position": 8,
+        "title": "The Grand Banks Café"
+      },
+      {
+        "book_id": 3093,
+        "position": 9,
+        "title": "A Man's Head"
+      },
+      {
+        "book_id": 3094,
+        "position": 10,
+        "title": "The Dancer at the Gai-Moulin"
+      },
+      {
+        "book_id": 3095,
+        "position": 11,
+        "title": "The Two-Penny Bar"
+      },
+      {
+        "book_id": 3096,
+        "position": 12,
+        "title": "The Shadow Puppet"
+      },
+      {
+        "book_id": 3097,
+        "position": 13,
+        "title": "The Saint-Fiacre Affair"
+      },
+      {
+        "book_id": 3098,
+        "position": 14,
+        "title": "The Flemish House"
+      },
+      {
+        "book_id": 3099,
+        "position": 15,
+        "title": "The Madman of Bergerac"
+      },
+      {
+        "book_id": 3100,
+        "position": 16,
+        "title": "The Misty Harbour"
+      },
+      {
+        "book_id": 3101,
+        "position": 17,
+        "title": "Liberty Bar"
+      },
+      {
+        "book_id": 3102,
+        "position": 18,
+        "title": "Lock No. 1"
+      },
+      {
+        "book_id": 3103,
+        "position": 19,
+        "title": "Maigret"
+      },
+      {
+        "book_id": 3104,
+        "position": 20,
+        "title": "Cécile Is Dead"
+      },
+      {
+        "book_id": 3105,
+        "position": 21,
+        "title": "The Cellars of the Majestic"
+      },
+      {
+        "book_id": 3106,
+        "position": 22,
+        "title": "The Judge's House"
+      },
+      {
+        "book_id": 3107,
+        "position": 23,
+        "title": "Signed, Picpus"
+      },
+      {
+        "book_id": 3108,
+        "position": 24,
+        "title": "Inspector Cadaver"
+      },
+      {
+        "book_id": 3109,
+        "position": 25,
+        "title": "Félicie"
+      },
+      {
+        "book_id": 3110,
+        "position": 26,
+        "title": "Maigret Gets Angry"
+      },
+      {
+        "book_id": 3111,
+        "position": 27,
+        "title": "Maigret in New York"
+      },
+      {
+        "book_id": 3112,
+        "position": 28,
+        "title": "Maigret's Holiday"
+      },
+      {
+        "book_id": 3113,
+        "position": 29,
+        "title": "Maigret's Dead Man"
+      },
+      {
+        "book_id": 3114,
+        "position": 30,
+        "title": "Maigret's First Case"
+      },
+      {
+        "book_id": 3115,
+        "position": 31,
+        "title": "My Friend Maigret"
+      },
+      {
+        "book_id": 3116,
+        "position": 32,
+        "title": "Maigret at the Coroner's"
+      },
+      {
+        "book_id": 3117,
+        "position": 33,
+        "title": "Maigret and the Old Lady"
+      },
+      {
+        "book_id": 3118,
+        "position": 34,
+        "title": "Madame Maigret's Friend"
+      },
+      {
+        "book_id": 3119,
+        "position": 35,
+        "title": "Maigret's Memoirs"
+      },
+      {
+        "book_id": 3120,
+        "position": 36,
+        "title": "Maigret at Picratt's"
+      },
+      {
+        "book_id": 3121,
+        "position": 37,
+        "title": "Maigret Takes a Room"
+      },
+      {
+        "book_id": 3122,
+        "position": 38,
+        "title": "Maigret and the Tall Woman"
+      },
+      {
+        "book_id": 3123,
+        "position": 39,
+        "title": "Maigret, Lognon and the Gangsters"
+      },
+      {
+        "book_id": 3124,
+        "position": 40,
+        "title": "Maigret's Revolver"
+      },
+      {
+        "book_id": 3125,
+        "position": 41,
+        "title": "Maigret and the Man on the Bench"
+      },
+      {
+        "book_id": 3126,
+        "position": 42,
+        "title": "Maigret Is Afraid"
+      },
+      {
+        "book_id": 3127,
+        "position": 43,
+        "title": "Maigret's Mistake"
+      },
+      {
+        "book_id": 3128,
+        "position": 44,
+        "title": "Maigret Goes to School"
+      },
+      {
+        "book_id": 3129,
+        "position": 45,
+        "title": "Maigret and the Dead Girl"
+      },
+      {
+        "book_id": 3130,
+        "position": 46,
+        "title": "Maigret and the Minister"
+      },
+      {
+        "book_id": 3131,
+        "position": 47,
+        "title": "Maigret and the Headless Corpse"
+      },
+      {
+        "book_id": 3132,
+        "position": 48,
+        "title": "Maigret Sets a Trap"
+      },
+      {
+        "book_id": 3133,
+        "position": 49,
+        "title": "Maigret's Failure"
+      },
+      {
+        "book_id": 3134,
+        "position": 50,
+        "title": "Maigret Enjoys Himself"
+      },
+      {
+        "book_id": 3135,
+        "position": 51,
+        "title": "Maigret Travels"
+      },
+      {
+        "book_id": 3136,
+        "position": 52,
+        "title": "Maigret's Doubts"
+      },
+      {
+        "book_id": 3137,
+        "position": 53,
+        "title": "Maigret and the Reluctant Witnesses"
+      },
+      {
+        "book_id": 3138,
+        "position": 54,
+        "title": "Maigret's Secret"
+      },
+      {
+        "book_id": 3139,
+        "position": 55,
+        "title": "Maigret in Court"
+      },
+      {
+        "book_id": 3140,
+        "position": 56,
+        "title": "Maigret and the Old People"
+      },
+      {
+        "book_id": 3141,
+        "position": 57,
+        "title": "Maigret and the Lazy Burglar"
+      },
+      {
+        "book_id": 3142,
+        "position": 58,
+        "title": "Maigret and the Good People of Montparnasse"
+      },
+      {
+        "book_id": 3143,
+        "position": 59,
+        "title": "Maigret and the Saturday Caller"
+      },
+      {
+        "book_id": 3144,
+        "position": 60,
+        "title": "Maigret and the Tramp"
+      },
+      {
+        "book_id": 3145,
+        "position": 61,
+        "title": "Maigret's Anger"
+      },
+      {
+        "book_id": 3146,
+        "position": 62,
+        "title": "Maigret and the Ghost"
+      },
+      {
+        "book_id": 3147,
+        "position": 63,
+        "title": "Maigret Defends Himself"
+      },
+      {
+        "book_id": 3148,
+        "position": 64,
+        "title": "Maigret's Patience"
+      },
+      {
+        "book_id": 3149,
+        "position": 65,
+        "title": "Maigret and the Nahour Case"
+      },
+      {
+        "book_id": 3150,
+        "position": 66,
+        "title": "Maigret's Pickpocket"
+      },
+      {
+        "book_id": 3151,
+        "position": 67,
+        "title": "Maigret Hesitates"
+      },
+      {
+        "book_id": 3152,
+        "position": 68,
+        "title": "Maigret in Vichy"
+      },
+      {
+        "book_id": 3153,
+        "position": 69,
+        "title": "Maigret's Childhood Friend"
+      },
+      {
+        "book_id": 3154,
+        "position": 70,
+        "title": "Maigret and the Killer"
+      },
+      {
+        "book_id": 3155,
+        "position": 71,
+        "title": "Maigret and the Wine Merchant"
+      },
+      {
+        "book_id": 3156,
+        "position": 72,
+        "title": "Maigret's Madwoman"
+      },
+      {
+        "book_id": 3157,
+        "position": 73,
+        "title": "Maigret and the Loner"
+      },
+      {
+        "book_id": 3158,
+        "position": 74,
+        "title": "Maigret and the Informer"
+      },
+      {
+        "book_id": 3159,
+        "position": 75,
+        "title": "Maigret and Monsieur Charles"
       }
     ]
   },
@@ -2462,6 +5262,16 @@
         "book_id": 1803,
         "position": 1,
         "title": "With Fire and Sword"
+      },
+      {
+        "book_id": 3160,
+        "position": 2,
+        "title": "The Deluge"
+      },
+      {
+        "book_id": 3161,
+        "position": 3,
+        "title": "Fire in the Steppe"
       }
     ]
   },
@@ -2474,6 +5284,16 @@
         "book_id": 1816,
         "position": 1,
         "title": "The Bear and the Nightingale"
+      },
+      {
+        "book_id": 3162,
+        "position": 2,
+        "title": "The Girl in the Tower"
+      },
+      {
+        "book_id": 3163,
+        "position": 3,
+        "title": "The Winter of the Witch"
       }
     ]
   },
@@ -2486,6 +5306,16 @@
         "book_id": 1840,
         "position": 1,
         "title": "Sunset Song"
+      },
+      {
+        "book_id": 3164,
+        "position": 2,
+        "title": "Cloud Howe"
+      },
+      {
+        "book_id": 3165,
+        "position": 3,
+        "title": "Grey Granite"
       }
     ]
   },
@@ -2495,9 +5325,19 @@
     "name": "The Roots of Chaos",
     "volumes": [
       {
+        "book_id": 3166,
+        "position": 0,
+        "title": "A Day of Fallen Night"
+      },
+      {
         "book_id": 1878,
         "position": 1,
         "title": "The Priory of the Orange Tree"
+      },
+      {
+        "book_id": 3167,
+        "position": 2,
+        "title": "Among the Burning Flowers"
       }
     ]
   },
@@ -2510,6 +5350,41 @@
         "book_id": 1884,
         "position": 1,
         "title": "The Cuckoo's Calling"
+      },
+      {
+        "book_id": 3168,
+        "position": 2,
+        "title": "The Silkworm"
+      },
+      {
+        "book_id": 3169,
+        "position": 3,
+        "title": "Career of Evil"
+      },
+      {
+        "book_id": 3170,
+        "position": 4,
+        "title": "Lethal White"
+      },
+      {
+        "book_id": 3171,
+        "position": 5,
+        "title": "Troubled Blood"
+      },
+      {
+        "book_id": 3172,
+        "position": 6,
+        "title": "The Ink Black Heart"
+      },
+      {
+        "book_id": 3173,
+        "position": 7,
+        "title": "The Running Grave"
+      },
+      {
+        "book_id": 3174,
+        "position": 8,
+        "title": "The Hallmarked Man"
       }
     ]
   },
@@ -2522,6 +5397,41 @@
         "book_id": 1900,
         "position": 1,
         "title": "The Lincoln Lawyer"
+      },
+      {
+        "book_id": 3175,
+        "position": 2,
+        "title": "The Brass Verdict"
+      },
+      {
+        "book_id": 3176,
+        "position": 3,
+        "title": "The Reversal"
+      },
+      {
+        "book_id": 3177,
+        "position": 4,
+        "title": "The Fifth Witness"
+      },
+      {
+        "book_id": 3178,
+        "position": 5,
+        "title": "The Gods of Guilt"
+      },
+      {
+        "book_id": 3179,
+        "position": 6,
+        "title": "The Law of Innocence"
+      },
+      {
+        "book_id": 3180,
+        "position": 7,
+        "title": "Resurrection Walk"
+      },
+      {
+        "book_id": 3181,
+        "position": 8,
+        "title": "The Proving Ground"
       }
     ]
   },
@@ -2534,6 +5444,21 @@
         "book_id": 1938,
         "position": 1,
         "title": "Inkheart"
+      },
+      {
+        "book_id": 3182,
+        "position": 2,
+        "title": "Inkspell"
+      },
+      {
+        "book_id": 3183,
+        "position": 3,
+        "title": "Inkdeath"
+      },
+      {
+        "book_id": 3184,
+        "position": 4,
+        "title": "The Colour of Revenge"
       }
     ]
   },
@@ -2546,6 +5471,16 @@
         "book_id": 1965,
         "position": 1,
         "title": "Gideon the Ninth"
+      },
+      {
+        "book_id": 3185,
+        "position": 2,
+        "title": "Harrow the Ninth"
+      },
+      {
+        "book_id": 3186,
+        "position": 3,
+        "title": "Nona the Ninth"
       }
     ]
   },
@@ -2558,6 +5493,26 @@
         "book_id": 1967,
         "position": 1,
         "title": "The Talented Mr. Ripley"
+      },
+      {
+        "book_id": 3187,
+        "position": 2,
+        "title": "Ripley Under Ground"
+      },
+      {
+        "book_id": 3188,
+        "position": 3,
+        "title": "Ripley's Game"
+      },
+      {
+        "book_id": 3189,
+        "position": 4,
+        "title": "The Boy Who Followed Ripley"
+      },
+      {
+        "book_id": 3190,
+        "position": 5,
+        "title": "Ripley Under Water"
       }
     ]
   },
@@ -2570,6 +5525,41 @@
         "book_id": 1977,
         "position": 1,
         "title": "Elric of Melniboné"
+      },
+      {
+        "book_id": 3191,
+        "position": 2,
+        "title": "The Sailor on the Seas of Fate"
+      },
+      {
+        "book_id": 3192,
+        "position": 3,
+        "title": "The Weird of the White Wolf"
+      },
+      {
+        "book_id": 3193,
+        "position": 4,
+        "title": "The Vanishing Tower"
+      },
+      {
+        "book_id": 3194,
+        "position": 5,
+        "title": "The Bane of the Black Sword"
+      },
+      {
+        "book_id": 3195,
+        "position": 6,
+        "title": "Stormbringer"
+      },
+      {
+        "book_id": 3196,
+        "position": 7,
+        "title": "The Fortress of the Pearl"
+      },
+      {
+        "book_id": 3197,
+        "position": 8,
+        "title": "The Revenge of the Rose"
       }
     ]
   },
@@ -2582,6 +5572,11 @@
         "book_id": 1985,
         "position": 1,
         "title": "Vicious"
+      },
+      {
+        "book_id": 3198,
+        "position": 2,
+        "title": "Vengeful"
       }
     ]
   },
@@ -2594,6 +5589,56 @@
         "book_id": 1998,
         "position": 1,
         "title": "The Black Company"
+      },
+      {
+        "book_id": 3199,
+        "position": 2,
+        "title": "Shadows Linger"
+      },
+      {
+        "book_id": 3200,
+        "position": 3,
+        "title": "The White Rose"
+      },
+      {
+        "book_id": 3201,
+        "position": 4,
+        "title": "Shadow Games"
+      },
+      {
+        "book_id": 3202,
+        "position": 5,
+        "title": "Dreams of Steel"
+      },
+      {
+        "book_id": 3203,
+        "position": 6,
+        "title": "Bleak Seasons"
+      },
+      {
+        "book_id": 3204,
+        "position": 7,
+        "title": "She Is the Darkness"
+      },
+      {
+        "book_id": 3205,
+        "position": 8,
+        "title": "Water Sleeps"
+      },
+      {
+        "book_id": 3206,
+        "position": 9,
+        "title": "Soldiers Live"
+      },
+      {
+        "book_id": 3207,
+        "position": 10,
+        "title": "Port of Shadows"
+      },
+      {
+        "book_id": 3208,
+        "position": 11,
+        "title": "Lies Weeping"
       }
     ]
   },
@@ -2606,6 +5651,61 @@
         "book_id": 2018,
         "position": 1,
         "title": "The Hunt for Red October"
+      },
+      {
+        "book_id": 3209,
+        "position": 2,
+        "title": "Patriot Games"
+      },
+      {
+        "book_id": 3210,
+        "position": 3,
+        "title": "The Cardinal of the Kremlin"
+      },
+      {
+        "book_id": 3211,
+        "position": 4,
+        "title": "Clear and Present Danger"
+      },
+      {
+        "book_id": 3212,
+        "position": 5,
+        "title": "The Sum of All Fears"
+      },
+      {
+        "book_id": 3213,
+        "position": 6,
+        "title": "Without Remorse"
+      },
+      {
+        "book_id": 3214,
+        "position": 7,
+        "title": "Debt of Honor"
+      },
+      {
+        "book_id": 3215,
+        "position": 8,
+        "title": "Executive Orders"
+      },
+      {
+        "book_id": 3216,
+        "position": 9,
+        "title": "Rainbow Six"
+      },
+      {
+        "book_id": 3217,
+        "position": 10,
+        "title": "The Bear and the Dragon"
+      },
+      {
+        "book_id": 3218,
+        "position": 11,
+        "title": "Red Rabbit"
+      },
+      {
+        "book_id": 3219,
+        "position": 12,
+        "title": "The Teeth of the Tiger"
       }
     ]
   },
@@ -2618,6 +5718,16 @@
         "book_id": 2505,
         "position": 1,
         "title": "Prince of Thorns"
+      },
+      {
+        "book_id": 3220,
+        "position": 2,
+        "title": "King of Thorns"
+      },
+      {
+        "book_id": 3221,
+        "position": 3,
+        "title": "Emperor of Thorns"
       }
     ]
   },
@@ -2630,6 +5740,21 @@
         "book_id": 2506,
         "position": 1,
         "title": "The Calculating Stars"
+      },
+      {
+        "book_id": 3222,
+        "position": 2,
+        "title": "The Fated Sky"
+      },
+      {
+        "book_id": 3223,
+        "position": 3,
+        "title": "The Relentless Moon"
+      },
+      {
+        "book_id": 3224,
+        "position": 4,
+        "title": "The Martian Contingency"
       }
     ]
   },
@@ -2666,6 +5791,66 @@
         "book_id": 2526,
         "position": 1,
         "title": "The Murder at the Vicarage"
+      },
+      {
+        "book_id": 3225,
+        "position": 1.5,
+        "title": "The Thirteen Problems"
+      },
+      {
+        "book_id": 3226,
+        "position": 2,
+        "title": "The Body in the Library"
+      },
+      {
+        "book_id": 3227,
+        "position": 3,
+        "title": "The Moving Finger"
+      },
+      {
+        "book_id": 3228,
+        "position": 4,
+        "title": "A Murder Is Announced"
+      },
+      {
+        "book_id": 3229,
+        "position": 5,
+        "title": "They Do It with Mirrors"
+      },
+      {
+        "book_id": 3230,
+        "position": 6,
+        "title": "A Pocket Full of Rye"
+      },
+      {
+        "book_id": 3231,
+        "position": 7,
+        "title": "4.50 from Paddington"
+      },
+      {
+        "book_id": 3232,
+        "position": 8,
+        "title": "The Mirror Crack'd from Side to Side"
+      },
+      {
+        "book_id": 3233,
+        "position": 9,
+        "title": "A Caribbean Mystery"
+      },
+      {
+        "book_id": 3234,
+        "position": 10,
+        "title": "At Bertram's Hotel"
+      },
+      {
+        "book_id": 3235,
+        "position": 11,
+        "title": "Nemesis"
+      },
+      {
+        "book_id": 3236,
+        "position": 12,
+        "title": "Sleeping Murder"
       }
     ]
   },
@@ -2678,6 +5863,11 @@
         "book_id": 2533,
         "position": 1,
         "title": "Captive in the Dark"
+      },
+      {
+        "book_id": 3237,
+        "position": 2,
+        "title": "Seduced in the Dark"
       }
     ]
   },
@@ -2690,6 +5880,16 @@
         "book_id": 2536,
         "position": 1,
         "title": "Emily Wilde's Encyclopaedia of Faeries"
+      },
+      {
+        "book_id": 3238,
+        "position": 2,
+        "title": "Emily Wilde's Map of the Otherlands"
+      },
+      {
+        "book_id": 3239,
+        "position": 3,
+        "title": "Emily Wilde's Compendium of Lost Tales"
       }
     ]
   },
@@ -2702,6 +5902,136 @@
         "book_id": 2537,
         "position": 1,
         "title": "The No. 1 Ladies' Detective Agency"
+      },
+      {
+        "book_id": 3240,
+        "position": 2,
+        "title": "Tears of the Giraffe"
+      },
+      {
+        "book_id": 3241,
+        "position": 3,
+        "title": "Morality for Beautiful Girls"
+      },
+      {
+        "book_id": 3242,
+        "position": 4,
+        "title": "The Kalahari Typing School for Men"
+      },
+      {
+        "book_id": 3243,
+        "position": 5,
+        "title": "The Full Cupboard of Life"
+      },
+      {
+        "book_id": 3244,
+        "position": 6,
+        "title": "In the Company of Cheerful Ladies"
+      },
+      {
+        "book_id": 3245,
+        "position": 7,
+        "title": "Blue Shoes and Happiness"
+      },
+      {
+        "book_id": 3246,
+        "position": 8,
+        "title": "The Good Husband of Zebra Drive"
+      },
+      {
+        "book_id": 3247,
+        "position": 9,
+        "title": "The Miracle at Speedy Motors"
+      },
+      {
+        "book_id": 3248,
+        "position": 10,
+        "title": "Tea Time for the Traditionally Built"
+      },
+      {
+        "book_id": 3249,
+        "position": 11,
+        "title": "The Double Comfort Safari Club"
+      },
+      {
+        "book_id": 3250,
+        "position": 12,
+        "title": "The Saturday Big Tent Wedding Party"
+      },
+      {
+        "book_id": 3251,
+        "position": 13,
+        "title": "The Limpopo Academy of Private Detection"
+      },
+      {
+        "book_id": 3252,
+        "position": 14,
+        "title": "The Minor Adjustment Beauty Salon"
+      },
+      {
+        "book_id": 3253,
+        "position": 15,
+        "title": "The Handsome Man's De Luxe Café"
+      },
+      {
+        "book_id": 3254,
+        "position": 16,
+        "title": "The Woman Who Walked in Sunshine"
+      },
+      {
+        "book_id": 3255,
+        "position": 17,
+        "title": "Precious and Grace"
+      },
+      {
+        "book_id": 3256,
+        "position": 18,
+        "title": "The House of Unexpected Sisters"
+      },
+      {
+        "book_id": 3257,
+        "position": 19,
+        "title": "The Colours of All the Cattle"
+      },
+      {
+        "book_id": 3258,
+        "position": 20,
+        "title": "To the Land of Long Lost Friends"
+      },
+      {
+        "book_id": 3259,
+        "position": 21,
+        "title": "How to Raise an Elephant"
+      },
+      {
+        "book_id": 3260,
+        "position": 22,
+        "title": "The Joy and Light Bus Company"
+      },
+      {
+        "book_id": 3261,
+        "position": 23,
+        "title": "A Song of Comfortable Chairs"
+      },
+      {
+        "book_id": 3262,
+        "position": 24,
+        "title": "From a Far and Lovely Country"
+      },
+      {
+        "book_id": 3263,
+        "position": 25,
+        "title": "The Great Hippopotamus Hotel"
+      },
+      {
+        "book_id": 3264,
+        "position": 26,
+        "title": "In the Time of Five Pumpkins"
+      },
+      {
+        "book_id": 3265,
+        "position": 27,
+        "title": "The Big Cats Dance Party"
       }
     ]
   },
@@ -2714,6 +6044,16 @@
         "book_id": 2546,
         "position": 1,
         "title": "The Poppy War"
+      },
+      {
+        "book_id": 3266,
+        "position": 2,
+        "title": "The Dragon Republic"
+      },
+      {
+        "book_id": 3267,
+        "position": 3,
+        "title": "The Burning God"
       }
     ]
   },
@@ -2726,6 +6066,16 @@
         "book_id": 2548,
         "position": 1,
         "title": "Butcher & Blackbird"
+      },
+      {
+        "book_id": 3268,
+        "position": 2,
+        "title": "Leather & Lark"
+      },
+      {
+        "book_id": 3269,
+        "position": 3,
+        "title": "Scythe & Sparrow"
       }
     ]
   },
@@ -2738,6 +6088,11 @@
         "book_id": 2551,
         "position": 1,
         "title": "The Prisoner of Zenda"
+      },
+      {
+        "book_id": 3270,
+        "position": 2,
+        "title": "Rupert of Hentzau"
       }
     ]
   },
@@ -2750,6 +6105,56 @@
         "book_id": 2554,
         "position": 1,
         "title": "The Sweetness at the Bottom of the Pie"
+      },
+      {
+        "book_id": 3271,
+        "position": 2,
+        "title": "The Weed That Strings the Hangman's Bag"
+      },
+      {
+        "book_id": 3272,
+        "position": 3,
+        "title": "A Red Herring Without Mustard"
+      },
+      {
+        "book_id": 3273,
+        "position": 4,
+        "title": "I Am Half-Sick of Shadows"
+      },
+      {
+        "book_id": 3274,
+        "position": 5,
+        "title": "Speaking from Among the Bones"
+      },
+      {
+        "book_id": 3275,
+        "position": 6,
+        "title": "The Dead in Their Vaulted Arches"
+      },
+      {
+        "book_id": 3276,
+        "position": 7,
+        "title": "As Chimney Sweepers Come to Dust"
+      },
+      {
+        "book_id": 3277,
+        "position": 8,
+        "title": "Thrice the Brinded Cat Hath Mew'd"
+      },
+      {
+        "book_id": 3278,
+        "position": 9,
+        "title": "The Grave's a Fine and Private Place"
+      },
+      {
+        "book_id": 3279,
+        "position": 10,
+        "title": "The Golden Tresses of the Dead"
+      },
+      {
+        "book_id": 3280,
+        "position": 11,
+        "title": "What Time the Sexton's Spade Doth Rust"
       }
     ]
   },
@@ -2762,6 +6167,31 @@
         "book_id": 2555,
         "position": 1,
         "title": "Books of Blood: Volume One"
+      },
+      {
+        "book_id": 3281,
+        "position": 2,
+        "title": "Books of Blood: Volume Two"
+      },
+      {
+        "book_id": 3282,
+        "position": 3,
+        "title": "Books of Blood: Volume Three"
+      },
+      {
+        "book_id": 3283,
+        "position": 4,
+        "title": "Books of Blood: Volume Four"
+      },
+      {
+        "book_id": 3284,
+        "position": 5,
+        "title": "Books of Blood: Volume Five"
+      },
+      {
+        "book_id": 3285,
+        "position": 6,
+        "title": "Books of Blood: Volume Six"
       }
     ]
   },
@@ -2774,6 +6204,16 @@
         "book_id": 2563,
         "position": 1,
         "title": "Altered Carbon"
+      },
+      {
+        "book_id": 3286,
+        "position": 2,
+        "title": "Broken Angels"
+      },
+      {
+        "book_id": 3287,
+        "position": 3,
+        "title": "Woken Furies"
       }
     ]
   },
@@ -2786,6 +6226,16 @@
         "book_id": 2565,
         "position": 1,
         "title": "The Warlord of the Air"
+      },
+      {
+        "book_id": 3288,
+        "position": 2,
+        "title": "The Land Leviathan"
+      },
+      {
+        "book_id": 3289,
+        "position": 3,
+        "title": "The Steel Tsar"
       }
     ]
   },
@@ -2798,6 +6248,26 @@
         "book_id": 2566,
         "position": 1,
         "title": "Boneshaker"
+      },
+      {
+        "book_id": 3290,
+        "position": 2,
+        "title": "Dreadnought"
+      },
+      {
+        "book_id": 3291,
+        "position": 3,
+        "title": "Ganymede"
+      },
+      {
+        "book_id": 3292,
+        "position": 4,
+        "title": "The Inexplicables"
+      },
+      {
+        "book_id": 3293,
+        "position": 5,
+        "title": "Fiddlehead"
       }
     ]
   },
@@ -2810,6 +6280,26 @@
         "book_id": 2580,
         "position": 1,
         "title": "A Discovery of Witches"
+      },
+      {
+        "book_id": 3294,
+        "position": 2,
+        "title": "Shadow of Night"
+      },
+      {
+        "book_id": 3295,
+        "position": 3,
+        "title": "The Book of Life"
+      },
+      {
+        "book_id": 3296,
+        "position": 4,
+        "title": "Time's Convert"
+      },
+      {
+        "book_id": 3297,
+        "position": 5,
+        "title": "The Black Bird Oracle"
       }
     ]
   },
@@ -2822,6 +6312,16 @@
         "book_id": 2582,
         "position": 1,
         "title": "When Gravity Fails"
+      },
+      {
+        "book_id": 3298,
+        "position": 2,
+        "title": "A Fire in the Sun"
+      },
+      {
+        "book_id": 3299,
+        "position": 3,
+        "title": "The Exile Kiss"
       }
     ]
   },
@@ -2834,6 +6334,16 @@
         "book_id": 2584,
         "position": 1,
         "title": "The Last Werewolf"
+      },
+      {
+        "book_id": 3300,
+        "position": 2,
+        "title": "Talulla Rising"
+      },
+      {
+        "book_id": 3301,
+        "position": 3,
+        "title": "By Blood We Live"
       }
     ]
   },
@@ -2846,6 +6356,11 @@
         "book_id": 2585,
         "position": 1,
         "title": "Daemon"
+      },
+      {
+        "book_id": 3302,
+        "position": 2,
+        "title": "Freedom™"
       }
     ]
   },
@@ -2858,6 +6373,21 @@
         "book_id": 2586,
         "position": 1,
         "title": "Mortal Engines"
+      },
+      {
+        "book_id": 3303,
+        "position": 2,
+        "title": "Predator's Gold"
+      },
+      {
+        "book_id": 3304,
+        "position": 3,
+        "title": "Infernal Devices"
+      },
+      {
+        "book_id": 3305,
+        "position": 4,
+        "title": "A Darkling Plain"
       }
     ]
   },
@@ -2867,9 +6397,2927 @@
     "name": "Game Changers",
     "volumes": [
       {
+        "book_id": 3306,
+        "position": 1,
+        "title": "Game Changer"
+      },
+      {
         "book_id": 2588,
         "position": 2,
         "title": "Heated Rivalry"
+      },
+      {
+        "book_id": 3307,
+        "position": 3,
+        "title": "Tough Guy"
+      },
+      {
+        "book_id": 3308,
+        "position": 4,
+        "title": "Common Goal"
+      },
+      {
+        "book_id": 3309,
+        "position": 5,
+        "title": "Role Model"
+      },
+      {
+        "book_id": 3310,
+        "position": 6,
+        "title": "The Long Game"
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "slug": "night_trilogy",
+    "name": "Night Trilogy",
+    "volumes": [
+      {
+        "book_id": 151,
+        "position": 1,
+        "title": "Night"
+      },
+      {
+        "book_id": 3483,
+        "position": 2,
+        "title": "Dawn"
+      },
+      {
+        "book_id": 3484,
+        "position": 3,
+        "title": "Day"
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "slug": "part_of_your_world",
+    "name": "Part of Your World",
+    "volumes": [
+      {
+        "book_id": 234,
+        "position": 1,
+        "title": "Part of Your World"
+      },
+      {
+        "book_id": 3486,
+        "position": 2,
+        "title": "Yours Truly"
+      },
+      {
+        "book_id": 189,
+        "position": 3,
+        "title": "Just for the Summer"
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "slug": "the_boy_in_the_striped_pajamas",
+    "name": "The Boy in the Striped Pajamas",
+    "volumes": [
+      {
+        "book_id": 236,
+        "position": 1,
+        "title": "The Boy in the Striped Pajamas"
+      },
+      {
+        "book_id": 3449,
+        "position": 2,
+        "title": "All the Broken Places"
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "slug": "american_gods",
+    "name": "American Gods",
+    "volumes": [
+      {
+        "book_id": 239,
+        "position": 1,
+        "title": "American Gods"
+      },
+      {
+        "book_id": 3493,
+        "position": 2,
+        "title": "Anansi Boys"
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "slug": "barrys_bay",
+    "name": "Barry's Bay",
+    "volumes": [
+      {
+        "book_id": 255,
+        "position": 1,
+        "title": "Every Summer After"
+      },
+      {
+        "book_id": 3485,
+        "position": 2,
+        "title": "One Golden Summer"
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "slug": "garden_heights",
+    "name": "Garden Heights",
+    "volumes": [
+      {
+        "book_id": 270,
+        "position": 1,
+        "title": "The Hate U Give"
+      },
+      {
+        "book_id": 3463,
+        "position": 2,
+        "title": "Concrete Rose"
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "slug": "kefahuchi_tract",
+    "name": "Kefahuchi Tract",
+    "volumes": [
+      {
+        "book_id": 360,
+        "position": 1,
+        "title": "Light"
+      },
+      {
+        "book_id": 3358,
+        "position": 2,
+        "title": "Nova Swing"
+      },
+      {
+        "book_id": 3359,
+        "position": 3,
+        "title": "Empty Space"
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "slug": "the_passenger",
+    "name": "The Passenger",
+    "volumes": [
+      {
+        "book_id": 371,
+        "position": 1,
+        "title": "The Passenger"
+      },
+      {
+        "book_id": 3469,
+        "position": 2,
+        "title": "Stella Maris"
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "slug": "world_of_the_five_gods",
+    "name": "World of the Five Gods",
+    "volumes": [
+      {
+        "book_id": 413,
+        "position": 1,
+        "title": "The Curse of Chalion"
+      },
+      {
+        "book_id": 3447,
+        "position": 2,
+        "title": "Paladin of Souls"
+      },
+      {
+        "book_id": 3448,
+        "position": 3,
+        "title": "The Hallowed Hunt"
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "slug": "lonesome_dove",
+    "name": "Lonesome Dove",
+    "volumes": [
+      {
+        "book_id": 416,
+        "position": 1,
+        "title": "Lonesome Dove"
+      },
+      {
+        "book_id": 3348,
+        "position": 2,
+        "title": "Streets of Laredo"
+      },
+      {
+        "book_id": 3349,
+        "position": 3,
+        "title": "Dead Man's Walk"
+      },
+      {
+        "book_id": 3350,
+        "position": 4,
+        "title": "Comanche Moon"
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "slug": "lord_peter_wimsey",
+    "name": "Lord Peter Wimsey",
+    "volumes": [
+      {
+        "book_id": 3634,
+        "position": 1,
+        "title": "Whose Body?"
+      },
+      {
+        "book_id": 3635,
+        "position": 2,
+        "title": "Clouds of Witness"
+      },
+      {
+        "book_id": 3636,
+        "position": 3,
+        "title": "Unnatural Death"
+      },
+      {
+        "book_id": 3637,
+        "position": 4,
+        "title": "The Unpleasantness at the Bellona Club"
+      },
+      {
+        "book_id": 3638,
+        "position": 5,
+        "title": "Strong Poison"
+      },
+      {
+        "book_id": 3639,
+        "position": 6,
+        "title": "The Five Red Herrings"
+      },
+      {
+        "book_id": 3640,
+        "position": 7,
+        "title": "Have His Carcase"
+      },
+      {
+        "book_id": 3641,
+        "position": 8,
+        "title": "Murder Must Advertise"
+      },
+      {
+        "book_id": 3642,
+        "position": 9,
+        "title": "The Nine Tailors"
+      },
+      {
+        "book_id": 461,
+        "position": 10,
+        "title": "Gaudy Night"
+      },
+      {
+        "book_id": 3643,
+        "position": 11,
+        "title": "Busman's Honeymoon"
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "slug": "nervous_conditions_trilogy",
+    "name": "Nervous Conditions Trilogy",
+    "volumes": [
+      {
+        "book_id": 467,
+        "position": 1,
+        "title": "Nervous Conditions"
+      },
+      {
+        "book_id": 3369,
+        "position": 2,
+        "title": "The Book of Not"
+      },
+      {
+        "book_id": 1930,
+        "position": 3,
+        "title": "This Mournable Body"
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "slug": "the_jungle_book",
+    "name": "The Jungle Book",
+    "volumes": [
+      {
+        "book_id": 471,
+        "position": 1,
+        "title": "The Jungle Book"
+      },
+      {
+        "book_id": 3462,
+        "position": 2,
+        "title": "The Second Jungle Book"
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "slug": "noli_me_t_ngere",
+    "name": "Noli Me Tángere",
+    "volumes": [
+      {
+        "book_id": 475,
+        "position": 1,
+        "title": "Noli Me Tángere"
+      },
+      {
+        "book_id": 3467,
+        "position": 2,
+        "title": "El Filibusterismo"
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "slug": "howls_moving_castle",
+    "name": "Howl's Moving Castle",
+    "volumes": [
+      {
+        "book_id": 536,
+        "position": 1,
+        "title": "Howl's Moving Castle"
+      },
+      {
+        "book_id": 3341,
+        "position": 2,
+        "title": "Castle in the Air"
+      },
+      {
+        "book_id": 3342,
+        "position": 3,
+        "title": "House of Many Ways"
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "slug": "lovecraft_country",
+    "name": "Lovecraft Country",
+    "volumes": [
+      {
+        "book_id": 544,
+        "position": 1,
+        "title": "Lovecraft Country"
+      },
+      {
+        "book_id": 3360,
+        "position": 2,
+        "title": "The Destroyer of Worlds"
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "slug": "death_cast",
+    "name": "Death-Cast",
+    "volumes": [
+      {
+        "book_id": 595,
+        "position": 1,
+        "title": "They Both Die at the End"
+      },
+      {
+        "book_id": 3464,
+        "position": 2,
+        "title": "The First to Die at the End"
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "slug": "chocolat",
+    "name": "Chocolat",
+    "volumes": [
+      {
+        "book_id": 607,
+        "position": 1,
+        "title": "Chocolat"
+      },
+      {
+        "book_id": 3326,
+        "position": 2,
+        "title": "The Lollipop Shoes"
+      },
+      {
+        "book_id": 3327,
+        "position": 3,
+        "title": "Peaches for Monsieur le Curé"
+      },
+      {
+        "book_id": 3328,
+        "position": 4,
+        "title": "The Strawberry Thief"
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "slug": "nathan_zuckerman",
+    "name": "Nathan Zuckerman",
+    "volumes": [
+      {
+        "book_id": 1086,
+        "position": 1,
+        "title": "The Ghost Writer"
+      },
+      {
+        "book_id": 3436,
+        "position": 2,
+        "title": "Zuckerman Unbound"
+      },
+      {
+        "book_id": 3437,
+        "position": 3,
+        "title": "The Anatomy Lesson"
+      },
+      {
+        "book_id": 3438,
+        "position": 4,
+        "title": "The Prague Orgy"
+      },
+      {
+        "book_id": 3439,
+        "position": 5,
+        "title": "The Counterlife"
+      },
+      {
+        "book_id": 1263,
+        "position": 6,
+        "title": "American Pastoral"
+      },
+      {
+        "book_id": 3440,
+        "position": 7,
+        "title": "I Married a Communist"
+      },
+      {
+        "book_id": 608,
+        "position": 8,
+        "title": "The Human Stain"
+      },
+      {
+        "book_id": 3441,
+        "position": 9,
+        "title": "Exit Ghost"
+      }
+    ]
+  },
+  {
+    "id": 207,
+    "slug": "mary_poppins",
+    "name": "Mary Poppins",
+    "volumes": [
+      {
+        "book_id": 610,
+        "position": 1,
+        "title": "Mary Poppins"
+      },
+      {
+        "book_id": 3361,
+        "position": 2,
+        "title": "Mary Poppins Comes Back"
+      },
+      {
+        "book_id": 3362,
+        "position": 3,
+        "title": "Mary Poppins Opens the Door"
+      },
+      {
+        "book_id": 3363,
+        "position": 4,
+        "title": "Mary Poppins in the Park"
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "slug": "dying_earth",
+    "name": "Dying Earth",
+    "volumes": [
+      {
+        "book_id": 621,
+        "position": 1,
+        "title": "The Dying Earth"
+      },
+      {
+        "book_id": 3444,
+        "position": 2,
+        "title": "The Eyes of the Overworld"
+      },
+      {
+        "book_id": 3445,
+        "position": 3,
+        "title": "Cugel's Saga"
+      },
+      {
+        "book_id": 3446,
+        "position": 4,
+        "title": "Rhialto the Marvellous"
+      }
+    ]
+  },
+  {
+    "id": 209,
+    "slug": "the_family_upstairs",
+    "name": "The Family Upstairs",
+    "volumes": [
+      {
+        "book_id": 662,
+        "position": 1,
+        "title": "The Family Upstairs"
+      },
+      {
+        "book_id": 3442,
+        "position": 2,
+        "title": "The Family Remains"
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "slug": "empire_trilogy",
+    "name": "Empire Trilogy",
+    "volumes": [
+      {
+        "book_id": 1570,
+        "position": 1,
+        "title": "Troubles"
+      },
+      {
+        "book_id": 668,
+        "position": 2,
+        "title": "The Siege of Krishnapur"
+      },
+      {
+        "book_id": 3435,
+        "position": 3,
+        "title": "The Singapore Grip"
+      }
+    ]
+  },
+  {
+    "id": 211,
+    "slug": "pippi_longstocking",
+    "name": "Pippi Longstocking",
+    "volumes": [
+      {
+        "book_id": 706,
+        "position": 1,
+        "title": "Pippi Longstocking"
+      },
+      {
+        "book_id": 3460,
+        "position": 2,
+        "title": "Pippi Goes on Board"
+      },
+      {
+        "book_id": 3461,
+        "position": 3,
+        "title": "Pippi in the South Seas"
+      }
+    ]
+  },
+  {
+    "id": 212,
+    "slug": "hannibal_lecter",
+    "name": "Hannibal Lecter",
+    "volumes": [
+      {
+        "book_id": 3396,
+        "position": 1,
+        "title": "Red Dragon"
+      },
+      {
+        "book_id": 733,
+        "position": 2,
+        "title": "The Silence of the Lambs"
+      },
+      {
+        "book_id": 3397,
+        "position": 3,
+        "title": "Hannibal"
+      },
+      {
+        "book_id": 3398,
+        "position": 4,
+        "title": "Hannibal Rising"
+      }
+    ]
+  },
+  {
+    "id": 213,
+    "slug": "hatchet",
+    "name": "Hatchet",
+    "volumes": [
+      {
+        "book_id": 764,
+        "position": 1,
+        "title": "Hatchet"
+      },
+      {
+        "book_id": 3337,
+        "position": 2,
+        "title": "The River"
+      },
+      {
+        "book_id": 3338,
+        "position": 3,
+        "title": "Brian's Winter"
+      },
+      {
+        "book_id": 3339,
+        "position": 4,
+        "title": "Brian's Return"
+      },
+      {
+        "book_id": 3340,
+        "position": 5,
+        "title": "Brian's Hunt"
+      }
+    ]
+  },
+  {
+    "id": 214,
+    "slug": "david_balfour",
+    "name": "David Balfour",
+    "volumes": [
+      {
+        "book_id": 777,
+        "position": 1,
+        "title": "Kidnapped"
+      },
+      {
+        "book_id": 3347,
+        "position": 2,
+        "title": "Catriona"
+      }
+    ]
+  },
+  {
+    "id": 215,
+    "slug": "the_forever_war",
+    "name": "The Forever War",
+    "volumes": [
+      {
+        "book_id": 801,
+        "position": 1,
+        "title": "The Forever War"
+      },
+      {
+        "book_id": 3406,
+        "position": 2,
+        "title": "Forever Free"
+      }
+    ]
+  },
+  {
+    "id": 216,
+    "slug": "bengal_trilogy",
+    "name": "Bengal Trilogy",
+    "volumes": [
+      {
+        "book_id": 817,
+        "position": 1,
+        "title": "A Golden Age"
+      },
+      {
+        "book_id": 3318,
+        "position": 2,
+        "title": "The Good Muslim"
+      },
+      {
+        "book_id": 3319,
+        "position": 3,
+        "title": "The Bones of Grace"
+      }
+    ]
+  },
+  {
+    "id": 217,
+    "slug": "narratives_of_empire",
+    "name": "Narratives of Empire",
+    "volumes": [
+      {
+        "book_id": 827,
+        "position": 1,
+        "title": "Burr"
+      },
+      {
+        "book_id": 3453,
+        "position": 2,
+        "title": "Lincoln"
+      },
+      {
+        "book_id": 3454,
+        "position": 3,
+        "title": "1876"
+      },
+      {
+        "book_id": 3455,
+        "position": 4,
+        "title": "Empire"
+      },
+      {
+        "book_id": 3456,
+        "position": 5,
+        "title": "Hollywood"
+      },
+      {
+        "book_id": 3457,
+        "position": 6,
+        "title": "Washington, D.C."
+      },
+      {
+        "book_id": 3458,
+        "position": 7,
+        "title": "The Golden Age"
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "slug": "hercule_poirot",
+    "name": "Hercule Poirot",
+    "volumes": [
+      {
+        "book_id": 3536,
+        "position": 1,
+        "title": "The Mysterious Affair at Styles"
+      },
+      {
+        "book_id": 3537,
+        "position": 2,
+        "title": "The Murder on the Links"
+      },
+      {
+        "book_id": 3538,
+        "position": 3,
+        "title": "Poirot Investigates"
+      },
+      {
+        "book_id": 1132,
+        "position": 4,
+        "title": "The Murder of Roger Ackroyd"
+      },
+      {
+        "book_id": 3539,
+        "position": 5,
+        "title": "The Big Four"
+      },
+      {
+        "book_id": 3540,
+        "position": 6,
+        "title": "The Mystery of the Blue Train"
+      },
+      {
+        "book_id": 3541,
+        "position": 7,
+        "title": "Peril at End House"
+      },
+      {
+        "book_id": 3542,
+        "position": 8,
+        "title": "Lord Edgware Dies"
+      },
+      {
+        "book_id": 833,
+        "position": 9,
+        "title": "Murder on the Orient Express"
+      },
+      {
+        "book_id": 3543,
+        "position": 10,
+        "title": "Three Act Tragedy"
+      },
+      {
+        "book_id": 3544,
+        "position": 11,
+        "title": "Death in the Clouds"
+      },
+      {
+        "book_id": 3545,
+        "position": 12,
+        "title": "The A.B.C. Murders"
+      },
+      {
+        "book_id": 3546,
+        "position": 13,
+        "title": "Murder in Mesopotamia"
+      },
+      {
+        "book_id": 3547,
+        "position": 14,
+        "title": "Cards on the Table"
+      },
+      {
+        "book_id": 3548,
+        "position": 15,
+        "title": "Dumb Witness"
+      },
+      {
+        "book_id": 3549,
+        "position": 16,
+        "title": "Death on the Nile"
+      },
+      {
+        "book_id": 3550,
+        "position": 17,
+        "title": "Murder in the Mews"
+      },
+      {
+        "book_id": 3551,
+        "position": 18,
+        "title": "Appointment with Death"
+      },
+      {
+        "book_id": 3552,
+        "position": 19,
+        "title": "Hercule Poirot's Christmas"
+      },
+      {
+        "book_id": 3553,
+        "position": 20,
+        "title": "Sad Cypress"
+      },
+      {
+        "book_id": 3554,
+        "position": 21,
+        "title": "One, Two, Buckle My Shoe"
+      },
+      {
+        "book_id": 3555,
+        "position": 22,
+        "title": "Evil Under the Sun"
+      },
+      {
+        "book_id": 3556,
+        "position": 23,
+        "title": "Five Little Pigs"
+      },
+      {
+        "book_id": 3557,
+        "position": 24,
+        "title": "The Hollow"
+      },
+      {
+        "book_id": 3558,
+        "position": 25,
+        "title": "The Labours of Hercules"
+      },
+      {
+        "book_id": 3559,
+        "position": 26,
+        "title": "Taken at the Flood"
+      },
+      {
+        "book_id": 3560,
+        "position": 27,
+        "title": "Mrs McGinty's Dead"
+      },
+      {
+        "book_id": 3561,
+        "position": 28,
+        "title": "After the Funeral"
+      },
+      {
+        "book_id": 3562,
+        "position": 29,
+        "title": "Hickory Dickory Dock"
+      },
+      {
+        "book_id": 3563,
+        "position": 30,
+        "title": "Dead Man's Folly"
+      },
+      {
+        "book_id": 3564,
+        "position": 31,
+        "title": "Cat Among the Pigeons"
+      },
+      {
+        "book_id": 3565,
+        "position": 32,
+        "title": "The Clocks"
+      },
+      {
+        "book_id": 3566,
+        "position": 33,
+        "title": "Third Girl"
+      },
+      {
+        "book_id": 3567,
+        "position": 34,
+        "title": "Hallowe'en Party"
+      },
+      {
+        "book_id": 3568,
+        "position": 35,
+        "title": "Elephants Can Remember"
+      },
+      {
+        "book_id": 3569,
+        "position": 36,
+        "title": "Curtain"
+      }
+    ]
+  },
+  {
+    "id": 219,
+    "slug": "oz",
+    "name": "Oz",
+    "volumes": [
+      {
+        "book_id": 872,
+        "position": 1,
+        "title": "The Wonderful Wizard of Oz"
+      },
+      {
+        "book_id": 3605,
+        "position": 2,
+        "title": "The Marvelous Land of Oz"
+      },
+      {
+        "book_id": 3606,
+        "position": 3,
+        "title": "Ozma of Oz"
+      },
+      {
+        "book_id": 3607,
+        "position": 4,
+        "title": "Dorothy and the Wizard in Oz"
+      },
+      {
+        "book_id": 3608,
+        "position": 5,
+        "title": "The Road to Oz"
+      },
+      {
+        "book_id": 3609,
+        "position": 6,
+        "title": "The Emerald City of Oz"
+      },
+      {
+        "book_id": 3610,
+        "position": 7,
+        "title": "The Patchwork Girl of Oz"
+      },
+      {
+        "book_id": 3611,
+        "position": 8,
+        "title": "Tik-Tok of Oz"
+      },
+      {
+        "book_id": 3612,
+        "position": 9,
+        "title": "The Scarecrow of Oz"
+      },
+      {
+        "book_id": 3613,
+        "position": 10,
+        "title": "Rinkitink in Oz"
+      },
+      {
+        "book_id": 3614,
+        "position": 11,
+        "title": "The Lost Princess of Oz"
+      },
+      {
+        "book_id": 3615,
+        "position": 12,
+        "title": "The Tin Woodman of Oz"
+      },
+      {
+        "book_id": 3616,
+        "position": 13,
+        "title": "The Magic of Oz"
+      },
+      {
+        "book_id": 3617,
+        "position": 14,
+        "title": "Glinda of Oz"
+      }
+    ]
+  },
+  {
+    "id": 220,
+    "slug": "women_of_troy",
+    "name": "Women of Troy",
+    "volumes": [
+      {
+        "book_id": 907,
+        "position": 1,
+        "title": "The Silence of the Girls"
+      },
+      {
+        "book_id": 3399,
+        "position": 2,
+        "title": "The Women of Troy"
+      },
+      {
+        "book_id": 3400,
+        "position": 3,
+        "title": "The Voyage Home"
+      }
+    ]
+  },
+  {
+    "id": 221,
+    "slug": "rama",
+    "name": "Rama",
+    "volumes": [
+      {
+        "book_id": 939,
+        "position": 1,
+        "title": "Rendezvous with Rama"
+      },
+      {
+        "book_id": 3386,
+        "position": 2,
+        "title": "Rama II"
+      },
+      {
+        "book_id": 3387,
+        "position": 3,
+        "title": "The Garden of Rama"
+      },
+      {
+        "book_id": 3388,
+        "position": 4,
+        "title": "Rama Revealed"
+      }
+    ]
+  },
+  {
+    "id": 222,
+    "slug": "a_visit_from_the_goon_squad",
+    "name": "A Visit from the Goon Squad",
+    "volumes": [
+      {
+        "book_id": 944,
+        "position": 1,
+        "title": "A Visit from the Goon Squad"
+      },
+      {
+        "book_id": 3481,
+        "position": 2,
+        "title": "The Candy House"
+      }
+    ]
+  },
+  {
+    "id": 223,
+    "slug": "simonverse",
+    "name": "Simonverse",
+    "volumes": [
+      {
+        "book_id": 994,
+        "position": 1,
+        "title": "Simon vs. the Homo Sapiens Agenda"
+      },
+      {
+        "book_id": 3494,
+        "position": 2,
+        "title": "Leah on the Offbeat"
+      }
+    ]
+  },
+  {
+    "id": 224,
+    "slug": "secret_file",
+    "name": "Secret File",
+    "volumes": [
+      {
+        "book_id": 1015,
+        "position": 1,
+        "title": "The IPCRESS File"
+      },
+      {
+        "book_id": 3411,
+        "position": 2,
+        "title": "Horse Under Water"
+      },
+      {
+        "book_id": 3412,
+        "position": 3,
+        "title": "Funeral in Berlin"
+      },
+      {
+        "book_id": 3413,
+        "position": 4,
+        "title": "Billion-Dollar Brain"
+      }
+    ]
+  },
+  {
+    "id": 225,
+    "slug": "space_odyssey",
+    "name": "Space Odyssey",
+    "volumes": [
+      {
+        "book_id": 1017,
+        "position": 1,
+        "title": "2001: A Space Odyssey"
+      },
+      {
+        "book_id": 3311,
+        "position": 2,
+        "title": "2010: Odyssey Two"
+      },
+      {
+        "book_id": 3312,
+        "position": 3,
+        "title": "2061: Odyssey Three"
+      },
+      {
+        "book_id": 3313,
+        "position": 4,
+        "title": "3001: The Final Odyssey"
+      }
+    ]
+  },
+  {
+    "id": 226,
+    "slug": "radlett_and_montdore",
+    "name": "Radlett and Montdore",
+    "volumes": [
+      {
+        "book_id": 1027,
+        "position": 1,
+        "title": "The Pursuit of Love"
+      },
+      {
+        "book_id": 3427,
+        "position": 2,
+        "title": "Love in a Cold Climate"
+      },
+      {
+        "book_id": 3428,
+        "position": 3,
+        "title": "Don't Tell Alfred"
+      }
+    ]
+  },
+  {
+    "id": 227,
+    "slug": "richard_hannay",
+    "name": "Richard Hannay",
+    "volumes": [
+      {
+        "book_id": 1050,
+        "position": 1,
+        "title": "The Thirty-Nine Steps"
+      },
+      {
+        "book_id": 3419,
+        "position": 2,
+        "title": "Greenmantle"
+      },
+      {
+        "book_id": 3420,
+        "position": 3,
+        "title": "Mr Standfast"
+      },
+      {
+        "book_id": 3421,
+        "position": 4,
+        "title": "The Three Hostages"
+      },
+      {
+        "book_id": 3422,
+        "position": 5,
+        "title": "The Island of Sheep"
+      }
+    ]
+  },
+  {
+    "id": 228,
+    "slug": "the_riddle_master",
+    "name": "The Riddle-Master",
+    "volumes": [
+      {
+        "book_id": 1057,
+        "position": 1,
+        "title": "The Riddle-Master of Hed"
+      },
+      {
+        "book_id": 3379,
+        "position": 2,
+        "title": "Heir of Sea and Fire"
+      },
+      {
+        "book_id": 3380,
+        "position": 3,
+        "title": "Harpist in the Wind"
+      }
+    ]
+  },
+  {
+    "id": 229,
+    "slug": "blue_ant",
+    "name": "Blue Ant",
+    "volumes": [
+      {
+        "book_id": 1079,
+        "position": 1,
+        "title": "Pattern Recognition"
+      },
+      {
+        "book_id": 3487,
+        "position": 2,
+        "title": "Spook Country"
+      },
+      {
+        "book_id": 3488,
+        "position": 3,
+        "title": "Zero History"
+      }
+    ]
+  },
+  {
+    "id": 230,
+    "slug": "les_rougon_macquart",
+    "name": "Les Rougon-Macquart",
+    "volumes": [
+      {
+        "book_id": 3570,
+        "position": 1,
+        "title": "The Fortune of the Rougons"
+      },
+      {
+        "book_id": 3571,
+        "position": 2,
+        "title": "The Kill"
+      },
+      {
+        "book_id": 3572,
+        "position": 3,
+        "title": "The Belly of Paris"
+      },
+      {
+        "book_id": 3573,
+        "position": 4,
+        "title": "The Conquest of Plassans"
+      },
+      {
+        "book_id": 3574,
+        "position": 5,
+        "title": "The Sin of Abbé Mouret"
+      },
+      {
+        "book_id": 3575,
+        "position": 6,
+        "title": "His Excellency Eugène Rougon"
+      },
+      {
+        "book_id": 1089,
+        "position": 7,
+        "title": "L'Assommoir"
+      },
+      {
+        "book_id": 3576,
+        "position": 8,
+        "title": "A Love Story"
+      },
+      {
+        "book_id": 3577,
+        "position": 9,
+        "title": "Nana"
+      },
+      {
+        "book_id": 3578,
+        "position": 10,
+        "title": "Pot Luck"
+      },
+      {
+        "book_id": 3579,
+        "position": 11,
+        "title": "The Ladies' Paradise"
+      },
+      {
+        "book_id": 3580,
+        "position": 12,
+        "title": "The Bright Side of Life"
+      },
+      {
+        "book_id": 1334,
+        "position": 13,
+        "title": "Germinal"
+      },
+      {
+        "book_id": 3581,
+        "position": 14,
+        "title": "The Masterpiece"
+      },
+      {
+        "book_id": 3582,
+        "position": 15,
+        "title": "Earth"
+      },
+      {
+        "book_id": 3583,
+        "position": 16,
+        "title": "The Dream"
+      },
+      {
+        "book_id": 3584,
+        "position": 17,
+        "title": "La Bête Humaine"
+      },
+      {
+        "book_id": 3585,
+        "position": 18,
+        "title": "Money"
+      },
+      {
+        "book_id": 3586,
+        "position": 19,
+        "title": "The Debacle"
+      },
+      {
+        "book_id": 3587,
+        "position": 20,
+        "title": "Doctor Pascal"
+      }
+    ]
+  },
+  {
+    "id": 231,
+    "slug": "the_masquerade",
+    "name": "The Masquerade",
+    "volumes": [
+      {
+        "book_id": 1121,
+        "position": 1,
+        "title": "The Traitor Baru Cormorant"
+      },
+      {
+        "book_id": 3425,
+        "position": 2,
+        "title": "The Monster Baru Cormorant"
+      },
+      {
+        "book_id": 3426,
+        "position": 3,
+        "title": "The Tyrant Baru Cormorant"
+      }
+    ]
+  },
+  {
+    "id": 232,
+    "slug": "mr_and_mrs_bridge",
+    "name": "Mr and Mrs Bridge",
+    "volumes": [
+      {
+        "book_id": 1123,
+        "position": 1,
+        "title": "Mrs. Bridge"
+      },
+      {
+        "book_id": 3364,
+        "position": 2,
+        "title": "Mr. Bridge"
+      }
+    ]
+  },
+  {
+    "id": 233,
+    "slug": "segu",
+    "name": "Segu",
+    "volumes": [
+      {
+        "book_id": 1154,
+        "position": 1,
+        "title": "Segu"
+      },
+      {
+        "book_id": 3389,
+        "position": 2,
+        "title": "The Children of Segu"
+      }
+    ]
+  },
+  {
+    "id": 234,
+    "slug": "memed",
+    "name": "Memed",
+    "volumes": [
+      {
+        "book_id": 1199,
+        "position": 1,
+        "title": "Memed, My Hawk"
+      },
+      {
+        "book_id": 3495,
+        "position": 2,
+        "title": "They Burn the Thistles"
+      }
+    ]
+  },
+  {
+    "id": 235,
+    "slug": "asian_saga",
+    "name": "Asian Saga",
+    "volumes": [
+      {
+        "book_id": 3390,
+        "position": 1,
+        "title": "King Rat"
+      },
+      {
+        "book_id": 3391,
+        "position": 2,
+        "title": "Tai-Pan"
+      },
+      {
+        "book_id": 1209,
+        "position": 3,
+        "title": "Shōgun"
+      },
+      {
+        "book_id": 3392,
+        "position": 4,
+        "title": "Noble House"
+      },
+      {
+        "book_id": 3393,
+        "position": 5,
+        "title": "Whirlwind"
+      },
+      {
+        "book_id": 3394,
+        "position": 6,
+        "title": "Gai-Jin"
+      }
+    ]
+  },
+  {
+    "id": 236,
+    "slug": "the_sympathizer",
+    "name": "The Sympathizer",
+    "volumes": [
+      {
+        "book_id": 1252,
+        "position": 1,
+        "title": "The Sympathizer"
+      },
+      {
+        "book_id": 3401,
+        "position": 2,
+        "title": "The Committed"
+      }
+    ]
+  },
+  {
+    "id": 237,
+    "slug": "cities_of_salt",
+    "name": "Cities of Salt",
+    "volumes": [
+      {
+        "book_id": 1256,
+        "position": 1,
+        "title": "Cities of Salt"
+      },
+      {
+        "book_id": 3451,
+        "position": 2,
+        "title": "The Trench"
+      },
+      {
+        "book_id": 3452,
+        "position": 3,
+        "title": "Variations on Night and Day"
+      }
+    ]
+  },
+  {
+    "id": 238,
+    "slug": "winnie_the_pooh",
+    "name": "Winnie-the-Pooh",
+    "volumes": [
+      {
+        "book_id": 1295,
+        "position": 1,
+        "title": "Winnie-the-Pooh"
+      },
+      {
+        "book_id": 3459,
+        "position": 2,
+        "title": "The House at Pooh Corner"
+      }
+    ]
+  },
+  {
+    "id": 239,
+    "slug": "arthur_less",
+    "name": "Arthur Less",
+    "volumes": [
+      {
+        "book_id": 1299,
+        "position": 1,
+        "title": "Less"
+      },
+      {
+        "book_id": 3357,
+        "position": 2,
+        "title": "Less Is Lost"
+      }
+    ]
+  },
+  {
+    "id": 240,
+    "slug": "todd_family",
+    "name": "Todd Family",
+    "volumes": [
+      {
+        "book_id": 1307,
+        "position": 1,
+        "title": "Life After Life"
+      },
+      {
+        "book_id": 3472,
+        "position": 2,
+        "title": "A God in Ruins"
+      }
+    ]
+  },
+  {
+    "id": 241,
+    "slug": "zones_of_thought",
+    "name": "Zones of Thought",
+    "volumes": [
+      {
+        "book_id": 1347,
+        "position": 1,
+        "title": "A Fire Upon the Deep"
+      },
+      {
+        "book_id": 3314,
+        "position": 2,
+        "title": "A Deepness in the Sky"
+      },
+      {
+        "book_id": 3315,
+        "position": 3,
+        "title": "The Children of the Sky"
+      }
+    ]
+  },
+  {
+    "id": 242,
+    "slug": "father_brown",
+    "name": "Father Brown",
+    "volumes": [
+      {
+        "book_id": 1350,
+        "position": 1,
+        "title": "The Innocence of Father Brown"
+      },
+      {
+        "book_id": 3402,
+        "position": 2,
+        "title": "The Wisdom of Father Brown"
+      },
+      {
+        "book_id": 3403,
+        "position": 3,
+        "title": "The Incredulity of Father Brown"
+      },
+      {
+        "book_id": 3404,
+        "position": 4,
+        "title": "The Secret of Father Brown"
+      },
+      {
+        "book_id": 3405,
+        "position": 5,
+        "title": "The Scandal of Father Brown"
+      }
+    ]
+  },
+  {
+    "id": 243,
+    "slug": "to_the_ends_of_the_earth",
+    "name": "To the Ends of the Earth",
+    "volumes": [
+      {
+        "book_id": 1352,
+        "position": 1,
+        "title": "Rites of Passage"
+      },
+      {
+        "book_id": 3374,
+        "position": 2,
+        "title": "Close Quarters"
+      },
+      {
+        "book_id": 3375,
+        "position": 3,
+        "title": "Fire Down Below"
+      }
+    ]
+  },
+  {
+    "id": 244,
+    "slug": "blood_in_the_sun",
+    "name": "Blood in the Sun",
+    "volumes": [
+      {
+        "book_id": 1362,
+        "position": 1,
+        "title": "Maps"
+      },
+      {
+        "book_id": 3470,
+        "position": 2,
+        "title": "Gifts"
+      },
+      {
+        "book_id": 3471,
+        "position": 3,
+        "title": "Secrets"
+      }
+    ]
+  },
+  {
+    "id": 245,
+    "slug": "the_golem_and_the_jinni",
+    "name": "The Golem and the Jinni",
+    "volumes": [
+      {
+        "book_id": 1372,
+        "position": 1,
+        "title": "The Golem and the Jinni"
+      },
+      {
+        "book_id": 3410,
+        "position": 2,
+        "title": "The Hidden Palace"
+      }
+    ]
+  },
+  {
+    "id": 246,
+    "slug": "wormwood_trilogy",
+    "name": "Wormwood Trilogy",
+    "volumes": [
+      {
+        "book_id": 1373,
+        "position": 1,
+        "title": "Rosewater"
+      },
+      {
+        "book_id": 3382,
+        "position": 2,
+        "title": "The Rosewater Insurrection"
+      },
+      {
+        "book_id": 3383,
+        "position": 3,
+        "title": "The Rosewater Redemption"
+      }
+    ]
+  },
+  {
+    "id": 247,
+    "slug": "firefall",
+    "name": "Firefall",
+    "volumes": [
+      {
+        "book_id": 1431,
+        "position": 1,
+        "title": "Blindsight"
+      },
+      {
+        "book_id": 3492,
+        "position": 2,
+        "title": "Echopraxia"
+      }
+    ]
+  },
+  {
+    "id": 248,
+    "slug": "inspector_alan_grant",
+    "name": "Inspector Alan Grant",
+    "volumes": [
+      {
+        "book_id": 3414,
+        "position": 1,
+        "title": "The Man in the Queue"
+      },
+      {
+        "book_id": 3415,
+        "position": 2,
+        "title": "A Shilling for Candles"
+      },
+      {
+        "book_id": 3416,
+        "position": 3,
+        "title": "The Franchise Affair"
+      },
+      {
+        "book_id": 3417,
+        "position": 4,
+        "title": "To Love and Be Wise"
+      },
+      {
+        "book_id": 1438,
+        "position": 5,
+        "title": "The Daughter of Time"
+      },
+      {
+        "book_id": 3418,
+        "position": 6,
+        "title": "The Singing Sands"
+      }
+    ]
+  },
+  {
+    "id": 249,
+    "slug": "children_of_time",
+    "name": "Children of Time",
+    "volumes": [
+      {
+        "book_id": 1439,
+        "position": 1,
+        "title": "Children of Time"
+      },
+      {
+        "book_id": 3323,
+        "position": 2,
+        "title": "Children of Ruin"
+      },
+      {
+        "book_id": 3324,
+        "position": 3,
+        "title": "Children of Memory"
+      },
+      {
+        "book_id": 3325,
+        "position": 4,
+        "title": "Children of Strife"
+      }
+    ]
+  },
+  {
+    "id": 250,
+    "slug": "easy_rawlins",
+    "name": "Easy Rawlins",
+    "volumes": [
+      {
+        "book_id": 1448,
+        "position": 1,
+        "title": "Devil in a Blue Dress"
+      },
+      {
+        "book_id": 3618,
+        "position": 2,
+        "title": "A Red Death"
+      },
+      {
+        "book_id": 3619,
+        "position": 3,
+        "title": "White Butterfly"
+      },
+      {
+        "book_id": 3620,
+        "position": 4,
+        "title": "Black Betty"
+      },
+      {
+        "book_id": 3621,
+        "position": 5,
+        "title": "A Little Yellow Dog"
+      },
+      {
+        "book_id": 3622,
+        "position": 6,
+        "title": "Gone Fishin'"
+      },
+      {
+        "book_id": 3623,
+        "position": 7,
+        "title": "Bad Boy Brawly Brown"
+      },
+      {
+        "book_id": 3624,
+        "position": 8,
+        "title": "Six Easy Pieces"
+      },
+      {
+        "book_id": 3625,
+        "position": 9,
+        "title": "Little Scarlet"
+      },
+      {
+        "book_id": 3626,
+        "position": 10,
+        "title": "Cinnamon Kiss"
+      },
+      {
+        "book_id": 3627,
+        "position": 11,
+        "title": "Blonde Faith"
+      },
+      {
+        "book_id": 3628,
+        "position": 12,
+        "title": "Little Green"
+      },
+      {
+        "book_id": 3629,
+        "position": 13,
+        "title": "Rose Gold"
+      },
+      {
+        "book_id": 3630,
+        "position": 14,
+        "title": "Charcoal Joe"
+      },
+      {
+        "book_id": 3631,
+        "position": 15,
+        "title": "Blood Grove"
+      },
+      {
+        "book_id": 3632,
+        "position": 16,
+        "title": "Farewell, Amethystine"
+      },
+      {
+        "book_id": 3633,
+        "position": 17,
+        "title": "Gray Dawn"
+      }
+    ]
+  },
+  {
+    "id": 251,
+    "slug": "oxford_time_travel",
+    "name": "Oxford Time Travel",
+    "volumes": [
+      {
+        "book_id": 1450,
+        "position": 1,
+        "title": "Doomsday Book"
+      },
+      {
+        "book_id": 3331,
+        "position": 2,
+        "title": "To Say Nothing of the Dog"
+      },
+      {
+        "book_id": 3332,
+        "position": 3,
+        "title": "Blackout"
+      },
+      {
+        "book_id": 3333,
+        "position": 4,
+        "title": "All Clear"
+      }
+    ]
+  },
+  {
+    "id": 252,
+    "slug": "eilis_lacey",
+    "name": "Eilis Lacey",
+    "volumes": [
+      {
+        "book_id": 1465,
+        "position": 1,
+        "title": "Brooklyn"
+      },
+      {
+        "book_id": 3443,
+        "position": 2,
+        "title": "Long Island"
+      }
+    ]
+  },
+  {
+    "id": 253,
+    "slug": "the_country_girls_trilogy",
+    "name": "The Country Girls Trilogy",
+    "volumes": [
+      {
+        "book_id": 1476,
+        "position": 1,
+        "title": "The Country Girls"
+      },
+      {
+        "book_id": 3329,
+        "position": 2,
+        "title": "The Lonely Girl"
+      },
+      {
+        "book_id": 3330,
+        "position": 3,
+        "title": "Girls in Their Married Bliss"
+      }
+    ]
+  },
+  {
+    "id": 254,
+    "slug": "harold_fry",
+    "name": "Harold Fry",
+    "volumes": [
+      {
+        "book_id": 1481,
+        "position": 1,
+        "title": "The Unlikely Pilgrimage of Harold Fry"
+      },
+      {
+        "book_id": 3423,
+        "position": 2,
+        "title": "The Love Song of Miss Queenie Hennessy"
+      },
+      {
+        "book_id": 3424,
+        "position": 3,
+        "title": "Maureen Fry and the Angel of the North"
+      }
+    ]
+  },
+  {
+    "id": 255,
+    "slug": "discworld",
+    "name": "Discworld",
+    "volumes": [
+      {
+        "book_id": 3496,
+        "position": 1,
+        "title": "The Colour of Magic"
+      },
+      {
+        "book_id": 3497,
+        "position": 2,
+        "title": "The Light Fantastic"
+      },
+      {
+        "book_id": 3498,
+        "position": 3,
+        "title": "Equal Rites"
+      },
+      {
+        "book_id": 3499,
+        "position": 4,
+        "title": "Mort"
+      },
+      {
+        "book_id": 3500,
+        "position": 5,
+        "title": "Sourcery"
+      },
+      {
+        "book_id": 3501,
+        "position": 6,
+        "title": "Wyrd Sisters"
+      },
+      {
+        "book_id": 3502,
+        "position": 7,
+        "title": "Pyramids"
+      },
+      {
+        "book_id": 3503,
+        "position": 8,
+        "title": "Guards! Guards!"
+      },
+      {
+        "book_id": 3504,
+        "position": 9,
+        "title": "Eric"
+      },
+      {
+        "book_id": 3505,
+        "position": 10,
+        "title": "Moving Pictures"
+      },
+      {
+        "book_id": 3506,
+        "position": 11,
+        "title": "Reaper Man"
+      },
+      {
+        "book_id": 3507,
+        "position": 12,
+        "title": "Witches Abroad"
+      },
+      {
+        "book_id": 1496,
+        "position": 13,
+        "title": "Small Gods"
+      },
+      {
+        "book_id": 3508,
+        "position": 14,
+        "title": "Lords and Ladies"
+      },
+      {
+        "book_id": 3509,
+        "position": 15,
+        "title": "Men at Arms"
+      },
+      {
+        "book_id": 3510,
+        "position": 16,
+        "title": "Soul Music"
+      },
+      {
+        "book_id": 3511,
+        "position": 17,
+        "title": "Interesting Times"
+      },
+      {
+        "book_id": 3512,
+        "position": 18,
+        "title": "Maskerade"
+      },
+      {
+        "book_id": 3513,
+        "position": 19,
+        "title": "Feet of Clay"
+      },
+      {
+        "book_id": 3514,
+        "position": 20,
+        "title": "Hogfather"
+      },
+      {
+        "book_id": 3515,
+        "position": 21,
+        "title": "Jingo"
+      },
+      {
+        "book_id": 3516,
+        "position": 22,
+        "title": "The Last Continent"
+      },
+      {
+        "book_id": 3517,
+        "position": 23,
+        "title": "Carpe Jugulum"
+      },
+      {
+        "book_id": 3518,
+        "position": 24,
+        "title": "The Fifth Elephant"
+      },
+      {
+        "book_id": 3519,
+        "position": 25,
+        "title": "The Truth"
+      },
+      {
+        "book_id": 3520,
+        "position": 26,
+        "title": "Thief of Time"
+      },
+      {
+        "book_id": 3521,
+        "position": 27,
+        "title": "The Last Hero"
+      },
+      {
+        "book_id": 3522,
+        "position": 28,
+        "title": "The Amazing Maurice and His Educated Rodents"
+      },
+      {
+        "book_id": 3523,
+        "position": 29,
+        "title": "Night Watch"
+      },
+      {
+        "book_id": 3524,
+        "position": 30,
+        "title": "The Wee Free Men"
+      },
+      {
+        "book_id": 3525,
+        "position": 31,
+        "title": "Monstrous Regiment"
+      },
+      {
+        "book_id": 3526,
+        "position": 32,
+        "title": "A Hat Full of Sky"
+      },
+      {
+        "book_id": 3527,
+        "position": 33,
+        "title": "Going Postal"
+      },
+      {
+        "book_id": 3528,
+        "position": 34,
+        "title": "Thud!"
+      },
+      {
+        "book_id": 3529,
+        "position": 35,
+        "title": "Wintersmith"
+      },
+      {
+        "book_id": 3530,
+        "position": 36,
+        "title": "Making Money"
+      },
+      {
+        "book_id": 3531,
+        "position": 37,
+        "title": "Unseen Academicals"
+      },
+      {
+        "book_id": 3532,
+        "position": 38,
+        "title": "I Shall Wear Midnight"
+      },
+      {
+        "book_id": 3533,
+        "position": 39,
+        "title": "Snuff"
+      },
+      {
+        "book_id": 3534,
+        "position": 40,
+        "title": "Raising Steam"
+      },
+      {
+        "book_id": 3535,
+        "position": 41,
+        "title": "The Shepherd's Crown"
+      }
+    ]
+  },
+  {
+    "id": 256,
+    "slug": "apu",
+    "name": "Apu",
+    "volumes": [
+      {
+        "book_id": 1500,
+        "position": 1,
+        "title": "Pather Panchali"
+      },
+      {
+        "book_id": 3465,
+        "position": 2,
+        "title": "Aparajito"
+      }
+    ]
+  },
+  {
+    "id": 257,
+    "slug": "lew_archer",
+    "name": "Lew Archer",
+    "volumes": [
+      {
+        "book_id": 3588,
+        "position": 1,
+        "title": "The Moving Target"
+      },
+      {
+        "book_id": 3589,
+        "position": 2,
+        "title": "The Drowning Pool"
+      },
+      {
+        "book_id": 3590,
+        "position": 3,
+        "title": "The Way Some People Die"
+      },
+      {
+        "book_id": 3591,
+        "position": 4,
+        "title": "The Ivory Grin"
+      },
+      {
+        "book_id": 3592,
+        "position": 5,
+        "title": "Find a Victim"
+      },
+      {
+        "book_id": 3593,
+        "position": 6,
+        "title": "The Barbarous Coast"
+      },
+      {
+        "book_id": 3594,
+        "position": 7,
+        "title": "The Doomsters"
+      },
+      {
+        "book_id": 3595,
+        "position": 8,
+        "title": "The Galton Case"
+      },
+      {
+        "book_id": 3596,
+        "position": 9,
+        "title": "The Wycherly Woman"
+      },
+      {
+        "book_id": 3597,
+        "position": 10,
+        "title": "The Zebra-Striped Hearse"
+      },
+      {
+        "book_id": 1564,
+        "position": 11,
+        "title": "The Chill"
+      },
+      {
+        "book_id": 3598,
+        "position": 12,
+        "title": "The Far Side of the Dollar"
+      },
+      {
+        "book_id": 3599,
+        "position": 13,
+        "title": "Black Money"
+      },
+      {
+        "book_id": 3600,
+        "position": 14,
+        "title": "The Instant Enemy"
+      },
+      {
+        "book_id": 3601,
+        "position": 15,
+        "title": "The Goodbye Look"
+      },
+      {
+        "book_id": 3602,
+        "position": 16,
+        "title": "The Underground Man"
+      },
+      {
+        "book_id": 3603,
+        "position": 17,
+        "title": "Sleeping Beauty"
+      },
+      {
+        "book_id": 3604,
+        "position": 18,
+        "title": "The Blue Hammer"
+      }
+    ]
+  },
+  {
+    "id": 258,
+    "slug": "legends_and_lattes",
+    "name": "Legends & Lattes",
+    "volumes": [
+      {
+        "book_id": 1580,
+        "position": 1,
+        "title": "Legends & Lattes"
+      },
+      {
+        "book_id": 3355,
+        "position": 2,
+        "title": "Bookshops & Bonedust"
+      },
+      {
+        "book_id": 3356,
+        "position": 3,
+        "title": "Brigands & Breadknives"
+      }
+    ]
+  },
+  {
+    "id": 259,
+    "slug": "the_sparrow",
+    "name": "The Sparrow",
+    "volumes": [
+      {
+        "book_id": 1594,
+        "position": 1,
+        "title": "The Sparrow"
+      },
+      {
+        "book_id": 3395,
+        "position": 2,
+        "title": "Children of God"
+      }
+    ]
+  },
+  {
+    "id": 260,
+    "slug": "ivan_chonkin",
+    "name": "Ivan Chonkin",
+    "volumes": [
+      {
+        "book_id": 1641,
+        "position": 1,
+        "title": "The Life and Extraordinary Adventures of Private Ivan Chonkin"
+      },
+      {
+        "book_id": 3491,
+        "position": 2,
+        "title": "Pretender to the Throne"
+      }
+    ]
+  },
+  {
+    "id": 261,
+    "slug": "heechee_saga",
+    "name": "Heechee Saga",
+    "volumes": [
+      {
+        "book_id": 1678,
+        "position": 1,
+        "title": "Gateway"
+      },
+      {
+        "book_id": 3334,
+        "position": 2,
+        "title": "Beyond the Blue Event Horizon"
+      },
+      {
+        "book_id": 3335,
+        "position": 3,
+        "title": "Heechee Rendezvous"
+      },
+      {
+        "book_id": 3336,
+        "position": 4,
+        "title": "The Annals of the Heechee"
+      }
+    ]
+  },
+  {
+    "id": 262,
+    "slug": "three_men",
+    "name": "Three Men",
+    "volumes": [
+      {
+        "book_id": 1730,
+        "position": 1,
+        "title": "Three Men in a Boat"
+      },
+      {
+        "book_id": 3429,
+        "position": 2,
+        "title": "Three Men on the Bummel"
+      }
+    ]
+  },
+  {
+    "id": 263,
+    "slug": "the_african_trilogy",
+    "name": "The African Trilogy",
+    "volumes": [
+      {
+        "book_id": 1733,
+        "position": 1,
+        "title": "Things Fall Apart"
+      },
+      {
+        "book_id": 3468,
+        "position": 2,
+        "title": "No Longer at Ease"
+      },
+      {
+        "book_id": 1864,
+        "position": 3,
+        "title": "Arrow of God"
+      }
+    ]
+  },
+  {
+    "id": 264,
+    "slug": "mythago_wood",
+    "name": "Mythago Wood",
+    "volumes": [
+      {
+        "book_id": 1751,
+        "position": 1,
+        "title": "Mythago Wood"
+      },
+      {
+        "book_id": 3367,
+        "position": 2,
+        "title": "Lavondyss"
+      },
+      {
+        "book_id": 3368,
+        "position": 3,
+        "title": "The Hollowing"
+      }
+    ]
+  },
+  {
+    "id": 265,
+    "slug": "umbrella_trilogy",
+    "name": "Umbrella Trilogy",
+    "volumes": [
+      {
+        "book_id": 1768,
+        "position": 1,
+        "title": "Umbrella"
+      },
+      {
+        "book_id": 3433,
+        "position": 2,
+        "title": "Shark"
+      },
+      {
+        "book_id": 3434,
+        "position": 3,
+        "title": "Phone"
+      }
+    ]
+  },
+  {
+    "id": 266,
+    "slug": "robot",
+    "name": "Robot",
+    "volumes": [
+      {
+        "book_id": 1790,
+        "position": 1,
+        "title": "I, Robot"
+      },
+      {
+        "book_id": 3343,
+        "position": 2,
+        "title": "The Caves of Steel"
+      },
+      {
+        "book_id": 3344,
+        "position": 3,
+        "title": "The Naked Sun"
+      },
+      {
+        "book_id": 3345,
+        "position": 4,
+        "title": "The Robots of Dawn"
+      },
+      {
+        "book_id": 3346,
+        "position": 5,
+        "title": "Robots and Empire"
+      }
+    ]
+  },
+  {
+    "id": 267,
+    "slug": "charlie_bucket",
+    "name": "Charlie Bucket",
+    "volumes": [
+      {
+        "book_id": 1814,
+        "position": 1,
+        "title": "Charlie and the Chocolate Factory"
+      },
+      {
+        "book_id": 3322,
+        "position": 2,
+        "title": "Charlie and the Great Glass Elevator"
+      }
+    ]
+  },
+  {
+    "id": 268,
+    "slug": "mark_renton",
+    "name": "Mark Renton",
+    "volumes": [
+      {
+        "book_id": 1825,
+        "position": 1,
+        "title": "Trainspotting"
+      },
+      {
+        "book_id": 3430,
+        "position": 2,
+        "title": "Porno"
+      },
+      {
+        "book_id": 3431,
+        "position": 3,
+        "title": "Skagboys"
+      },
+      {
+        "book_id": 3432,
+        "position": 4,
+        "title": "Dead Men's Trousers"
+      }
+    ]
+  },
+  {
+    "id": 269,
+    "slug": "thomas_mcnulty_and_john_cole",
+    "name": "Thomas McNulty and John Cole",
+    "volumes": [
+      {
+        "book_id": 1832,
+        "position": 1,
+        "title": "Days Without End"
+      },
+      {
+        "book_id": 3489,
+        "position": 2,
+        "title": "A Thousand Moons"
+      }
+    ]
+  },
+  {
+    "id": 270,
+    "slug": "the_goblin_emperor",
+    "name": "The Goblin Emperor",
+    "volumes": [
+      {
+        "book_id": 1846,
+        "position": 1,
+        "title": "The Goblin Emperor"
+      },
+      {
+        "book_id": 3407,
+        "position": 2,
+        "title": "The Witness for the Dead"
+      },
+      {
+        "book_id": 3408,
+        "position": 3,
+        "title": "The Grief of Stones"
+      },
+      {
+        "book_id": 3409,
+        "position": 4,
+        "title": "The Tomb of Dragons"
+      }
+    ]
+  },
+  {
+    "id": 271,
+    "slug": "the_don",
+    "name": "The Don",
+    "volumes": [
+      {
+        "book_id": 1877,
+        "position": 1,
+        "title": "And Quiet Flows the Don"
+      },
+      {
+        "book_id": 3466,
+        "position": 2,
+        "title": "The Don Flows Home to the Sea"
+      }
+    ]
+  },
+  {
+    "id": 272,
+    "slug": "don_tillman",
+    "name": "Don Tillman",
+    "volumes": [
+      {
+        "book_id": 1883,
+        "position": 1,
+        "title": "The Rosie Project"
+      },
+      {
+        "book_id": 3384,
+        "position": 2,
+        "title": "The Rosie Effect"
+      },
+      {
+        "book_id": 3385,
+        "position": 3,
+        "title": "The Rosie Result"
+      }
+    ]
+  },
+  {
+    "id": 273,
+    "slug": "ringworld",
+    "name": "Ringworld",
+    "volumes": [
+      {
+        "book_id": 1907,
+        "position": 1,
+        "title": "Ringworld"
+      },
+      {
+        "book_id": 3376,
+        "position": 2,
+        "title": "The Ringworld Engineers"
+      },
+      {
+        "book_id": 3377,
+        "position": 3,
+        "title": "The Ringworld Throne"
+      },
+      {
+        "book_id": 3378,
+        "position": 4,
+        "title": "Ringworld's Children"
+      }
+    ]
+  },
+  {
+    "id": 274,
+    "slug": "olive_kitteridge",
+    "name": "Olive Kitteridge",
+    "volumes": [
+      {
+        "book_id": 1909,
+        "position": 1,
+        "title": "Olive Kitteridge"
+      },
+      {
+        "book_id": 3370,
+        "position": 2,
+        "title": "Olive, Again"
+      }
+    ]
+  },
+  {
+    "id": 275,
+    "slug": "lucy_barton",
+    "name": "Lucy Barton",
+    "volumes": [
+      {
+        "book_id": 1947,
+        "position": 1,
+        "title": "My Name Is Lucy Barton"
+      },
+      {
+        "book_id": 3371,
+        "position": 2,
+        "title": "Anything Is Possible"
+      },
+      {
+        "book_id": 3372,
+        "position": 3,
+        "title": "Oh William!"
+      },
+      {
+        "book_id": 3373,
+        "position": 4,
+        "title": "Lucy by the Sea"
+      }
+    ]
+  },
+  {
+    "id": 276,
+    "slug": "master_li_and_number_ten_ox",
+    "name": "Master Li and Number Ten Ox",
+    "volumes": [
+      {
+        "book_id": 1970,
+        "position": 1,
+        "title": "Bridge of Birds"
+      },
+      {
+        "book_id": 3320,
+        "position": 2,
+        "title": "The Story of the Stone"
+      },
+      {
+        "book_id": 3321,
+        "position": 3,
+        "title": "Eight Skilled Gentlemen"
+      }
+    ]
+  },
+  {
+    "id": 277,
+    "slug": "leatherstocking_tales",
+    "name": "Leatherstocking Tales",
+    "volumes": [
+      {
+        "book_id": 3351,
+        "position": 1,
+        "title": "The Pioneers"
+      },
+      {
+        "book_id": 1996,
+        "position": 2,
+        "title": "The Last of the Mohicans"
+      },
+      {
+        "book_id": 3352,
+        "position": 3,
+        "title": "The Prairie"
+      },
+      {
+        "book_id": 3353,
+        "position": 4,
+        "title": "The Pathfinder"
+      },
+      {
+        "book_id": 3354,
+        "position": 5,
+        "title": "The Deerslayer"
+      }
+    ]
+  },
+  {
+    "id": 278,
+    "slug": "wilhelm_meister",
+    "name": "Wilhelm Meister",
+    "volumes": [
+      {
+        "book_id": 2011,
+        "position": 1,
+        "title": "Wilhelm Meister's Apprenticeship"
+      },
+      {
+        "book_id": 3490,
+        "position": 2,
+        "title": "Wilhelm Meister's Journeyman Years"
+      }
+    ]
+  },
+  {
+    "id": 279,
+    "slug": "maya_angelous_autobiography",
+    "name": "Maya Angelou's autobiography",
+    "volumes": [
+      {
+        "book_id": 2061,
+        "position": 1,
+        "title": "I Know Why the Caged Bird Sings"
+      },
+      {
+        "book_id": 3475,
+        "position": 2,
+        "title": "Gather Together in My Name"
+      },
+      {
+        "book_id": 3476,
+        "position": 3,
+        "title": "Singin' and Swingin' and Gettin' Merry Like Christmas"
+      },
+      {
+        "book_id": 3477,
+        "position": 4,
+        "title": "The Heart of a Woman"
+      },
+      {
+        "book_id": 3478,
+        "position": 5,
+        "title": "All God's Children Need Traveling Shoes"
+      },
+      {
+        "book_id": 3479,
+        "position": 6,
+        "title": "A Song Flung Up to Heaven"
+      },
+      {
+        "book_id": 3480,
+        "position": 7,
+        "title": "Mom & Me & Mom"
+      }
+    ]
+  },
+  {
+    "id": 280,
+    "slug": "levis_auschwitz_memoirs",
+    "name": "Levi's Auschwitz memoirs",
+    "volumes": [
+      {
+        "book_id": 2089,
+        "position": 1,
+        "title": "If This Is a Man"
+      },
+      {
+        "book_id": 3482,
+        "position": 2,
+        "title": "The Truce"
+      }
+    ]
+  },
+  {
+    "id": 281,
+    "slug": "gorkys_autobiography",
+    "name": "Gorky's autobiography",
+    "volumes": [
+      {
+        "book_id": 2242,
+        "position": 1,
+        "title": "My Childhood"
+      },
+      {
+        "book_id": 3365,
+        "position": 2,
+        "title": "In the World"
+      },
+      {
+        "book_id": 3366,
+        "position": 3,
+        "title": "My Universities"
+      }
+    ]
+  },
+  {
+    "id": 282,
+    "slug": "frank_mccourt_memoirs",
+    "name": "Frank McCourt memoirs",
+    "volumes": [
+      {
+        "book_id": 2417,
+        "position": 1,
+        "title": "Angela's Ashes"
+      },
+      {
+        "book_id": 3316,
+        "position": 2,
+        "title": "'Tis"
+      },
+      {
+        "book_id": 3317,
+        "position": 3,
+        "title": "Teacher Man"
+      }
+    ]
+  },
+  {
+    "id": 283,
+    "slug": "nadezhda_mandelstams_memoirs",
+    "name": "Nadezhda Mandelstam's memoirs",
+    "volumes": [
+      {
+        "book_id": 2437,
+        "position": 1,
+        "title": "Hope Against Hope"
+      },
+      {
+        "book_id": 3474,
+        "position": 2,
+        "title": "Hope Abandoned"
+      }
+    ]
+  },
+  {
+    "id": 284,
+    "slug": "ginzburgs_gulag_memoirs",
+    "name": "Ginzburg's gulag memoirs",
+    "volumes": [
+      {
+        "book_id": 2459,
+        "position": 1,
+        "title": "Journey into the Whirlwind"
+      },
+      {
+        "book_id": 3473,
+        "position": 2,
+        "title": "Within the Whirlwind"
+      }
+    ]
+  },
+  {
+    "id": 285,
+    "slug": "the_girl_with_all_the_gifts",
+    "name": "The Girl with All the Gifts",
+    "volumes": [
+      {
+        "book_id": 2552,
+        "position": 1,
+        "title": "The Girl with All the Gifts"
+      },
+      {
+        "book_id": 3450,
+        "position": 2,
+        "title": "The Boy on the Bridge"
+      }
+    ]
+  },
+  {
+    "id": 286,
+    "slug": "joe_lampton",
+    "name": "Joe Lampton",
+    "volumes": [
+      {
+        "book_id": 2569,
+        "position": 1,
+        "title": "Room at the Top"
+      },
+      {
+        "book_id": 3381,
+        "position": 2,
+        "title": "Life at the Top"
       }
     ]
   }

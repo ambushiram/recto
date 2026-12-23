@@ -746,5 +746,401 @@
   "game_changers": {
     "name": "Game Changers",
     "text": "Rachel Reid's series of sports romances is set in professional ice hockey and follows male players who fall in love with each other. Its books centre on different couples within the same league. The second volume depicts two rival players who sustain a secret affair over a decade of seasons, keeping it hidden from the public."
+  },
+  "night_trilogy": {
+    "name": "Night Trilogy",
+    "text": "Elie Wiesel's sequence begins with a memoir of his deportation as a teenager from Sighet to Auschwitz and Buchenwald with his father. The volumes that follow are short novels, each about a survivor of the camps in the years after the war. Memory, guilt, the loss of faith and the difficulty of going on living connect them."
+  },
+  "part_of_your_world": {
+    "name": "Part of Your World",
+    "text": "Contemporary romances that share a circle of friends, most of whom work in medicine in Minnesota. The first pairs Alexis, an emergency doctor from a wealthy family of surgeons, with Daniel, a younger carpenter from a small town. Each volume follows a different couple and sets the romance beside subjects such as family pressure, anxiety and emotional abuse."
+  },
+  "the_boy_in_the_striped_pajamas": {
+    "name": "The Boy in the Striped Pajamas",
+    "text": "Bruno, the nine-year-old son of a Nazi commandant, moves with his family to a house beside a concentration camp and befriends a boy on the other side of the fence. The first novel keeps to his limited understanding of what he sees. Its sequel turns to his sister Gretel, by then an old woman in London, and to questions of guilt and complicity."
+  },
+  "american_gods": {
+    "name": "American Gods",
+    "text": "In these novels the gods of older cultures live among ordinary people, sustained by belief and weakened by neglect. The first follows Shadow, a man just out of prison who is hired by the mysterious Mr Wednesday and drawn into a conflict between old and new gods across America. The books share a world and the trickster Anansi, and tell separate stories."
+  },
+  "barrys_bay": {
+    "name": "Barry's Bay",
+    "text": "Set in the lakeside town of Barry's Bay, Ontario, these contemporary romances centre on summers at the cottage and on the Florek family. The first follows Percy, who returns after years away and meets Sam, the boy next door she once loved. The volumes share a setting and characters, with a different couple at the centre of each."
+  },
+  "garden_heights": {
+    "name": "Garden Heights",
+    "text": "Garden Heights is a fictional Black neighbourhood in an American city, seen in these young adult novels through teenagers of different generations of one family. The first follows sixteen-year-old Starr Carter, the only witness when a police officer shoots her childhood friend; another goes back to her father's youth. Racism, gangs, family loyalty and activism recur throughout."
+  },
+  "kefahuchi_tract": {
+    "name": "Kefahuchi Tract",
+    "text": "These science fiction novels take their name from a singularity without an event horizon, whose edges are littered with the abandoned technology of earlier species. The first alternates between a physicist and murderer in 1999 and two people living near the Tract in 2400. The volumes share this setting, and move between near-contemporary England and a far future where physics is unreliable."
+  },
+  "the_passenger": {
+    "name": "The Passenger",
+    "text": "Cormac McCarthy's linked novels concern Bobby and Alicia Western, siblings whose father worked on the atomic bomb. In the first, set in 1980, Bobby is a salvage diver who finds a passenger missing from a sunken jet, while he grieves for his sister. Its companion consists of Alicia's conversations with a psychiatrist in 1972, on mathematics, consciousness and her brother."
+  },
+  "world_of_the_five_gods": {
+    "name": "World of the Five Gods",
+    "text": "Five gods, the Father, Mother, Son, Daughter and Bastard, act in this fantasy world only through people willing to serve them. The first novel follows Cazaril, a former soldier broken by slavery, who becomes tutor to a royal lady and learns of a curse on her family. Each volume has its own protagonist, and all deal with faith, free will and duty."
+  },
+  "lonesome_dove": {
+    "name": "Lonesome Dove",
+    "text": "Larry McMurtry's Westerns follow Augustus McCrae and Woodrow Call, Texas Rangers of opposite temperaments. In the first novel, the two have retired to a small town on the Rio Grande and set out to drive a cattle herd to Montana. Other volumes go back to their early years as Rangers or forward to Call's old age, as the frontier changes around them."
+  },
+  "lord_peter_wimsey": {
+    "name": "Lord Peter Wimsey",
+    "text": "Lord Peter Wimsey, younger son of a duke and a veteran of the First World War, solves murders in England between the wars, helped by his valet Bunter and his policeman friend Charles Parker. The settings range from London clubs to an advertising agency and the Fens. Several of the later novels also feature Harriet Vane, a writer of detective stories."
+  },
+  "nervous_conditions_trilogy": {
+    "name": "Nervous Conditions Trilogy",
+    "text": "Tambudzai, known as Tambu, grows up in a poor rural family in colonial Rhodesia and gets the chance of an education when her brother dies. The novels follow her from her uncle's mission school into adulthood, as the country goes through a liberation war and becomes Zimbabwe. Colonialism, gender and the personal cost of schooling and ambition run through all of them."
+  },
+  "the_jungle_book": {
+    "name": "The Jungle Book",
+    "text": "Rudyard Kipling's collections combine short stories, most of them about animals, with poems. The best known concern Mowgli, a boy raised by wolves in the Indian jungle, who learns its laws from Baloo the bear and Bagheera the panther and is threatened by the tiger Shere Khan. Other stories feature a mongoose, a white seal and working elephants."
+  },
+  "noli_me_t_ngere": {
+    "name": "Noli Me Tángere",
+    "text": "José Rizal's novels, written in Spanish, depict the Philippines in the last decades of Spanish rule. The first follows Crisóstomo Ibarra, who returns from Europe with plans to build a school and meets the hostility of the friars. The novels examine the power of the Church, corrupt government and the choice between reform and revolt. They had a strong influence on Filipino nationalism."
+  },
+  "howls_moving_castle": {
+    "name": "Howl's Moving Castle",
+    "text": "Set in Ingary and its neighbouring lands, where fairy-tale conventions are facts of life, these children's fantasies begin with Sophie Hatter, a young woman turned into an old one by a witch's curse. She finds work in the moving castle of the wizard Howl. Later volumes have new protagonists, with Sophie and Howl in supporting roles."
+  },
+  "lovecraft_country": {
+    "name": "Lovecraft Country",
+    "text": "A Black family and their friends in 1950s Chicago, among them the publisher of a travel guide for Black motorists, become entangled with a society of white sorcerers. In the first book, the army veteran Atticus Turner travels to Massachusetts in search of his missing father. Linked episodes borrow the forms of horror and pulp fiction, and set the supernatural beside everyday segregation."
+  },
+  "death_cast": {
+    "name": "Death-Cast",
+    "text": "A company called Death-Cast phones people shortly after midnight to tell them that they will die within the day. The first of these young adult novels follows Mateo and Rufus, two teenagers in New York who get the call and meet through an app for people spending their last day alone. Each volume brings together a pair of boys affected by the service."
+  },
+  "chocolat": {
+    "name": "Chocolat",
+    "text": "Vianne Rocher, who has a touch of magic about her, arrives with her young daughter Anouk in the French village of Lansquenet and opens a chocolate shop at the start of Lent. The parish priest sees her as a threat. The novels follow Vianne and her family between the village and Paris, and return to questions of belonging, tolerance and motherhood."
+  },
+  "nathan_zuckerman": {
+    "name": "Nathan Zuckerman",
+    "text": "Nathan Zuckerman is a Jewish American novelist from Newark whose life resembles Philip Roth's own in many respects. The first novel shows him as a young writer visiting an author he admires; those that follow deal with fame, family quarrels and illness. In some volumes he mainly narrates other people's lives, set against American politics after the Second World War."
+  },
+  "mary_poppins": {
+    "name": "Mary Poppins",
+    "text": "The Banks family of Cherry Tree Lane in London need a nanny for their children, and Mary Poppins is blown to their door by the east wind. She is strict, vain and never explains the magical things that happen around her. Each chapter is largely a separate adventure for Jane and Michael, often drawing on myth, fairy tale and nursery rhyme."
+  },
+  "dying_earth": {
+    "name": "Dying Earth",
+    "text": "In the far future the sun is close to going out, and what remains of Earth is a place of ruins, strange creatures and half-forgotten magic. Jack Vance's stories and novels follow the magicians, thieves and swindlers who live there, among them the rogue Cugel. Linked by setting more than by plot, they are written in an ornate, ironic style."
+  },
+  "the_family_upstairs": {
+    "name": "The Family Upstairs",
+    "text": "On turning twenty-five, Libby Jones learns that she has inherited a large house in Chelsea, where three bodies were found many years earlier and a baby was left alive in an upstairs room. These psychological thrillers alternate between the present and the household's past. They follow the people who grew up there and the lasting effects of what happened."
+  },
+  "empire_trilogy": {
+    "name": "Empire Trilogy",
+    "text": "J.G. Farrell's historical novels each show a British community at a moment when imperial rule is failing: Ireland after the First World War, India during the rebellion of 1857 and Singapore before the Japanese invasion. The first is set in the Majestic, a huge and crumbling hotel. The plots are largely separate, and share a dark, ironic comedy."
+  },
+  "pippi_longstocking": {
+    "name": "Pippi Longstocking",
+    "text": "Pippi is nine years old, strong enough to lift a horse and lives without parents in a house called Villa Villekulla, with a monkey named Mr Nilsson and a chest of gold coins. Her neighbours Tommy and Annika, two well-behaved children, join her games. The episodic stories set her logic against that of teachers, policemen and other adults."
+  },
+  "hannibal_lecter": {
+    "name": "Hannibal Lecter",
+    "text": "Thomas Harris's thrillers are linked by Hannibal Lecter, a psychiatrist and cannibalistic serial killer. In the first, Will Graham, a former FBI profiler, consults the imprisoned Lecter while he hunts a man who murders whole families. Other volumes introduce the FBI trainee Clarice Starling and explore Lecter's own history, with close attention to investigative procedure and criminal psychology."
+  },
+  "hatchet": {
+    "name": "Hatchet",
+    "text": "Thirteen-year-old Brian Robeson is on his way to visit his father when the pilot of his small plane has a heart attack and the plane crashes in the Canadian wilderness. He has only a hatchet to help him survive. The novels follow Brian's life in the woods in practical detail, including food, shelter, weather and animals; one imagines a different course of events."
+  },
+  "david_balfour": {
+    "name": "David Balfour",
+    "text": "Scotland in the years after the Jacobite rising of 1745 is the setting for these adventure novels, narrated by the young Lowlander David Balfour. In the first, his uncle has him kidnapped to keep him from his inheritance, and he meets the Jacobite Alan Breck Stewart. The story draws on a real case, the Appin murder of 1752."
+  },
+  "the_forever_war": {
+    "name": "The Forever War",
+    "text": "William Mandella is drafted to fight the Taurans, an alien species about which little is known. Because of time dilation, each of his campaigns lasts months for him while decades or centuries pass on Earth. Joe Haldeman, a Vietnam veteran, uses this to depict soldiers estranged from the society they serve; a later novel takes up the veterans' lives after the war."
+  },
+  "bengal_trilogy": {
+    "name": "Bengal Trilogy",
+    "text": "The Haque family's history runs alongside that of Bangladesh in these novels by Tahmima Anam. The first is set in Dhaka in 1971, where the widow Rehana is drawn into the war of independence through her son and daughter. The later books move on to the next generation and deal with the war's aftermath, religious faith and questions of origin."
+  },
+  "narratives_of_empire": {
+    "name": "Narratives of Empire",
+    "text": "Gore Vidal's historical novels trace the political life of the United States from its founding to the years after the Second World War. Real figures such as Aaron Burr and Abraham Lincoln appear beside an invented family whose descendants recur across the volumes. Much of the action takes place in Washington, among politicians and newspaper owners, and the tone is sceptical and ironic."
+  },
+  "hercule_poirot": {
+    "name": "Hercule Poirot",
+    "text": "Hercule Poirot, a retired Belgian policeman, arrives in England as a refugee during the First World War and becomes a private detective. Fastidious and vain, he relies on psychology and order more than on physical clues. Agatha Christie's novels and stories are separate cases, set in English country houses, on trains and at sites abroad; some are narrated by his friend Captain Hastings."
+  },
+  "oz": {
+    "name": "Oz",
+    "text": "L. Frank Baum's children's fantasies are set in Oz, a magical country divided into four lands around the Emerald City. In the first, a cyclone carries Dorothy there from Kansas, and she sets out to ask the Wizard to send her home. The other volumes add new travellers, lands and rulers, while Dorothy, the Scarecrow and the Tin Woodman often return."
+  },
+  "women_of_troy": {
+    "name": "Women of Troy",
+    "text": "Pat Barker retells the end of the Trojan War and its aftermath from the side of the women enslaved by the Greeks. In the first novel, Briseis, a queen whose city has been sacked, is given to Achilles as a prize and becomes the cause of his quarrel with Agamemnon. The language is plain and modern, and the focus is on captivity and survival."
+  },
+  "rama": {
+    "name": "Rama",
+    "text": "In the 2130s a huge cylindrical object enters the solar system and proves to be an alien spacecraft, which is given the name Rama. The first novel follows the crew sent to explore its interior before it leaves again. The later ones, written with Gentry Lee, concern further contact with Rama and give more room to the human characters and their conflicts."
+  },
+  "a_visit_from_the_goon_squad": {
+    "name": "A Visit from the Goon Squad",
+    "text": "Bennie Salazar, a record executive, and his assistant Sasha are the starting points for a wide network of friends, relatives and colleagues. Each chapter of these books takes a different character, period and often form, including one written as presentation slides. The first centres on music and the passing of time, its sequel on a technology for storing and sharing memories."
+  },
+  "simonverse": {
+    "name": "Simonverse",
+    "text": "A group of friends at a high school in suburban Georgia is at the centre of these young adult novels. The first follows Simon Spier, who is not out as gay and is blackmailed when a classmate discovers his emails to an anonymous boy. The series continues with others in the group, and covers coming out, friendship and first relationships."
+  },
+  "secret_file": {
+    "name": "Secret File",
+    "text": "An unnamed British intelligence officer of working-class background narrates Len Deighton's Cold War spy novels. In the first he joins a small department, WOOC(P), and looks into the disappearance of leading scientists. The books have elliptical plots, dry humour, footnotes and appendices, and pay close attention to paperwork, expenses and office rivalry."
+  },
+  "space_odyssey": {
+    "name": "Space Odyssey",
+    "text": "A black monolith appears among the ape-men of prehistoric Africa, and another is found on the Moon in the age of space travel. In the first novel the spacecraft Discovery is sent to the outer planets, with the computer HAL 9000 controlling the ship. The series follows humanity's later encounters with the monoliths' makers; Clarke treats the volumes as variations more than strict sequels."
+  },
+  "radlett_and_montdore": {
+    "name": "Radlett and Montdore",
+    "text": "Fanny, raised by a sensible aunt, narrates these comic novels about her aristocratic relations and neighbours in England between the wars and after. The first follows her cousin Linda Radlett, who grows up in a chaotic country house under the ferocious Uncle Matthew and goes in search of love. Marriage, class and upper-class eccentricity are the main subjects."
+  },
+  "richard_hannay": {
+    "name": "Richard Hannay",
+    "text": "Richard Hannay, a mining engineer back from southern Africa, is bored with London until a man who has stumbled on a conspiracy is murdered in his flat. Wanted by both the police and the plotters, he flees to Scotland. John Buchan's adventure novels follow him through the First World War and the years after, with much pursuit across open country."
+  },
+  "the_riddle_master": {
+    "name": "The Riddle-Master",
+    "text": "Morgon, the ruler of the small farming island of Hed, has won a crown in a riddle contest with a ghost, and with it the right to marry Raederle of An. He was born with three stars on his forehead, whose meaning he is reluctant to seek. These fantasy novels combine a quest with shape-changing, land-magic and riddles drawn from history."
+  },
+  "blue_ant": {
+    "name": "Blue Ant",
+    "text": "Hubertus Bigend, the wealthy founder of the marketing agency Blue Ant, hires people with unusual skills to track down things he finds interesting. In the first novel Cayce Pollard, who has an almost allergic sensitivity to brands, looks for the source of anonymous film clips posted online. The books are set in a recognisable present shaped by surveillance, fashion and the aftermath of 11 September."
+  },
+  "les_rougon_macquart": {
+    "name": "Les Rougon-Macquart",
+    "text": "Émile Zola's cycle follows two branches of one family, the Rougons and the Macquarts, under the French Second Empire. It begins in the Provençal town of Plassans during the coup of 1851 and moves through Parisian markets, department stores, theatres, mines and farms. Each novel stands largely alone and examines a different milieu, guided by Zola's ideas about heredity and environment."
+  },
+  "the_masquerade": {
+    "name": "The Masquerade",
+    "text": "Baru Cormorant is a child when the Empire of Masks takes over her island by trade, schooling and disease, and destroys her family. A gifted accountant, she decides to rise within its civil service in order to bring it down. The fantasy novels follow her through economic and political intrigue, and examine colonialism, sexuality and the price of complicity."
+  },
+  "mr_and_mrs_bridge": {
+    "name": "Mr and Mrs Bridge",
+    "text": "Evan S. Connell tells the story of one marriage from each side in turn: India Bridge, a housewife, and Walter Bridge, a lawyer, who raise their children in a prosperous part of Kansas City between the world wars. The novels consist of short, titled episodes from daily life. They deal with convention, prejudice and things left unsaid."
+  },
+  "segu": {
+    "name": "Segu",
+    "text": "The city of Segu, capital of a Bambara kingdom in what is now Mali, is the starting point of these historical novels by Maryse Condé. The first begins in 1797 with the nobleman Dousika Traoré, whose sons are scattered by the spread of Islam, the slave trade and commerce. The family's history continues through the religious wars and colonial conquest of the nineteenth century."
+  },
+  "memed": {
+    "name": "Memed",
+    "text": "In the Taurus Mountains and the plains of southern Turkey, landowners known as aghas control whole villages. Memed, a poor boy who is mistreated by one of them, runs away with the girl he loves and becomes a brigand. Yaşar Kemal's novels draw on oral epic and folk legend, and combine outlaw adventure with detailed descriptions of landscape and peasant life."
+  },
+  "asian_saga": {
+    "name": "Asian Saga",
+    "text": "James Clavell's novels concern Europeans and Americans in Asia, from Japan in 1600 to Iran in 1979. The first written is set among prisoners of war in Changi during the Second World War. Many of the others are linked by the Struan family and its Hong Kong trading company, and all deal with commerce, power and misunderstanding between cultures."
+  },
+  "the_sympathizer": {
+    "name": "The Sympathizer",
+    "text": "The unnamed narrator, son of a Vietnamese mother and a French priest, is a captain in the South Vietnamese army and a spy for the communists. In the first novel he flees the fall of Saigon and continues to report on the exiles in California. The books combine spy story, crime and satire with arguments about colonialism, revolution and divided loyalty."
+  },
+  "cities_of_salt": {
+    "name": "Cities of Salt",
+    "text": "Abdul Rahman Munif's novels describe the transformation of an unnamed Gulf kingdom by the discovery of oil. The first begins in the 1930s, when Americans arrive at the oasis of Wadi al-Uyoun and its inhabitants are displaced, some of them to the new port of Harran. Told through a large cast, the series deals with labour, exile and the rise of a ruling dynasty."
+  },
+  "winnie_the_pooh": {
+    "name": "Winnie-the-Pooh",
+    "text": "Winnie-the-Pooh, a bear of very little brain, lives in the Hundred Acre Wood with Piglet, Eeyore, Owl, Rabbit and other animals based largely on the toys of Milne's son, Christopher Robin. The books are collections of short, self-contained stories about expeditions, misunderstandings and small worries, with verse and wordplay throughout. E.H. Shepard drew the original illustrations."
+  },
+  "arthur_less": {
+    "name": "Arthur Less",
+    "text": "Arthur Less is a minor American novelist approaching fifty when he accepts a string of odd literary invitations around the world to avoid his former partner's wedding. The comic novels follow his travels, in which missed connections, small humiliations and chance meetings lead him to look back on his work, his age and the men he has loved."
+  },
+  "todd_family": {
+    "name": "Todd Family",
+    "text": "The Todds are an English family living at Fox Corner, a house in the countryside outside London, in the first half of the twentieth century. The first novel follows Ursula Todd, who is born in 1910 and lives her life over and over with different outcomes. Her brother Teddy is the other main figure, and the Second World War and its effects are central."
+  },
+  "zones_of_thought": {
+    "name": "Zones of Thought",
+    "text": "In this space opera setting the galaxy is divided into zones that limit how fast ships can travel and how far minds and machines can develop, with Earth in one of the slow regions. The novels take place in different parts and eras of this galaxy. They concern human groups dealing with alien species, such as the Tines, whose packs each form a single mind."
+  },
+  "father_brown": {
+    "name": "Father Brown",
+    "text": "Father Brown is a short, plain-looking Catholic priest from Essex whose years of hearing confessions have taught him how criminals think. In these short stories he solves murders, thefts and seemingly supernatural events through intuition and moral reasoning. The reformed thief Flambeau often appears beside him."
+  },
+  "to_the_ends_of_the_earth": {
+    "name": "To the Ends of the Earth",
+    "text": "Edmund Talbot, a well-connected young Englishman, sails to Australia in the early nineteenth century on an old warship carrying passengers of every class. He records the voyage in a journal, beginning with the humiliation of an awkward clergyman. The novels follow the ship's slow passage south, and Talbot's assumptions about rank, duty and himself are tested on the way."
+  },
+  "blood_in_the_sun": {
+    "name": "Blood in the Sun",
+    "text": "Farah's thematically linked novels are set in Somalia between the Ogaden war of the 1970s and the eve of the state's collapse. Each has its own characters, starting with Askar, an orphan from the Ogaden raised by an Ethiopian woman named Misra. Orphans, foundlings and uncertain parentage recur throughout, and private questions of family and identity are set against national ones."
+  },
+  "the_golem_and_the_jinni": {
+    "name": "The Golem and the Jinni",
+    "text": "Chava, a golem made of clay, and Ahmad, a jinni released from a copper flask, both arrive in New York in 1899. She finds a place among the Jewish immigrants of the Lower East Side and he among the Syrians of Little Syria, each hiding what they are. The novels combine Jewish and Arab folklore with the history of the city's immigrant neighbourhoods."
+  },
+  "wormwood_trilogy": {
+    "name": "Wormwood Trilogy",
+    "text": "Rosewater is a Nigerian city that has grown up around a biodome formed by an alien organism, whose yearly opening heals the sick. The first novel is set in 2066 and follows Kaaro, a former thief with psychic abilities who works for a secret government agency. The books trace the relationship between the city, the Nigerian state and the alien presence beneath it."
+  },
+  "firefall": {
+    "name": "Firefall",
+    "text": "Late in the twenty-first century, thousands of alien probes appear above Earth at once, and a ship is sent to the edge of the solar system to find their source. Its crew are heavily modified humans led by a vampire, a predator species revived through genetics. The novels are hard science fiction about consciousness, free will and whether intelligence needs self-awareness."
+  },
+  "inspector_alan_grant": {
+    "name": "Inspector Alan Grant",
+    "text": "Alan Grant is a Scotland Yard inspector with an interest in faces and what they reveal about character. The novels, set in England and Scotland between the 1920s and the 1950s, vary in form: some are conventional murder inquiries, one sends him into a historical question from a hospital bed and another gives him only a minor part."
+  },
+  "children_of_time": {
+    "name": "Children of Time",
+    "text": "A project to seed distant planets with life goes wrong, and on one of them an engineered virus speeds the evolution of spiders where monkeys were intended. As they develop a society over many generations, a ship carrying the last humans searches for somewhere to live. The novels explore how different kinds of minds perceive, communicate and learn to coexist."
+  },
+  "easy_rawlins": {
+    "name": "Easy Rawlins",
+    "text": "Ezekiel \"Easy\" Rawlins is a Black Second World War veteran in Los Angeles who loses his factory job in 1948 and is paid to find a missing woman. He goes on to work as an unofficial investigator in Watts and beyond, often alongside his violent friend Mouse. The crime novels follow the city's racial and political history through the following decades."
+  },
+  "oxford_time_travel": {
+    "name": "Oxford Time Travel",
+    "text": "In the middle of the twenty-first century, historians at Oxford University use time travel to observe the past at first hand, under rules meant to prevent them from changing it. The novels follow different scholars sent to periods such as the fourteenth century, the Victorian age and the Second World War, where things go wrong. The tone ranges from tragedy to comedy."
+  },
+  "eilis_lacey": {
+    "name": "Eilis Lacey",
+    "text": "Eilis Lacey is a young woman from Enniscorthy, a small town in the south-east of Ireland, who emigrates to Brooklyn in the early 1950s because there is little work at home. The novels follow her life in America and her ties to the town she left. Tóibín writes in a restrained style, with attention to what his characters leave unsaid."
+  },
+  "the_country_girls_trilogy": {
+    "name": "The Country Girls Trilogy",
+    "text": "Caithleen Brady and Baba Brennan grow up in a village in the west of Ireland, are sent to a convent school and leave for Dublin in search of work, love and independence. The novels follow the two friends from adolescence into adulthood. Their frankness about sex and their criticism of religious and family authority led to their being banned in Ireland."
+  },
+  "harold_fry": {
+    "name": "Harold Fry",
+    "text": "Harold Fry, a retired man in Devon, goes out to post a letter to Queenie, a former colleague dying in a hospice in Berwick-upon-Tweed, and decides to walk there instead. The novels tell the story of this journey and what lies behind it from the points of view of Harold, Queenie and his wife Maureen. Regret, grief and long marriage are their main subjects."
+  },
+  "discworld": {
+    "name": "Discworld",
+    "text": "The Discworld is a flat world carried through space on the backs of four elephants, which stand on a giant turtle. The comic fantasy novels parody the conventions of the genre and satirise religion, politics and other subjects. Most stand alone, but several groups of characters return, including the wizard Rincewind, the witches of Lancre, Death and the City Watch of Ankh-Morpork."
+  },
+  "apu": {
+    "name": "Apu",
+    "text": "Apu is a boy growing up in a poor Brahmin family in a village in rural Bengal in the early twentieth century, close to his older sister Durga and drawn to the landscape around him. The novels follow him from childhood into adult life. They pay detailed attention to nature, poverty and the workings of a child's imagination, and Satyajit Ray adapted them for film."
+  },
+  "lew_archer": {
+    "name": "Lew Archer",
+    "text": "Lew Archer is a former policeman working as a private detective in Southern California. Hired for what look like simple cases, often a missing person, he usually finds that the crime has its roots in a family's past. The early novels follow the hard-boiled tradition of Hammett and Chandler, and the later ones give more weight to psychology and to relations between parents and children."
+  },
+  "legends_and_lattes": {
+    "name": "Legends & Lattes",
+    "text": "Viv, an orc mercenary tired of fighting, gives up her old life to open a coffee shop in the city of Thune, where hardly anyone has heard of the drink. The novels are cosy fantasy, with modest stakes and an interest in friendship, work and starting again. They share a world and some characters, and one goes back to Viv's earlier years."
+  },
+  "the_sparrow": {
+    "name": "The Sparrow",
+    "text": "When radio signals carrying music are picked up from a planet near Alpha Centauri, the Jesuits send a mission to meet the singers. Years later the priest and linguist Emilio Sandoz returns alone, physically and mentally damaged, and is questioned by his order. The novels use first contact to examine faith, suffering and the harm that good intentions can cause."
+  },
+  "ivan_chonkin": {
+    "name": "Ivan Chonkin",
+    "text": "Ivan Chonkin, a simple and unlucky private in the Red Army, is sent to guard a broken-down plane in a remote village in 1941 and then forgotten by his superiors. The satirical novels follow the growing trouble this causes among villagers, officers and the secret police. Voinovich's mockery of Soviet life kept them from being published in the Soviet Union for many years."
+  },
+  "heechee_saga": {
+    "name": "Heechee Saga",
+    "text": "The Heechee, a vanished alien species, have left behind an asteroid full of working spaceships that nobody fully understands. In the first novel Robinette Broadhead tells a computer psychiatrist about his time there as a prospector, taking flights with unknown destinations that could make him rich or kill him. The series follows his later life and the search for what became of the Heechee."
+  },
+  "three_men": {
+    "name": "Three Men",
+    "text": "The narrator J. and his friends George and Harris are middle-class Londoners who persuade themselves that they need a rest. The books describe their holidays, starting with a boating trip on the Thames with the dog Montmorency. The comedy comes from everyday mishaps and long digressions, interspersed with passages of local history and description."
+  },
+  "the_african_trilogy": {
+    "name": "The African Trilogy",
+    "text": "Achebe's novels portray Igbo life in south-eastern Nigeria from the arrival of British missionaries and officials in the late nineteenth century to the years before independence. The first is about Okonkwo, a respected wrestler and farmer in the village of Umuofia whose world changes under colonial rule. The books share themes and places, and some characters come from the same family."
+  },
+  "mythago_wood": {
+    "name": "Mythago Wood",
+    "text": "Ryhope Wood is a small patch of ancient woodland in Herefordshire that is far larger inside than its borders suggest. It creates mythagos, living figures from legend drawn from the minds of people nearby. The first novel follows Steven Huxley, who returns home after the Second World War to find his brother obsessed with the wood, and later books send other characters into it."
+  },
+  "umbrella_trilogy": {
+    "name": "Umbrella Trilogy",
+    "text": "Zack Busner is a psychiatrist who, in 1971, finds patients at a London mental hospital who may have been suffering from encephalitis lethargica for half a century. The novels link his career with the lives of others damaged by war, technology and institutions. They are written as streams of consciousness that switch between minds and periods with few breaks or signposts."
+  },
+  "robot": {
+    "name": "Robot",
+    "text": "Asimov's robot stories and novels are set in a future where every robot obeys the Three Laws of Robotics, which should prevent it from harming people. The early stories examine cases in which the laws produce unexpected behaviour. The novels are mostly detective stories that pair Elijah Baley, a policeman from an overcrowded Earth, with the humanlike robot R. Daneel Olivaw."
+  },
+  "charlie_bucket": {
+    "name": "Charlie Bucket",
+    "text": "Charlie Bucket lives in poverty with his family near the chocolate factory of the reclusive Willy Wonka. When he finds one of the golden tickets hidden in Wonka's chocolate bars, he and his Grandpa Joe are invited inside with a group of badly behaved children. The books are comic fantasies full of strange inventions, nonsense verse and grotesque punishments."
+  },
+  "mark_renton": {
+    "name": "Mark Renton",
+    "text": "Mark Renton and his friends Sick Boy, Spud and Begbie come from Leith in Edinburgh, where heroin, drink and petty crime shape much of their lives in the 1980s. The novels move between them at different ages, from their first use of heroin to middle age. Much of the narration is in Scots dialect, and its humour is dark and often obscene."
+  },
+  "thomas_mcnulty_and_john_cole": {
+    "name": "Thomas McNulty and John Cole",
+    "text": "Thomas McNulty, who has fled the Irish famine, meets John Cole in America as a boy, and the two become companions, lovers and soldiers in the wars of the mid-nineteenth century. The novels follow them and Winona, the Lakota girl they raise as a daughter. Barry tells the story through first-person narrators whose lyrical voices contrast with the violence around them."
+  },
+  "the_goblin_emperor": {
+    "name": "The Goblin Emperor",
+    "text": "Maia, the neglected half-goblin son of the elven emperor, inherits the throne when his father and brothers die in an airship crash. The first novel follows his attempts to rule decently at a court he does not understand. Later books, set in the same world, turn to Thara Celehar, a cleric who can speak with the dead and investigates on their behalf."
+  },
+  "the_don": {
+    "name": "The Don",
+    "text": "Grigory Melekhov, a young Cossack from a village on the Don, begins an affair with a neighbour's wife, Aksinya, in the last years before the First World War. Sholokhov follows him, his family and his community through war, revolution and civil war. The work combines village life and domestic drama with battle scenes and shows how political loyalties divided the Cossacks."
+  },
+  "don_tillman": {
+    "name": "Don Tillman",
+    "text": "Don Tillman is a genetics professor in Melbourne who runs his life by strict schedules and finds social conventions hard to follow. His search for a wife by questionnaire is interrupted by Rosie Jarman, who meets none of his criteria and wants help finding her biological father. Don narrates the romantic comedies himself, and much of the humour comes from his literal reasoning."
+  },
+  "ringworld": {
+    "name": "Ringworld",
+    "text": "The Ringworld is an artificial ring that circles a star, with a habitable inner surface millions of times larger than that of the Earth. Louis Wu, a bored two-hundred-year-old human, joins another human and a pair of aliens on an expedition to explore it. The novels examine the engineering of the structure, the many peoples who live there and the question of its builders."
+  },
+  "olive_kitteridge": {
+    "name": "Olive Kitteridge",
+    "text": "Olive Kitteridge is a retired mathematics teacher in Crosby, a fictional town on the coast of Maine, known for her blunt manner and quick temper. The books are made up of linked stories, some about Olive and her family and others in which she appears only briefly. Marriage, loneliness, ageing and the private troubles of small-town life are the main subjects."
+  },
+  "lucy_barton": {
+    "name": "Lucy Barton",
+    "text": "Lucy Barton is a writer in New York who grew up in severe poverty in Amgash, a small town in Illinois. The first book recalls a long hospital stay during which her mother came, after years without contact, to sit with her. The series returns to Lucy, her family and the people of her home town; memory and class are recurring themes."
+  },
+  "master_li_and_number_ten_ox": {
+    "name": "Master Li and Number Ten Ox",
+    "text": "Li Kao, an elderly scholar with a slight flaw in his character, and Number Ten Ox, a strong young peasant who tells the stories, solve mysteries in a fantastical version of ancient China. They first meet when Ox seeks help for the poisoned children of his village. The novels mix detective plots with Chinese folklore, invented legend and broad comedy."
+  },
+  "leatherstocking_tales": {
+    "name": "Leatherstocking Tales",
+    "text": "Natty Bumppo, a white hunter and scout raised partly among the Delaware, is known by names such as Hawkeye, Deerslayer and Leatherstocking. The historical novels follow him and his Mohican friend Chingachgook on the American frontier from the 1740s to the early nineteenth century, though they were not written in that order. Settlement and the displacement of Native peoples are central concerns."
+  },
+  "wilhelm_meister": {
+    "name": "Wilhelm Meister",
+    "text": "Wilhelm Meister is a merchant's son who neglects the family business for his love of the theatre and joins a company of travelling actors. Goethe's novels follow his education through work, love and the people he meets, and the first became a model for the Bildungsroman. The later part is looser in form, with tales and aphorisms set into the narrative."
+  },
+  "maya_angelous_autobiography": {
+    "name": "Maya Angelou's autobiography",
+    "text": "Angelou tells the story of her life from her childhood in Stamps, Arkansas, where she and her brother were raised by their grandmother under segregation. The volumes cover her years as a young mother, performer, writer and activist in the United States and abroad. They use techniques of fiction such as dialogue and scene, and deal with racism, motherhood, work and identity."
+  },
+  "levis_auschwitz_memoirs": {
+    "name": "Levi's Auschwitz memoirs",
+    "text": "Primo Levi, a young Jewish chemist from Turin, was arrested as a partisan in 1943 and deported to Auschwitz the following year. His memoirs describe daily life in the camp at Monowitz and the long journey home through Eastern Europe after its liberation. In restrained prose they observe how prisoners behaved and what the camp was designed to destroy in them."
+  },
+  "gorkys_autobiography": {
+    "name": "Gorky's autobiography",
+    "text": "Gorky describes his early life in provincial Russia in the 1870s and 1880s, starting with his father's death and his move to the house of his violent grandfather in Nizhny Novgorod. The volumes follow him through a series of poorly paid jobs and his education through books and chance acquaintances. They also portray the workers, tradespeople and wanderers he met along the Volga."
+  },
+  "frank_mccourt_memoirs": {
+    "name": "Frank McCourt memoirs",
+    "text": "Frank McCourt was born in Brooklyn to Irish immigrants who returned to Ireland during the Depression, and he grew up in the slums of Limerick with a father who drank his wages. His memoirs go from this childhood to his adult life in New York and his work as a schoolteacher. Humour is set against hardship throughout."
+  },
+  "nadezhda_mandelstams_memoirs": {
+    "name": "Nadezhda Mandelstam's memoirs",
+    "text": "Nadezhda Mandelstam was the wife of the poet Osip Mandelstam, who was arrested in 1934 after composing a poem about Stalin. Her memoirs describe their years of exile and persecution, her efforts to preserve his work by memorising it and the circle of writers around them, including Anna Akhmatova. They also analyse how fear and compromise shaped Soviet intellectual life."
+  },
+  "ginzburgs_gulag_memoirs": {
+    "name": "Ginzburg's gulag memoirs",
+    "text": "Eugenia Ginzburg was a teacher, journalist and loyal Communist Party member in Kazan when she was arrested in 1937 on false charges. Her memoirs cover her interrogation, solitary confinement and years in the labour camps of Kolyma. They record the fates of fellow prisoners, the poetry that sustained her and her changing view of the Soviet system."
+  },
+  "the_girl_with_all_the_gifts": {
+    "name": "The Girl with All the Gifts",
+    "text": "Britain has collapsed after a fungal infection turned most people into mindless, flesh-eating \"hungries\". The first novel follows Melanie, a clever child kept under guard at an army base, where she and other unusual children are taught and studied. The books share this setting at different times and follow small groups of scientists, soldiers and children across dangerous country."
+  },
+  "joe_lampton": {
+    "name": "Joe Lampton",
+    "text": "Joe Lampton, an ambitious young man from a poor industrial town in the north of England, takes a post at the town hall in wealthier Warley after the Second World War. He sets out to rise in society and is torn between a rich man's daughter and an older married woman. The novels examine class, money and what social success costs him."
   }
 }
