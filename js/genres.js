@@ -52,6 +52,18 @@ export function booksIn(db, id) {
   return { main, minor };
 }
 
+// how many books have each genre (or one of its sub-genres) as a genre, for all genres in one pass:
+// the Genres page needs every count, and booksIn once per genre gets slow as the catalogue grows
+export function mainCounts(db) {
+  const counts = {};
+  for (const book of db.books) {
+    const ids = new Set();
+    for (const tag of book.primary) for (let g = tag; g; g = db.genreById[g]?.parent) ids.add(g);
+    for (const id of ids) counts[id] = (counts[id] || 0) + 1;
+  }
+  return counts;
+}
+
 // "Comedy is writing meant to amuse. Its forms..." -> "Comedy is writing meant to amuse."
 export function firstSentence(text) {
   const match = String(text || "").match(/^.*?[.!?](?=\s|$)/);
