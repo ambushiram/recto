@@ -1602,5 +1602,173 @@
   "highway_59": {
     "name": "Highway 59",
     "text": "Crime novels by Attica Locke about Darren Mathews, a Black Texas Ranger working along the highway that runs through East Texas. His cases involve killings and disappearances in small towns with a long history of racial violence. His loyalty to the badge, his drinking and his difficult mother complicate each investigation."
+  },
+  "inspector_b_rlach": {
+    "name": "Inspector Bärlach",
+    "text": "Two short crime novels by Friedrich Dürrenmatt about Hans Bärlach, an ageing police inspector in Bern who is seriously ill. In the first he sets one criminal against another; in the second he enters a clinic to confront a doctor he suspects of crimes in a concentration camp. Both ask whether justice can be done outside the law."
+  },
+  "danzig_trilogy": {
+    "name": "Danzig Trilogy",
+    "text": "Three novels by Günter Grass set in and around Danzig, the author's home city, before, during and after the Nazi years. Each has a different narrator and tone, and some characters and places return. Together they deal with German guilt, childhood under dictatorship and how the past is remembered or avoided."
+  },
+  "harlem_detective": {
+    "name": "Harlem Detective",
+    "text": "Crime novels by Chester Himes about Coffin Ed Johnson and Grave Digger Jones, two Black police detectives working in Harlem in the 1950s and 1960s. The cases involve swindles, murders and missing money, told with violence and absurd comedy. The later books turn more openly to racism, protest and political anger. The last was left unfinished."
+  },
+  "broken_shore": {
+    "name": "Broken Shore",
+    "text": "Two Australian crime novels by Peter Temple. In the first, detective Joe Cashin investigates the killing of a rich old man in a coastal town where suspicion falls on Aboriginal teenagers. In the second, the Melbourne homicide head Stephen Villani works on two cases while his family and the state around him come apart."
+  },
+  "kiyoshi_mitarai": {
+    "name": "Kiyoshi Mitarai",
+    "text": "Japanese detective novels by Soji Shimada about Kiyoshi Mitarai, an astrologer with little patience who solves murders that appear impossible. The puzzles depend on strange buildings, missing bodies and unusual methods, and the reader is given the clues before the solution. The books helped bring back the classic puzzle mystery in Japan."
+  },
+  "cordelia_gray": {
+    "name": "Cordelia Gray",
+    "text": "Two detective novels by P.D. James about Cordelia Gray, a young woman who inherits a failing detective agency in London. In the first she looks into the death of a student in Cambridge; in the second she is hired to protect an actress on a private island. She is inexperienced, stubborn and often underestimated."
+  },
+  "the_exorcist": {
+    "name": "The Exorcist",
+    "text": "Horror novels by William Peter Blatty about demonic possession and faith. The first follows a mother who turns to two priests when her young daughter begins to change. The second takes place years later and follows Lieutenant Kinderman, the detective from the first book, through a set of murders that seem to be the work of a dead killer."
+  },
+  "ring": {
+    "name": "Ring",
+    "text": "Horror and science fiction by Koji Suzuki that begins with a videotape whose viewers die a week after watching it. A journalist tries to find where the tape came from. Later books move from ghost story towards genetics and virtual worlds and change the meaning of what came before. One volume collects stories about side characters."
+  },
+  "the_third_reich_trilogy": {
+    "name": "The Third Reich Trilogy",
+    "text": "A history of Nazi Germany in three volumes by the British historian Richard J. Evans. The first explains how the Nazis came to power, the second covers their rule in peacetime, and the third the war and the murder of the European Jews. The books combine political history with diaries and letters from ordinary people."
+  },
+  "nazi_germany_and_the_jews": {
+    "name": "Nazi Germany and the Jews",
+    "text": "A two-volume history by Saul Friedländer of the persecution and murder of the Jews of Europe. The first covers the years from 1933 to the start of the war, the second the years of extermination. Friedländer sets the decisions of the perpetrators beside the diaries and letters of the victims."
+  },
+  "ch_ri": {
+    "name": "Chéri",
+    "text": "Two short novels by Colette about Fred Peloux, known as Chéri, and Léa, a courtesan twice his age. The first follows the end of their long affair when he marries a younger woman. The second takes place after the First World War, when he has come home and can find no place in the new life around him."
+  },
+  "the_notebook_trilogy": {
+    "name": "The Notebook Trilogy",
+    "text": "Three short novels by Ágota Kristóf about twin brothers left with their grandmother near the border of an unnamed country at war. The first is written in the boys' own flat, exact sentences. The next two follow their separation and put in doubt what the earlier books said about them."
+  },
+  "ostap_bender": {
+    "name": "Ostap Bender",
+    "text": "Two satirical novels by Ilya Ilf and Evgeny Petrov about Ostap Bender, a cheerful swindler in the Soviet Union of the 1920s and 1930s. In the first he hunts for jewels hidden in a set of chairs; in the second he pursues a secret millionaire. Both make fun of officials, writers, former nobles and greed."
+  },
+  "the_seven_madmen": {
+    "name": "The Seven Madmen",
+    "text": "Two novels by Roberto Arlt set in Buenos Aires around 1929, telling one continuous story. Remo Erdosain, caught stealing from his employer, joins a group led by the Astrologer, who plans a revolution paid for by brothels. The second book follows the plot to its end. They are important early works of Argentine urban fiction."
+  },
+  "capitalism_and_schizophrenia": {
+    "name": "Capitalism and Schizophrenia",
+    "text": "Two works of philosophy by Gilles Deleuze and Félix Guattari. The first attacks psychoanalysis and argues that desire is a productive force that capitalism both releases and controls. The second is a set of loosely connected essays on language, politics, music and nature, and introduces the idea of the rhizome. Both are difficult and much discussed."
+  },
+  "simone_de_beauvoirs_autobiography": {
+    "name": "Simone de Beauvoir's autobiography",
+    "text": "The memoirs of the French philosopher Simone de Beauvoir in four volumes, from her strict Catholic childhood in Paris to old age. They cover her studies, her life with Jean-Paul Sartre, the German occupation, her books and her political work. The later volumes deal with Algeria, travel, ageing and the deaths of friends."
+  },
+  "the_space_merchants": {
+    "name": "The Space Merchants",
+    "text": "Satirical science fiction about a future run by advertising agencies. The first novel, by Frederik Pohl and C.M. Kornbluth, follows an advertising man told to sell people on moving to Venus. The second, written by Pohl alone decades later, returns to the same world and to its rivalry with the settlers on Venus."
+  },
+  "the_light_ages": {
+    "name": "The Light Ages",
+    "text": "Two fantasy novels by Ian R. MacLeod set in an England where a magical substance called aether has powered industry for centuries. Guilds control society, and people changed by aether are shut away. The first follows a boy from a northern mining town to London; the second takes place generations later, as the country moves towards civil war."
+  },
+  "red_riding_quartet": {
+    "name": "Red Riding Quartet",
+    "text": "Four crime novels by David Peace set in Yorkshire between 1974 and 1983, around the hunt for the Yorkshire Ripper. Journalists, policemen and a lawyer look into child murders and run into a corrupt police force. The style is broken and repetitive, close to the thoughts of narrators who are falling apart."
+  },
+  "marseilles_trilogy": {
+    "name": "Marseilles Trilogy",
+    "text": "Crime novels by Jean-Claude Izzo about Fabio Montale, a policeman from the immigrant districts of Marseilles who leaves the force. He looks into the deaths of friends and strangers and comes up against the Mafia, the far right and corrupt officials. Food, music and the city itself take up much of the books."
+  },
+  "laidlaw": {
+    "name": "Laidlaw",
+    "text": "Crime novels by William McIlvanney about Jack Laidlaw, a Glasgow detective who reads philosophy and cannot accept easy judgements of the people he arrests. The cases are a murdered young woman, a dead vagrant and the death of his own brother. The series is often named as the start of Scottish crime fiction."
+  },
+  "palliser": {
+    "name": "Palliser",
+    "text": "Six novels by Anthony Trollope about politics and marriage among the Victorian upper class. Plantagenet Palliser, a dutiful politician, and his lively wife Glencora appear in all of them, sometimes at the centre and sometimes at the edge. Other storylines follow the Irish member of parliament Phineas Finn and the dishonest widow Lizzie Eustace."
+  },
+  "sanyan": {
+    "name": "Sanyan",
+    "text": "Three collections of Chinese stories gathered and rewritten by Feng Menglong in the 1620s, with 40 stories in each. They are written in the spoken language of their time and are about merchants, courtesans, monks, officials and ghosts. Many end with a moral, though the stories are often more sympathetic to people than their morals suggest."
+  },
+  "flood": {
+    "name": "Flood",
+    "text": "Science fiction by Stephen Baxter in which the sea rises until no land is left. The first novel follows a group of former hostages through the decades as countries disappear under water. The second follows the people chosen to leave on a starship, and the conflicts of a small crew on a very long journey."
+  },
+  "the_last_policeman": {
+    "name": "The Last Policeman",
+    "text": "Mystery novels by Ben H. Winters set in the last months before an asteroid hits the Earth. Hank Palace, a young detective in New Hampshire, goes on investigating cases while people around him leave their jobs, join cults or kill themselves. Each book is closer to the impact, and society has broken down further."
+  },
+  "spellshop": {
+    "name": "Spellshop",
+    "text": "Romantic fantasy novels by Sarah Beth Durst set in an island empire where only a few people may use magic. In the first, a librarian flees a burning city with forbidden spellbooks and opens a jam shop. In the second, a woman punished for casting a spell ends up among magical greenhouses. Stakes are small and the tone is gentle."
+  },
+  "regency_faerie_tales": {
+    "name": "Regency Faerie Tales",
+    "text": "Fantasy romances by Olivia Atwater set in Regency England, where faeries interfere in human lives. Each book has a different heroine: a young woman who has lost half her soul, a housemaid who makes a bargain, and a magician's ward looking into strange deaths. They also deal with class, workhouses and poverty."
+  },
+  "the_cat_who_saved_books": {
+    "name": "The Cat Who Saved Books",
+    "text": "Japanese novels by Sosuke Natsukawa in which a talking tabby cat asks for help in rescuing books. In the first, a shy teenager who has inherited his grandfather's bookshop goes into strange labyrinths and argues with people who mistreat books. In the second, a girl with asthma looks into volumes missing from her library."
+  },
+  "a_study_in_drowning": {
+    "name": "A Study in Drowning",
+    "text": "Fantasy novels by Ava Reid about Effy Sayre, a student at a university that does not admit women to study literature. In the first she goes to the crumbling house of a dead national author and doubts his authorship. In the second she returns to university with her companion Preston. Both deal with abuse, myth and mental illness."
+  },
+  "bride": {
+    "name": "Bride",
+    "text": "Paranormal romances by Ali Hazelwood set in a world where humans, vampyres and werewolves live under uneasy treaties. The first follows a vampyre woman who enters a marriage of convenience with a werewolf leader. The second centres on a woman who is part human and part werewolf and has to rely on another pack for protection."
+  },
+  "a_certain_slant_of_light": {
+    "name": "A Certain Slant of Light",
+    "text": "Young adult novels by Laura Whitcomb about ghosts who can take over the bodies of the living. In the first, Helen, dead for more than a century, meets another spirit living in a teenage boy, and the two fall in love. The second goes back to the teenagers whose bodies were borrowed."
+  },
+  "graves_glen": {
+    "name": "Graves Glen",
+    "text": "Romantic comedies by Erin Sterling set in a small town in Georgia with a college of witchcraft. Each book pairs one of the local witches with a member of the Welsh family that founded the town, and a curse or a spell goes wrong. Old family quarrels and Halloween customs are part of the background."
+  },
+  "anna": {
+    "name": "Anna",
+    "text": "Young adult horror by Kendare Blake about Cas Lowood, a teenager who kills the dead with a knife inherited from his father. In the first book he goes to Ontario to deal with Anna, a ghost who murders everyone entering her house, and finds that she spares him. The second deals with what follows from that meeting."
+  },
+  "monsters_in_the_dark": {
+    "name": "Monsters in the Dark",
+    "text": "Dark romance by Pepper Winters about Tess, a young Australian woman who is kidnapped on holiday in Mexico and sold to Q, a rich Frenchman. The books follow the relationship between them and the traffickers who come after her. They contain captivity, violence and explicit sex."
+  },
+  "carries_story": {
+    "name": "Carrie's Story",
+    "text": "Erotic novels by Molly Weatherfield about Carrie, a well-read bicycle messenger in San Francisco who agrees to a relationship of dominance and submission. The first book follows her training up to an auction; the second continues with a year in the service of a new owner. The narrator is ironic and thinks about what she reads and does."
+  },
+  "plainsong": {
+    "name": "Plainsong",
+    "text": "Novels by Kent Haruf set in Holt, an invented small town on the plains of Colorado. The first two follow two old brothers who farm alone and take in a pregnant teenager, along with other families in the town. The third has mostly new characters around a dying shopkeeper. The prose is plain, and dialogue has no quotation marks."
+  },
+  "dalva": {
+    "name": "Dalva",
+    "text": "Two novels by Jim Harrison about the Northridge family, who are part Sioux and own land in Nebraska. In the first, Dalva returns to the family ranch and looks for the son she gave up as a girl, while a historian studies the diaries of her great-grandfather. The second retells and continues the story through five family members."
+  },
+  "anywhere_but_here": {
+    "name": "Anywhere but Here",
+    "text": "Novels by Mona Simpson about Ann, later called Mayan, and the parents who shaped her. The first follows her as a girl driven from Wisconsin to California by her restless mother, who wants her to become a star. In the second she is a medical student who spends her time and money searching for the Egyptian father who left."
+  },
+  "karen_memory": {
+    "name": "Karen Memory",
+    "text": "Steampunk adventures by Elizabeth Bear set in Rapid City, a gold rush port on the Pacific coast of North America. Karen, who works in a respectable brothel, tells the stories in her own dialect. In the first she faces a man with a device that controls minds; in the second, stage magicians and a spirit in the house."
+  },
+  "airborn": {
+    "name": "Airborn",
+    "text": "Young adult adventures by Kenneth Oppel set in an early twentieth century where large airships cross the oceans. Matt Cruse, a cabin boy at the start, and Kate de Vries, a rich girl who wants to be a scientist, look for unknown flying creatures, a lost ship and, in the last book, a way into space."
+  },
+  "the_wolf_gift_chronicles": {
+    "name": "The Wolf Gift Chronicles",
+    "text": "Fantasy novels by Anne Rice about Reuben Golding, a young journalist who is bitten in a mansion on the coast of northern California and becomes a wolf-like creature who can sense evil. He meets others of his kind who have lived for centuries. The books are concerned with conscience, faith and what to do with power."
+  },
+  "loop": {
+    "name": "Loop",
+    "text": "Illustrated books by the Swedish artist Simon Stålenhag about an alternative 1980s and 1990s on the islands west of Stockholm. A huge underground particle accelerator has left robots, strange machines and odd events in the countryside. Paintings are paired with short memories told by someone who grew up there. The second book is darker than the first."
   }
 }

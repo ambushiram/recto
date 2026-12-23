@@ -11875,5 +11875,869 @@
         "title": "Guide Me Home"
       }
     ]
+  },
+  {
+    "id": 402,
+    "slug": "inspector_b_rlach",
+    "name": "Inspector Bärlach",
+    "volumes": [
+      {
+        "book_id": 553,
+        "position": 1,
+        "title": "The Judge and His Hangman"
+      },
+      {
+        "book_id": 5783,
+        "position": 2,
+        "title": "Suspicion"
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "slug": "danzig_trilogy",
+    "name": "Danzig Trilogy",
+    "volumes": [
+      {
+        "book_id": 1226,
+        "position": 1,
+        "title": "The Tin Drum"
+      },
+      {
+        "book_id": 5966,
+        "position": 2,
+        "title": "Cat and Mouse"
+      },
+      {
+        "book_id": 5967,
+        "position": 3,
+        "title": "Dog Years"
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "slug": "harlem_detective",
+    "name": "Harlem Detective",
+    "volumes": [
+      {
+        "book_id": 6283,
+        "position": 1,
+        "title": "A Rage in Harlem"
+      },
+      {
+        "book_id": 6284,
+        "position": 2,
+        "title": "The Real Cool Killers"
+      },
+      {
+        "book_id": 6285,
+        "position": 3,
+        "title": "The Crazy Kill"
+      },
+      {
+        "book_id": 6286,
+        "position": 4,
+        "title": "The Big Gold Dream"
+      },
+      {
+        "book_id": 6287,
+        "position": 5,
+        "title": "All Shot Up"
+      },
+      {
+        "book_id": 6288,
+        "position": 6,
+        "title": "The Heat's On"
+      },
+      {
+        "book_id": 1290,
+        "position": 7,
+        "title": "Cotton Comes to Harlem"
+      },
+      {
+        "book_id": 6289,
+        "position": 8,
+        "title": "Blind Man with a Pistol"
+      },
+      {
+        "book_id": 6290,
+        "position": 9,
+        "title": "Plan B"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "slug": "broken_shore",
+    "name": "Broken Shore",
+    "volumes": [
+      {
+        "book_id": 1933,
+        "position": 1,
+        "title": "The Broken Shore"
+      },
+      {
+        "book_id": 5784,
+        "position": 2,
+        "title": "Truth"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "slug": "kiyoshi_mitarai",
+    "name": "Kiyoshi Mitarai",
+    "volumes": [
+      {
+        "book_id": 5762,
+        "position": 1,
+        "title": "The Tokyo Zodiac Murders"
+      },
+      {
+        "book_id": 5763,
+        "position": 2,
+        "title": "Murder in the Crooked House"
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "slug": "cordelia_gray",
+    "name": "Cordelia Gray",
+    "volumes": [
+      {
+        "book_id": 5766,
+        "position": 1,
+        "title": "An Unsuitable Job for a Woman"
+      },
+      {
+        "book_id": 5767,
+        "position": 2,
+        "title": "The Skull Beneath the Skin"
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "slug": "the_exorcist",
+    "name": "The Exorcist",
+    "volumes": [
+      {
+        "book_id": 5786,
+        "position": 1,
+        "title": "The Exorcist"
+      },
+      {
+        "book_id": 5787,
+        "position": 2,
+        "title": "Legion"
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "slug": "ring",
+    "name": "Ring",
+    "volumes": [
+      {
+        "book_id": 5796,
+        "position": 1,
+        "title": "Ring"
+      },
+      {
+        "book_id": 5797,
+        "position": 2,
+        "title": "Spiral"
+      },
+      {
+        "book_id": 5798,
+        "position": 3,
+        "title": "Loop"
+      },
+      {
+        "book_id": 5799,
+        "position": 4,
+        "title": "Birthday"
+      },
+      {
+        "book_id": 5800,
+        "position": 5,
+        "title": "S"
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "slug": "the_third_reich_trilogy",
+    "name": "The Third Reich Trilogy",
+    "volumes": [
+      {
+        "book_id": 5857,
+        "position": 1,
+        "title": "The Coming of the Third Reich"
+      },
+      {
+        "book_id": 5858,
+        "position": 2,
+        "title": "The Third Reich in Power"
+      },
+      {
+        "book_id": 5859,
+        "position": 3,
+        "title": "The Third Reich at War"
+      }
+    ]
+  },
+  {
+    "id": 411,
+    "slug": "nazi_germany_and_the_jews",
+    "name": "Nazi Germany and the Jews",
+    "volumes": [
+      {
+        "book_id": 5861,
+        "position": 1,
+        "title": "The Years of Persecution: Nazi Germany and the Jews, 1933-1939"
+      },
+      {
+        "book_id": 5862,
+        "position": 2,
+        "title": "The Years of Extermination: Nazi Germany and the Jews, 1939-1945"
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "slug": "ch_ri",
+    "name": "Chéri",
+    "volumes": [
+      {
+        "book_id": 5954,
+        "position": 1,
+        "title": "Chéri"
+      },
+      {
+        "book_id": 5955,
+        "position": 2,
+        "title": "The Last of Chéri"
+      }
+    ]
+  },
+  {
+    "id": 413,
+    "slug": "the_notebook_trilogy",
+    "name": "The Notebook Trilogy",
+    "volumes": [
+      {
+        "book_id": 5956,
+        "position": 1,
+        "title": "The Notebook"
+      },
+      {
+        "book_id": 5957,
+        "position": 2,
+        "title": "The Proof"
+      },
+      {
+        "book_id": 5958,
+        "position": 3,
+        "title": "The Third Lie"
+      }
+    ]
+  },
+  {
+    "id": 414,
+    "slug": "ostap_bender",
+    "name": "Ostap Bender",
+    "volumes": [
+      {
+        "book_id": 5980,
+        "position": 1,
+        "title": "The Twelve Chairs"
+      },
+      {
+        "book_id": 5981,
+        "position": 2,
+        "title": "The Little Golden Calf"
+      }
+    ]
+  },
+  {
+    "id": 415,
+    "slug": "the_seven_madmen",
+    "name": "The Seven Madmen",
+    "volumes": [
+      {
+        "book_id": 5987,
+        "position": 1,
+        "title": "The Seven Madmen"
+      },
+      {
+        "book_id": 5988,
+        "position": 2,
+        "title": "The Flamethrowers"
+      }
+    ]
+  },
+  {
+    "id": 416,
+    "slug": "capitalism_and_schizophrenia",
+    "name": "Capitalism and Schizophrenia",
+    "volumes": [
+      {
+        "book_id": 6128,
+        "position": 1,
+        "title": "Anti-Oedipus"
+      },
+      {
+        "book_id": 6129,
+        "position": 2,
+        "title": "A Thousand Plateaus"
+      }
+    ]
+  },
+  {
+    "id": 417,
+    "slug": "simone_de_beauvoirs_autobiography",
+    "name": "Simone de Beauvoir's autobiography",
+    "volumes": [
+      {
+        "book_id": 6203,
+        "position": 1,
+        "title": "Memoirs of a Dutiful Daughter"
+      },
+      {
+        "book_id": 6204,
+        "position": 2,
+        "title": "The Prime of Life"
+      },
+      {
+        "book_id": 6205,
+        "position": 3,
+        "title": "Force of Circumstance"
+      },
+      {
+        "book_id": 6206,
+        "position": 4,
+        "title": "All Said and Done"
+      }
+    ]
+  },
+  {
+    "id": 418,
+    "slug": "the_space_merchants",
+    "name": "The Space Merchants",
+    "volumes": [
+      {
+        "book_id": 6247,
+        "position": 1,
+        "title": "The Space Merchants"
+      },
+      {
+        "book_id": 6248,
+        "position": 2,
+        "title": "The Merchants' War"
+      }
+    ]
+  },
+  {
+    "id": 419,
+    "slug": "the_light_ages",
+    "name": "The Light Ages",
+    "volumes": [
+      {
+        "book_id": 6275,
+        "position": 1,
+        "title": "The Light Ages"
+      },
+      {
+        "book_id": 6276,
+        "position": 2,
+        "title": "The House of Storms"
+      }
+    ]
+  },
+  {
+    "id": 420,
+    "slug": "red_riding_quartet",
+    "name": "Red Riding Quartet",
+    "volumes": [
+      {
+        "book_id": 6291,
+        "position": 1,
+        "title": "Nineteen Seventy-Four"
+      },
+      {
+        "book_id": 6292,
+        "position": 2,
+        "title": "Nineteen Seventy-Seven"
+      },
+      {
+        "book_id": 6293,
+        "position": 3,
+        "title": "Nineteen Eighty"
+      },
+      {
+        "book_id": 6294,
+        "position": 4,
+        "title": "Nineteen Eighty-Three"
+      }
+    ]
+  },
+  {
+    "id": 421,
+    "slug": "marseilles_trilogy",
+    "name": "Marseilles Trilogy",
+    "volumes": [
+      {
+        "book_id": 6295,
+        "position": 1,
+        "title": "Total Chaos"
+      },
+      {
+        "book_id": 6296,
+        "position": 2,
+        "title": "Chourmo"
+      },
+      {
+        "book_id": 6297,
+        "position": 3,
+        "title": "Solea"
+      }
+    ]
+  },
+  {
+    "id": 422,
+    "slug": "laidlaw",
+    "name": "Laidlaw",
+    "volumes": [
+      {
+        "book_id": 6298,
+        "position": 1,
+        "title": "Laidlaw"
+      },
+      {
+        "book_id": 6299,
+        "position": 2,
+        "title": "The Papers of Tony Veitch"
+      },
+      {
+        "book_id": 6300,
+        "position": 3,
+        "title": "Strange Loyalties"
+      }
+    ]
+  },
+  {
+    "id": 423,
+    "slug": "palliser",
+    "name": "Palliser",
+    "volumes": [
+      {
+        "book_id": 6301,
+        "position": 1,
+        "title": "Can You Forgive Her?"
+      },
+      {
+        "book_id": 6302,
+        "position": 2,
+        "title": "Phineas Finn"
+      },
+      {
+        "book_id": 6303,
+        "position": 3,
+        "title": "The Eustace Diamonds"
+      },
+      {
+        "book_id": 6304,
+        "position": 4,
+        "title": "Phineas Redux"
+      },
+      {
+        "book_id": 6305,
+        "position": 5,
+        "title": "The Prime Minister"
+      },
+      {
+        "book_id": 6306,
+        "position": 6,
+        "title": "The Duke's Children"
+      }
+    ]
+  },
+  {
+    "id": 424,
+    "slug": "sanyan",
+    "name": "Sanyan",
+    "volumes": [
+      {
+        "book_id": 6307,
+        "position": 1,
+        "title": "Stories Old and New"
+      },
+      {
+        "book_id": 6308,
+        "position": 2,
+        "title": "Stories to Caution the World"
+      },
+      {
+        "book_id": 6309,
+        "position": 3,
+        "title": "Stories to Awaken the World"
+      }
+    ]
+  },
+  {
+    "id": 425,
+    "slug": "flood",
+    "name": "Flood",
+    "volumes": [
+      {
+        "book_id": 6334,
+        "position": 1,
+        "title": "Flood"
+      },
+      {
+        "book_id": 6335,
+        "position": 2,
+        "title": "Ark"
+      }
+    ]
+  },
+  {
+    "id": 426,
+    "slug": "the_last_policeman",
+    "name": "The Last Policeman",
+    "volumes": [
+      {
+        "book_id": 6337,
+        "position": 1,
+        "title": "The Last Policeman"
+      },
+      {
+        "book_id": 6338,
+        "position": 2,
+        "title": "Countdown City"
+      },
+      {
+        "book_id": 6339,
+        "position": 3,
+        "title": "World of Trouble"
+      }
+    ]
+  },
+  {
+    "id": 427,
+    "slug": "spellshop",
+    "name": "Spellshop",
+    "volumes": [
+      {
+        "book_id": 6340,
+        "position": 1,
+        "title": "The Spellshop"
+      },
+      {
+        "book_id": 6341,
+        "position": 2,
+        "title": "The Enchanted Greenhouse"
+      }
+    ]
+  },
+  {
+    "id": 428,
+    "slug": "regency_faerie_tales",
+    "name": "Regency Faerie Tales",
+    "volumes": [
+      {
+        "book_id": 6342,
+        "position": 1,
+        "title": "Half a Soul"
+      },
+      {
+        "book_id": 6343,
+        "position": 2,
+        "title": "Ten Thousand Stitches"
+      },
+      {
+        "book_id": 6344,
+        "position": 3,
+        "title": "Longshadow"
+      }
+    ]
+  },
+  {
+    "id": 429,
+    "slug": "the_cat_who_saved_books",
+    "name": "The Cat Who Saved Books",
+    "volumes": [
+      {
+        "book_id": 6352,
+        "position": 1,
+        "title": "The Cat Who Saved Books"
+      },
+      {
+        "book_id": 6353,
+        "position": 2,
+        "title": "The Cat Who Saved the Library"
+      }
+    ]
+  },
+  {
+    "id": 430,
+    "slug": "a_study_in_drowning",
+    "name": "A Study in Drowning",
+    "volumes": [
+      {
+        "book_id": 6359,
+        "position": 1,
+        "title": "A Study in Drowning"
+      },
+      {
+        "book_id": 6360,
+        "position": 2,
+        "title": "A Theory of Dreaming"
+      }
+    ]
+  },
+  {
+    "id": 431,
+    "slug": "bride",
+    "name": "Bride",
+    "volumes": [
+      {
+        "book_id": 6367,
+        "position": 1,
+        "title": "Bride"
+      },
+      {
+        "book_id": 6368,
+        "position": 2,
+        "title": "Mate"
+      }
+    ]
+  },
+  {
+    "id": 432,
+    "slug": "a_certain_slant_of_light",
+    "name": "A Certain Slant of Light",
+    "volumes": [
+      {
+        "book_id": 6370,
+        "position": 1,
+        "title": "A Certain Slant of Light"
+      },
+      {
+        "book_id": 6371,
+        "position": 2,
+        "title": "Under the Light"
+      }
+    ]
+  },
+  {
+    "id": 433,
+    "slug": "graves_glen",
+    "name": "Graves Glen",
+    "volumes": [
+      {
+        "book_id": 6372,
+        "position": 1,
+        "title": "The Ex Hex"
+      },
+      {
+        "book_id": 6373,
+        "position": 2,
+        "title": "The Kiss Curse"
+      },
+      {
+        "book_id": 6374,
+        "position": 3,
+        "title": "The Wedding Witch"
+      }
+    ]
+  },
+  {
+    "id": 434,
+    "slug": "anna",
+    "name": "Anna",
+    "volumes": [
+      {
+        "book_id": 6375,
+        "position": 1,
+        "title": "Anna Dressed in Blood"
+      },
+      {
+        "book_id": 6376,
+        "position": 2,
+        "title": "Girl of Nightmares"
+      }
+    ]
+  },
+  {
+    "id": 435,
+    "slug": "monsters_in_the_dark",
+    "name": "Monsters in the Dark",
+    "volumes": [
+      {
+        "book_id": 6381,
+        "position": 1,
+        "title": "Tears of Tess"
+      },
+      {
+        "book_id": 6382,
+        "position": 2,
+        "title": "Quintessentially Q"
+      },
+      {
+        "book_id": 6383,
+        "position": 3,
+        "title": "Twisted Together"
+      }
+    ]
+  },
+  {
+    "id": 436,
+    "slug": "carries_story",
+    "name": "Carrie's Story",
+    "volumes": [
+      {
+        "book_id": 6387,
+        "position": 1,
+        "title": "Carrie's Story"
+      },
+      {
+        "book_id": 6388,
+        "position": 2,
+        "title": "Safe Word"
+      }
+    ]
+  },
+  {
+    "id": 437,
+    "slug": "plainsong",
+    "name": "Plainsong",
+    "volumes": [
+      {
+        "book_id": 6394,
+        "position": 1,
+        "title": "Plainsong"
+      },
+      {
+        "book_id": 6395,
+        "position": 2,
+        "title": "Eventide"
+      },
+      {
+        "book_id": 6396,
+        "position": 3,
+        "title": "Benediction"
+      }
+    ]
+  },
+  {
+    "id": 438,
+    "slug": "dalva",
+    "name": "Dalva",
+    "volumes": [
+      {
+        "book_id": 6397,
+        "position": 1,
+        "title": "Dalva"
+      },
+      {
+        "book_id": 6398,
+        "position": 2,
+        "title": "The Road Home"
+      }
+    ]
+  },
+  {
+    "id": 439,
+    "slug": "anywhere_but_here",
+    "name": "Anywhere but Here",
+    "volumes": [
+      {
+        "book_id": 6412,
+        "position": 1,
+        "title": "Anywhere but Here"
+      },
+      {
+        "book_id": 6413,
+        "position": 2,
+        "title": "The Lost Father"
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "slug": "karen_memory",
+    "name": "Karen Memory",
+    "volumes": [
+      {
+        "book_id": 6429,
+        "position": 1,
+        "title": "Karen Memory"
+      },
+      {
+        "book_id": 6430,
+        "position": 2,
+        "title": "Stone Mad"
+      }
+    ]
+  },
+  {
+    "id": 441,
+    "slug": "airborn",
+    "name": "Airborn",
+    "volumes": [
+      {
+        "book_id": 6431,
+        "position": 1,
+        "title": "Airborn"
+      },
+      {
+        "book_id": 6432,
+        "position": 2,
+        "title": "Skybreaker"
+      },
+      {
+        "book_id": 6433,
+        "position": 3,
+        "title": "Starclimber"
+      }
+    ]
+  },
+  {
+    "id": 442,
+    "slug": "the_wolf_gift_chronicles",
+    "name": "The Wolf Gift Chronicles",
+    "volumes": [
+      {
+        "book_id": 6435,
+        "position": 1,
+        "title": "The Wolf Gift"
+      },
+      {
+        "book_id": 6436,
+        "position": 2,
+        "title": "The Wolves of Midwinter"
+      }
+    ]
+  },
+  {
+    "id": 443,
+    "slug": "loop",
+    "name": "Loop",
+    "volumes": [
+      {
+        "book_id": 6449,
+        "position": 1,
+        "title": "Tales from the Loop"
+      },
+      {
+        "book_id": 6450,
+        "position": 2,
+        "title": "Things from the Flood"
+      }
+    ]
   }
 ]
