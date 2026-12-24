@@ -1,9 +1,11 @@
 // layout.js - the header every page shares: wordmark, navigation, site search, phone menu.
 // Each page has <div id="header" data-page="..."></div>; this fills it in.
 
+import "./first-screen.js";
 import { loadData } from "./data.js";
 import { esc, slugify, bookUrl, seriesUrl, authorUrl, searchItems } from "./ui.js";
 import { startGate, showWelcome, welcomeOnce } from "./gate.js";
+import { mayBeSignedIn, nameAtSignUp } from "./session.js";
 
 const PAGES = [
   ["index.html", "Home", "home"],
@@ -110,15 +112,18 @@ export function renderHeader() {
 // "Sign in" becomes the reader's username once they're signed in. Loaded separately, so the
 // rest of the site keeps working even if the account service can't be reached.
 async function setUpAccount() {
+  if (!mayBeSignedIn()) return;
   try {
+    const show = name => {
+      for (const id of ["account-link", "account-link-menu"]) {
+        const a = document.getElementById(id), label = a.querySelector(".label") || a;
+        if (label.textContent !== (name || "Sign in")) label.textContent = name || "Sign in";
+        a.href = name ? `profile.html?u=${encodeURIComponent(name)}` : "account.html";
+      }
+    };
+    show(nameAtSignUp());
     const { myProfile } = await import("./auth.js");
-    const me = await myProfile();
-    if (!me) return;
-    for (const id of ["account-link", "account-link-menu"]) {
-      const a = document.getElementById(id);
-      (a.querySelector(".label") || a).textContent = me.username;
-      a.href = `profile.html?u=${encodeURIComponent(me.username)}`;
-    }
+    show((await myProfile())?.username);
   } catch (error) {
     console.warn("Account service not reachable:", error);
   }
@@ -180,6 +185,8 @@ function setUpSearch() {
 export { slugify };
 
 // installable app: the service worker (docs/sw.js) keeps visited pages for offline use
+// (set up once the page has loaded, so it doesn't compete with a first visit's own work)
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});   // the site works without it
+  const setUp = () => navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});   // the site works without it
+  if (document.readyState === "complete") setUp(); else addEventListener("load", setUp);
 }

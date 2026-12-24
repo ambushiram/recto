@@ -1,9 +1,9 @@
 // ratings.js - reading and saving ratings, and the half-star widget.
 // Stars are stored as 1-10 (half stars); shown as 0.5-5.
 
-import { supabase, myProfile } from "./auth.js";
+import { supabase, myProfile, myId } from "./auth.js";
+export { MIN_RATINGS } from "./score.js";
 
-export const MIN_RATINGS = 5;   // a book shows its score once it has this many ratings
 export const asStars = n => (n / 2).toFixed(1).replace(/\.0$/, "");   // 7 -> "3.5", 8 -> "4"
 
 export async function bookStats(bookId) {
@@ -13,10 +13,10 @@ export async function bookStats(bookId) {
 }
 
 export async function myRating(bookId) {
-  const me = await myProfile();
-  if (!me) return null;
+  const id = await myId();
+  if (!id) return null;
   const { data, error } = await supabase.from("ratings").select("stars")
-    .eq("user_id", me.id).eq("book_id", bookId).maybeSingle();
+    .eq("user_id", id).eq("book_id", bookId).maybeSingle();
   if (error) throw error;
   return data ? data.stars : null;
 }
@@ -32,8 +32,8 @@ export async function setRating(bookId, stars) {
 // ---------- want to read: a private list (supabase/update-want-to-read.sql) ----------
 // is this book on the signed-in reader's list? (throws if the table isn't there yet)
 export async function isWanted(bookId) {
-  const me = await myProfile();
-  const { data, error } = await supabase.from("want_to_read").select("book_id").eq("user_id", me.id).eq("book_id", bookId).maybeSingle();
+  const id = await myId();
+  const { data, error } = await supabase.from("want_to_read").select("book_id").eq("user_id", id).eq("book_id", bookId).maybeSingle();
   if (error) throw error;
   return !!data;
 }
@@ -46,8 +46,8 @@ export async function setWanted(bookId, on) {
 }
 // the signed-in reader's whole list, newest first
 export async function wantList() {
-  const me = await myProfile();
-  const { data, error } = await supabase.from("want_to_read").select("book_id, created_at").eq("user_id", me.id).order("created_at", { ascending: false });
+  const id = await myId();
+  const { data, error } = await supabase.from("want_to_read").select("book_id, created_at").eq("user_id", id).order("created_at", { ascending: false });
   if (error) throw error;
   return data || [];
 }
@@ -68,14 +68,6 @@ export async function allRows(query) {
 export async function ratingsOf(userId) {
   return allRows((from, to) => supabase.from("ratings").select("book_id, stars, updated_at")
     .eq("user_id", userId).order("updated_at", { ascending: false }).order("book_id").range(from, to));
-}
-
-// "3.9 from 12 ratings" / "Not enough ratings yet (2)" / "No ratings yet"
-export function scoreText(stats) {
-  const n = stats ? stats.rating_count : 0;
-  if (!n) return "No ratings yet";
-  if (n < MIN_RATINGS) return `Not enough ratings yet (${n} so far)`;
-  return `<b class="num">${Number(stats.score).toFixed(2)}</b> <span class="muted">from ${n} ratings</span>`;
 }
 
 // read-only stars, e.g. on profiles

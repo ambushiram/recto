@@ -23,6 +23,11 @@ export function myProfile() {
   })();
   return cached;
 }
+// just the signed-in reader's id (null when signed out), known without asking the server
+export async function myId() {
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.user.id ?? null;
+}
 export function forgetProfile() { cached = undefined; }
 
 export async function usernameFree(name) {

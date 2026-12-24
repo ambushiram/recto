@@ -7,11 +7,18 @@ import { lineage } from "./engine.js";
 const SHORT_FORMS = new Set(["novella", "short_stories", "play", "picture_book", "poetry"]);
 const isShort = b => b.forms.some(f => SHORT_FORMS.has(f));
 
+let file = null;   // start.json, being fetched or there
+export function loadStartFile() {
+  file ??= fetch(dataUrl("start.json")).then(response => response.ok ? response.json() : null, () => null);
+  return file;
+}
+
 export async function loadStart(db) {
-  const response = await fetch(dataUrl("start.json"));
-  if (!response.ok) throw new Error("Couldn't load the Start here books.");
-  const start = await response.json();
+  const start = await loadStartFile();
+  if (!start) { file = null; throw new Error("Couldn't load the Start here books."); }
   TAG_CACHE.db = db;
+  // the site's copy brings the books' taglines (scripts/common.py site_start)
+  for (const [slug, tagline] of Object.entries(start.taglines || {})) if (db.bySlug[slug]) db.bySlug[slug].tagline = tagline;
   const pick = slugs => [...new Set(slugs)].map(s => db.bySlug[s]).filter(Boolean);   // unscored books are skipped
   return { shelf: pick(start.shelf || []), pool: pick([...(start.shelf || []), ...(start.pool || [])]) };
 }

@@ -111,20 +111,21 @@ export function prepare(books, genres, series) {
     tagList: book => tagNumbers(book, chains.linked),
     metricList: book => scoreNumbers(book.metrics),
   };
-  const shared = {};
-  for (const [name, make] of Object.entries(lazy)) Object.defineProperty(shared, name, {
-    get() {
-      const value = make(this);
-      Object.defineProperty(this, name, { value, writable: true, configurable: true, enumerable: true });
-      return value;
-    },
-  });
+  // data.js makes books that share a prototype, so these go there once; plain objects (tests) get one too
+  const made = books.length ? Object.getPrototypeOf(books[0]) : Object.prototype;
+  const plain = made === Object.prototype, shared = plain ? {} : made;
+  if ("metricList" in shared) delete lazy.metricList;   // data.js has its own
+  keepOnFirstUse(shared, lazy);
+  const sides = new Map();   // books with the same forms share one list of them
   for (const book of books) {
-    for (const name in lazy) delete book[name];   // left from an earlier prepare() of the same books
-    Object.setPrototypeOf(book, shared);
+    if (plain) {
+      for (const name in lazy) delete book[name];   // left from an earlier prepare() of the same books
+      Object.setPrototypeOf(book, shared);
+    }
     book.forms ||= book.form ? [book.form] : [];   // older data had one form as a string
     book.audience ||= "adult";
-    book.side = book.forms.some(f => nonfictionForms.has(f)) ? "nonfiction" : "fiction";
+    if (!sides.has(book.forms)) sides.set(book.forms, book.forms.some(f => nonfictionForms.has(f)) ? "nonfiction" : "fiction");
+    book.side = sides.get(book.forms);
   }
 
   // the volume we ever recommend from each series: book 1, or the first scored volume when book 1
@@ -132,25 +133,41 @@ export function prepare(books, genres, series) {
   const entryPoint = {};
   for (const s of series) entryPoint[s.id] = (s.volumes.find(v => v.position >= 1) || s.volumes[0]).book_id;
 
-  // catalog average per metric, so summaries can name what is unusual about a taste
-  const metricMeans = {};
-  for (const key of ALL_METRICS) {
-    const values = books.map(b => b.metrics[key]).filter(v => v != null);
-    metricMeans[key] = values.reduce((s, v) => s + v, 0) / values.length;
-  }
+  let means = null;
+  const bookById = {};
+  for (const b of books) bookById[b.id] = b;
 
   return {
     books,
-    bookById: Object.fromEntries(books.map(b => [b.id, b])),
+    bookById,
     genreById,
     chains,
     depthOf,
     series,
     seriesById: Object.fromEntries(series.map(s => [s.id, s])),
     linked,
-    metricMeans,
     entryPoint,
+    // catalogue average per metric, so summaries can name what is unusual about a taste
+    get metricMeans() { return means ||= averages(books); },
   };
+}
+
+function averages(books) {
+  const out = {};
+  ALL_METRICS.forEach((key, k) => {
+    let sum = 0, count = 0;
+    for (const b of books) { const v = b.metricList[k]; if (v === v) { sum += v; count++; } }   // NaN: no score
+    out[key] = sum / count;
+  });
+  return out;
+}
+
+// Adds properties that are worked out the first time they're read, then kept: { name: object => value }
+export function keepOnFirstUse(prototype, makers) {
+  for (const [name, make] of Object.entries(makers)) {
+    const kept = Symbol(name);
+    Object.defineProperty(prototype, name, { configurable: true, get() { return this[kept] ??= make(this); } });
+  }
 }
 
 // What a book's genres alone would lead you to expect, so traits that come with a genre don't
@@ -164,20 +181,22 @@ export function prepare(books, genres, series) {
 // part and all of the rest:
 //   taste = value - (1 - keep) * (expected - catalogue average)
 // For you and readerTaste compare books on these; everything else uses the real scores.
-// Worked out on first use (tens of milliseconds), so pages that never need it don't wait for it.
-export function prepareTaste(db) {
-  if (!db.tasteReady) genreBaselines(db);
-  db.tasteReady = true;
+// Worked out on first use (tens of milliseconds), so pages that never need it don't wait for it, and only
+// for the books asked for: a profile needs just the ones its reader rated.
+export function prepareTaste(db, books = db.books) {
+  db.addTaste ||= genreBaselines(db);
+  for (const book of books) if (!book.tasteList) db.addTaste(book);
 }
 
+// Works out the genres' averages; the answer is a function that gives one book its tasteMetrics
 function genreBaselines({ books, genreById, chains, metricMeans }) {
   // number lists instead of objects: with 6,000+ books and 13 traits this is the slowest thing the engine does
   // (genre number * 13 + trait number = where that genre's average of that trait sits)
   const M = ALL_METRICS.length;
-  const own = books.map(b => tagNumbers(b, chains.own));
+  const own = new Map(books.map(b => [b, tagNumbers(b, chains.own)]));
   const sum = new Float64Array(M * GENRE_NUMBER.size), weight = new Float64Array(sum.length);
-  books.forEach((book, n) => {
-    const values = book.metricList, { ids, weights } = own[n];
+  for (const [book, { ids, weights }] of own) {
+    const values = book.metricList;
     for (let t = 0; t < ids.length; t++) {
       const w = weights[t];
       for (let k = 0, i = ids[t] * M; k < M; k++, i++) {
@@ -185,14 +204,14 @@ function genreBaselines({ books, genreById, chains, metricMeans }) {
         sum[i] += w * values[k]; weight[i] += w;
       }
     }
-  });
+  }
   const shrink = SETTINGS.baselineShrink, keep = SETTINGS.genreTypicalKeep;
   const means = ALL_METRICS.map(key => metricMeans[key]);
   const paths = {};   // each genre (as numbers) from its top-level genre down to itself
   const pathTo = id => paths[id] ||= [...(genreById[id].parent ? pathTo(genreById[id].parent) : []), genreNumber(id)];
   const mine = new Float64Array(GENRE_NUMBER.size);   // this book's own weight in each genre, so it can be left out
-  books.forEach((book, n) => {
-    const values = book.metricList, { ids, weights } = own[n];
+  return book => {
+    const values = book.metricList, { ids, weights } = own.get(book);
     ids.forEach((g, t) => { mine[g] = weights[t]; });
     const direct = [...book.primary.map(id => [id, SETTINGS.primaryWeight]),
                     ...book.influence.map(id => [id, SETTINGS.influenceWeight])].filter(([id]) => genreById[id]).map(([id, w]) => [pathTo(id), w]);
@@ -217,7 +236,7 @@ function genreBaselines({ books, genreById, chains, metricMeans }) {
     });
     book.tasteList = scoreNumbers(book.tasteMetrics);
     ids.forEach(g => { mine[g] = 0; });
-  });
+  };
 }
 
 // What one tag adds to a book's tag vector, worked out once per genre: itself at 1, each parent at half
@@ -742,11 +761,12 @@ function clusterLabel(db, center, group) {
 export function bookTraits(db, book, n = 4) {
   if (!db.metricSpread) {
     db.metricSpread = {};
-    for (const key of ALL_METRICS) {
-      const values = db.books.map(b => b.metrics[key]).filter(v => v != null);
+    ALL_METRICS.forEach((key, k) => {
       const mean = db.metricMeans[key];
-      db.metricSpread[key] = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length) || 1;
-    }
+      let sum = 0, count = 0;
+      for (const b of db.books) { const v = b.metricList[k]; if (v === v) { sum += (v - mean) ** 2; count++; } }
+      db.metricSpread[key] = Math.sqrt(sum / count) || 1;
+    });
   }
   return ALL_METRICS.filter(key => book.metrics[key] != null)
     .map(key => {
@@ -762,7 +782,7 @@ export function bookTraits(db, book, n = 4) {
 
 export function readerTaste(db, ratings, minRatings = 5) {
   if (ratings.length < minRatings) return null;
-  prepareTaste(db);
+  prepareTaste(db, ratings.map(r => r.book));
   const mean = ratings.reduce((s, r) => s + r.stars, 0) / ratings.length;
   let weighted = ratings.map(r => ({ ...r, w: r.stars - mean }));
   if (weighted.every(r => r.w === 0)) weighted = weighted.map(r => ({ ...r, w: 1 }));  // all rated the same

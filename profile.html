@@ -20,64 +20,68 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=f418615c">
+  <link rel="stylesheet" href="style.css?v=f80d268d">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=f28178f1",
+      "./js/auth.js": "./js/auth.js?v=00889d25",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
-      "./js/data.js": "./js/data.js?v=c94e0041",
-      "./js/engine.js": "./js/engine.js?v=14ee944a",
-      "./js/filters.js": "./js/filters.js?v=93b191a2",
-      "./js/gate.js": "./js/gate.js?v=6af92dc8",
+      "./js/data.js": "./js/data.js?v=f4241d14",
+      "./js/engine.js": "./js/engine.js?v=b4b5e080",
+      "./js/filters.js": "./js/filters.js?v=55e2db3f",
+      "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
+      "./js/gate.js": "./js/gate.js?v=be91ae74",
       "./js/genres.js": "./js/genres.js?v=946f70b3",
       "./js/importer.js": "./js/importer.js?v=82e64bc7",
-      "./js/layout.js": "./js/layout.js?v=118bee0c",
+      "./js/layout.js": "./js/layout.js?v=ee69f76c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
       "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
-      "./js/ratings.js": "./js/ratings.js?v=c6f15547",
+      "./js/ratings.js": "./js/ratings.js?v=a37fd978",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
-      "./js/start.js": "./js/start.js?v=2d3cbcc1",
+      "./js/score.js": "./js/score.js?v=98cb5507",
+      "./js/session.js": "./js/session.js?v=0f980ba9",
+      "./js/start.js": "./js/start.js?v=14c485a7",
       "./js/suggest.js": "./js/suggest.js?v=b3071846",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=8187960f",
-      "./js/ui.js": "./js/ui.js?v=cc6caa19",
-      "./data/books.json": "./data/books.json?v=b05b8244",
-      "./data/colors.json": "./data/colors.json?v=5494ff47",
+      "./js/ui.js": "./js/ui.js?v=792d560d",
+      "./data/books.json": "./data/books.json?v=2b57cbde",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
-      "./data/covers.json": "./data/covers.json?v=92423bba",
+      "./data/covers.json": "./data/covers.json?v=185b4010",
       "./data/featured.json": "./data/featured.json?v=a86d5875",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=c9a92bd1",
-      "./data/genres.json": "./data/genres.json?v=c4e19a44",
+      "./data/genres.json": "./data/genres.json?v=76ccd711",
       "./data/lists.json": "./data/lists.json?v=d18e7b3b",
-      "./data/series.json": "./data/series.json?v=b6c3e538",
-      "./data/series_descriptions.json": "./data/series_descriptions.json?v=93cbf769",
-      "./data/start.json": "./data/start.json?v=1104294b"
+      "./data/series.json": "./data/series.json?v=0b1efe8d",
+      "./data/start.json": "./data/start.json?v=ba651968",
+      "./data/details": "./data/details?v=5a82f155"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
-  <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=118bee0c">
-  <link rel="modulepreload" href="./js/data.js?v=c94e0041">
-  <link rel="modulepreload" href="./js/ui.js?v=cc6caa19">
-  <link rel="modulepreload" href="./js/auth.js?v=f28178f1">
-  <link rel="modulepreload" href="./js/ratings.js?v=c6f15547">
-  <link rel="modulepreload" href="./js/engine.js?v=14ee944a">
+  <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
+  <link rel="modulepreload" href="./js/layout.js?v=ee69f76c">
+  <link rel="modulepreload" href="./js/data.js?v=f4241d14">
+  <link rel="modulepreload" href="./js/ui.js?v=792d560d">
+  <link rel="modulepreload" href="./js/auth.js?v=00889d25">
+  <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
+  <link rel="modulepreload" href="./js/ratings.js?v=a37fd978">
+  <link rel="modulepreload" href="./js/matches.js?v=2ffe2a06">
+  <link rel="modulepreload" href="./js/engine.js?v=b4b5e080">
+  <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
+  <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
-  <link rel="modulepreload" href="./js/gate.js?v=6af92dc8">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
-  <link rel="preload" href="./data/books.json?v=b05b8244" as="fetch" crossorigin>
-  <link rel="preload" href="./data/genres.json?v=c4e19a44" as="fetch" crossorigin>
-  <link rel="preload" href="./data/series.json?v=b6c3e538" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=92423bba" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=2b57cbde" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genres.json?v=76ccd711" as="fetch" crossorigin>
+  <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=185b4010" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=d18e7b3b" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=a86d5875" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=b9387439" as="fetch" crossorigin>
-  <link rel="preload" href="./data/colors.json?v=5494ff47" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 </head>
@@ -91,10 +95,12 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData, loadExtra, param } from "./js/data.js";
-import { esc, cover, bookTile, bookUrl, genreUrl, showError, NotFound, searchItems } from "./js/ui.js";
-import { supabase, myProfile, explain } from "./js/auth.js";
-import { ratingsOf, starsShown, asStars } from "./js/ratings.js";
+import { loadData, loadDetails, param } from "./js/data.js";
+import { esc, smallCover, warmCovers, bookTile, bookUrl, genreUrl, showError, NotFound, searchItems } from "./js/ui.js";
+import { supabase, myProfile, myId, explain } from "./js/auth.js";
+import { nameAtSignUp } from "./js/session.js";
+import { ratingsOf, allRows, wantList, starsShown, asStars } from "./js/ratings.js";
+import { myMatches, sharedFavourites, MATCH_MIN_RATINGS } from "./js/matches.js";
 import { readerTaste, listWords } from "./js/engine.js";
 
 const box = document.getElementById("profile");
@@ -104,6 +110,24 @@ const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", m
 
 try {
   const name = param("u") || "";
+  // everything the page shows is asked for at once, by username, so nothing waits for the reader's id
+  const theirs = (table, columns, key) => supabase.from(table).select(`${columns}, profiles!${key}!inner(username)`).eq("profiles.username", name);
+  const asked = {
+    ratings: allRows((from, to) => theirs("ratings", "book_id, stars, updated_at", "ratings_user_id_fkey")
+      .order("updated_at", { ascending: false }).order("book_id").range(from, to)),
+    reviews: theirs("reviews", "id, book_id, body, has_spoilers, created_at", "reviews_user_id_fkey").order("created_at", { ascending: false }).limit(REVIEWS),
+    favourites: theirs("favourites", "book_id, position", "favourites_user_id_fkey"),
+    lists: import("./js/readerlists.js").then(L => L.overview()),
+  };
+  // your own profile has two private sections more. Whose it is shows in the name kept with the sign-in; only
+  // after a username reset does that need the answer to myProfile(). The database gives out nobody else's rows.
+  const mine = nameAtSignUp() === name ? myId() : myProfile().then(me => me?.username === name ? me.id : null);
+  asked.want = mine.then(id => id && wantList());
+  asked.matches = mine.then(id => id && myMatches({ id }));
+  for (const answer of [asked.ratings, asked.lists, asked.want, asked.matches]) answer.catch(() => {});   // looked at below
+  // supabase-js only sends a request once someone waits for it
+  asked.reviews = asked.reviews.then(answer => answer);
+  asked.favourites = asked.favourites.then(answer => answer);
   const [db, me, { data: person, error }] = await Promise.all([
     loadData(), myProfile(),
     supabase.from("profiles").select("id, username, created_at, ratings_public").eq("username", name).maybeSingle(),
@@ -114,20 +138,17 @@ try {
 
   const own = me && me.id === person.id;
   const byId = Object.fromEntries(db.books.map(b => [b.id, b]));
+  // the favourites' covers can start while the rest is worked out
+  asked.favourites.then(({ data }) => warmCovers((data || []).sort((a, b) => a.position - b.position).map(f => byId[f.book_id]).filter(Boolean)));
   const since = new Date(person.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
-  const [ratingRows, { data: reviews, error: reviewError }] = await Promise.all([
-    ratingsOf(person.id),
-    supabase.from("reviews").select("id, book_id, body, has_spoilers, created_at")
-      .eq("user_id", person.id).order("created_at", { ascending: false }).limit(REVIEWS),
-    loadExtra(db, "colors"),   // for paintBand
-  ]);
+  const [ratingRows, { data: reviews, error: reviewError }] = await Promise.all([asked.ratings, asked.reviews]);
   if (reviewError) throw reviewError;
   const ratings = ratingRows.filter(r => byId[r.book_id]);
   const starsFor = Object.fromEntries(ratings.map(r => [r.book_id, r.stars]));
   const ratingRow = r => {
     const book = byId[r.book_id];
-    return `<li><a href="${bookUrl(book)}">${cover(book)}</a>
+    return `<li><a href="${bookUrl(book)}">${smallCover(book)}</a>
       <span class="rr-text"><a class="t" href="${bookUrl(book)}">${esc(book.title)}</a><span class="muted">${esc(book.author)}</span></span>
       <span class="rr-side">${starsShown(r.stars)}<span class="muted num">${day(r.updated_at)}</span></span></li>`;
   };
@@ -226,7 +247,8 @@ try {
   }
 
   // the background takes its colours from the favourites' covers, left to right in favourite order
-  function paintBand(favs) {
+  async function paintBand(favs) {
+    await loadDetails(Object.values(favs));
     const band = document.getElementById("profile-band");
     const colors = [1, 2, 3, 4, 5].map(p => favs[p] && favs[p].color).filter(Boolean);
     band.classList.toggle("tinted", colors.length > 0);
@@ -241,8 +263,8 @@ try {
   const favBox = document.getElementById("favourites");
   let editing = false;   // your own favourites show Change/Remove only after "Edit favourites"
 
-  async function loadFavourites() {
-    const { data, error } = await supabase.from("favourites").select("book_id, position").eq("user_id", person.id);
+  async function loadFavourites(answer = supabase.from("favourites").select("book_id, position").eq("user_id", person.id)) {
+    const { data, error } = await answer;
     if (error) throw error;
     return Object.fromEntries(data.map(f => [f.position, byId[f.book_id]]).filter(([, b]) => b));
   }
@@ -322,7 +344,7 @@ try {
     }));
   }
 
-  renderFavourites(await loadFavourites());
+  renderFavourites(await loadFavourites(asked.favourites));
 
   // ---------- recent reviews ----------
   const reviewBox = document.getElementById("reviews");
@@ -333,7 +355,7 @@ try {
         const book = byId[r.book_id];
         const text = r.body.length > 320 ? r.body.slice(0, 320).replace(/\s+\S*$/, "") + "…" : r.body;
         return `<article class="mini-review">
-          <a href="${bookUrl(book)}">${cover(book)}</a>
+          <a href="${bookUrl(book)}">${smallCover(book)}</a>
           <div>
             <a class="t" href="${bookUrl(book)}#reviews">${esc(book.title)}</a> <span class="muted">${esc(book.author)}</span>
             <div class="meta">${starsFor[book.id] ? starsShown(starsFor[book.id]) + " · " : ""}${day(r.created_at)}</div>
@@ -342,62 +364,6 @@ try {
           </div>
         </article>`;
       }).join("")}`;
-
-  // ---------- lists this reader made (public) ----------
-  const listBox = document.getElementById("lists");
-  try {
-    const { overview } = await import("./js/readerlists.js");
-    const theirs = ((await overview()) || []).filter(l => l.user_id === person.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-    if (!theirs.length && !own) listBox.remove();
-    else listBox.innerHTML = `<h2>Lists</h2>${theirs.length ? `<div class="list-cards">${theirs.map(l => `
-      <a class="listcard" href="list.html?l=${l.id}">
-        <div class="covers">${(l.first_books || []).map(id => byId[id]).filter(Boolean).map(b => cover(b)).join("")}</div>
-        <b>${esc(l.title)}</b>
-        <span class="muted">${l.books} ${l.books === 1 ? "book" : "books"}${l.votes > 0 ? ` · ${l.votes} ${l.votes === 1 ? "upvote" : "upvotes"}` : ""}${l.hidden ? " · hidden by a moderator" : ""}</span>
-      </a>`).join("")}</div>` : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
-  } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
-
-  // ---------- want to read (your own profile only; nobody else can read the list) ----------
-  if (own) {
-    const wantBox = document.getElementById("want");
-    try {
-      const { wantList } = await import("./js/ratings.js");
-      const list = (await wantList()).map(w => byId[w.book_id]).filter(Boolean);
-      wantBox.innerHTML = `<h2>Want to read <span class="side">${list.length} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>${
-        list.length ? `<div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`
-                    : `<p class="muted">Nothing yet. Use "Want to read" on a book's page; rating the book takes it off the list.</p>`}`;
-    } catch (e) { wantBox.remove(); console.warn("Want to read not available:", e); }
-  }
-
-  // ---------- readers like you (your own profile only; js/matches.js, worked out nightly) ----------
-  if (own) {
-    const matchBox = document.getElementById("matches");
-    try {
-      const { myMatches, sharedFavourites, MATCH_MIN_RATINGS } = await import("./js/matches.js");
-      const head = `<h2>Readers like you <span class="side">only you can see this</span></h2>`;
-      const books = n => `${n} ${n === 1 ? "book" : "books"}`;
-      const found = await myMatches(me);   // first, so the section stays hidden until the database has the table
-      let body;
-      if (!me.similar_readers) body = `<p class="muted">You're not shown to readers with similar taste, so you have no matches. You can change this in <a href="account.html">Settings</a>.</p>`;
-      else if (!found.length && ratings.length < MATCH_MIN_RATINGS) body = `<p class="muted">Rate ${books(MATCH_MIN_RATINGS - ratings.length).replace(" book", " more book")} to be matched with readers like you.</p>`;
-      else if (!found.length) body = `<p class="muted">No close matches yet. Matches are worked out every night.</p>`;
-      else {
-        const rows = await Promise.all(found.map(async m => {
-          const name = esc(m.username);
-          let extra;
-          if (!m.ratings_public) extra = ` ${name} keeps their ratings private, so the books you share aren't listed.`;
-          else {
-            const theirs = await ratingsOf(m.id).catch(() => []);   // one failed request leaves that match without books
-            const favs = sharedFavourites(ratings, theirs.filter(r => byId[r.book_id])).map(id => byId[id]);
-            extra = favs.length ? `<div class="why">You both rated highly: ${favs.map(b => `<a href="${bookUrl(b)}">${esc(b.title)}</a>`).join(", ")}</div>` : "";
-          }
-          return `<div class="match"><a class="t" href="profile.html?u=${encodeURIComponent(m.username)}">${name}</a> <span class="muted">You've both rated ${books(m.shared)}.${extra.startsWith("<") ? "" : extra}</span>${extra.startsWith("<") ? extra : ""}</div>`;
-        }));
-        body = `<div class="match-rows">${rows.join("")}</div>`;
-      }
-      matchBox.innerHTML = head + body;
-    } catch (e) { matchBox.remove(); console.warn("Readers like you not available:", e); }
-  }
 
   // ---------- ratings: distribution, then the most recent ----------
   const ratingBox = document.getElementById("ratings");
@@ -421,6 +387,63 @@ try {
       <h3 class="sub-head">Recent ratings</h3>
       <ol class="recent-ratings">${ratings.slice(0, RECENT).map(ratingRow).join("")}</ol>`;
   }
+
+  // ---------- lists this reader made (public) ----------
+  const listBox = document.getElementById("lists");
+  const showLists = async () => {
+    try {
+    const theirs = ((await asked.lists) || []).filter(l => l.user_id === person.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+    if (!theirs.length && !own) listBox.remove();
+    else listBox.innerHTML = `<h2>Lists</h2>${theirs.length ? `<div class="list-cards">${theirs.map(l => `
+      <a class="listcard" href="list.html?l=${l.id}">
+        <div class="covers">${(l.first_books || []).map(id => byId[id]).filter(Boolean).map(smallCover).join("")}</div>
+        <b>${esc(l.title)}</b>
+        <span class="muted">${l.books} ${l.books === 1 ? "book" : "books"}${l.votes > 0 ? ` · ${l.votes} ${l.votes === 1 ? "upvote" : "upvotes"}` : ""}${l.hidden ? " · hidden by a moderator" : ""}</span>
+      </a>`).join("")}</div>` : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
+  } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
+  };
+
+  // ---------- want to read (your own profile only; nobody else can read the list) ----------
+  const showWant = async () => {
+    const wantBox = document.getElementById("want");
+    try {
+      const list = (await asked.want).map(w => byId[w.book_id]).filter(Boolean);
+      wantBox.innerHTML = `<h2>Want to read <span class="side">${list.length} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>${
+        list.length ? `<div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`
+                    : `<p class="muted">Nothing yet. Use "Want to read" on a book's page; rating the book takes it off the list.</p>`}`;
+    } catch (e) { wantBox.remove(); console.warn("Want to read not available:", e); }
+  };
+
+  // ---------- readers like you (your own profile only; js/matches.js, worked out nightly) ----------
+  const showMatches = async () => {
+    const matchBox = document.getElementById("matches");
+    try {
+      const head = `<h2>Readers like you <span class="side">only you can see this</span></h2>`;
+      const books = n => `${n} ${n === 1 ? "book" : "books"}`;
+      const found = await asked.matches;   // first, so the section stays hidden until the database has the table
+      let body;
+      if (!me.similar_readers) body = `<p class="muted">You're not shown to readers with similar taste, so you have no matches. You can change this in <a href="account.html">Settings</a>.</p>`;
+      else if (!found.length && ratings.length < MATCH_MIN_RATINGS) body = `<p class="muted">Rate ${books(MATCH_MIN_RATINGS - ratings.length).replace(" book", " more book")} to be matched with readers like you.</p>`;
+      else if (!found.length) body = `<p class="muted">No close matches yet. Matches are worked out every night.</p>`;
+      else {
+        const rows = await Promise.all(found.map(async m => {
+          const name = esc(m.username);
+          let extra;
+          if (!m.ratings_public) extra = ` ${name} keeps their ratings private, so the books you share aren't listed.`;
+          else {
+            const theirs = await ratingsOf(m.id).catch(() => []);   // one failed request leaves that match without books
+            const favs = sharedFavourites(ratings, theirs.filter(r => byId[r.book_id])).map(id => byId[id]);
+            extra = favs.length ? `<div class="why">You both rated highly: ${favs.map(b => `<a href="${bookUrl(b)}">${esc(b.title)}</a>`).join(", ")}</div>` : "";
+          }
+          return `<div class="match"><a class="t" href="profile.html?u=${encodeURIComponent(m.username)}">${name}</a> <span class="muted">You've both rated ${books(m.shared)}.${extra.startsWith("<") ? "" : extra}</span>${extra.startsWith("<") ? extra : ""}</div>`;
+        }));
+        body = `<div class="match-rows">${rows.join("")}</div>`;
+      }
+      matchBox.innerHTML = head + body;
+    } catch (e) { matchBox.remove(); console.warn("Readers like you not available:", e); }
+  };
+  await Promise.all([showLists(), own && showWant(), own && showMatches()]);
+
   }  // end of the normal profile view
 } catch (error) {
   showError(box, error);

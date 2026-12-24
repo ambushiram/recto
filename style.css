@@ -582,7 +582,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 @media (max-width: 760px) {
   .profile-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .profile-left { display: contents; }             /* phone order: favourites, ratings, reviews */
-  .profile-cols #favourites { order: 1; } .profile-cols .profile-right { order: 2; } .profile-cols #reviews { order: 3; }
+  .profile-cols #favourites { order: 1; } .profile-cols .profile-right { order: 2; } .profile-cols #reviews { order: 3; } .profile-cols :is(#lists, #want, #matches) { order: 4; }
   .fav-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .fav-grid > * { flex: 0 0 104px; scroll-snap-align: start; }
 }

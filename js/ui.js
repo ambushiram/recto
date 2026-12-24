@@ -72,7 +72,7 @@ export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 // one where a cover is shown big (phone grids on sharp screens). large = true: book and series pages.
 export function cover(book, large = false) {
   if (book.cover && book.cover.startsWith("covers/"))
-    return `<img class="cover" src="${esc(book.cover)}" alt="" loading="lazy" decoding="async">`;
+    return keptCover(book.cover);
   if (book.cover && !large && /-L\.jpg$/.test(book.cover)) {
     const medium = book.cover.replace(/-L\.jpg$/, "-M.jpg");
     return `<img class="cover" src="${esc(medium)}" srcset="${esc(medium)} 180w, ${esc(book.cover)} 500w"
@@ -81,6 +81,22 @@ export function cover(book, large = false) {
   if (book.cover) return `<img class="cover" src="${esc(book.cover)}" alt="" loading="lazy">`;
   return `<span class="cover cover-empty">${esc(book.title)}</span>`;
 }
+
+// Fetches the first few covers of a page that still waits for something else before it can be drawn
+export function warmCovers(books, small = false, n = 8) {
+  for (const book of books.slice(0, n)) {
+    if (book.cover) new Image().src = small ? book.cover.replace("covers/", "covers/small/") : book.cover;
+  }
+}
+
+// The same for places that show covers up to about 60 pixels wide (rows, the front page's wall, list cards):
+// the small copy, 5 KB instead of 20 (scripts/host_covers.py keeps both).
+export function smallCover(book) {
+  if (!book.cover?.startsWith("covers/")) return cover(book);
+  return keptCover(book.cover.replace("covers/", "covers/small/"));
+}
+// first-screen.js turns data-src into src, visible covers first
+const keptCover = address => `<img class="cover" data-src="${esc(address)}" alt="" loading="lazy" decoding="async">`;
 
 export function formatYear(year) {
   if (year == null) return "";
@@ -172,7 +188,7 @@ export function bookRow(book, terms = null, extra = "", options = {}) {
   const { author = true, tagline = false, prefix = "" } = options;   // prefix: e.g. "1" or "Prequel" in volume lists
   return `
     <a class="row${tagline ? " big" : ""}" href="${bookUrl(book)}">
-      ${cover(book)}
+      ${smallCover(book)}
       <div>
         ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}</span>
         ${tagline ? `<div class="tagline">${esc(book.tagline)}</div>` : ""}
@@ -189,7 +205,7 @@ export function bookListRow(book, left = "", right = "") {
   const year = formatYear(book.year);
   return `
     <a class="row lrow${left ? " ranked" : ""}" href="${bookUrl(book)}">${left}
-      ${cover(book)}
+      ${smallCover(book)}
       <div>
         <span class="t">${esc(book.title)}</span>
         <div class="muted">${esc(book.author)}${year ? `, ${year}` : ""}</div>

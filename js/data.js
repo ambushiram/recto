@@ -1,6 +1,6 @@
 // data.js - loads the JSON files once and prepares them for the engine.
 
-import { prepare } from "./engine.js";
+import { prepare, keepOnFirstUse, ALL_METRICS } from "./engine.js";
 import { slugify } from "./ui.js";
 
 // data/x.json with its fingerprint (?v=...) from the page's import map (see scripts/stamp.py),
@@ -26,15 +26,15 @@ async function getJson(name, optional = false) {
 }
 
 async function load() {
-  const [packed, genres, series, covers, lists, featured, labels] = await Promise.all([
+  const [packed, genres, names, covers, lists, featured, labels] = await Promise.all([
     getJson("books.json"), getJson("genres.json"), getJson("series.json"),
     ...["covers.json", "lists.json", "featured.json", "content_labels.json"].map(name => getJson(name, true)),
   ]);
-  const books = unpackBooks(packed);
+  const books = unpackBooks(packed), series = unpackSeries(names, books);
   const explicit = new Set(labels?.explicit || []);   // book ids labelled "Explicit sex"
   const minors = new Set(labels?.minors || []);       // book ids with the note about minors (book page only, never a filter)
   for (const book of books) {
-    book.cover = coverAddress(book.id, covers?.[book.id]);
+    book.cover = coverAddress(book.id, covers);   // null when it has none
     book.explicit = explicit.has(book.id);
     book.minors = minors.has(book.id);
   }
@@ -59,28 +59,91 @@ function onFirstUse(object, name, make) {
   } });
 }
 
-// books.json comes as columns, which download much faster than a list of books (scripts/common.py site_books):
-// { id: [...], title: [...], metrics: { tone: [...] } } -> [{ id, title, metrics: { tone } }]
-export function unpackBooks({ metrics, ...columns }) {
-  const fields = Object.entries(columns), scores = Object.entries(metrics);
-  return columns.id.map((_, i) => {
-    const book = { metrics: {} };
-    for (const [key, values] of fields) book[key] = values[i];
-    for (const [key, values] of scores) book.metrics[key] = values[i];
-    return book;
+// books.json comes packed: see scripts/common.py site_books for what each column holds.
+// Every page unpacks every book, so what takes time per book (genres, scores) waits until it's asked for.
+export function unpackBooks(p) {
+  const scoreNames = Object.keys(p.metrics), columns = Object.values(p.metrics), compared = ALL_METRICS.map(name => p.metrics[name]);
+  const score = (column, i) => {   // "-": no score; A = 0, B = 5 ... U = 100
+    const c = column.charCodeAt(i);
+    return c === 45 ? NaN : (c - 65) * 5;
+  };
+  const primary = p.primary.split(","), influence = p.influence.split(",");
+  const tags = letters => Array.from(letters, c => p.genres[c.charCodeAt(0) - 48]);
+
+  function Book(i, id) {
+    this.id = id;
+    this.title = p.title[i];
+    this.author = p.authors[p.author[i]];
+    this.year = p.year[i];
+    this.forms = p.form_sets[p.forms[i]];
+    this.audience = p.audiences[p.audience[i]];
+    this.series_id = p.series[i] || null;
+    this.series_position = p.position[i];
+    this.place = i;   // its place in the columns
+  }
+  keepOnFirstUse(Book.prototype, {
+    primary: book => tags(primary[book.place]),
+    influence: book => tags(influence[book.place]),
+    metrics: book => Object.fromEntries(scoreNames.map((name, k) => {
+      const v = score(columns[k], book.place);
+      return [name, v === v ? v : null];
+    })),
+    // the scores as engine.js compares them: a number list in the order of ALL_METRICS
+    metricList: book => {
+      const list = new Float64Array(compared.length);
+      for (let k = 0; k < list.length; k++) list[k] = score(compared[k], book.place);
+      return list;
+    },
   });
+
+  let id = 0;
+  return p.id.map((step, i) => new Book(i, id += step));
 }
 
-// covers.json has just the fingerprint of a cover kept on incunable, or a full address elsewhere
-const coverAddress = (id, value) => !value ? null : value.includes("/") ? value : `covers/${id}.webp?v=${value}`;
+// series.json has only ids and names; the volumes are the books that say they belong to it
+export function unpackSeries(p, books) {
+  const volumes = new Map(p.id.map(id => [id, []]));
+  for (const b of books) if (b.series_id != null) volumes.get(b.series_id)?.push({ book_id: b.id, position: b.series_position, title: b.title });
+  return p.id.map((id, i) => ({ id, slug: slugify(p.name[i]), name: p.name[i], volumes: volumes.get(id).sort((a, b) => a.position - b.position) }));
+}
 
-// Files only some pages need, so the others don't wait for them: await loadExtra(db, "colors") in the page
+// covers.json: 4 characters of fingerprint per book id for covers kept on incunable, full addresses for the rest
+function coverAddress(id, covers) {
+  const mark = covers?.kept.slice(id * 4 - 4, id * 4);
+  return mark && mark !== "----" ? `covers/${id}.webp?v=${mark}` : covers?.elsewhere[id] || null;
+}
+
+// Taglines and cover colours come in small files of 100 books each (scripts/common.py save_site_details),
+// fetched only for the books a page shows: await loadDetails(books) before using book.tagline or book.color.
+// A page that knows its book's id before the catalogue is there can start early: loadDetails([{ id }]).
+const DETAILS_PER_FILE = 100, SERIES_PER_FILE = 20;
+const detailFiles = new Map();   // file name -> the file, being fetched or there
+function detailFile(name) {
+  const [folder, version] = dataUrl("details").split("?");
+  // without its file a book just has no tagline or colour; the next page tries again
+  if (!detailFiles.has(name)) detailFiles.set(name, fetch(`${folder}/${name}.json${version ? "?" + version : ""}`)
+    .then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  return detailFiles.get(name);
+}
+export async function loadDetails(books) {
+  await Promise.all(books.map(async book => {
+    const [tagline, color] = (await detailFile(Math.floor(book.id / DETAILS_PER_FILE)))[book.id] || [];
+    book.tagline = tagline || "";
+    book.color = color || null;
+  }));
+}
+// the same for a series page: the series' description and its volumes' taglines, from one file
+export async function loadSeriesDetails(series, volumes) {
+  const { text = "", taglines = {} } = (await detailFile(`series-${Math.floor(series.id / SERIES_PER_FILE)}`))[series.id] || {};
+  series.description = text;
+  for (const book of volumes) book.tagline = taglines[book.id] || "";
+}
+
+// Files only some pages need, so the others don't wait for them: await loadExtra(db, "genre_descriptions") in the page
 // (stamp.py finds that line and has the browser fetch the file early).
 const EXTRAS = {
-  colors: (db, colors) => { for (const book of db.books) book.color = colors[book.id] || null; },   // most noticeable cover colour, if known
-  // short descriptions (from scripts/describe.py), keyed by genre id and series slug
+  // short descriptions (from scripts/describe.py), keyed by genre id
   genre_descriptions: (db, texts) => { for (const node of db.genres.nodes) node.description = texts[node.id]?.text || ""; },
-  series_descriptions: (db, texts) => { for (const s of db.series) s.description = texts[s.slug]?.text || ""; },
 };
 export async function loadExtra(db, name) {
   EXTRAS[name](db, await getJson(`${name}.json`, true) || {});

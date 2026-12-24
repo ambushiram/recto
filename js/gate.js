@@ -8,6 +8,7 @@
 
 import { DISCORD_INVITE } from "./config.js";
 import { esc } from "./ui.js";
+import { mayBeSignedIn, closedBetaNow } from "./session.js";
 
 const OPEN_PAGES = new Set(["account", "impressum", "privacy"]);
 const PASSED = "recto-beta";            // this browser's tester passed the last check: show pages at once
@@ -20,14 +21,13 @@ const store = {
 // what the visitor may see: "open" (no closed beta, or a page open to all), "tester", "signedout",
 // "noaccess" (signed in, access taken away) or "unreachable" (the account service can't be reached)
 async function state() {
-  let A;
-  try { A = await import("./auth.js"); } catch { return "unreachable"; }
   try {
-    // both questions at once (the header's account link asks for the profile anyway)
-    const [{ data, error }, me] = await Promise.all([A.supabase.rpc("closed_beta"), A.myProfile()]);
-    if (error && /failed to fetch|network/i.test(error.message || "")) return "unreachable";
-    if (!error && data === false) return "open";
-    // any other error (e.g. before the SQL is run) counts as closed
+    // both questions at once; the second only when a sign-in is kept in this browser, so other visitors
+    // don't wait for the Supabase library
+    const profile = mayBeSignedIn() ? import("./auth.js").then(A => A.myProfile()) : Promise.resolve(null);
+    profile.catch(() => {});   // looked at below, or not needed at all once the beta is over
+    if (!await closedBetaNow()) return "open";
+    const me = await profile;
     if (!me) return "signedout";
     return me.beta === false ? "noaccess" : "tester";
   } catch { return "unreachable"; }

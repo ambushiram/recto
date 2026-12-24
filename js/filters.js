@@ -1,6 +1,7 @@
 // The filter bar shared by Books (browse.html) and Series (series-all.html), decided 17 Dec 2026:
 // plain-text rows (Sort / Include / Exclude / Traits), genres counted "as a genre", "as an
 // influence" or either, and traits picked on a five-step scale, one level or a span.
+import { ALL_METRICS } from "./engine.js";
 import { esc, fold } from "./ui.js";
 import { groups, children, ancestors, currentId, isUnder } from "./genres.js";
 
@@ -56,9 +57,11 @@ export const levelOf = (cuts, value) => value == null ? null : cuts.filter(c => 
 
 // A book's level on one trait (null without a score), against all books
 export function traitLevel(db, key, book) {
+  const k = ALL_METRICS.indexOf(key);
+  const score = b => { const v = b.metricList[k]; return v === v ? v : null; };   // NaN: no score
   db.fifths ??= {};
-  db.fifths[key] ??= fifthCuts(db.books.map(b => b.metrics[key]));
-  return levelOf(db.fifths[key], book.metrics[key]);
+  db.fifths[key] ??= fifthCuts(db.books.map(score));
+  return levelOf(db.fifths[key], score(book));
 }
 
 // "fast", "fairly fast", "towards fast", "middle to fast", "not slow", ...

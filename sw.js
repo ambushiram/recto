@@ -3,14 +3,14 @@
 // supabase-js library and the covers kept on incunable); Supabase and Open Library always go to the network.
 //   Pages (.html): network first, the kept copy only when offline.
 //   Fingerprinted files (?v=..., see stamp.py): kept copy first; a new fingerprint is a new file.
-//   Covers (covers/38.webp?v=..., host_covers.py): the same, in their own store of up to MAX_COVERS,
+//   Covers (covers/38.webp?v=... and covers/small/, host_covers.py): the same, in their own store of up to MAX_COVERS,
 //   so browsing many covers never pushes the site's scripts and data out.
 //   Older fingerprints stay (pages kept for offline use still name them in their import map) until
 //   the cache holds MAX_FILES files; then the oldest kept go first.
 //   Anything else of ours: network first.
 // To switch this off for everyone: replace this file with one that only calls
 // self.registration.unregister() and deletes its caches, then publish.
-const PAGES = "recto-pages-v1", FILES = "recto-files-v1", COVERS = "recto-covers-v1", MAX_PAGES = 80, MAX_FILES = 400, MAX_COVERS = 800;
+const PAGES = "recto-pages-v1", FILES = "recto-files-v1", COVERS = "recto-covers-v1", MAX_PAGES = 80, MAX_FILES = 400, MAX_COVERS = 1500;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => {

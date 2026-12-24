@@ -20,63 +20,66 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=f418615c">
+  <link rel="stylesheet" href="style.css?v=f80d268d">
   <script type="importmap" id="versions">
   {
     "imports": {
-      "./js/auth.js": "./js/auth.js?v=f28178f1",
+      "./js/auth.js": "./js/auth.js?v=00889d25",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
-      "./js/data.js": "./js/data.js?v=c94e0041",
-      "./js/engine.js": "./js/engine.js?v=14ee944a",
-      "./js/filters.js": "./js/filters.js?v=93b191a2",
-      "./js/gate.js": "./js/gate.js?v=6af92dc8",
+      "./js/data.js": "./js/data.js?v=f4241d14",
+      "./js/engine.js": "./js/engine.js?v=b4b5e080",
+      "./js/filters.js": "./js/filters.js?v=55e2db3f",
+      "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
+      "./js/gate.js": "./js/gate.js?v=be91ae74",
       "./js/genres.js": "./js/genres.js?v=946f70b3",
       "./js/importer.js": "./js/importer.js?v=82e64bc7",
-      "./js/layout.js": "./js/layout.js?v=118bee0c",
+      "./js/layout.js": "./js/layout.js?v=ee69f76c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
       "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
-      "./js/ratings.js": "./js/ratings.js?v=c6f15547",
+      "./js/ratings.js": "./js/ratings.js?v=a37fd978",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
-      "./js/start.js": "./js/start.js?v=2d3cbcc1",
+      "./js/score.js": "./js/score.js?v=98cb5507",
+      "./js/session.js": "./js/session.js?v=0f980ba9",
+      "./js/start.js": "./js/start.js?v=14c485a7",
       "./js/suggest.js": "./js/suggest.js?v=b3071846",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=8187960f",
-      "./js/ui.js": "./js/ui.js?v=cc6caa19",
-      "./data/books.json": "./data/books.json?v=b05b8244",
-      "./data/colors.json": "./data/colors.json?v=5494ff47",
+      "./js/ui.js": "./js/ui.js?v=792d560d",
+      "./data/books.json": "./data/books.json?v=2b57cbde",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
-      "./data/covers.json": "./data/covers.json?v=92423bba",
+      "./data/covers.json": "./data/covers.json?v=185b4010",
       "./data/featured.json": "./data/featured.json?v=a86d5875",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=c9a92bd1",
-      "./data/genres.json": "./data/genres.json?v=c4e19a44",
+      "./data/genres.json": "./data/genres.json?v=76ccd711",
       "./data/lists.json": "./data/lists.json?v=d18e7b3b",
-      "./data/series.json": "./data/series.json?v=b6c3e538",
-      "./data/series_descriptions.json": "./data/series_descriptions.json?v=93cbf769",
-      "./data/start.json": "./data/start.json?v=1104294b"
+      "./data/series.json": "./data/series.json?v=0b1efe8d",
+      "./data/start.json": "./data/start.json?v=ba651968",
+      "./data/details": "./data/details?v=5a82f155"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
-  <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=118bee0c">
-  <link rel="modulepreload" href="./js/data.js?v=c94e0041">
-  <link rel="modulepreload" href="./js/engine.js?v=14ee944a">
+  <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
+  <link rel="modulepreload" href="./js/layout.js?v=ee69f76c">
+  <link rel="modulepreload" href="./js/data.js?v=f4241d14">
+  <link rel="modulepreload" href="./js/engine.js?v=b4b5e080">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
-  <link rel="modulepreload" href="./js/ui.js?v=cc6caa19">
-  <link rel="modulepreload" href="./js/auth.js?v=f28178f1">
-  <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
-  <link rel="modulepreload" href="./js/gate.js?v=6af92dc8">
-  <link rel="preload" href="./data/books.json?v=b05b8244" as="fetch" crossorigin>
-  <link rel="preload" href="./data/genres.json?v=c4e19a44" as="fetch" crossorigin>
-  <link rel="preload" href="./data/series.json?v=b6c3e538" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=92423bba" as="fetch" crossorigin>
+  <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
+  <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
+  <link rel="modulepreload" href="./js/score.js?v=98cb5507">
+  <link rel="modulepreload" href="./js/ui.js?v=792d560d">
+  <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
+  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=00889d25", "./js/ratings.js?v=a37fd978", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
+  <link rel="preload" href="./data/books.json?v=2b57cbde" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genres.json?v=76ccd711" as="fetch" crossorigin>
+  <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=185b4010" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=d18e7b3b" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=a86d5875" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=b9387439" as="fetch" crossorigin>
-  <link rel="preload" href="./data/colors.json?v=5494ff47" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 <body>
@@ -89,18 +92,29 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData, loadExtra, param } from "./js/data.js";
+import { loadData, loadDetails, param } from "./js/data.js";
 import { similarBooks, bookTraits } from "./js/engine.js";
 import { REPORT_FORM_LINK } from "./js/config.js";
-import { esc, cover, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES } from "./js/ui.js";
+import { drawn, firstScreen } from "./js/first-screen.js";
+import { mayBeSignedIn } from "./js/session.js";
+import { scoreText, publicStats } from "./js/score.js";
+import { esc, cover, warmCovers, bookTile, bookUrl, seriesUrl, authorUrl, genreUrl, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES } from "./js/ui.js";
 
 const box = document.getElementById("book");
+let ratingsSoon;
 
 try {
+  const id = Number(param("id"));
+  if (id > 0) {   // starts on what doesn't need the catalogue while that loads
+    loadDetails([{ id }]);
+    ratingsSoon = askRatings(id);
+    ratingsSoon.catch(() => {});   // showRatings says so
+  }
   const db = await loadData();
-  await loadExtra(db, "colors");
-  const book = db.bookById[Number(param("id"))];
+  const book = db.bookById[id];
   if (!book) throw new NotFound("There's no book with this address in the catalogue.", "Book not found");
+  warmCovers([book]);
+  await loadDetails([book]);
   document.title = `${book.title} · incunable`;
   showShareAddress(`book-${book.id}.html`);
 
@@ -154,7 +168,7 @@ try {
     cells.push(`<div class="sk${cls}" style="--r:${i + 1};--pr:${pr}">${k}</div><div class="sv${cls}" style="--r:${i + 1};--pr:${pr}">${v}</div>`);
   }
 
-  // "Report an error": signed-in readers get incunable's own report box (set up in showCommunity);
+  // "Report an error": signed-in readers get incunable's own report box (set up in showRatings);
   // everyone else gets the Google Form with this book already filled in
   const report = REPORT_FORM_LINK
     ? `<p class="report" id="report-book"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(`${book.title} by ${book.author} (id ${book.id})`)))}" target="_blank" rel="noopener">Report an error</a></p>`
@@ -178,13 +192,18 @@ try {
     ${report}
     <section id="similar" style="margin-top:20px">
       <h2>${book.series_id != null ? "Similar books outside this series" : "Similar books"}</h2>
-      <div class="strip">${similarBooks(db, book, 8).map(r => bookTile(r.book, r.book.ownGenreTerms, Infinity)).join("")}</div>
+      <div class="strip"></div>
     </section>
     <div class="community-cols">
       <section class="community" id="reviews"></section>
       <aside class="chat" id="comments"></aside>
     </div>`;
   showRatings(book);
+  await drawn();   // comparing the book with the whole catalogue takes a moment
+  const similar = similarBooks(db, book, 8);
+  warmCovers(similar.map(r => r.book), false, 4);
+  box.querySelector("#similar .strip").innerHTML = similar.map(r => bookTile(r.book, r.book.ownGenreTerms, Infinity)).join("");
+  await firstScreen();
   showCommunity(book);
 } catch (error) {
   showError(box, error);
@@ -192,23 +211,34 @@ try {
 
 // score and "your rating" come from the account service; loaded separately so the page
 // still works if it can't be reached
+async function askRatings(id) {
+  if (!mayBeSignedIn()) return { signedIn: false, stats: await publicStats(id) };
+  const [R, { myId }] = await Promise.all([import("./js/ratings.js"), import("./js/auth.js")]);
+  const me = await myId();
+  const wanted = me ? R.isWanted(id).catch(e => { console.warn("Want to read not available:", e); return null; }) : null;
+  const [stats, stars, want] = await Promise.all([R.bookStats(id), me ? R.myRating(id) : null, wanted]);
+  return { R, signedIn: !!me, stats, stars, wanted: want };
+}
 async function showRatings(book) {
   const score = document.getElementById("score");
   const mine = document.getElementById("my-rating");
   try {
-    const { myProfile } = await import("./js/auth.js");
-    const R = await import("./js/ratings.js");
-    const refresh = async () => { score.innerHTML = R.scoreText(await R.bookStats(book.id)); };
-    await refresh();
-    const me = await myProfile();
-    if (!me) {
+    const { R, signedIn, stats, stars: myStars, wanted: onList } = await ratingsSoon;
+    const refresh = async () => { score.innerHTML = scoreText(await R.bookStats(book.id)); };
+    score.innerHTML = scoreText(stats);
+    if (!signedIn) {
       mine.innerHTML = `<a href="account.html">Sign in</a> <span class="muted">to rate this book</span>`;
       return;
     }
+    // signed-in readers report errors in incunable's own box
+    const report = document.getElementById("report-book");
+    report.innerHTML = `<button class="link-button" type="button">Report an error</button>`;
+    report.firstElementChild.addEventListener("click", () =>
+      import("./js/moderation.js").then(m => m.openReport("book", book.id, `${book.title} by ${book.author}`)));
     // "Want to read" (a private list): hidden if the list isn't set up in the database yet
     let wanted = false, paintWant = () => {};
-    try {
-      wanted = await R.isWanted(book.id);
+    if (onList != null) {
+      wanted = onList;
       const slot = document.getElementById("want-slot");
       slot.innerHTML = `<button type="button" class="link-button want" id="want-btn" aria-pressed="false" title="A private list; only you can see it">Want to read</button>`;
       const btn = slot.firstElementChild;
@@ -230,8 +260,8 @@ async function showRatings(book) {
         }
         finally { btn.disabled = false; }
       });
-    } catch (e) { console.warn("Want to read not available:", e); }
-    R.starWidget(mine, await R.myRating(book.id), async stars => {
+    }
+    R.starWidget(mine, myStars, async stars => {
       try {
         await R.setRating(book.id, stars); await refresh();
         if (stars != null && wanted) { await R.setWanted(book.id, false).catch(() => {}); paintWant(false); }   // rated = read
@@ -263,9 +293,7 @@ async function showCommunity(book) {
   const commentBox = document.getElementById("comments");
   let A, R, S, me;
   try {
-    A = await import("./js/auth.js");
-    R = await import("./js/reviews.js");
-    S = await import("./js/ratings.js");
+    [A, R, S] = await Promise.all([import("./js/auth.js"), import("./js/reviews.js"), import("./js/ratings.js")]);
     me = await A.myProfile();
   } catch (error) {
     console.warn("Reviews not available:", error);
@@ -273,13 +301,8 @@ async function showCommunity(book) {
     commentBox.innerHTML = "";
     return;
   }
-  // reporting: loaded only for signed-in readers
-  const M = me ? await import("./js/moderation.js") : null;
-  const reportBook = document.getElementById("report-book");
-  if (M && reportBook) {
-    reportBook.innerHTML = `<button class="link-button" type="button">Report an error</button>`;
-    reportBook.querySelector("button").addEventListener("click", () => M.openReport("book", book.id, `${book.title} by ${book.author}`));
-  }
+  // reporting: only for signed-in readers, loaded when it's used
+  const M = { openReport: (...what) => import("./js/moderation.js").then(m => m.openReport(...what)) };
 
   const fail = (where, e, rlsText) => {
     const text = /row-level security/i.test(e?.message || "") ? rlsText : A.explain(e);
