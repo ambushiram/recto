@@ -378,7 +378,7 @@
     },
     {
       "id": "crime",
-      "name": "Crime",
+      "name": "Crime fiction",
       "parent": "mystery_crime_and_thriller",
       "def": "Crime told from the criminal's or victim's side rather than as a puzzle."
     },
@@ -525,7 +525,7 @@
     },
     {
       "id": "robots_and_ai",
-      "name": "Robots & AI",
+      "name": "AI fiction",
       "parent": "science_fiction",
       "def": "Robots, androids or artificial minds are central to the story."
     },
@@ -751,10 +751,10 @@
     },
     {
       "id": "epic_and_myth",
-      "name": "Myth & folk tale",
+      "name": "Myth & folklore fiction",
       "parent": null,
       "broad": true,
-      "def": "Epics, myths, legends and traditional tales, and new works built on them. Books that study or explain them are Mythology & folklore."
+      "def": "Epics, myths, legends and traditional tales, and new works built on them. Books that study or explain them are Myth & folklore nonfiction."
     },
     {
       "id": "epic",
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "mythology_and_folklore",
-      "name": "Mythology & folklore",
+      "name": "Myth & folklore nonfiction",
       "parent": "social_sciences",
       "def": "Books that collect, retell for reference or explain myths, legends and folklore. Sacred texts are Scripture & sacred texts."
     },
@@ -1061,7 +1061,7 @@
     },
     {
       "id": "migration_and_exile",
-      "name": "Migration & exile",
+      "name": "Migration nonfiction",
       "parent": "social_sciences",
       "def": "Migration, exile, refugee life or living between two cultures is central: history, reporting, essays and memoirs."
     },
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "technology_and_ai",
-      "name": "Technology & AI",
+      "name": "AI & technology nonfiction",
       "parent": "science_and_nature"
     },
     {
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "humour_and_satire",
-      "name": "Humour & satire",
+      "name": "Comedy nonfiction",
       "parent": "essays_criticism_and_culture",
       "def": "Nonfiction meant to amuse or ridicule: comic essays and memoirs, mock guidebooks, satirical polemic."
     },
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "diaspora_and_immigrant_fiction",
-      "name": "Diaspora & immigrant fiction",
+      "name": "Migration fiction",
       "parent": "society_and_identity",
       "def": "Migration, exile and life between two cultures are central."
     },

@@ -228,7 +228,7 @@
     "text": "Nordic noir is crime fiction set in Scandinavia and the wider Nordic region, marked by bleak landscapes, long winters and a sombre, restrained tone. It often pairs police procedure or investigative journalism with social criticism, examining institutional failure, inequality and violence beneath the surface of welfare-state societies. Unlike classic American noir, its protagonists are frequently civil servants or professionals rather than private detectives."
   },
   "crime": {
-    "name": "Crime",
+    "name": "Crime fiction",
     "text": "Crime fiction takes criminal acts and the people who commit them as its central subject, often following the offender's methods, motives and circumstances rather than the detective's pursuit. It covers organised crime, conspiracies, violence and their social context. Unlike the whodunit, the puzzle of identity matters less than the workings of the crime and its consequences."
   },
   "gangster": {
@@ -340,7 +340,7 @@
     "text": "Science fantasy mixes science fiction and fantasy so that neither clearly wins. Far-future worlds may hold magic, swords sit beside spaceships, and technology is often old enough to look like sorcery. The setting matters more than any scientific explanation."
   },
   "robots_and_ai": {
-    "name": "Robots & AI",
+    "name": "AI fiction",
     "text": "Science fiction in which robots, androids or artificial minds are central. Its stories ask what separates a made mind from a human one, who is responsible for what machines do, and how people live with, use or fear them. The figure of the artificial servant that turns on its makers runs from early twentieth-century drama to present-day fiction about networked intelligence."
   },
   "fantasy": {
@@ -500,8 +500,8 @@
     "text": "Neo-Western fiction applies the conventions of the Western to a later setting, usually the American West of the mid-twentieth century to the present day. Ranchers, lawmen, drifters and outlaws appear alongside highways, border towns and modern institutions. Where the classic Western tends to affirm frontier ideals, the neo-Western is often more sceptical, treating violence, land and the myth of the frontier with moral ambiguity."
   },
   "epic_and_myth": {
-    "name": "Myth & folk tale",
-    "text": "Myth and folk tale takes in narratives rooted in traditional storytelling: epics on heroic or sacred themes, accounts of gods and the origins of the world, and tales passed down through communities. It spans ancient texts, medieval and early modern poems, collected folk and fairy tales, and modern fiction and drama that rework inherited stories."
+    "name": "Myth & folklore fiction",
+    "text": "Myth and folklore fiction takes in narratives rooted in traditional storytelling: epics on heroic or sacred themes, accounts of gods and the origins of the world, and tales passed down through communities. It spans ancient texts, medieval and early modern poems, collected folk and fairy tales, and modern fiction and drama that rework inherited stories."
   },
   "epic": {
     "name": "Epics & myths",
@@ -716,15 +716,15 @@
     "text": "Books on law cover how legal systems work, the ideas behind them, and the trials, cases and institutions that shape them, written for general readers as well as students."
   },
   "mythology_and_folklore": {
-    "name": "Mythology & folklore",
-    "text": "Books that collect, retell for reference or explain the myths, legends and folklore of the world's cultures. Some are handbooks of gods and heroes; others compare traditions or ask what myths are for, drawing on anthropology, psychology and the history of religion. The epics and tales themselves are listed under myth and folk tale."
+    "name": "Myth & folklore nonfiction",
+    "text": "Books that collect, retell for reference or explain the myths, legends and folklore of the world's cultures. Some are handbooks of gods and heroes; others compare traditions or ask what myths are for, drawing on anthropology, psychology and the history of religion. The epics and tales themselves are listed under myth and folklore fiction."
   },
   "lgbtq_nonfiction": {
     "name": "LGBTQ+ nonfiction",
     "text": "Nonfiction in which LGBTQ+ lives, history, rights or thought are central. It includes memoirs, histories of persecution and of activism, journalism, essays and works of queer and transgender theory. Its subjects range from private experience and family to law, medicine and the AIDS epidemic."
   },
   "migration_and_exile": {
-    "name": "Migration & exile",
+    "name": "Migration nonfiction",
     "text": "Nonfiction about leaving one country for another, by choice or by force. It includes memoirs of exile and of growing up between two cultures, reporting on refugees, borders and undocumented life, and histories of migration. Language, belonging and the pull of the place left behind are recurring subjects."
   },
   "science_and_nature": {
@@ -748,8 +748,8 @@
     "text": "Mathematics covers numbers, structures, space and proof, and how mathematicians reason. Books range from accounts of famous problems and their solutions to the history of mathematical ideas and the people who developed them."
   },
   "technology_and_ai": {
-    "name": "Technology & AI",
-    "text": "Technology and AI covers machines, computing and artificial intelligence, and what they do to work, society and the human future."
+    "name": "AI & technology nonfiction",
+    "text": "AI and technology nonfiction covers machines, computing and artificial intelligence, and what they do to work, society and the human future."
   },
   "history_and_philosophy_of_science": {
     "name": "History & philosophy of science",
@@ -828,7 +828,7 @@
     "text": "Books in this genre are essays and criticism about the visual arts, music and cinema, along with the people, movements and institutions that shape them. They include interpretive writing on single works or artists, historical surveys of styles and periods, and studies of how images and sound are made and received. Critical argument and close analysis take precedence over reference or instruction."
   },
   "humour_and_satire": {
-    "name": "Humour & satire",
+    "name": "Comedy nonfiction",
     "text": "Nonfiction meant to amuse or ridicule. It includes comic essays and memoirs, mock guidebooks and dictionaries, and satirical polemic aimed at institutions, manners or public figures. It differs from comic fiction in taking real life as its material, though exaggeration is common to both."
   },
   "essay": {
@@ -896,8 +896,8 @@
     "text": "Postcolonial fiction deals with colonialism and its aftermath, usually from the side of the colonised. Common subjects are the meeting of colonial and local cultures, independence and its disappointments, language, land and identity. It grew in the decades after the Second World War, as writers from former colonies answered the way empire had been written about."
   },
   "diaspora_and_immigrant_fiction": {
-    "name": "Diaspora & immigrant fiction",
-    "text": "Diaspora and immigrant fiction follows people who have left one country for another, and the generations that come after them. Recurring concerns are belonging, language, family expectations, memory of a lost home and life between two cultures. The stories range from the first arrival to the lives of children and grandchildren born abroad."
+    "name": "Migration fiction",
+    "text": "Migration fiction follows people who have left one country for another, and the generations that come after them. Recurring concerns are belonging, language, family expectations, memory of a lost home and life between two cultures. The stories range from the first arrival to the lives of children and grandchildren born abroad."
   },
   "lgbtq_fiction": {
     "name": "LGBTQ+ fiction",
