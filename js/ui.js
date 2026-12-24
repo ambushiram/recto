@@ -1,6 +1,6 @@
 // ui.js - small building blocks shared by all pages.
 
-import { METRIC_TERMS } from "./engine.js";
+import { METRIC_TERMS, lineage } from "./engine.js";
 
 // Safe way to put text into HTML (stops titles with < or & from breaking the page)
 export function esc(text) {
@@ -57,7 +57,11 @@ export const seriesUrl = series => `series.html?id=${series.id}`;
 // one person under several bylines: both names lead to one author page (books keep their printed byline).
 // Keep in step with AUTHOR_SAME in scripts/sitemap.py.
 const AUTHOR_SAME = { iain_m_banks: "iain_banks" };
-export const authorKey = name => { const s = slugify(name); return AUTHOR_SAME[s] || s; };
+const authorKeys = new Map();   // author pages ask for every book's, so each name is worked out once
+export const authorKey = name => {
+  if (!authorKeys.has(name)) { const s = slugify(name); authorKeys.set(name, AUTHOR_SAME[s] || s); }
+  return authorKeys.get(name);
+};
 export const authorUrl = name => `author.html?name=${encodeURIComponent(authorKey(name))}`;
 export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 
@@ -154,7 +158,7 @@ export function seriesGenreTerms(db, series) {
   const primary = count("primary");
   const influence = count("influence").filter(id => !primary.includes(id));
   const genreNames = new Set();
-  for (const id of primary) for (let g = id; g; g = db.genreById[g]?.parent) if (db.genreById[g]) genreNames.add(db.genreById[g].name);
+  for (const id of primary) for (const g of lineage(db.genreById, id).keys()) genreNames.add(db.genreById[g].name);
   // capped at 6, the most a book can show (3 genres, 3 influences)
   return { genreNames, terms: [...primary.slice(0, 3), ...influence].slice(0, 6).map(id => db.genreById[id].name) };
 }

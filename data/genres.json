@@ -1,1293 +1,1514 @@
 {
- "version": 4,
- "forms": [
-  "novel",
-  "novella",
-  "short_stories",
-  "poetry",
-  "play",
-  "picture_book",
-  "comics",
-  "manga",
-  "light_novel",
-  "visual_novel",
-  "essays",
-  "life_writing",
-  "treatise",
-  "general_nonfiction",
-  "narrative_nonfiction",
-  "scripture"
- ],
- "form_defs": {
-  "picture_book": "A short illustrated book for young children.",
-  "comics": "Told in sequential art. Combine it with what the book is: novel + comics is a graphic novel, life_writing + comics a graphic memoir.",
-  "manga": "Japanese comics, one entry per series.",
-  "light_novel": "Japanese illustrated prose fiction for young adults, one entry per series.",
-  "visual_novel": "An interactive story read on screen, with text, images and choices.",
-  "essays": "A collection of essays, or one long essay.",
-  "life_writing": "Memoir, autobiography, biography, diaries or letters.",
-  "treatise": "A systematic argument or study: philosophy, theory and scholarship written for serious study.",
-  "general_nonfiction": "Nonfiction for general readers that explains or advises rather than tells a story: popular science, popular psychology, self-help, big-idea books.",
-  "narrative_nonfiction": "Nonfiction told as a story: history, reportage, travel, true crime.",
-  "scripture": "A sacred text of a religion."
- },
- "nonfiction_forms": [
-  "essays",
-  "life_writing",
-  "treatise",
-  "general_nonfiction",
-  "narrative_nonfiction",
-  "scripture"
- ],
- "audiences": [
-  "adult",
-  "young_adult",
-  "middle_grade",
-  "children"
- ],
- "nodes": [
-  {
-   "id": "literary_and_realist_fiction",
-   "name": "Literary & realist fiction",
-   "parent": null,
-   "def": "Fiction about ordinary life told realistically, with weight on character, style and ideas. Use the top-level tag when no sub-genre fits."
-  },
-  {
-   "id": "psychological_fiction",
-   "name": "Psychological fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "The inner life of the characters is the main subject: motives, perception, mental states. Not every novel with rounded characters."
-  },
-  {
-   "id": "book_club_fiction",
-   "name": "Book-club fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Accessible contemporary literary fiction written for and widely read by book groups."
-  },
-  {
-   "id": "slice_of_life",
-   "name": "Slice of life",
-   "parent": "literary_and_realist_fiction",
-   "def": "Everyday life with little plot or conflict."
-  },
-  {
-   "id": "domestic_and_family_saga",
-   "name": "Domestic & family saga",
-   "parent": "literary_and_realist_fiction",
-   "def": "Family life and relationships, often across generations."
-  },
-  {
-   "id": "coming_of_age",
-   "name": "Coming-of-age",
-   "parent": "literary_and_realist_fiction",
-   "def": "A young person growing into adulthood is the main subject. Also fine for memoirs of childhood and youth."
-  },
-  {
-   "id": "school_story",
-   "name": "School story",
-   "parent": "coming_of_age"
-  },
-  {
-   "id": "campus_and_academic_fiction",
-   "name": "Campus & academic fiction",
-   "parent": "literary_and_realist_fiction"
-  },
-  {
-   "id": "dark_academia",
-   "name": "Dark academia",
-   "parent": "campus_and_academic_fiction",
-   "def": "Elite schools or universities, classical learning and obsession leading to crime or ruin."
-  },
-  {
-   "id": "social_realism",
-   "name": "Social realism",
-   "parent": "literary_and_realist_fiction",
-   "def": "Realistic depiction of social conditions, often of the working class or the poor."
-  },
-  {
-   "id": "kitchen_sink_realism",
-   "name": "Kitchen sink realism",
-   "parent": "social_realism"
-  },
-  {
-   "id": "socialist_realism",
-   "name": "Socialist realism",
-   "parent": "social_realism",
-   "def": "The official Soviet-bloc style glorifying socialist progress."
-  },
-  {
-   "id": "urban_fiction",
-   "name": "Urban fiction",
-   "parent": "social_realism"
-  },
-  {
-   "id": "regional_fiction",
-   "name": "Regional fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Fiction shaped by a particular region, its people, speech and customs."
-  },
-  {
-   "id": "pastoral_and_rural",
-   "name": "Pastoral & rural",
-   "parent": "regional_fiction"
-  },
-  {
-   "id": "gothic_fiction",
-   "name": "Gothic fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Gloom, old houses, family secrets, madness and the hint of the supernatural, used for atmosphere rather than to frighten. Books meant to frighten are Gothic horror."
-  },
-  {
-   "id": "southern_gothic",
-   "name": "Southern Gothic",
-   "parent": "gothic_fiction"
-  },
-  {
-   "id": "political_and_social_fiction",
-   "name": "Political & social fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Fiction centrally about politics, power, class or a social issue."
-  },
-  {
-   "id": "prison_fiction",
-   "name": "Prison fiction",
-   "parent": "political_and_social_fiction"
-  },
-  {
-   "id": "legal_fiction",
-   "name": "Legal fiction",
-   "parent": "political_and_social_fiction",
-   "def": "Literary fiction built around a trial or the law. Fast-paced courtroom plots are Legal thriller."
-  },
-  {
-   "id": "postcolonial_fiction",
-   "name": "Postcolonial fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Fiction about colonialism and its aftermath, usually from the side of the colonised."
-  },
-  {
-   "id": "diaspora_and_immigrant_fiction",
-   "name": "Diaspora & immigrant fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Migration, exile and life between two cultures are central."
-  },
-  {
-   "id": "lgbtq_fiction",
-   "name": "LGBTQ+ fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "LGBTQ+ lives, identity or relationships are central to the book, not a side detail. Can be combined with any other genre."
-  },
-  {
-   "id": "feminist_fiction",
-   "name": "Feminist fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "The book is centrally concerned with women's lives under patriarchy and argues or explores a feminist position."
-  },
-  {
-   "id": "historical_fiction",
-   "name": "Historical fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Set in a period well before it was written, with the period itself mattering."
-  },
-  {
-   "id": "biographical_novel",
-   "name": "Biographical novel",
-   "parent": "historical_fiction"
-  },
-  {
-   "id": "ancient_world_setting",
-   "name": "Ancient world setting",
-   "parent": "historical_fiction"
-  },
-  {
-   "id": "medieval_setting",
-   "name": "Medieval setting",
-   "parent": "historical_fiction"
-  },
-  {
-   "id": "philosophical_fiction",
-   "name": "Philosophical fiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Fiction that works through philosophical questions openly."
-  },
-  {
-   "id": "existentialist_fiction",
-   "name": "Existentialist fiction",
-   "parent": "philosophical_fiction"
-  },
-  {
-   "id": "absurdist_fiction",
-   "name": "Absurdist fiction",
-   "parent": "philosophical_fiction"
-  },
-  {
-   "id": "modernist_and_experimental",
-   "name": "Modernist & experimental",
-   "parent": "literary_and_realist_fiction"
-  },
-  {
-   "id": "modernism",
-   "name": "Modernism",
-   "parent": "modernist_and_experimental",
-   "def": "The early twentieth-century movement (roughly 1900-1945) and work in its manner. Also for modernist poetry."
-  },
-  {
-   "id": "postmodernism",
-   "name": "Postmodernism",
-   "parent": "modernist_and_experimental"
-  },
-  {
-   "id": "metafiction",
-   "name": "Metafiction",
-   "parent": "modernist_and_experimental"
-  },
-  {
-   "id": "surrealist_fiction",
-   "name": "Surrealist fiction",
-   "parent": "modernist_and_experimental",
-   "def": "Surrealism in fiction or poetry: dream logic, the irrational and the unconscious."
-  },
-  {
-   "id": "dada",
-   "name": "Dada",
-   "parent": "modernist_and_experimental"
-  },
-  {
-   "id": "magical_realism",
-   "name": "Magical realism",
-   "parent": "literary_and_realist_fiction"
-  },
-  {
-   "id": "autofiction",
-   "name": "Autofiction",
-   "parent": "literary_and_realist_fiction",
-   "def": "Fiction closely based on the author's own life, presented as a novel. A memoir is Memoir & autobiography."
-  },
-  {
-   "id": "tragedy",
-   "name": "Tragedy",
-   "parent": "literary_and_realist_fiction",
-   "def": "A story built to end in the downfall or death of its central figure. Not every sad or bleak book."
-  },
-  {
-   "id": "melodrama",
-   "name": "Melodrama",
-   "parent": "literary_and_realist_fiction",
-   "def": "Heightened emotion, clear villains and virtue, coincidences and big reversals."
-  },
-  {
-   "id": "comedy",
-   "name": "Comedy",
-   "parent": null,
-   "def": "Writing meant to amuse. Use the top-level tag for plain humour when no sub-genre fits."
-  },
-  {
-   "id": "satire",
-   "name": "Satire",
-   "parent": "comedy"
-  },
-  {
-   "id": "political_satire",
-   "name": "Political satire",
-   "parent": "satire"
-  },
-  {
-   "id": "parody",
-   "name": "Parody",
-   "parent": "comedy"
-  },
-  {
-   "id": "black_comedy",
-   "name": "Black comedy",
-   "parent": "comedy"
-  },
-  {
-   "id": "absurdist_comedy",
-   "name": "Absurdist comedy",
-   "parent": "comedy"
-  },
-  {
-   "id": "comedy_of_manners",
-   "name": "Comedy of manners",
-   "parent": "comedy"
-  },
-  {
-   "id": "romance",
-   "name": "Romance",
-   "parent": null,
-   "def": "A love story is at the centre. Use the top-level tag for romance that fits no sub-genre, including romance in books from the past that aren't historical romance."
-  },
-  {
-   "id": "contemporary_romance",
-   "name": "Contemporary romance",
-   "parent": "romance",
-   "def": "Romance set around the time it was written, in the present-day world, published from about 1970 on."
-  },
-  {
-   "id": "romantic_comedy",
-   "name": "Romantic comedy",
-   "parent": "romance"
-  },
-  {
-   "id": "historical_romance",
-   "name": "Historical romance",
-   "parent": "romance",
-   "def": "Romance set in a period well before it was written."
-  },
-  {
-   "id": "paranormal_romance",
-   "name": "Paranormal romance",
-   "parent": "romance"
-  },
-  {
-   "id": "dark_romance",
-   "name": "Dark romance",
-   "parent": "romance",
-   "def": "Modern romance built on abuse, obsession, captivity or morally dark love interests."
-  },
-  {
-   "id": "sports_romance",
-   "name": "Sports romance",
-   "parent": "romance"
-  },
-  {
-   "id": "erotica",
-   "name": "Erotica",
-   "parent": "romance",
-   "def": "Sexual content is central to the book and much of what it is about. Explicit scenes alone don't make a book erotica."
-  },
-  {
-   "id": "mystery_crime_and_thriller",
-   "name": "Mystery, crime & thriller",
-   "parent": null
-  },
-  {
-   "id": "mystery",
-   "name": "Mystery",
-   "parent": "mystery_crime_and_thriller"
-  },
-  {
-   "id": "whodunit",
-   "name": "Whodunit",
-   "parent": "mystery"
-  },
-  {
-   "id": "cozy_mystery",
-   "name": "Cosy mystery",
-   "parent": "mystery"
-  },
-  {
-   "id": "police_procedural",
-   "name": "Police procedural",
-   "parent": "mystery"
-  },
-  {
-   "id": "historical_mystery",
-   "name": "Historical mystery",
-   "parent": "mystery",
-   "def": "A mystery set in a period well before it was written."
-  },
-  {
-   "id": "noir",
-   "name": "Noir",
-   "parent": "mystery_crime_and_thriller"
-  },
-  {
-   "id": "hardboiled",
-   "name": "Hardboiled",
-   "parent": "noir"
-  },
-  {
-   "id": "nordic_noir",
-   "name": "Nordic noir",
-   "parent": "noir"
-  },
-  {
-   "id": "crime",
-   "name": "Crime",
-   "parent": "mystery_crime_and_thriller",
-   "def": "Crime told from the criminal's or victim's side rather than as a puzzle."
-  },
-  {
-   "id": "gangster",
-   "name": "Gangster",
-   "parent": "crime"
-  },
-  {
-   "id": "heist",
-   "name": "Heist",
-   "parent": "crime"
-  },
-  {
-   "id": "thriller",
-   "name": "Thriller",
-   "parent": "mystery_crime_and_thriller"
-  },
-  {
-   "id": "psychological_thriller",
-   "name": "Psychological thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "domestic_thriller",
-   "name": "Domestic thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "political_thriller",
-   "name": "Political thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "spy",
-   "name": "Spy",
-   "parent": "thriller"
-  },
-  {
-   "id": "legal_thriller",
-   "name": "Legal thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "techno_thriller",
-   "name": "Techno-thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "conspiracy_thriller",
-   "name": "Conspiracy thriller",
-   "parent": "thriller"
-  },
-  {
-   "id": "science_fiction",
-   "name": "Science fiction",
-   "parent": null
-  },
-  {
-   "id": "hard_sf",
-   "name": "Hard SF",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "space_opera",
-   "name": "Space opera",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "military_sf",
-   "name": "Military SF",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "first_contact",
-   "name": "First contact",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "cyberpunk",
-   "name": "Cyberpunk",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "retrofuturism",
-   "name": "Retrofuturism",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "steampunk",
-   "name": "Steampunk",
-   "parent": "retrofuturism"
-  },
-  {
-   "id": "dystopian",
-   "name": "Dystopian",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "totalitarian_dystopia",
-   "name": "Totalitarian dystopia",
-   "parent": "dystopian"
-  },
-  {
-   "id": "utopian",
-   "name": "Utopian",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "post_apocalyptic",
-   "name": "Post-apocalyptic",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "climate_fiction",
-   "name": "Climate fiction",
-   "parent": "science_fiction",
-   "def": "Fiction centrally about climate change and its consequences."
-  },
-  {
-   "id": "alternate_history",
-   "name": "Alternate history",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "time_travel",
-   "name": "Time travel",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "social_sf",
-   "name": "Social SF",
-   "parent": "science_fiction",
-   "def": "SF whose main interest is how a changed society, technology or biology shapes people. Use only when no more specific SF genre fits."
-  },
-  {
-   "id": "superhero",
-   "name": "Superhero",
-   "parent": "science_fiction"
-  },
-  {
-   "id": "science_fantasy",
-   "name": "Science fantasy",
-   "parent": "science_fiction",
-   "def": "Mixes science fiction and fantasy so that neither clearly wins: far-future magic, swords and spaceships."
-  },
-  {
-   "id": "fantasy",
-   "name": "Fantasy",
-   "parent": null
-  },
-  {
-   "id": "epic_high_fantasy",
-   "name": "Epic / high fantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "sword_and_sorcery",
-   "name": "Sword & sorcery",
-   "parent": "fantasy"
-  },
-  {
-   "id": "low_fantasy",
-   "name": "Low fantasy",
-   "parent": "fantasy",
-   "def": "Magic intrudes on a mostly ordinary or realistic world, or stays small and rare."
-  },
-  {
-   "id": "dark_fantasy",
-   "name": "Dark fantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "grimdark",
-   "name": "Grimdark",
-   "parent": "dark_fantasy"
-  },
-  {
-   "id": "urban_fantasy",
-   "name": "Urban fantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "portal_and_school_fantasy",
-   "name": "Portal & school fantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "romantasy",
-   "name": "Romantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "mythic_fantasy",
-   "name": "Mythic fantasy",
-   "parent": "fantasy"
-  },
-  {
-   "id": "historical_fantasy",
-   "name": "Historical fantasy",
-   "parent": "fantasy",
-   "def": "Fantasy set in a real historical period, or a thinly disguised version of one."
-  },
-  {
-   "id": "cosy_fantasy",
-   "name": "Cosy fantasy",
-   "parent": "fantasy",
-   "def": "Low-stakes, warm fantasy about community and everyday life."
-  },
-  {
-   "id": "comic_fantasy",
-   "name": "Comic fantasy",
-   "parent": "fantasy",
-   "def": "Fantasy played mainly for laughs."
-  },
-  {
-   "id": "weird_fiction",
-   "name": "Weird fiction",
-   "parent": "fantasy",
-   "def": "Strange, unclassifiable worlds mixing fantasy, horror and SF, including the New Weird."
-  },
-  {
-   "id": "horror",
-   "name": "Horror",
-   "parent": null
-  },
-  {
-   "id": "gothic_horror",
-   "name": "Gothic horror",
-   "parent": "horror",
-   "def": "Gothic settings and trappings used to frighten. Gothic novels that aren't mainly frightening are Gothic fiction."
-  },
-  {
-   "id": "supernatural_horror",
-   "name": "Supernatural horror",
-   "parent": "horror"
-  },
-  {
-   "id": "haunted_house",
-   "name": "Haunted house",
-   "parent": "supernatural_horror"
-  },
-  {
-   "id": "vampire",
-   "name": "Vampire",
-   "parent": "supernatural_horror"
-  },
-  {
-   "id": "werewolf",
-   "name": "Werewolf",
-   "parent": "supernatural_horror"
-  },
-  {
-   "id": "zombie",
-   "name": "Zombie",
-   "parent": "supernatural_horror"
-  },
-  {
-   "id": "ghost_story",
-   "name": "Ghost story",
-   "parent": "horror"
-  },
-  {
-   "id": "psychological_horror",
-   "name": "Psychological horror",
-   "parent": "horror"
-  },
-  {
-   "id": "cosmic_horror",
-   "name": "Cosmic horror",
-   "parent": "horror"
-  },
-  {
-   "id": "body_horror",
-   "name": "Body horror",
-   "parent": "horror"
-  },
-  {
-   "id": "folk_horror",
-   "name": "Folk horror",
-   "parent": "horror"
-  },
-  {
-   "id": "extreme_horror",
-   "name": "Extreme horror",
-   "parent": "horror"
-  },
-  {
-   "id": "adventure_and_survival",
-   "name": "Adventure & survival",
-   "parent": null
-  },
-  {
-   "id": "adventure",
-   "name": "Adventure",
-   "parent": "adventure_and_survival"
-  },
-  {
-   "id": "swashbuckler",
-   "name": "Swashbuckler",
-   "parent": "adventure"
-  },
-  {
-   "id": "survival",
-   "name": "Survival",
-   "parent": "adventure_and_survival"
-  },
-  {
-   "id": "disaster",
-   "name": "Disaster",
-   "parent": "survival"
-  },
-  {
-   "id": "road_novel",
-   "name": "Road novel",
-   "parent": "adventure_and_survival"
-  },
-  {
-   "id": "maritime",
-   "name": "Maritime",
-   "parent": "adventure_and_survival"
-  },
-  {
-   "id": "picaresque",
-   "name": "Picaresque",
-   "parent": "adventure_and_survival"
-  },
-  {
-   "id": "war",
-   "name": "War",
-   "parent": null,
-   "def": "Armed conflict is the main subject or setting: combat, occupation, home fronts, aftermath. Fiction or nonfiction. Use the top-level tag for any war book that isn't anti-war or about the Holocaust."
-  },
-  {
-   "id": "anti_war",
-   "name": "Anti-war",
-   "parent": "war",
-   "def": "Argues against war: shows it as senseless or indefensible. Not every book set in a war."
-  },
-  {
-   "id": "holocaust_literature",
-   "name": "Holocaust literature",
-   "parent": "war",
-   "def": "Fiction, memoir, testimony and history about the Holocaust."
-  },
-  {
-   "id": "western",
-   "name": "Western",
-   "parent": null,
-   "def": "Set on the American frontier. Use the top-level tag for traditional Westerns."
-  },
-  {
-   "id": "revisionist_western",
-   "name": "Revisionist Western",
-   "parent": "western",
-   "def": "Questions or overturns the myths of the traditional Western."
-  },
-  {
-   "id": "neo_western",
-   "name": "Neo-Western",
-   "parent": "western",
-   "def": "Western themes in a modern setting."
-  },
-  {
-   "id": "epic_and_myth",
-   "name": "Epic & myth",
-   "parent": null,
-   "def": "Epics, myths, legends and folk tales, and writing about them (fiction or nonfiction)."
-  },
-  {
-   "id": "epic",
-   "name": "Epic",
-   "parent": "epic_and_myth",
-   "def": "Long narrative poems or prose epics about heroes and the founding stories of peoples."
-  },
-  {
-   "id": "mythology",
-   "name": "Mythology",
-   "parent": "epic_and_myth",
-   "def": "The myths themselves, collections of them, or the study of myth."
-  },
-  {
-   "id": "myth_retelling",
-   "name": "Myth retelling",
-   "parent": "epic_and_myth",
-   "def": "A modern novel retelling a myth or epic, often from a new point of view."
-  },
-  {
-   "id": "folklore",
-   "name": "Folklore",
-   "parent": "epic_and_myth"
-  },
-  {
-   "id": "fairy_tale",
-   "name": "Fairy tale",
-   "parent": "folklore"
-  },
-  {
-   "id": "poetry",
-   "name": "Poetry",
-   "parent": null,
-   "def": "Genres of poetry. Poetry books always get at least one of these."
-  },
-  {
-   "id": "lyric_poetry",
-   "name": "Lyric poetry",
-   "parent": "poetry",
-   "def": "Short poems in a personal voice about feeling, thought or perception."
-  },
-  {
-   "id": "confessional_poetry",
-   "name": "Confessional poetry",
-   "parent": "poetry",
-   "def": "Poetry about the poet's own private life, trauma and mental states, as in the mid-twentieth-century movement."
-  },
-  {
-   "id": "devotional_and_mystical_poetry",
-   "name": "Devotional & mystical poetry",
-   "parent": "poetry"
-  },
-  {
-   "id": "nature_and_pastoral_poetry",
-   "name": "Nature & pastoral poetry",
-   "parent": "poetry"
-  },
-  {
-   "id": "narrative_poetry",
-   "name": "Narrative poetry & verse novels",
-   "parent": "poetry",
-   "def": "Poems that tell a story at length. Ancient and medieval epics are Epic."
-  },
-  {
-   "id": "classical_chinese_and_japanese_poetry",
-   "name": "Classical Chinese & Japanese poetry",
-   "parent": "poetry"
-  },
-  {
-   "id": "political_poetry",
-   "name": "Political & protest poetry",
-   "parent": "poetry"
-  },
-  {
-   "id": "philosophy",
-   "name": "Philosophy",
-   "parent": null,
-   "def": "Tag the tradition or period (ancient, Eastern, modern) and the subject when they fit."
-  },
-  {
-   "id": "ancient_and_classical",
-   "name": "Ancient & classical philosophy",
-   "parent": "philosophy",
-   "def": "Western philosophy of Greece and Rome and late antiquity."
-  },
-  {
-   "id": "eastern",
-   "name": "Eastern philosophy",
-   "parent": "philosophy",
-   "def": "Chinese, Indian, Japanese and other Asian philosophical traditions."
-  },
-  {
-   "id": "modern",
-   "name": "Modern philosophy",
-   "parent": "philosophy",
-   "def": "Western philosophy from the Renaissance to today. Never for poetry or fiction."
-  },
-  {
-   "id": "ethics",
-   "name": "Ethics",
-   "parent": "philosophy",
-   "def": "How to live and what is right: moral philosophy."
-  },
-  {
-   "id": "metaphysics_and_epistemology",
-   "name": "Metaphysics & epistemology",
-   "parent": "philosophy"
-  },
-  {
-   "id": "philosophy_of_mind_and_language",
-   "name": "Philosophy of mind & language",
-   "parent": "philosophy"
-  },
-  {
-   "id": "aesthetics",
-   "name": "Aesthetics",
-   "parent": "philosophy"
-  },
-  {
-   "id": "philosophy_of_religion",
-   "name": "Philosophy of religion",
-   "parent": "philosophy"
-  },
-  {
-   "id": "existentialism",
-   "name": "Existentialism",
-   "parent": "philosophy"
-  },
-  {
-   "id": "absurdism",
-   "name": "Absurdism",
-   "parent": "existentialism"
-  },
-  {
-   "id": "nihilism_and_pessimism",
-   "name": "Nihilism & pessimism",
-   "parent": "philosophy"
-  },
-  {
-   "id": "political_and_social_theory",
-   "name": "Political & social theory",
-   "parent": "philosophy"
-  },
-  {
-   "id": "religion_and_spirituality",
-   "name": "Religion & spirituality",
-   "parent": null
-  },
-  {
-   "id": "scripture_and_sacred_texts",
-   "name": "Scripture & sacred texts",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "christianity",
-   "name": "Christianity",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "islam",
-   "name": "Islam",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "judaism",
-   "name": "Judaism",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "buddhism",
-   "name": "Buddhism",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "hinduism",
-   "name": "Hinduism",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "taoism_and_chinese_religion",
-   "name": "Taoism & Chinese religion",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "theology_and_mysticism",
-   "name": "Spirituality & mysticism",
-   "parent": "religion_and_spirituality",
-   "def": "Spiritual and mystical writing that isn't tied to one tradition, or crosses several."
-  },
-  {
-   "id": "secularism_and_atheism",
-   "name": "Secularism & atheism",
-   "parent": "religion_and_spirituality"
-  },
-  {
-   "id": "history",
-   "name": "History",
-   "parent": null
-  },
-  {
-   "id": "ancient_and_medieval_history",
-   "name": "Ancient & medieval history",
-   "parent": "history"
-  },
-  {
-   "id": "modern_history",
-   "name": "Modern history",
-   "parent": "history"
-  },
-  {
-   "id": "military_history",
-   "name": "Military history",
-   "parent": "history",
-   "def": "Nonfiction history of wars, battles and armies. Fiction about war is War."
-  },
-  {
-   "id": "cultural_and_intellectual_history",
-   "name": "Cultural & intellectual history",
-   "parent": "history"
-  },
-  {
-   "id": "world_history",
-   "name": "World & big history",
-   "parent": "history",
-   "def": "History of humanity or the world on the largest scale."
-  },
-  {
-   "id": "social_sciences",
-   "name": "Social sciences",
-   "parent": null
-  },
-  {
-   "id": "psychology",
-   "name": "Psychology",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "sociology_and_anthropology",
-   "name": "Sociology & anthropology",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "economics_and_business",
-   "name": "Economics & business",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "economics",
-   "name": "Economics",
-   "parent": "economics_and_business"
-  },
-  {
-   "id": "business_and_finance",
-   "name": "Business & finance",
-   "parent": "economics_and_business"
-  },
-  {
-   "id": "politics_and_current_affairs",
-   "name": "Politics & current affairs",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "gender_and_feminism",
-   "name": "Gender & feminism",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "race_and_ethnicity",
-   "name": "Race & ethnicity",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "language_and_linguistics",
-   "name": "Language & linguistics",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "law",
-   "name": "Law",
-   "parent": "social_sciences"
-  },
-  {
-   "id": "science_and_nature",
-   "name": "Science & nature",
-   "parent": null
-  },
-  {
-   "id": "physics_and_cosmology",
-   "name": "Physics & cosmology",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "biology_and_evolution",
-   "name": "Biology & evolution",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "mind_and_brain",
-   "name": "Mind & brain",
-   "parent": "science_and_nature",
-   "def": "Neuroscience and the science of the mind. Psychology as a social science is Psychology."
-  },
-  {
-   "id": "mathematics",
-   "name": "Mathematics",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "technology_and_ai",
-   "name": "Technology & AI",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "history_and_philosophy_of_science",
-   "name": "History & philosophy of science",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "medicine_and_health",
-   "name": "Medicine & health",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "nature_and_environment",
-   "name": "Nature & environment",
-   "parent": "science_and_nature"
-  },
-  {
-   "id": "life_writing",
-   "name": "Life writing",
-   "parent": null
-  },
-  {
-   "id": "biography",
-   "name": "Biography",
-   "parent": "life_writing"
-  },
-  {
-   "id": "memoir_and_autobiography",
-   "name": "Memoir & autobiography",
-   "parent": "life_writing"
-  },
-  {
-   "id": "diaries_and_letters",
-   "name": "Diaries & letters",
-   "parent": "life_writing"
-  },
-  {
-   "id": "narrative_nonfiction",
-   "name": "Narrative nonfiction",
-   "parent": null
-  },
-  {
-   "id": "true_crime",
-   "name": "True crime",
-   "parent": "narrative_nonfiction"
-  },
-  {
-   "id": "journalism",
-   "name": "Journalism",
-   "parent": "narrative_nonfiction"
-  },
-  {
-   "id": "travel_writing",
-   "name": "Travel writing",
-   "parent": "narrative_nonfiction"
-  },
-  {
-   "id": "sports_writing",
-   "name": "Sports writing",
-   "parent": "narrative_nonfiction"
-  },
-  {
-   "id": "essays_criticism_and_culture",
-   "name": "Essays, criticism & culture",
-   "parent": null
-  },
-  {
-   "id": "essay",
-   "name": "Essay",
-   "parent": "essays_criticism_and_culture"
-  },
-  {
-   "id": "literary_and_cultural_criticism",
-   "name": "Literary & cultural criticism",
-   "parent": "essays_criticism_and_culture"
-  },
-  {
-   "id": "art_music_and_film",
-   "name": "Art, music & film",
-   "parent": "essays_criticism_and_culture"
-  },
-  {
-   "id": "self_help_and_practical",
-   "name": "Self-help & practical",
-   "parent": null
-  },
-  {
-   "id": "self_help_and_productivity",
-   "name": "Self-help & productivity",
-   "parent": "self_help_and_practical"
-  },
-  {
-   "id": "personal_finance",
-   "name": "Personal finance",
-   "parent": "self_help_and_practical"
-  },
-  {
-   "id": "how_to_and_skills",
-   "name": "How-to & skills",
-   "parent": "self_help_and_practical"
+  "version": 5,
+  "forms": [
+    "novel",
+    "novella",
+    "short_stories",
+    "poetry",
+    "play",
+    "picture_book",
+    "comics",
+    "manga",
+    "light_novel",
+    "visual_novel",
+    "essays",
+    "life_writing",
+    "treatise",
+    "general_nonfiction",
+    "narrative_nonfiction",
+    "scripture"
+  ],
+  "form_defs": {
+    "picture_book": "A short illustrated book for young children.",
+    "comics": "Told in sequential art. Combine it with what the book is: novel + comics is a graphic novel, life_writing + comics a graphic memoir.",
+    "manga": "Japanese comics, one entry per series.",
+    "light_novel": "Japanese illustrated prose fiction for young adults, one entry per series.",
+    "visual_novel": "An interactive story read on screen, with text, images and choices.",
+    "essays": "A collection of essays, or one long essay.",
+    "life_writing": "Memoir, autobiography, biography, diaries or letters.",
+    "treatise": "A systematic argument or study: philosophy, theory and scholarship written for serious study.",
+    "general_nonfiction": "Nonfiction for general readers that explains or advises rather than tells a story: popular science, popular psychology, self-help, big-idea books.",
+    "narrative_nonfiction": "Nonfiction told as a story: history, reportage, travel, true crime.",
+    "scripture": "A sacred text of a religion."
+  },
+  "nonfiction_forms": [
+    "essays",
+    "life_writing",
+    "treatise",
+    "general_nonfiction",
+    "narrative_nonfiction",
+    "scripture"
+  ],
+  "audiences": [
+    "adult",
+    "young_adult",
+    "middle_grade",
+    "children"
+  ],
+  "nodes": [
+    {
+      "id": "literary_and_realist_fiction",
+      "name": "Literary & general fiction",
+      "parent": null,
+      "broad": true,
+      "def": "Novels, stories and plays about life and character. Use the top-level tag only when no sub-genre and no other genre fits."
+    },
+    {
+      "id": "psychological_fiction",
+      "name": "Psychological fiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "A close study of one or a few minds: obsession, self-deception, manipulation or guilt is what the book is about, and its events matter mainly for what they show of it. Not for rounded characters, a first-person voice, a family's relationships (Domestic & family saga) or suspense (Psychological thriller). Stream of consciousness alone is Modernism."
+    },
+    {
+      "id": "madness_and_mental_illness",
+      "name": "Madness & mental illness",
+      "parent": "psychological_fiction",
+      "def": "Mental illness or its treatment is the subject of the story (The Bell Jar). Obsession, guilt or eccentricity alone is Psychological fiction."
+    },
+    {
+      "id": "slice_of_life",
+      "name": "Slice of life",
+      "parent": "literary_and_realist_fiction",
+      "def": "Everyday life with little plot or conflict."
+    },
+    {
+      "id": "domestic_and_family_saga",
+      "name": "Domestic & family saga",
+      "parent": "literary_and_realist_fiction",
+      "def": "Family life and relationships, often across generations."
+    },
+    {
+      "id": "coming_of_age",
+      "name": "Coming-of-age",
+      "parent": "literary_and_realist_fiction",
+      "def": "A young person growing into adulthood is the main subject. Fiction only: true accounts are Childhood memoir."
+    },
+    {
+      "id": "school_story",
+      "name": "School story",
+      "parent": "coming_of_age"
+    },
+    {
+      "id": "campus_and_academic_fiction",
+      "name": "Campus & academic fiction",
+      "parent": "literary_and_realist_fiction"
+    },
+    {
+      "id": "dark_academia",
+      "name": "Dark academia",
+      "parent": "campus_and_academic_fiction",
+      "def": "Elite schools or universities, classical learning and obsession leading to crime or ruin."
+    },
+    {
+      "id": "regional_fiction",
+      "name": "Regional fiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "Fiction shaped by a particular region, its people, speech and customs."
+    },
+    {
+      "id": "pastoral_and_rural",
+      "name": "Pastoral & rural",
+      "parent": "regional_fiction"
+    },
+    {
+      "id": "gothic_fiction",
+      "name": "Gothic fiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "Gloom, old houses, family secrets, madness and the hint of the supernatural. When the main aim is to frighten, use its sub-genre Gothic horror."
+    },
+    {
+      "id": "southern_gothic",
+      "name": "Southern Gothic",
+      "parent": "gothic_fiction",
+      "parent2": "regional_fiction"
+    },
+    {
+      "id": "philosophical_fiction",
+      "name": "Philosophical fiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "Fiction that works through philosophical questions openly."
+    },
+    {
+      "id": "existentialist_fiction",
+      "name": "Existentialist fiction",
+      "parent": "philosophical_fiction",
+      "def": "Characters face freedom, choice, guilt or the lack of given meaning and must answer for themselves, in the line of Dostoevsky, Sartre and Beauvoir."
+    },
+    {
+      "id": "absurdist_fiction",
+      "name": "Absurdist fiction",
+      "parent": "philosophical_fiction",
+      "def": "The world is shown as senseless and human effort in it as futile, seriously or comically, in the line of Kafka and Beckett. Humour built only on nonsense is Absurdist comedy."
+    },
+    {
+      "id": "magical_realism",
+      "name": "Magical realism",
+      "parent": "literary_and_realist_fiction",
+      "def": "A realistic world in which magical events happen and are treated as ordinary."
+    },
+    {
+      "id": "autofiction",
+      "name": "Autofiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "Fiction closely based on the author's own life, presented as a novel. A memoir is Memoir & autobiography."
+    },
+    {
+      "id": "tragedy",
+      "name": "Tragedy",
+      "parent": "literary_and_realist_fiction",
+      "def": "A story built to end in the downfall or death of its central figure. Not every sad or bleak book."
+    },
+    {
+      "id": "melodrama",
+      "name": "Melodrama",
+      "parent": "literary_and_realist_fiction",
+      "def": "Heightened emotion, clear villains and virtue, coincidences and big reversals."
+    },
+    {
+      "id": "picaresque",
+      "name": "Picaresque",
+      "parent": "literary_and_realist_fiction",
+      "def": "The episodic adventures of a rogue or outsider moving through society, usually told with satire."
+    },
+    {
+      "id": "religious_fiction",
+      "name": "Religious fiction",
+      "parent": "literary_and_realist_fiction",
+      "def": "Faith, doubt or a religious life is the centre of the story, whatever the religion."
+    },
+    {
+      "id": "allegory_and_fable",
+      "name": "Allegory & fable",
+      "parent": "literary_and_realist_fiction",
+      "def": "A story whose characters and events stand for something else throughout. Not every symbolic book; traditional fables such as Aesop's are Folk & fairy tales."
+    },
+    {
+      "id": "historical_fiction",
+      "name": "Historical fiction",
+      "parent": null,
+      "def": "Set in an earlier period than the one it was written in, usually a generation or more back, with the period itself mattering."
+    },
+    {
+      "id": "biographical_novel",
+      "name": "Biographical novel",
+      "parent": "historical_fiction",
+      "def": "A novel about the life of a real person."
+    },
+    {
+      "id": "ancient_world_setting",
+      "name": "Ancient world setting",
+      "parent": "historical_fiction",
+      "def": "Set in the ancient world (before about 500) and written well after the time it shows. Ancient books about their own time don't count."
+    },
+    {
+      "id": "medieval_setting",
+      "name": "Medieval setting",
+      "parent": "historical_fiction",
+      "def": "Set in the Middle Ages (about 500-1500) and written well after the time it shows. Books written in the Middle Ages about their own time don't count."
+    },
+    {
+      "id": "modernist_and_experimental",
+      "name": "Modernist & experimental",
+      "parent": null,
+      "def": "Writing that breaks with conventional form or language. Use the top-level tag for experimental work outside the movements below."
+    },
+    {
+      "id": "modernism",
+      "name": "Modernism",
+      "parent": "modernist_and_experimental",
+      "def": "The early twentieth-century movement (roughly 1900-1945) and work in its manner. Also for modernist poetry."
+    },
+    {
+      "id": "postmodernism",
+      "name": "Postmodernism",
+      "parent": "modernist_and_experimental"
+    },
+    {
+      "id": "metafiction",
+      "name": "Metafiction",
+      "parent": "modernist_and_experimental"
+    },
+    {
+      "id": "surrealist_fiction",
+      "name": "Surrealism",
+      "parent": "modernist_and_experimental",
+      "def": "Surrealism in fiction or poetry: dream logic, the irrational and the unconscious."
+    },
+    {
+      "id": "dada",
+      "name": "Dada",
+      "parent": "modernist_and_experimental"
+    },
+    {
+      "id": "comedy",
+      "name": "Comedy",
+      "parent": null,
+      "broad": true,
+      "def": "Writing meant to amuse. Use the top-level tag for plain humour when no sub-genre fits."
+    },
+    {
+      "id": "satire",
+      "name": "Satire",
+      "parent": "comedy",
+      "def": "Ridicule aimed at a target: a society, an institution, a class or a human failing. Fiction, plays and poetry only."
+    },
+    {
+      "id": "political_satire",
+      "name": "Political satire",
+      "parent": "satire",
+      "parent2": "political_and_social_fiction"
+    },
+    {
+      "id": "parody",
+      "name": "Parody",
+      "parent": "comedy"
+    },
+    {
+      "id": "black_comedy",
+      "name": "Black comedy",
+      "parent": "comedy"
+    },
+    {
+      "id": "absurdist_comedy",
+      "name": "Absurdist comedy",
+      "parent": "comedy",
+      "def": "Comedy built on nonsense and impossible logic. When the point is that existence is senseless, use Absurdist fiction."
+    },
+    {
+      "id": "comedy_of_manners",
+      "name": "Comedy of manners",
+      "parent": "comedy"
+    },
+    {
+      "id": "romance",
+      "name": "Romance",
+      "parent": null,
+      "broad": true,
+      "def": "A love story is at the centre. Use the top-level tag for romance that fits no sub-genre, including romance in books from the past that aren't historical romance."
+    },
+    {
+      "id": "contemporary_romance",
+      "name": "Contemporary romance",
+      "parent": "romance",
+      "def": "Romance set around the time it was written, in the present-day world, published from about 1970 on."
+    },
+    {
+      "id": "sports_romance",
+      "name": "Sports romance",
+      "parent": "contemporary_romance"
+    },
+    {
+      "id": "romantic_comedy",
+      "name": "Romantic comedy",
+      "parent": "romance",
+      "parent2": "comedy"
+    },
+    {
+      "id": "historical_romance",
+      "name": "Historical romance",
+      "parent": "romance",
+      "parent2": "historical_fiction",
+      "def": "Romance set in a period well before it was written."
+    },
+    {
+      "id": "paranormal_romance",
+      "name": "Paranormal romance",
+      "parent": "romance",
+      "parent2": "fantasy"
+    },
+    {
+      "id": "dark_romance",
+      "name": "Dark romance",
+      "parent": "romance",
+      "def": "Modern romance built on abuse, obsession, captivity or morally dark love interests."
+    },
+    {
+      "id": "erotica",
+      "name": "Erotica",
+      "parent": "romance",
+      "def": "Sexual content is central to the book and much of what it is about. Explicit scenes alone don't make a book erotica."
+    },
+    {
+      "id": "mystery_crime_and_thriller",
+      "name": "Mystery, crime & thriller",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery",
+      "parent": "mystery_crime_and_thriller"
+    },
+    {
+      "id": "whodunit",
+      "name": "Whodunit",
+      "parent": "mystery"
+    },
+    {
+      "id": "cozy_mystery",
+      "name": "Cosy mystery",
+      "parent": "mystery"
+    },
+    {
+      "id": "police_procedural",
+      "name": "Police procedural",
+      "parent": "mystery"
+    },
+    {
+      "id": "historical_mystery",
+      "name": "Historical mystery",
+      "parent": "mystery",
+      "parent2": "historical_fiction",
+      "def": "A mystery set in a period well before it was written."
+    },
+    {
+      "id": "noir",
+      "name": "Noir",
+      "parent": "mystery_crime_and_thriller"
+    },
+    {
+      "id": "hardboiled",
+      "name": "Hardboiled",
+      "parent": "noir"
+    },
+    {
+      "id": "nordic_noir",
+      "name": "Nordic noir",
+      "parent": "noir"
+    },
+    {
+      "id": "crime",
+      "name": "Crime",
+      "parent": "mystery_crime_and_thriller",
+      "def": "Crime told from the criminal's or victim's side rather than as a puzzle."
+    },
+    {
+      "id": "gangster",
+      "name": "Gangster",
+      "parent": "crime"
+    },
+    {
+      "id": "heist",
+      "name": "Heist",
+      "parent": "crime"
+    },
+    {
+      "id": "thriller",
+      "name": "Thriller",
+      "parent": "mystery_crime_and_thriller"
+    },
+    {
+      "id": "psychological_thriller",
+      "name": "Psychological thriller",
+      "parent": "thriller"
+    },
+    {
+      "id": "domestic_thriller",
+      "name": "Domestic thriller",
+      "parent": "psychological_thriller"
+    },
+    {
+      "id": "political_thriller",
+      "name": "Political thriller",
+      "parent": "thriller"
+    },
+    {
+      "id": "spy",
+      "name": "Spy",
+      "parent": "thriller"
+    },
+    {
+      "id": "legal_thriller",
+      "name": "Legal thriller",
+      "parent": "thriller"
+    },
+    {
+      "id": "techno_thriller",
+      "name": "Techno-thriller",
+      "parent": "thriller"
+    },
+    {
+      "id": "conspiracy_thriller",
+      "name": "Conspiracy thriller",
+      "parent": "thriller"
+    },
+    {
+      "id": "science_fiction",
+      "name": "Science fiction",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "hard_sf",
+      "name": "Hard SF",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "space_opera",
+      "name": "Space opera",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "military_sf",
+      "name": "Military SF",
+      "parent": "science_fiction",
+      "parent2": "war"
+    },
+    {
+      "id": "first_contact",
+      "name": "First contact",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "cyberpunk",
+      "name": "Cyberpunk",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "steampunk",
+      "name": "Steampunk",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "dystopian",
+      "name": "Dystopian",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "totalitarian_dystopia",
+      "name": "Totalitarian dystopia",
+      "parent": "dystopian"
+    },
+    {
+      "id": "utopian",
+      "name": "Utopian",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "post_apocalyptic",
+      "name": "Post-apocalyptic",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "climate_fiction",
+      "name": "Climate fiction",
+      "parent": "science_fiction",
+      "def": "Fiction centrally about climate change and its consequences."
+    },
+    {
+      "id": "alternate_history",
+      "name": "Alternate history",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "time_travel",
+      "name": "Time travel",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "social_sf",
+      "name": "Social SF",
+      "parent": "science_fiction",
+      "def": "SF whose main interest is how a changed society, technology or biology shapes people. Use only when no more specific SF genre fits."
+    },
+    {
+      "id": "superhero",
+      "name": "Superhero",
+      "parent": "science_fiction"
+    },
+    {
+      "id": "science_fantasy",
+      "name": "Science fantasy",
+      "parent": "science_fiction",
+      "parent2": "fantasy",
+      "def": "Mixes science fiction and fantasy so that neither clearly wins: far-future magic, swords and spaceships."
+    },
+    {
+      "id": "robots_and_ai",
+      "name": "Robots & AI",
+      "parent": "science_fiction",
+      "def": "Robots, androids or artificial minds are central to the story."
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "epic_high_fantasy",
+      "name": "Epic / high fantasy",
+      "parent": "fantasy"
+    },
+    {
+      "id": "sword_and_sorcery",
+      "name": "Sword & sorcery",
+      "parent": "fantasy"
+    },
+    {
+      "id": "low_fantasy",
+      "name": "Low fantasy",
+      "parent": "fantasy",
+      "def": "Magic intrudes on a mostly ordinary or realistic world, or stays small and rare."
+    },
+    {
+      "id": "dark_fantasy",
+      "name": "Dark fantasy",
+      "parent": "fantasy",
+      "def": "Fantasy with a strong element of horror, evil or dread."
+    },
+    {
+      "id": "grimdark",
+      "name": "Grimdark",
+      "parent": "dark_fantasy"
+    },
+    {
+      "id": "urban_fantasy",
+      "name": "Urban fantasy",
+      "parent": "fantasy"
+    },
+    {
+      "id": "portal_and_school_fantasy",
+      "name": "Portal & school fantasy",
+      "parent": "fantasy"
+    },
+    {
+      "id": "romantasy",
+      "name": "Romantasy",
+      "parent": "fantasy",
+      "parent2": "romance"
+    },
+    {
+      "id": "mythic_fantasy",
+      "name": "Mythic fantasy",
+      "parent": "fantasy",
+      "parent2": "epic_and_myth",
+      "def": "Modern fantasy that tells a new story using the gods, creatures or legends of a real tradition (American Gods). A known myth told again is Myth & fairy-tale retelling; old epics and romances are Epics & myths."
+    },
+    {
+      "id": "historical_fantasy",
+      "name": "Historical fantasy",
+      "parent": "fantasy",
+      "parent2": "historical_fiction",
+      "def": "Fantasy set in a real historical period, or a thinly disguised version of one."
+    },
+    {
+      "id": "cosy_fantasy",
+      "name": "Cosy fantasy",
+      "parent": "fantasy",
+      "def": "Low-stakes, warm fantasy about community and everyday life."
+    },
+    {
+      "id": "comic_fantasy",
+      "name": "Comic fantasy",
+      "parent": "fantasy",
+      "parent2": "comedy",
+      "def": "Fantasy played mainly for laughs."
+    },
+    {
+      "id": "weird_fiction",
+      "name": "Weird fiction",
+      "parent": "fantasy",
+      "def": "Strange, unclassifiable worlds mixing fantasy, horror and SF, including the New Weird."
+    },
+    {
+      "id": "horror",
+      "name": "Horror",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "gothic_horror",
+      "name": "Gothic horror",
+      "parent": "horror",
+      "parent2": "gothic_fiction",
+      "def": "Gothic settings and trappings used to frighten."
+    },
+    {
+      "id": "supernatural_horror",
+      "name": "Supernatural horror",
+      "parent": "horror"
+    },
+    {
+      "id": "haunted_house",
+      "name": "Haunted house",
+      "parent": "supernatural_horror"
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "parent": "supernatural_horror"
+    },
+    {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "parent": "supernatural_horror"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "parent": "supernatural_horror"
+    },
+    {
+      "id": "ghost_story",
+      "name": "Ghost story",
+      "parent": "horror",
+      "def": "A haunting by the dead is the centre of the story."
+    },
+    {
+      "id": "psychological_horror",
+      "name": "Psychological horror",
+      "parent": "horror"
+    },
+    {
+      "id": "cosmic_horror",
+      "name": "Cosmic horror",
+      "parent": "horror"
+    },
+    {
+      "id": "body_horror",
+      "name": "Body horror",
+      "parent": "horror"
+    },
+    {
+      "id": "folk_horror",
+      "name": "Folk horror",
+      "parent": "horror"
+    },
+    {
+      "id": "extreme_horror",
+      "name": "Extreme horror",
+      "parent": "horror"
+    },
+    {
+      "id": "adventure_and_survival",
+      "name": "Adventure",
+      "parent": null
+    },
+    {
+      "id": "swashbuckler",
+      "name": "Swashbuckler",
+      "parent": "adventure_and_survival",
+      "parent2": "historical_fiction"
+    },
+    {
+      "id": "survival",
+      "name": "Survival",
+      "parent": "adventure_and_survival"
+    },
+    {
+      "id": "disaster",
+      "name": "Disaster",
+      "parent": "survival"
+    },
+    {
+      "id": "road_novel",
+      "name": "Road novel",
+      "parent": "adventure_and_survival",
+      "def": "A journey, by road or otherwise, is the story and shapes the characters."
+    },
+    {
+      "id": "maritime",
+      "name": "Maritime",
+      "parent": "adventure_and_survival"
+    },
+    {
+      "id": "war",
+      "name": "War fiction & poetry",
+      "parent": null,
+      "def": "Armed conflict, occupation or their aftermath is the main subject or setting, in fiction, plays or poetry. Use the top-level tag for war books that aren't anti-war or about the Holocaust."
+    },
+    {
+      "id": "anti_war",
+      "name": "Anti-war fiction & poetry",
+      "parent": "war",
+      "def": "Fiction, plays and poetry that argue against war: show it as senseless or indefensible. Not every book set in a war."
+    },
+    {
+      "id": "holocaust_literature",
+      "name": "Holocaust fiction & poetry",
+      "parent": "war",
+      "def": "Novels, stories, plays and poetry about the Holocaust."
+    },
+    {
+      "id": "western",
+      "name": "Western",
+      "parent": null,
+      "broad": true,
+      "def": "Set on the American frontier. Use the top-level tag for traditional Westerns."
+    },
+    {
+      "id": "revisionist_western",
+      "name": "Revisionist Western",
+      "parent": "western",
+      "def": "Questions or overturns the myths of the traditional Western."
+    },
+    {
+      "id": "neo_western",
+      "name": "Neo-Western",
+      "parent": "western",
+      "def": "Western themes in a modern setting."
+    },
+    {
+      "id": "epic_and_myth",
+      "name": "Myth & folk tale",
+      "parent": null,
+      "broad": true,
+      "def": "Epics, myths, legends and traditional tales, and new works built on them. Books that study or explain them are Mythology & folklore."
+    },
+    {
+      "id": "epic",
+      "name": "Epics & myths",
+      "parent": "epic_and_myth",
+      "def": "The heroic, sacred and legendary narratives of a people, and long epics written in that tradition, from Gilgamesh and Homer to Dante, Milton and Ferdowsi."
+    },
+    {
+      "id": "myth_retelling",
+      "name": "Myth & fairy-tale retelling",
+      "parent": "epic_and_myth",
+      "def": "A known myth, epic, legend or fairy tale reworked as a new novel, play or poem, in any period (Greek tragedy included)."
+    },
+    {
+      "id": "folklore",
+      "name": "Folk & fairy tales",
+      "parent": "epic_and_myth",
+      "def": "Traditional tales, fables and fairy tales handed down among ordinary people, and new tales written in their manner."
+    },
+    {
+      "id": "poetry",
+      "name": "Poetry",
+      "parent": null,
+      "broad": true,
+      "def": "Genres of poetry. Poetry books get at least one of these, except epics, which are Epics & myths. Use the top-level tag when no sub-genre fits."
+    },
+    {
+      "id": "lyric_poetry",
+      "name": "Lyric poetry",
+      "parent": "poetry",
+      "def": "Short poems in a personal voice about feeling, thought or perception. Use it only when no more specific poetry genre covers most of the book."
+    },
+    {
+      "id": "confessional_poetry",
+      "name": "Confessional poetry",
+      "parent": "poetry",
+      "def": "Poetry about the poet's own private life, trauma and mental states, as in the mid-twentieth-century movement."
+    },
+    {
+      "id": "devotional_and_mystical_poetry",
+      "name": "Devotional & mystical poetry",
+      "parent": "poetry"
+    },
+    {
+      "id": "nature_and_pastoral_poetry",
+      "name": "Nature & pastoral poetry",
+      "parent": "poetry"
+    },
+    {
+      "id": "narrative_poetry",
+      "name": "Narrative poetry & verse novels",
+      "parent": "poetry",
+      "def": "Poems and verse novels that tell a story at length. Heroic, sacred and legendary epics of any period are Epics & myths."
+    },
+    {
+      "id": "classical_chinese_and_japanese_poetry",
+      "name": "Classical Chinese & Japanese poetry",
+      "parent": "poetry"
+    },
+    {
+      "id": "political_poetry",
+      "name": "Political & protest poetry",
+      "parent": "poetry"
+    },
+    {
+      "id": "love_poetry",
+      "name": "Love poetry",
+      "parent": "poetry",
+      "def": "Poems mainly about love and desire."
+    },
+    {
+      "id": "philosophy",
+      "name": "Philosophy",
+      "parent": null,
+      "broad": true,
+      "def": "Tag the tradition or period (ancient, Eastern, modern) and the subject when they fit."
+    },
+    {
+      "id": "ancient_and_classical",
+      "name": "Ancient & medieval philosophy",
+      "parent": "philosophy",
+      "def": "Greek and Roman philosophy, and medieval Christian, Jewish and Islamic philosophy up to the Renaissance."
+    },
+    {
+      "id": "eastern",
+      "name": "Eastern philosophy",
+      "parent": "philosophy",
+      "def": "Chinese, Indian, Japanese and other Asian philosophical traditions."
+    },
+    {
+      "id": "modern",
+      "name": "Modern philosophy",
+      "parent": "philosophy",
+      "def": "Philosophy from the Renaissance to today, outside the Asian traditions (Eastern philosophy). Never for poetry or fiction."
+    },
+    {
+      "id": "ethics",
+      "name": "Ethics",
+      "parent": "philosophy",
+      "def": "How to live and what is right: moral philosophy."
+    },
+    {
+      "id": "metaphysics_and_epistemology",
+      "name": "Metaphysics & epistemology",
+      "parent": "philosophy"
+    },
+    {
+      "id": "philosophy_of_mind_and_language",
+      "name": "Philosophy of mind & language",
+      "parent": "philosophy"
+    },
+    {
+      "id": "aesthetics",
+      "name": "Aesthetics",
+      "parent": "philosophy"
+    },
+    {
+      "id": "philosophy_of_religion",
+      "name": "Philosophy of religion",
+      "parent": "philosophy"
+    },
+    {
+      "id": "existentialism",
+      "name": "Existentialism",
+      "parent": "philosophy"
+    },
+    {
+      "id": "absurdism",
+      "name": "Absurdism",
+      "parent": "existentialism"
+    },
+    {
+      "id": "nihilism_and_pessimism",
+      "name": "Nihilism & pessimism",
+      "parent": "philosophy"
+    },
+    {
+      "id": "political_and_social_theory",
+      "name": "Political & social theory",
+      "parent": "philosophy"
+    },
+    {
+      "id": "religion_and_spirituality",
+      "name": "Religion & spirituality",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "scripture_and_sacred_texts",
+      "name": "Scripture & sacred texts",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "christianity",
+      "name": "Christianity",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "islam",
+      "name": "Islam",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "judaism",
+      "name": "Judaism",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "buddhism",
+      "name": "Buddhism",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "hinduism",
+      "name": "Hinduism",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "taoism_and_chinese_religion",
+      "name": "Taoism & Chinese religion",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "theology_and_mysticism",
+      "name": "Spirituality & mysticism",
+      "parent": "religion_and_spirituality",
+      "def": "Contemplative and mystical writing, inside a tradition or outside all of them: prayer, inner experience, union with the divine. Tag the tradition too when there is one. Doctrine alone is not enough."
+    },
+    {
+      "id": "secularism_and_atheism",
+      "name": "Secularism & atheism",
+      "parent": "religion_and_spirituality"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "ancient_and_medieval_history",
+      "name": "Ancient & medieval history",
+      "parent": "history"
+    },
+    {
+      "id": "modern_history",
+      "name": "Modern history",
+      "parent": "history",
+      "def": "History from about 1500 to today."
+    },
+    {
+      "id": "military_history",
+      "name": "Military history",
+      "parent": "history",
+      "parent2": "war_nonfiction",
+      "def": "How wars were planned, fought and won: campaigns, battles, armies and strategy."
+    },
+    {
+      "id": "cultural_and_intellectual_history",
+      "name": "Cultural & intellectual history",
+      "parent": "history"
+    },
+    {
+      "id": "world_history",
+      "name": "World & big history",
+      "parent": "history",
+      "def": "History of humanity or the world on the largest scale."
+    },
+    {
+      "id": "holocaust_history_and_testimony",
+      "name": "Holocaust history & testimony",
+      "parent": "history",
+      "parent2": "war_nonfiction",
+      "def": "Memoirs, diaries, testimony, history and thought about the Holocaust."
+    },
+    {
+      "id": "colonialism_and_empire",
+      "name": "Colonialism & empire",
+      "parent": "history",
+      "def": "How empires conquered and ruled, and how the colonised lived, resisted and thought about it, in history, theory or testimony."
+    },
+    {
+      "id": "social_sciences",
+      "name": "Social sciences",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "sociology_and_anthropology",
+      "name": "Sociology & anthropology",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "business_and_finance",
+      "name": "Business & finance",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "politics_and_current_affairs",
+      "name": "Politics & current affairs",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "gender_and_feminism",
+      "name": "Gender & feminism",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "race_and_ethnicity",
+      "name": "Race & ethnicity",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "language_and_linguistics",
+      "name": "Language & linguistics",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "parent": "social_sciences"
+    },
+    {
+      "id": "mythology_and_folklore",
+      "name": "Mythology & folklore",
+      "parent": "social_sciences",
+      "def": "Books that collect, retell for reference or explain myths, legends and folklore. Sacred texts are Scripture & sacred texts."
+    },
+    {
+      "id": "lgbtq_nonfiction",
+      "name": "LGBTQ+ nonfiction",
+      "parent": "social_sciences",
+      "def": "LGBTQ+ lives, history, rights or thought are central: history, theory, journalism, essays and memoirs."
+    },
+    {
+      "id": "migration_and_exile",
+      "name": "Migration & exile",
+      "parent": "social_sciences",
+      "def": "Migration, exile, refugee life or living between two cultures is central: history, reporting, essays and memoirs."
+    },
+    {
+      "id": "science_and_nature",
+      "name": "Science & nature",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "physics_and_cosmology",
+      "name": "Physics & cosmology",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "biology_and_evolution",
+      "name": "Biology & evolution",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "mind_and_brain",
+      "name": "Mind & brain",
+      "parent": "science_and_nature",
+      "def": "Neuroscience and the science of the mind. Psychology as a social science is Psychology."
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "technology_and_ai",
+      "name": "Technology & AI",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "history_and_philosophy_of_science",
+      "name": "History & philosophy of science",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "medicine_and_health",
+      "name": "Medicine & health",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "nature_and_environment",
+      "name": "Nature & environment",
+      "parent": "science_and_nature"
+    },
+    {
+      "id": "life_writing",
+      "name": "Life writing",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "biography",
+      "name": "Biography",
+      "parent": "life_writing"
+    },
+    {
+      "id": "memoir_and_autobiography",
+      "name": "Memoir & autobiography",
+      "parent": "life_writing"
+    },
+    {
+      "id": "childhood_memoir",
+      "name": "Childhood memoir",
+      "parent": "memoir_and_autobiography",
+      "def": "A memoir mainly about the author's own childhood and youth."
+    },
+    {
+      "id": "diaries_and_letters",
+      "name": "Diaries & letters",
+      "parent": "life_writing"
+    },
+    {
+      "id": "prison_writing",
+      "name": "Prison writing",
+      "parent": "life_writing",
+      "def": "First-hand accounts of imprisonment, labour camps or captivity, and reporting on them. Not every book written in prison; Nazi camps in the Holocaust are Holocaust history & testimony. Slavery is not included."
+    },
+    {
+      "id": "illness_and_grief",
+      "name": "Illness & grief",
+      "parent": "life_writing",
+      "def": "True accounts of illness, dying or bereavement, by the ill, the bereaved or those who care for them, and reflections on them."
+    },
+    {
+      "id": "narrative_nonfiction",
+      "name": "Narrative nonfiction",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "true_crime",
+      "name": "True crime",
+      "parent": "narrative_nonfiction"
+    },
+    {
+      "id": "journalism",
+      "name": "Journalism",
+      "parent": "narrative_nonfiction"
+    },
+    {
+      "id": "travel_writing",
+      "name": "Travel writing",
+      "parent": "narrative_nonfiction",
+      "def": "True accounts of places and the people met there. When the expedition, danger or survival is the story, use True adventure & survival."
+    },
+    {
+      "id": "sports_writing",
+      "name": "Sports writing",
+      "parent": "narrative_nonfiction"
+    },
+    {
+      "id": "true_adventure",
+      "name": "True adventure & survival",
+      "parent": "narrative_nonfiction",
+      "def": "True accounts of expeditions, exploration, mountaineering, shipwreck and survival, by those who were there or by later writers."
+    },
+    {
+      "id": "essays_criticism_and_culture",
+      "name": "Essays, criticism & culture",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "literary_and_cultural_criticism",
+      "name": "Literary & cultural criticism",
+      "parent": "essays_criticism_and_culture"
+    },
+    {
+      "id": "art_music_and_film",
+      "name": "Art, music & film",
+      "parent": "essays_criticism_and_culture"
+    },
+    {
+      "id": "humour_and_satire",
+      "name": "Humour & satire",
+      "parent": "essays_criticism_and_culture",
+      "def": "Nonfiction meant to amuse or ridicule: comic essays and memoirs, mock guidebooks, satirical polemic."
+    },
+    {
+      "id": "essay",
+      "name": "Personal essay",
+      "parent": "essays_criticism_and_culture",
+      "def": "Essays built on the writer's own experience, observation and turn of mind. Criticism, argument and scholarship in essay form don't count."
+    },
+    {
+      "id": "self_help_and_practical",
+      "name": "Self-help & practical",
+      "parent": null,
+      "broad": true
+    },
+    {
+      "id": "self_help_and_productivity",
+      "name": "Self-help & productivity",
+      "parent": "self_help_and_practical"
+    },
+    {
+      "id": "personal_finance",
+      "name": "Personal finance",
+      "parent": "self_help_and_practical"
+    },
+    {
+      "id": "how_to_and_skills",
+      "name": "How-to & skills",
+      "parent": "self_help_and_practical"
+    },
+    {
+      "id": "food_and_cooking",
+      "name": "Food & cooking",
+      "parent": "self_help_and_practical",
+      "def": "Cookery books, food writing and the history of food."
+    },
+    {
+      "id": "society_and_identity",
+      "name": "Society & identity",
+      "parent": null,
+      "broad": true,
+      "def": "Fiction, plays and poetry about how a society is ordered, its institutions, and a group's place in it. The sub-genres take plays and poetry too. A grouping: prefer a sub-genre."
+    },
+    {
+      "id": "social_realism",
+      "name": "Social realism",
+      "parent": "society_and_identity",
+      "def": "Realistic depiction of social conditions, often of the working class or the poor."
+    },
+    {
+      "id": "kitchen_sink_realism",
+      "name": "Kitchen sink realism",
+      "parent": "social_realism"
+    },
+    {
+      "id": "socialist_realism",
+      "name": "Socialist realism",
+      "parent": "social_realism",
+      "def": "The official Soviet-bloc style glorifying socialist progress."
+    },
+    {
+      "id": "urban_fiction",
+      "name": "Urban fiction",
+      "parent": "social_realism",
+      "def": "Street life in poor city districts, told from the inside."
+    },
+    {
+      "id": "naturalism",
+      "name": "Naturalism",
+      "parent": "social_realism",
+      "def": "The late nineteenth-century movement, and later work in its manner, showing people driven by heredity, environment and instinct (Zola, Dreiser)."
+    },
+    {
+      "id": "political_and_social_fiction",
+      "name": "Political fiction",
+      "parent": "society_and_identity",
+      "def": "Government, ideology, revolution, state power or political struggle is central. A social problem alone is Social realism or the genre for the group concerned."
+    },
+    {
+      "id": "prison_fiction",
+      "name": "Prison fiction",
+      "parent": "society_and_identity",
+      "def": "Imprisonment, labour camps or captivity is the main setting or subject. Nazi camps in the Holocaust are Holocaust fiction & poetry. Slavery is not included."
+    },
+    {
+      "id": "legal_fiction",
+      "name": "Legal fiction",
+      "parent": "society_and_identity",
+      "def": "Literary fiction built around a trial or the law. Fast-paced courtroom plots are Legal thriller."
+    },
+    {
+      "id": "postcolonial_fiction",
+      "name": "Postcolonial fiction",
+      "parent": "society_and_identity",
+      "def": "Fiction about colonialism and its aftermath, usually from the side of the colonised."
+    },
+    {
+      "id": "diaspora_and_immigrant_fiction",
+      "name": "Diaspora & immigrant fiction",
+      "parent": "society_and_identity",
+      "def": "Migration, exile and life between two cultures are central."
+    },
+    {
+      "id": "lgbtq_fiction",
+      "name": "LGBTQ+ fiction",
+      "parent": "society_and_identity",
+      "def": "LGBTQ+ lives, identity or relationships are central to the book, not a side detail. Can be combined with any other genre."
+    },
+    {
+      "id": "feminist_fiction",
+      "name": "Feminist fiction",
+      "parent": "society_and_identity",
+      "def": "The book is centrally concerned with women's lives under patriarchy and argues or explores a feminist position."
+    },
+    {
+      "id": "fiction_about_race",
+      "name": "Fiction about race",
+      "parent": "society_and_identity",
+      "def": "Race and racism are central to the story, not only the characters' background."
+    },
+    {
+      "id": "war_nonfiction",
+      "name": "War nonfiction",
+      "parent": null,
+      "def": "True accounts of war. Use a sub-genre when one fits."
+    },
+    {
+      "id": "war_memoirs_and_reporting",
+      "name": "War memoirs & reporting",
+      "parent": "war_nonfiction",
+      "def": "First-hand accounts of war by soldiers, civilians and reporters, and books built from their testimony. The Holocaust is Holocaust history & testimony."
+    }
+  ],
+  "links": [
+    [
+      "existentialism",
+      "existentialist_fiction"
+    ],
+    [
+      "absurdism",
+      "absurdist_fiction"
+    ],
+    [
+      "philosophy",
+      "philosophical_fiction"
+    ],
+    [
+      "political_and_social_theory",
+      "political_and_social_fiction"
+    ],
+    [
+      "psychology",
+      "psychological_fiction"
+    ],
+    [
+      "modern_history",
+      "historical_fiction"
+    ],
+    [
+      "ancient_and_medieval_history",
+      "ancient_world_setting"
+    ],
+    [
+      "ancient_and_medieval_history",
+      "medieval_setting"
+    ],
+    [
+      "nihilism_and_pessimism",
+      "existentialist_fiction"
+    ],
+    [
+      "nature_and_environment",
+      "climate_fiction"
+    ],
+    [
+      "physics_and_cosmology",
+      "hard_sf"
+    ],
+    [
+      "memoir_and_autobiography",
+      "autofiction"
+    ],
+    [
+      "biography",
+      "biographical_novel"
+    ],
+    [
+      "law",
+      "legal_fiction"
+    ],
+    [
+      "travel_writing",
+      "road_novel"
+    ],
+    [
+      "technology_and_ai",
+      "robots_and_ai"
+    ],
+    [
+      "psychology",
+      "madness_and_mental_illness"
+    ],
+    [
+      "religion_and_spirituality",
+      "religious_fiction"
+    ]
+  ],
+  "nonfiction_groups": [
+    "philosophy",
+    "religion_and_spirituality",
+    "history",
+    "social_sciences",
+    "science_and_nature",
+    "life_writing",
+    "narrative_nonfiction",
+    "essays_criticism_and_culture",
+    "self_help_and_practical",
+    "war_nonfiction"
+  ],
+  "group_books": {
+    "literary_and_realist_fiction": "crime_and_punishment__fyodor_dostoevsky",
+    "comedy": "catch_22__joseph_heller",
+    "romance": "pride_and_prejudice__jane_austen",
+    "mystery_crime_and_thriller": "and_then_there_were_none__agatha_christie",
+    "science_fiction": "dune__frank_herbert",
+    "fantasy": "the_fellowship_of_the_ring__j_r_r_tolkien",
+    "horror": "frankenstein__mary_shelley",
+    "adventure_and_survival": "the_old_man_and_the_sea__ernest_hemingway",
+    "war": "slaughterhouse_five__kurt_vonnegut_jr",
+    "western": "blood_meridian__cormac_mccarthy",
+    "epic_and_myth": "the_odyssey__homer",
+    "philosophy": "the_myth_of_sisyphus__albert_camus",
+    "religion_and_spirituality": "confessions__augustine_of_hippo",
+    "history": "a_distant_mirror__barbara_w_tuchman",
+    "social_sciences": "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
+    "science_and_nature": "a_brief_history_of_time__stephen_hawking",
+    "life_writing": "the_diary_of_a_young_girl__anne_frank",
+    "narrative_nonfiction": "into_the_wild__jon_krakauer",
+    "essays_criticism_and_culture": "a_room_of_ones_own__virginia_woolf",
+    "self_help_and_practical": "how_to_win_friends_and_influence_people__dale_carnegie",
+    "poetry": "the_waste_land__t_s_eliot",
+    "historical_fiction": "wolf_hall__hilary_mantel",
+    "modernist_and_experimental": "ulysses__james_joyce",
+    "society_and_identity": "beloved__toni_morrison",
+    "war_nonfiction": "storm_of_steel__ernst_j_nger"
+  },
+  "pairs": [
+    [
+      "war_nonfiction",
+      "war"
+    ],
+    [
+      "holocaust_history_and_testimony",
+      "holocaust_literature"
+    ],
+    [
+      "mythology_and_folklore",
+      "epic_and_myth"
+    ],
+    [
+      "humour_and_satire",
+      "comedy"
+    ],
+    [
+      "childhood_memoir",
+      "coming_of_age"
+    ],
+    [
+      "colonialism_and_empire",
+      "postcolonial_fiction"
+    ],
+    [
+      "lgbtq_nonfiction",
+      "lgbtq_fiction"
+    ],
+    [
+      "migration_and_exile",
+      "diaspora_and_immigrant_fiction"
+    ],
+    [
+      "true_adventure",
+      "adventure_and_survival"
+    ],
+    [
+      "prison_writing",
+      "prison_fiction"
+    ],
+    [
+      "true_crime",
+      "crime"
+    ],
+    [
+      "race_and_ethnicity",
+      "fiction_about_race"
+    ],
+    [
+      "gender_and_feminism",
+      "feminist_fiction"
+    ]
+  ],
+  "moved": {
+    "adventure": "adventure_and_survival",
+    "mythology": "epic",
+    "fairy_tale": "folklore",
+    "retrofuturism": "steampunk",
+    "economics_and_business": "social_sciences",
+    "book_club_fiction": "literary_and_realist_fiction"
   }
- ],
- "links": [
-  [
-   "existentialism",
-   "existentialist_fiction"
-  ],
-  [
-   "absurdism",
-   "absurdist_fiction"
-  ],
-  [
-   "philosophy",
-   "philosophical_fiction"
-  ],
-  [
-   "political_and_social_theory",
-   "political_and_social_fiction"
-  ],
-  [
-   "psychology",
-   "psychological_fiction"
-  ],
-  [
-   "mythology",
-   "mythic_fantasy"
-  ],
-  [
-   "memoir_and_autobiography",
-   "autofiction"
-  ],
-  [
-   "modern_history",
-   "historical_fiction"
-  ],
-  [
-   "ancient_and_medieval_history",
-   "ancient_world_setting"
-  ],
-  [
-   "ancient_and_medieval_history",
-   "medieval_setting"
-  ],
-  [
-   "military_history",
-   "war"
-  ],
-  [
-   "true_crime",
-   "crime"
-  ],
-  [
-   "nihilism_and_pessimism",
-   "existentialist_fiction"
-  ],
-  [
-   "gender_and_feminism",
-   "feminist_fiction"
-  ],
-  [
-   "nature_and_environment",
-   "climate_fiction"
-  ],
-  [
-   "physics_and_cosmology",
-   "hard_sf"
-  ]
- ],
- "nonfiction_groups": [
-  "philosophy",
-  "religion_and_spirituality",
-  "history",
-  "social_sciences",
-  "science_and_nature",
-  "life_writing",
-  "narrative_nonfiction",
-  "essays_criticism_and_culture",
-  "self_help_and_practical"
- ],
- "shared_groups": [
-  "war",
-  "epic_and_myth"
- ],
- "group_books": {
-  "literary_and_realist_fiction": "crime_and_punishment__fyodor_dostoevsky",
-  "comedy": "catch_22__joseph_heller",
-  "romance": "pride_and_prejudice__jane_austen",
-  "mystery_crime_and_thriller": "and_then_there_were_none__agatha_christie",
-  "science_fiction": "dune__frank_herbert",
-  "fantasy": "the_fellowship_of_the_ring__j_r_r_tolkien",
-  "horror": "frankenstein__mary_shelley",
-  "adventure_and_survival": "the_old_man_and_the_sea__ernest_hemingway",
-  "war": "slaughterhouse_five__kurt_vonnegut_jr",
-  "western": "blood_meridian__cormac_mccarthy",
-  "epic_and_myth": "the_odyssey__homer",
-  "philosophy": "the_myth_of_sisyphus__albert_camus",
-  "religion_and_spirituality": "confessions__augustine_of_hippo",
-  "history": "storm_of_steel__ernst_j_nger",
-  "social_sciences": "sapiens_a_brief_history_of_humankind__yuval_noah_harari",
-  "science_and_nature": "a_brief_history_of_time__stephen_hawking",
-  "life_writing": "the_diary_of_a_young_girl__anne_frank",
-  "narrative_nonfiction": "into_the_wild__jon_krakauer",
-  "essays_criticism_and_culture": "a_room_of_ones_own__virginia_woolf",
-  "self_help_and_practical": "how_to_win_friends_and_influence_people__dale_carnegie",
-  "poetry": "the_waste_land__t_s_eliot"
- }
 }

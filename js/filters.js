@@ -2,7 +2,7 @@
 // plain-text rows (Sort / Include / Exclude / Traits), genres counted "as a genre", "as an
 // influence" or either, and traits picked on a five-step scale, one level or a span.
 import { esc, fold } from "./ui.js";
-import { groups, children } from "./genres.js";
+import { groups, children, ancestors, currentId, isUnder } from "./genres.js";
 
 // Each trait's short name and the words at its two ends (the scale reads low → high).
 export const TRAITS = {
@@ -83,26 +83,25 @@ export function rangeText(key, lo, hi) {
 export const GENRE_HOW = [["main", "genre"], ["inf", "influence"], ["any", "genre or influence"]];
 
 // Fiction and Nonfiction sit above the top-level genres (genres.json nonfiction_groups says which side
-// each one is on; shared_groups such as War sit on both). They aren't in the genre tree itself, but can be
+// each one is on). They aren't in the genre tree itself, but can be
 // picked like a genre: g=-nonfiction. Picked that way they mean the book's side, which comes from its
-// forms (engine prepare: a memoir is nonfiction even when tagged Holocaust literature).
+// forms (engine prepare: a memoir is nonfiction whatever its genres).
 export const SIDES = { fiction: "Fiction", nonfiction: "Nonfiction" };
 const knownGenre = (db, id) => !!(db.genreById[id] || SIDES[id]);
 export const genreName = (db, id) => SIDES[id] || db.genreById[id].name;
 function sideOf(db, tag) {
-  let g = tag;
-  while (db.genreById[g]?.parent) g = db.genreById[g].parent;
-  if ((db.genres.shared_groups || []).includes(g)) return "both";
-  return (db.genres.nonfiction_groups || []).includes(g) ? "nonfiction" : "fiction";
+  const root = ancestors(db, tag)[0]?.id || tag;
+  return (db.genres.nonfiction_groups || []).includes(root) ? "nonfiction" : "fiction";
 }
 const OLD_THIRDS = { high: [3, 4], low: [0, 1], mid: [1, 3], "-high": [0, 2], "-low": [2, 4] };
 
 export function readRules(db, params) {
   const genres = [], traits = [];
-  if (params.get("genre") && knownGenre(db, params.get("genre"))) genres.push({ id: params.get("genre"), how: "any", out: false });
+  const single = currentId(db, params.get("genre"));
+  if (single && knownGenre(db, single)) genres.push({ id: single, how: "any", out: false });
   for (const part of (params.get("g") || "").split(",").filter(Boolean)) {
     const out = part.startsWith("-");
-    const [id, how] = part.replace(/^-/, "").split(":");
+    const [linked, how] = part.replace(/^-/, "").split(":"), id = currentId(db, linked);
     if (knownGenre(db, id) && !genres.some(r => r.id === id)) genres.push({ id, how: how === "main" || how === "inf" ? how : "any", out });
   }
   for (const part of (params.get("t") || "").split(",").filter(Boolean)) {
@@ -122,13 +121,12 @@ export function writeRules(q, { genres, traits }) {
 export const prettyQuery = q => q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
 
 // a tag counts for a genre if it is that genre or anything below it
-const under = (db, tag, id) => { for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true; return false; };
 // "influence" means as an influence and not as a genre (genre pages count the same way)
 export function hasGenre(db, book, id, how) {
   if (SIDES[id]) return book.side === id;   // Fiction / Nonfiction: the book's side, from its forms
-  const main = book.primary.some(t => under(db, t, id));
+  const main = book.primary.some(t => isUnder(db, t, id));
   if (how === "main") return main;
-  const inf = book.influence.some(t => under(db, t, id));
+  const inf = book.influence.some(t => isUnder(db, t, id));
   return how === "inf" ? inf && !main : main || inf;
 }
 export const bookPasses = (db, book, rules) => rules.every(r => hasGenre(db, book, r.id, r.how) !== r.out);
@@ -171,7 +169,12 @@ export function filterBar(db, state, changed, box) {
     <div class="g-tree"><ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul></div>
     <div class="g-results" hidden></div>`;
   const gsearch = gpop.querySelector(".g-search"), gtree = gpop.querySelector(".g-tree"), gresults = gpop.querySelector(".g-results");
-  const path = id => { const side = sideOf(db, id), names = [side === "both" ? "Fiction and nonfiction" : SIDES[side]]; for (let g = db.genreById[id].parent; g; g = db.genreById[g].parent) names.splice(1, 0, db.genreById[g].name); return names.join(" › "); };
+  // "Fiction › Romance and Comedy" for a genre with two places
+  const place = id => [SIDES[sideOf(db, id)], ...ancestors(db, id).map(n => n.name)].join(" › ");
+  const path = id => {
+    const second = db.genreById[id].parent2;
+    return place(id) + (second ? ` and ${[...ancestors(db, second).map(n => n.name), db.genreById[second].name].join(" › ")}` : "");
+  };
   gsearch.addEventListener("input", () => {
     const q = fold(gsearch.value.trim());
     gtree.hidden = !!q; gresults.hidden = !q;

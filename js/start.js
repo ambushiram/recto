@@ -2,6 +2,7 @@
 // and a short optional quiz that picks from it. The pool lives in data/start.json.
 
 import { dataUrl } from "./data.js";
+import { lineage } from "./engine.js";
 
 const SHORT_FORMS = new Set(["novella", "short_stories", "play", "picture_book", "poetry"]);
 const isShort = b => b.forms.some(f => SHORT_FORMS.has(f));
@@ -11,8 +12,7 @@ export async function loadStart(db) {
   if (!response.ok) throw new Error("Couldn't load the Start here books.");
   const start = await response.json();
   TAG_CACHE.db = db;
-  const bySlug = Object.fromEntries(db.books.map(b => [b.slug, b]));
-  const pick = slugs => [...new Set(slugs)].map(s => bySlug[s]).filter(Boolean);   // unscored books are skipped
+  const pick = slugs => [...new Set(slugs)].map(s => db.bySlug[s]).filter(Boolean);   // unscored books are skipped
   return { shelf: pick(start.shelf || []), pool: pick([...(start.shelf || []), ...(start.pool || [])]) };
 }
 
@@ -67,7 +67,7 @@ export const QUIZ = [
 // Magical realism isn't "like here" either (Iram, 19 Dec 2026: Life of Pi).
 const PAST_BEFORE = 1945;
 const FANTASTICAL = ["fantasy", "science_fiction", "epic_and_myth"];
-const REALISTIC = ["literary_and_realist_fiction", "romance", "mystery_crime_and_thriller", "adventure_and_survival", "war", "comedy"];
+const REALISTIC = ["literary_and_realist_fiction", "society_and_identity", "modernist_and_experimental", "romance", "mystery_crime_and_thriller", "adventure_and_survival", "war", "comedy"];
 const fantastical = b => FANTASTICAL.some(t => has(b, t));
 const realistic = b => REALISTIC.some(t => has(b, t));
 const trueStory = b => b.side === "nonfiction";   // from the book's forms (engine prepare)
@@ -106,7 +106,7 @@ const TAG_CACHE = { db: null, map: new Map() };
 function has(book, id) {
   if (!TAG_CACHE.map.has(book.id)) {
     const g = TAG_CACHE.db.genreById, set = new Set();
-    for (let t of book.primary || []) for (; t; t = g[t]?.parent) set.add(t);
+    for (const t of book.primary || []) for (const id of lineage(g, t).keys()) set.add(id);
     TAG_CACHE.map.set(book.id, set);
   }
   return TAG_CACHE.map.get(book.id).has(id);

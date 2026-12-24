@@ -1,40 +1,45 @@
 // genres.js - walking the genre tree: parents, sub-genres and the books in a genre.
 
+import { lineage, parentsOf } from "./engine.js";
+
 const byName = (a, b) => a.name.localeCompare(b.name);
 
 // is `tag` this genre or one of its sub-genres (at any depth)?
 export function isUnder(db, tag, id) {
-  for (let g = tag; g; g = db.genreById[g]?.parent) if (g === id) return true;
-  return false;
+  return lineage(db.genreById, tag).has(id);
 }
 
-// root first: [Literary & realist fiction, Campus & academic fiction] for dark academia
+// root first, by its main place: [Literary & general fiction, Campus & academic fiction] for dark academia
 export function ancestors(db, id) {
   const chain = [];
   for (let g = db.genreById[id].parent; g; g = db.genreById[g].parent) chain.unshift(db.genreById[g]);
   return chain;
 }
 
-// direct sub-genres, A-Z
+// direct sub-genres, A-Z (one with two parents is listed under both)
 export function children(db, id) {
-  return db.genres.nodes.filter(n => n.parent === id).sort(byName);
+  return db.genres.nodes.filter(n => parentsOf(n).includes(id)).sort(byName);
 }
 
-// the top-level genres, split into fiction and nonfiction (genres.json: nonfiction_groups), each A-Z;
-// shared ones (genres.json: shared_groups, e.g. War) appear on both sides
+// every genre below this one, at any depth, each once
+export function below(db, id) {
+  return db.genres.nodes.filter(n => n.id !== id && isUnder(db, n.id, id));
+}
+
+// the top-level genres, split into fiction and nonfiction (genres.json: nonfiction_groups), each A-Z
 export function groups(db) {
-  const nonfiction = new Set(db.genres.nonfiction_groups || []), shared = new Set(db.genres.shared_groups || []);
+  const nonfiction = new Set(db.genres.nonfiction_groups || []);
   const roots = db.genres.nodes.filter(n => n.parent === null).sort(byName);
   return {
-    fiction: roots.filter(n => !nonfiction.has(n.id) || shared.has(n.id)),
-    nonfiction: roots.filter(n => nonfiction.has(n.id) || shared.has(n.id)),
+    fiction: roots.filter(n => !nonfiction.has(n.id)),
+    nonfiction: roots.filter(n => nonfiction.has(n.id)),
   };
 }
 
 // the book chosen to stand for a main genre (genres.json: group_books, by book slug)
 export function groupBook(db, id) {
   const slug = (db.genres.group_books || {})[id];
-  return slug ? db.books.find(b => b.slug === slug) || null : null;
+  return slug ? db.bySlug[slug] || null : null;
 }
 
 // main: the genre (or a sub-genre) is one of the book's primary genres
@@ -52,13 +57,16 @@ export function booksIn(db, id) {
   return { main, minor };
 }
 
+// a genre that was merged into another one (genres.json: moved) leads to that one, so old links still work
+export const currentId = (db, id) => (db.genres.moved || {})[id] || id;
+
 // how many books have each genre (or one of its sub-genres) as a genre, for all genres in one pass:
 // the Genres page needs every count, and booksIn once per genre gets slow as the catalogue grows
 export function mainCounts(db) {
   const counts = {};
   for (const book of db.books) {
     const ids = new Set();
-    for (const tag of book.primary) for (let g = tag; g; g = db.genreById[g]?.parent) ids.add(g);
+    for (const tag of book.primary) for (const g of lineage(db.genreById, tag).keys()) ids.add(g);
     for (const id of ids) counts[id] = (counts[id] || 0) + 1;
   }
   return counts;

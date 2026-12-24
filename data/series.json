@@ -12739,5 +12739,49 @@
         "title": "Things from the Flood"
       }
     ]
+  },
+  {
+    "id": 444,
+    "slug": "life_among_the_savages",
+    "name": "Life Among the Savages",
+    "volumes": [
+      {
+        "book_id": 6610,
+        "position": 1,
+        "title": "Life Among the Savages"
+      },
+      {
+        "book_id": 6611,
+        "position": 2,
+        "title": "Raising Demons"
+      }
+    ]
+  },
+  {
+    "id": 445,
+    "slug": "upmanship",
+    "name": "Upmanship",
+    "volumes": [
+      {
+        "book_id": 6614,
+        "position": 1,
+        "title": "The Theory and Practice of Gamesmanship"
+      },
+      {
+        "book_id": 6615,
+        "position": 2,
+        "title": "Some Notes on Lifemanship"
+      },
+      {
+        "book_id": 6616,
+        "position": 3,
+        "title": "One-Upmanship"
+      },
+      {
+        "book_id": 6617,
+        "position": 4,
+        "title": "Supermanship"
+      }
+    ]
   }
 ]

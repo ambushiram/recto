@@ -1770,5 +1770,13 @@
   "loop": {
     "name": "Loop",
     "text": "Illustrated books by the Swedish artist Simon Stålenhag about an alternative 1980s and 1990s on the islands west of Stockholm. A huge underground particle accelerator has left robots, strange machines and odd events in the countryside. Paintings are paired with short memories told by someone who grew up there. The second book is darker than the first."
+  },
+  "life_among_the_savages": {
+    "name": "Life Among the Savages",
+    "text": "Two comic memoirs of family life in a large, disorderly house in a Vermont village in the 1940s and 1950s. The narrator is a writer raising a growing number of children, and most chapters turn on small domestic crises, school, illness and household repairs. The tone is dry and exaggerated, and the pieces first appeared in magazines."
+  },
+  "upmanship": {
+    "name": "Upmanship",
+    "text": "A series of mock manuals by Stephen Potter that teach the reader how to unsettle an opponent without breaking any rules. The first volume covers games and sport; the later ones extend the method to conversation, work, illness, love and social life. They are written as deadpan handbooks, with invented experts, diagrams and case histories, and they brought the word one-upmanship into general use."
   }
 }

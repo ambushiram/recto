@@ -18,6 +18,7 @@ export const SETTINGS = {
   primaryWeight: 1.0,     // weight of a primary genre tag
   influenceWeight: 0.4,   // weight of an influence ("a bit of this") tag
   parentDecay: 0.5,       // each level up the genre tree keeps half the weight
+  pairWeight: 0.75,       // the two halves of one subject (war fiction / war nonfiction) count for more than other links
   linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
   clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
   metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
@@ -55,32 +56,75 @@ export const METRIC_TERMS = {
 };
 
 
+// ---------- the genre tree ----------
+
+// A sub-genre can sit under two genres (romantic comedy under Romance and Comedy: genres.json parent2);
+// its first parent is its main place, used where one path is needed (breadcrumbs, fiction or nonfiction).
+export const parentsOf = node => node ? [node.parent, node.parent2].filter(Boolean) : [];
+
+// a genre and everything above it: Map of genre id -> steps up (itself 0), by the shortest way
+const LINEAGES = new WeakMap();   // kept per tree: filters ask for the same few hundred over and over
+export function lineage(genreById, id) {
+  if (!LINEAGES.has(genreById)) LINEAGES.set(genreById, {});
+  const known = LINEAGES.get(genreById);
+  if (known[id]) return known[id];
+  const steps = known[id] = new Map();
+  if (genreById[id]) steps.set(id, 0);
+  for (const [g, up] of steps) for (const p of parentsOf(genreById[g])) if (!steps.has(p)) steps.set(p, up + 1);
+  return steps;
+}
+
 // ---------- setup: turn the raw data into something fast to compare ----------
 
 export function prepare(books, genres, series) {
   const genreById = Object.fromEntries(genres.nodes.map(n => [n.id, n]));
   const depthOf = id => (genreById[id].parent ? depthOf(genreById[id].parent) + 1 : 0);
 
-  // genre links connect fiction and nonfiction branches, e.g. absurdism <-> absurdist fiction
-  const linked = {};
-  for (const [a, b] of genres.links || []) {
-    (linked[a] ||= []).push(b);
-    (linked[b] ||= []).push(a);
+  // genre links connect fiction and nonfiction branches, e.g. absurdism <-> absurdist fiction; pairs are
+  // the stronger ones, between two halves of one subject (war fiction <-> war nonfiction)
+  const linked = {}, linkShare = {};
+  for (const [list, share] of [[genres.pairs, SETTINGS.pairWeight], [genres.links, SETTINGS.linkWeight]]) {
+    for (const [a, b] of list || []) {
+      (linked[a] ||= []).push(b);
+      (linked[b] ||= []).push(a);
+      linkShare[a + "|" + b] = linkShare[b + "|" + a] = share;
+    }
   }
   // fiction or nonfiction comes from a book's forms (a memoir is nonfiction whatever its genres;
   // comics, manga and the like alone count as fiction). validate.py book_side works the same way.
   const nonfictionForms = new Set(genres.nonfiction_forms || []);
+  const chains = { linked: genreChains(genreById, linked, linkShare), own: genreChains(genreById, {}) };
+  // What only some pages need is worked out per book the first time it's asked for: doing it for every
+  // book up front took a third of a second on a phone at 6,458 books.
+  const lazy = {
+    tagVector: book => buildTagVector(book, chains.linked),
+    ownTags: book => new Set(Object.keys(buildTagVector(book, chains.own))),   // without links, for wording
+    // names of the book's genres and their parents (not influences): shared terms outside this set are
+    // shown as influences under covers and in rows (ui.js termHtml)
+    genreNames: book => {
+      const names = new Set();
+      for (const id of book.primary) for (const g of lineage(genreById, id).keys()) names.add(genreById[g].name);
+      return names;
+    },
+    ownGenreTerms: book => [...book.primary, ...book.influence].filter(id => genreById[id]).map(id => genreById[id].name),   // genres, then influences
+    // plain number lists for quick comparing (see similarity)
+    tagList: book => tagNumbers(book, chains.linked),
+    metricList: book => scoreNumbers(book.metrics),
+  };
+  const shared = {};
+  for (const [name, make] of Object.entries(lazy)) Object.defineProperty(shared, name, {
+    get() {
+      const value = make(this);
+      Object.defineProperty(this, name, { value, writable: true, configurable: true, enumerable: true });
+      return value;
+    },
+  });
   for (const book of books) {
+    for (const name in lazy) delete book[name];   // left from an earlier prepare() of the same books
+    Object.setPrototypeOf(book, shared);
     book.forms ||= book.form ? [book.form] : [];   // older data had one form as a string
     book.audience ||= "adult";
     book.side = book.forms.some(f => nonfictionForms.has(f)) ? "nonfiction" : "fiction";
-    book.tagVector = buildTagVector(book, genreById, linked);
-    book.ownTags = new Set(Object.keys(buildTagVector(book, genreById, {}))); // without links, for wording
-    // names of the book's genres and their parents (not influences): shared terms outside this set are
-    // shown as influences under covers and in rows (ui.js termHtml)
-    book.genreNames = new Set();
-    for (const id of book.primary) for (let g = id; g; g = genreById[g]?.parent) if (genreById[g]) book.genreNames.add(genreById[g].name);
-    book.ownGenreTerms = [...book.primary, ...book.influence].filter(id => genreById[id]).map(id => genreById[id].name);   // genres, then influences
   }
 
   // the volume we ever recommend from each series: book 1, or the first scored volume when book 1
@@ -99,6 +143,7 @@ export function prepare(books, genres, series) {
     books,
     bookById: Object.fromEntries(books.map(b => [b.id, b])),
     genreById,
+    chains,
     depthOf,
     series,
     seriesById: Object.fromEntries(series.map(s => [s.id, s])),
@@ -119,63 +164,84 @@ export function prepare(books, genres, series) {
 // part and all of the rest:
 //   taste = value - (1 - keep) * (expected - catalogue average)
 // For you and readerTaste compare books on these; everything else uses the real scores.
-// Worked out on first use (about 60 ms), so pages that never need it don't wait for it.
+// Worked out on first use (tens of milliseconds), so pages that never need it don't wait for it.
 export function prepareTaste(db) {
-  if (!db.tasteReady) genreBaselines(db.books, db.genreById, db.metricMeans);
+  if (!db.tasteReady) genreBaselines(db);
   db.tasteReady = true;
 }
 
-function genreBaselines(books, genreById, metricMeans) {
-  const sums = {};   // genre id -> metric -> { sum, weight }
-  const own = new Map(books.map(b => [b, buildTagVector(b, genreById, {})]));
-  for (const book of books) {
-    for (const [id, w] of Object.entries(own.get(book))) {
-      const g = sums[id] ||= {};
-      for (const key of ALL_METRICS) {
-        const v = book.metrics[key];
-        if (v == null) continue;
-        const cell = g[key] ||= { sum: 0, weight: 0 };
-        cell.sum += w * v; cell.weight += w;
+function genreBaselines({ books, genreById, chains, metricMeans }) {
+  // number lists instead of objects: with 6,000+ books and 13 traits this is the slowest thing the engine does
+  // (genre number * 13 + trait number = where that genre's average of that trait sits)
+  const M = ALL_METRICS.length;
+  const own = books.map(b => tagNumbers(b, chains.own));
+  const sum = new Float64Array(M * GENRE_NUMBER.size), weight = new Float64Array(sum.length);
+  books.forEach((book, n) => {
+    const values = book.metricList, { ids, weights } = own[n];
+    for (let t = 0; t < ids.length; t++) {
+      const w = weights[t];
+      for (let k = 0, i = ids[t] * M; k < M; k++, i++) {
+        if (values[k] !== values[k]) continue;   // NaN: no score
+        sum[i] += w * values[k]; weight[i] += w;
       }
     }
-  }
-  const k = SETTINGS.baselineShrink, keep = SETTINGS.genreTypicalKeep;
-  // a genre's average for this metric, without `book` (whose weight in each genre is in `mine`)
-  const baseline = (id, key, v, mine) => {
-    const parent = genreById[id].parent;
-    const prior = parent ? baseline(parent, key, v, mine) : metricMeans[key];
-    const cell = sums[id]?.[key] || { sum: 0, weight: 0 };
-    const w = mine[id] || 0;
-    return (cell.sum - w * v + k * prior) / (cell.weight - w + k);
-  };
-  for (const book of books) {
-    const mine = own.get(book);
+  });
+  const shrink = SETTINGS.baselineShrink, keep = SETTINGS.genreTypicalKeep;
+  const means = ALL_METRICS.map(key => metricMeans[key]);
+  const paths = {};   // each genre (as numbers) from its top-level genre down to itself
+  const pathTo = id => paths[id] ||= [...(genreById[id].parent ? pathTo(genreById[id].parent) : []), genreNumber(id)];
+  const mine = new Float64Array(GENRE_NUMBER.size);   // this book's own weight in each genre, so it can be left out
+  books.forEach((book, n) => {
+    const values = book.metricList, { ids, weights } = own[n];
+    ids.forEach((g, t) => { mine[g] = weights[t]; });
     const direct = [...book.primary.map(id => [id, SETTINGS.primaryWeight]),
-                    ...book.influence.map(id => [id, SETTINGS.influenceWeight])].filter(([id]) => genreById[id]);
+                    ...book.influence.map(id => [id, SETTINGS.influenceWeight])].filter(([id]) => genreById[id]).map(([id, w]) => [pathTo(id), w]);
     book.expectedMetrics = {};
     book.tasteMetrics = {};
-    for (const key of ALL_METRICS) {
-      const v = book.metrics[key];
-      if (v == null) { book.tasteMetrics[key] = null; continue; }
-      let total = 0, weight = 0;
-      for (const [id, w] of direct) { total += w * baseline(id, key, v, mine); weight += w; }
-      const expected = weight ? total / weight : metricMeans[key];
+    ALL_METRICS.forEach((key, k) => {
+      const v = values[k];
+      if (v !== v) { book.tasteMetrics[key] = null; return; }
+      let total = 0, share = 0;
+      for (const [path, w] of direct) {
+        // from the top down, each genre's average without this book, pulled toward its parent's
+        let average = means[k];
+        for (const g of path) {
+          const i = g * M + k, m = mine[g];
+          average = (sum[i] - m * v + shrink * average) / (weight[i] - m + shrink);
+        }
+        total += w * average; share += w;
+      }
+      const expected = share ? total / share : means[k];
       book.expectedMetrics[key] = expected;
-      book.tasteMetrics[key] = v - (1 - keep) * (expected - metricMeans[key]);
-    }
+      book.tasteMetrics[key] = v - (1 - keep) * (expected - means[k]);
+    });
+    book.tasteList = scoreNumbers(book.tasteMetrics);
+    ids.forEach(g => { mine[g] = 0; });
+  });
+}
+
+// What one tag adds to a book's tag vector, worked out once per genre: itself at 1, each parent at half
+// the level below, and first the genres linked to it (at linkWeight or pairWeight). { genre id: [[id, weight, genre number], ...] }
+function genreChains(genreById, linked, linkShare) {
+  const chains = {};
+  for (const id of Object.keys(genreById)) {
+    const steps = chains[id] = [];
+    const add = (start, weight) => {
+      for (const [g, up] of lineage(genreById, start)) steps.push([g, weight * SETTINGS.parentDecay ** up, genreNumber(g)]);
+    };
+    for (const other of linked[id] || []) add(other, linkShare[id + "|" + other]);
+    add(id, 1);
   }
+  return chains;
 }
 
 // { genre id: weight } for a book, with parents inheriting a shrinking share
-function buildTagVector(book, genreById, linked) {
+function buildTagVector(book, chains) {
   const vector = {};
-  const add = (id, weight, followLinks = true) => {
-    if (followLinks) for (const other of linked[id] || []) add(other, weight * SETTINGS.linkWeight, false);
-    let current = id;
-    while (current) {
-      vector[current] = Math.max(vector[current] || 0, weight);
-      weight *= SETTINGS.parentDecay;
-      current = genreById[current]?.parent;
+  const add = (id, weight) => {
+    for (const [g, share] of chains[id] || [[id, 1]]) {
+      const w = weight * share;
+      if (!(vector[g] >= w)) vector[g] = w;
     }
   };
   for (const id of book.primary) add(id, SETTINGS.primaryWeight);
@@ -186,6 +252,38 @@ function buildTagVector(book, genreById, linked) {
 
 // ---------- similarity ----------
 
+// Every page with recommendations compares one book (or an average of several) with the whole catalogue,
+// so both halves work on plain number lists kept on the book, made the first time they're needed.
+// In similarity(a, b), a is the one that stays the same through such a loop.
+
+// 13 scores in ALL_METRICS order, NaN where there is none
+const scoreNumbers = scores => Float64Array.from(ALL_METRICS, key => scores[key] ?? NaN);
+const metricList = (x, field) => field === "metrics" ? (x.metricList ||= scoreNumbers(x.metrics)) : (x.tasteList ||= scoreNumbers(x[field]));
+
+// A tag vector as numbers: which genres (each has a number), their weights, and the vector's squared length
+const GENRE_NUMBER = new Map(), GENRE_IDS = [];   // id -> number, number -> id
+function genreNumber(id) {
+  if (!GENRE_NUMBER.has(id)) GENRE_NUMBER.set(id, GENRE_IDS.push(id) - 1);
+  return GENRE_NUMBER.get(id);
+}
+const withLength = (ids, weights) => ({ ids, weights, norm: weights.reduce((sum, w) => sum + w * w, 0), byGenre: null });
+// an average of several books (centroid) has only its tag vector; books get theirs straight from their tags
+const tagList = x => x.tagList ||= withLength(Object.keys(x.tagVector).map(genreNumber), Object.values(x.tagVector));
+
+// the same as buildTagVector, as numbers
+function tagNumbers(book, chains) {
+  const ids = [], weights = [];
+  const add = (id, weight) => {
+    for (const [g, share, number] of chains[id] || [[id, 1, genreNumber(id)]]) {
+      const w = weight * share, i = ids.indexOf(number);
+      if (i < 0) { ids.push(number); weights.push(w); } else if (w > weights[i]) weights[i] = w;
+    }
+  };
+  for (const id of book.primary) add(id, SETTINGS.primaryWeight);
+  for (const id of book.influence) add(id, SETTINGS.influenceWeight);
+  return withLength(ids, weights);
+}
+
 // 1 = identical scores, 0 = unrelated. Skips metrics either book lacks.
 // Raw closeness is rescaled: any two random books are already ~0.74 close, because most
 // scores sit in the middle of the scale. Everything at or below the baseline counts as 0,
@@ -193,10 +291,11 @@ function buildTagVector(book, genreById, linked) {
 // field "tasteMetrics" compares the scores with genre-typical levels partly taken out (For you).
 export function metricSimilarity(a, b, field = "metrics") {
   let total = 0, count = 0;
-  for (const key of ALL_METRICS) {
-    const x = a[field][key], y = b[field][key];
-    if (x == null || y == null) continue;
-    total += Math.abs(x - y);
+  const xs = metricList(a, field), ys = metricList(b, field);
+  for (let i = 0; i < xs.length; i++) {
+    const gap = Math.abs(xs[i] - ys[i]);
+    if (gap !== gap) continue;   // NaN: one of them has no score here
+    total += gap;
     count++;
   }
   if (!count) return 0;
@@ -206,13 +305,15 @@ export function metricSimilarity(a, b, field = "metrics") {
 
 // cosine similarity of two tag vectors: 1 = same genres, 0 = nothing in common
 export function tagSimilarity(a, b) {
-  let dot = 0, normA = 0, normB = 0;
-  for (const [id, w] of Object.entries(a.tagVector)) {
-    normA += w * w;
-    if (b.tagVector[id]) dot += w * b.tagVector[id];
+  const x = tagList(a), y = tagList(b);
+  if (!x.norm || !y.norm) return 0;
+  if (!x.byGenre) {
+    x.byGenre = new Float64Array(GENRE_NUMBER.size);
+    x.ids.forEach((id, i) => { x.byGenre[id] = x.weights[i]; });
   }
-  for (const w of Object.values(b.tagVector)) normB += w * w;
-  return normA && normB ? dot / Math.sqrt(normA * normB) : 0;
+  let dot = 0;
+  for (let i = 0; i < y.ids.length; i++) if (y.ids[i] < x.byGenre.length) dot += x.byGenre[y.ids[i]] * y.weights[i];
+  return dot / Math.sqrt(x.norm * y.norm);
 }
 
 export function similarity(a, b, field = "metrics") {
@@ -268,7 +369,8 @@ function centroid(group) {
   };
   const tagVector = {};
   for (const b of group) {
-    for (const [id, w] of Object.entries(b.tagVector)) tagVector[id] = (tagVector[id] || 0) + w / group.length;
+    const { ids, weights } = b.tagList;
+    ids.forEach((g, i) => { tagVector[GENRE_IDS[g]] = (tagVector[GENRE_IDS[g]] || 0) + weights[i] / group.length; });
   }
   return { metrics: mean("metrics"), tasteMetrics: mean("tasteMetrics"), tagVector };
 }
@@ -415,8 +517,14 @@ export function similarAuthors(db, key, keyOf, n = 4) {
   }
   const scored = [];
   for (const [k, books] of byAuthor) {
-    const best = books.map(b => ({ b, s: Math.max(...own.map(a => similarity(a, b))) }));
-    const score = own.reduce((sum, a) => sum + Math.max(...books.map(b => similarity(a, b))), 0) / own.length;
+    // each pair is compared once and serves both ways: b's best match among own, and own[i]'s among theirs
+    const ownBest = own.map(() => 0);
+    const best = books.map(b => {
+      let s = 0;
+      own.forEach((a, i) => { const x = similarity(a, b); if (x > s) s = x; if (x > ownBest[i]) ownBest[i] = x; });
+      return { b, s };
+    });
+    const score = ownBest.reduce((sum, x) => sum + x, 0) / own.length;
     scored.push({ k, books, best, score });
   }
   return scored.sort((x, y) => y.score - x.score).slice(0, n).map(({ k, books, best }) => {
@@ -584,13 +692,13 @@ function commonGround(db, liked, pool, used) {
 // The most specific genres that every book in the list has (top-level genres left out).
 function sharedGenreIds(db, books, namedFor = null) {
   const ids = Object.keys(books[0].tagVector)
-    .filter(id => db.depthOf(id) > 0)                       // "Fantasy" alone says too little
+    .filter(id => !db.genreById[id].broad)                  // "Fantasy" alone says too little
     .filter(id => namedFor ? namedFor.ownTags.has(id)       // use the recommended book's own wording
                            : books.some(b => b.ownTags.has(id)))  // or at least one book's own tag
     .filter(id => books.every(b => b.tagVector[id]));
   // drop a genre when a more specific shared genre sits under it
   const specific = ids
-    .filter(id => !ids.some(other => db.genreById[other].parent === id))
+    .filter(id => !ids.some(other => parentsOf(db.genreById[other]).includes(id)))
     .sort((a, b) => db.depthOf(b) - db.depthOf(a));
   // of two linked genres (existentialism / existentialist fiction) keep only the first
   return specific.filter((id, i) => !specific.slice(0, i).some(prev => (db.linked[prev] || []).includes(id)));
@@ -613,7 +721,7 @@ export function sharedTerms(db, liked, rec) {
 // A short name for a group, from its strongest specific genres.
 function clusterLabel(db, center, group) {
   const ids = Object.entries(center.tagVector)
-    .filter(([id]) => db.depthOf(id) > 0)
+    .filter(([id]) => !db.genreById[id].broad)
     .filter(([id]) => group.some(b => b.ownTags.has(id)))   // skip genres only reached through links
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
