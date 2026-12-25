@@ -16,6 +16,9 @@ export function ancestors(db, id) {
   return chain;
 }
 
+// the genres this one sits right under, A-Z: with two parents, neither comes first by rank
+export const parentGenres = (db, id) => parentsOf(db.genreById[id]).map(p => db.genreById[p]).sort(byName);
+
 // direct sub-genres, A-Z (one with two parents is listed under both)
 export function children(db, id) {
   return db.genres.nodes.filter(n => parentsOf(n).includes(id)).sort(byName);

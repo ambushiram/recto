@@ -3,7 +3,7 @@
 // influence" or either, and traits picked on a five-step scale, one level or a span.
 import { ALL_METRICS } from "./engine.js";
 import { esc, fold, genreHtml } from "./ui.js";
-import { groups, children, ancestors, currentId, isUnder } from "./genres.js";
+import { groups, children, ancestors, currentId, isUnder, parentGenres } from "./genres.js";
 
 // Each trait's short name and the words at its two ends (the scale reads low → high).
 export const TRAITS = {
@@ -172,11 +172,11 @@ export function filterBar(db, state, changed, box) {
     <div class="g-tree"><ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul></div>
     <div class="g-results" hidden></div>`;
   const gsearch = gpop.querySelector(".g-search"), gtree = gpop.querySelector(".g-tree"), gresults = gpop.querySelector(".g-results");
-  // "Fiction › Romance and Comedy" for a genre with two places
-  const place = id => [SIDES[sideOf(db, id)], ...ancestors(db, id).map(n => genreHtml(n.name))].join(" › ");
+  // "Fiction › Horror", or "Historical fiction + Mystery" for a genre with two parents
   const path = id => {
-    const second = db.genreById[id].parent2;
-    return place(id) + (second ? ` and ${[...ancestors(db, second), db.genreById[second]].map(n => genreHtml(n.name)).join(" › ")}` : "");
+    const parents = parentGenres(db, id);
+    return parents.length > 1 ? parents.map(n => genreHtml(n.name)).join(" + ")
+      : [SIDES[sideOf(db, id)], ...ancestors(db, id).map(n => genreHtml(n.name))].join(" › ");
   };
   gsearch.addEventListener("input", () => {
     const q = fold(gsearch.value.trim());

@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=5dc17d2c">
+  <link rel="stylesheet" href="style.css?v=406286e4">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -29,10 +29,10 @@
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=fc71a806",
       "./js/engine.js": "./js/engine.js?v=21b26abc",
-      "./js/filters.js": "./js/filters.js?v=a2c251fc",
+      "./js/filters.js": "./js/filters.js?v=5d0719ef",
       "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
       "./js/gate.js": "./js/gate.js?v=be91ae74",
-      "./js/genres.js": "./js/genres.js?v=051eb40d",
+      "./js/genres.js": "./js/genres.js?v=0e72f856",
       "./js/importer.js": "./js/importer.js?v=82e64bc7",
       "./js/layout.js": "./js/layout.js?v=ee69f76c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
@@ -65,7 +65,7 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=ee69f76c">
   <link rel="modulepreload" href="./js/data.js?v=fc71a806">
-  <link rel="modulepreload" href="./js/genres.js?v=051eb40d">
+  <link rel="modulepreload" href="./js/genres.js?v=0e72f856">
   <link rel="modulepreload" href="./js/ui.js?v=e6c98ff9">
   <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
   <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
@@ -93,11 +93,12 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, loadExtra, param } from "./js/data.js";
-import { ancestors, booksIn, children, currentId, groupBook, mainCounts, otherHalf } from "./js/genres.js";
+import { ancestors, booksIn, children, currentId, groupBook, mainCounts, otherHalf, parentGenres } from "./js/genres.js";
 import { esc, cover, bookTile, genreUrl, genreHtml, showError, NotFound, showShareAddress, dailyMix } from "./js/ui.js";
 
 const box = document.getElementById("genre");
 const SHOWN = 6;  // sub-genres listed before "Show all"
+const SHOWN_EACH = 4;  // the same, when a genre with two parents shows two lists
 const MAIN_SHOWN = 27, INFLUENCE_SHOWN = 18;   // 3 and 2 rows of 9; the rest is one click away in Books
 
 try {
@@ -109,11 +110,13 @@ try {
   showShareAddress(`genre-${genre.id}.html`);
 
   const { main, minor } = booksIn(db, genre.id);
-  const path = ancestors(db, genre.id);
+  const parents = parentGenres(db, genre.id);   // two for a genre like historical mystery
+  // the way down to the genre; with two parents, one trail for each, as equals (Iram, 25 Dec 2026)
+  const trail = path => `<p class="crumbs"><a href="genres.html">Genres</a>${path.map(n => ` › <a href="${genreUrl(n.id)}">${genreHtml(n.name)}</a>`).join("")} › <span>${genreHtml(genre.name)}</span></p>`;
+  const trails = parents.length ? parents.map(p => trail([...ancestors(db, p.id), p])).join("") : trail([]);
   const half = otherHalf(db, genre.id);   // War fiction <-> War nonfiction
   const related = (db.linked[genre.id] || []).map(id => db.genreById[id]).filter(n => n !== half);
   const counts = mainCounts(db), count = id => counts[id] || 0;
-  const second = db.genreById[genre.parent2];   // a sub-genre can sit under two genres
 
   // three overlapping covers: the main genre's chosen book on top (if any), then its first books
   const pick = groupBook(db, genre.id);
@@ -123,22 +126,26 @@ try {
   const lines = [];
   const walk = (id, depth) => children(db, id).forEach(k => { lines.push({ node: k, depth }); walk(k.id, depth + 1); });
   walk(genre.id, 0);
-  const line = ({ node, depth }, i) => `<li class="d${depth}${i >= SHOWN ? " extra" : ""}">
+  const line = ({ node, depth }, i, shown = SHOWN) => `<li class="d${depth}${i >= shown ? " extra" : ""}">
     <a href="${genreUrl(node.id)}">${genreHtml(node.name)}</a> <span class="muted num">${count(node.id) || ""}</span></li>`;
+
+  const more = (list, n, shown) => n > shown
+    ? `<button class="button plain small" data-more="${list}" data-n="${n}" aria-controls="${list}" aria-expanded="false">Show all ${n}</button>` : "";
 
   let side = "";
   if (lines.length) {
-    side = `<h2>Sub-genres</h2><ul class="sub-list" id="subs">${lines.map(line).join("")}</ul>
-      ${lines.length > SHOWN ? `<button class="button plain small" id="more" aria-expanded="false">Show all ${lines.length}</button>` : ""}`;
+    side = `<h2>Sub-genres</h2><ul class="sub-list" id="subs">${lines.map((l, i) => line(l, i)).join("")}</ul>${more("subs", lines.length, SHOWN)}`;
   } else if (related.length) {
     side = `<h2>Related</h2><ul class="sub-list">${related.map((n, i) => line({ node: n, depth: 0 }, i)).join("")}</ul>`;
-  } else if (genre.parent) {
-    // no sub-genres: list the genres next to it under the same parent
-    const siblings = children(db, genre.parent).filter(n => n.id !== genre.id);
-    if (siblings.length) side = `<h2>Also in ${genreHtml(db.genreById[genre.parent].name)}</h2>
-      <ul class="sub-list open">${siblings.map((n, i) => line({ node: n, depth: 0 }, 0)).join("")}</ul>`;
+  } else {
+    // no sub-genres: list the genres next to it under the same parent, or under each of its two
+    const shown = parents.length > 1 ? SHOWN_EACH : Infinity;
+    side = parents.map((p, k) => {
+      const siblings = children(db, p.id).filter(n => n.id !== genre.id);
+      return siblings.length ? `<h2>Also in ${genreHtml(p.name)}</h2>
+        <ul class="sub-list" id="also-${k}">${siblings.map((n, i) => line({ node: n, depth: 0 }, i, shown)).join("")}</ul>${more(`also-${k}`, siblings.length, shown)}` : "";
+    }).join("");
   }
-  const secondRow = second ? `<tr><th>Also in</th><td><a href="${genreUrl(second.id)}">${genreHtml(second.name)}</a></td></tr>` : "";
   const halfRow = half ? `<tr><th>Other half</th><td><a href="${genreUrl(half.id)}">${genreHtml(half.name)}</a></td></tr>` : "";
   const relatedRow = lines.length && related.length
     ? `<tr><th>Related</th><td>${related.map(n => `<a href="${genreUrl(n.id)}">${genreHtml(n.name)}</a>`).join(", ")}</td></tr>` : "";
@@ -148,11 +155,11 @@ try {
       <div class="genre-main">
       <div class="stack${stack.length ? "" : " empty"}">${stack.map(b => cover(b)).join("")}</div>
       <div>
-        <p class="crumbs"><a href="genres.html">Genres</a>${path.map(n => ` › <a href="${genreUrl(n.id)}">${genreHtml(n.name)}</a>`).join("")} › <span>${genreHtml(genre.name)}</span></p>
+        ${trails}
         <h1>${genreHtml(genre.name)}</h1>
         ${genre.description ? `<p class="syn">${esc(genre.description)}</p>` : ""}
         <table class="info">
-          ${halfRow}${secondRow}${relatedRow}
+          ${halfRow}${relatedRow}
           <tr><th>Books</th><td>${main.length.toLocaleString("en")} as a genre${minor.length ? `, ${minor.length.toLocaleString("en")} as an influence` : ""}</td></tr>
         </table>
       </div>
@@ -172,12 +179,11 @@ try {
       ${minor.length > INFLUENCE_SHOWN ? `<p class="see-all"><a class="button plain" href="browse.html?g=${encodeURIComponent(genre.id)}:inf">See all ${minor.length.toLocaleString("en")} with it as an influence in Books ›</a></p>` : ""}
     </section>` : ""}`;
 
-  const more = document.getElementById("more");
-  if (more) more.addEventListener("click", () => {
-    const open = document.getElementById("subs").classList.toggle("open");
-    more.setAttribute("aria-expanded", String(open));
-    more.textContent = open ? "Show fewer" : `Show all ${lines.length}`;
-  });
+  box.querySelectorAll("[data-more]").forEach(button => button.addEventListener("click", () => {
+    const open = document.getElementById(button.dataset.more).classList.toggle("open");
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Show fewer" : `Show all ${button.dataset.n}`;
+  }));
 } catch (error) {
   showError(box, error);
 }

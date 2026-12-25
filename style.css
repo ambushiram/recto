@@ -451,6 +451,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 
 .lead { margin: 4px 0 14px; font-size: 13px; }
 .crumbs { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.crumbs + .crumbs { margin-top: -4px; }   /* a genre with two parents: two trails, close together */
 
 /* overview: one row per main genre; the arrow opens its sub-genres */
 .group { border-bottom: 1px solid var(--line); }
@@ -500,6 +501,8 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .sub-list li.d2 { padding-left: 28px; }
 .sub-list li.extra { display: none; }
 .sub-list.open li.extra { display: list-item; }
+.genre-side .button + h2 { margin-top: 16px; }
+.genre-side .sub-list + h2 { margin-top: 14px; }
 .button.small { padding: 4px 10px; font-size: 12px; }
 
 @media (max-width: 760px) {
