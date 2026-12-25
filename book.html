@@ -20,13 +20,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=58445813">
+  <link rel="stylesheet" href="style.css?v=009279c8">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
-      "./js/charts.js": "./js/charts.js?v=d51c92f5",
+      "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
@@ -38,10 +38,10 @@
       "./js/layout.js": "./js/layout.js?v=c40a0897",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=88401cac",
-      "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
-      "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
-      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
-      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/mydata.js": "./js/mydata.js?v=87dbb486",
+      "./js/ratings.js": "./js/ratings.js?v=20a28589",
+      "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
+      "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
@@ -49,7 +49,7 @@
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=d11ad37f",
+      "./js/ui.js": "./js/ui.js?v=a9704b10",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -72,10 +72,10 @@
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/score.js?v=98cb5507">
-  <link rel="modulepreload" href="./js/ui.js?v=d11ad37f">
+  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
   <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=8422dec7", "./js/ratings.js?v=c4c1feaa", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
+  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=8422dec7", "./js/ratings.js?v=20a28589", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
   <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
@@ -101,14 +101,14 @@ import { REPORT_FORM_LINK } from "./js/config.js";
 import { drawn, firstScreen } from "./js/first-screen.js";
 import { mayBeSignedIn } from "./js/session.js";
 import { scoreText, publicStats } from "./js/score.js";
-import { esc, cover, warmCovers, bookTile, bookUrl, seriesUrl, authorUrl, peopleLinks, inWords, genreUrl, genreHtml, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES } from "./js/ui.js";
+import { esc, cover, warmCovers, bookTile, seriesUrl, authorUrl, peopleLinks, inWords, genreUrl, genreHtml, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES } from "./js/ui.js";
 
 const box = document.getElementById("book");
 let ratingsSoon;
 
 try {
   const id = Number(param("id"));
-  if (id > 0) {   // starts on what doesn't need the catalogue while that loads
+  if (Number.isInteger(id) && id > 0 && id < 1e6) {   // starts on what doesn't need the catalogue while that loads
     loadDetails([{ id }]);
     ratingsSoon = askRatings(id);
     ratingsSoon.catch(() => {});   // showRatings says so
@@ -344,7 +344,8 @@ async function showCommunity(book) {
     where.innerHTML = `<p class="msg" role="status">${esc(text)}</p>`;
   };
 
-  async function renderReviews() {
+  // keepDraft: a review being written stays in the form while the list around it is drawn again
+  async function renderReviews(keepDraft = false) {
     const reviews = await R.reviewsFor(book.id);
     const votes = await R.myVotes(reviews.map(r => r.id));
     const mine = me && reviews.find(r => r.user_id === me.id);
@@ -396,6 +397,8 @@ async function showCommunity(book) {
       </article>`;
     };
 
+    const before = keepDraft ? document.getElementById("review-form") : null;
+    const draft = before && !before.hidden ? { body: before.body.value, spoilers: before.spoilers.checked } : null;
     reviewBox.innerHTML = `
       <h2>Reviews <span class="side">${visible.length || ""}</span></h2>
       <div class="writer">${writer}</div>
@@ -406,19 +409,32 @@ async function showCommunity(book) {
     reviewBox.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
       b.nextElementSibling.hidden = false; b.remove();
     }));
-    // votes: clicking your current vote takes it back
+    // votes: clicking your current vote takes it back. Only the figures change, so the reviews don't move
     reviewBox.querySelectorAll("[data-vote]").forEach(b => b.addEventListener("click", async () => {
-      const id = +b.closest(".review").dataset.id;
-      const value = +b.dataset.vote;
-      try { await R.vote(id, votes[id] === value ? null : value); await renderReviews(); }
-      catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "You can't vote right now."); }
+      const box = b.closest(".review"), id = +box.dataset.id, both = box.querySelectorAll("[data-vote]");
+      const old = votes[id] || 0, now = old === +b.dataset.vote ? 0 : +b.dataset.vote;
+      both.forEach(x => { x.disabled = true; });
+      box.querySelector(".vote-out")?.remove();
+      try {
+        await R.vote(id, now || null);
+        votes[id] = now;
+        const review = reviews.find(r => r.id === id);
+        review.score = Number(review.score) + now - old;
+        box.querySelector(".score").textContent = (review.score > 0 ? "+" : "") + review.score;
+        both.forEach(x => { const on = +x.dataset.vote === now; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+      } catch (e) {
+        const out = box.querySelector(".review-foot").appendChild(document.createElement("div"));
+        out.className = "vote-out";
+        fail(out, e, "You can't vote right now.");
+      }
+      both.forEach(x => { x.disabled = false; });
     }));
     // moderators
     reviewBox.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () =>
       M.openReport("review", +b.dataset.report, `Review by ${b.dataset.who}`)));
     reviewBox.querySelectorAll("[data-hide]").forEach(b => b.addEventListener("click", async () => {
       const id = +b.closest(".review").dataset.id;
-      try { await R.setHidden("reviews", id, b.dataset.hide === "1"); await renderReviews(); }
+      try { await R.setHidden("reviews", id, b.dataset.hide === "1"); await renderReviews(true); }
       catch (e) { fail(b.closest(".review-foot").appendChild(document.createElement("div")), e, "That didn't work."); }
     }));
     // the writing form
@@ -430,15 +446,19 @@ async function showCommunity(book) {
       const n = area.value.trim().length;
       count.textContent = n < R.REVIEW_MIN ? `${n} / at least ${R.REVIEW_MIN} characters` : `${n} characters`;
     };
+    if (draft) { form.hidden = false; area.value = draft.body; form.spoilers.checked = draft.spoilers; }
     area.addEventListener("input", updateCount); updateCount();
     document.getElementById("review-toggle").addEventListener("click", () => { form.hidden = !form.hidden; if (!form.hidden) area.focus(); });
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const out = form.querySelector(".out");
-      const body = area.value.trim();
+      const body = area.value.trim(), button = form.querySelector("[type=submit]");
+      if (button.disabled) return;   // already being sent
       if (body.length < R.REVIEW_MIN) { out.innerHTML = `<p class="msg">Reviews need at least ${R.REVIEW_MIN} characters.</p>`; return; }
+      button.disabled = true;
       try { await R.saveReview(book.id, body, form.spoilers.checked, mine ? mine.id : null); await renderReviews(); }
       catch (err) { fail(out, err, "You can't post a review right now. Reviews need an account at least 3 days old with 5 ratings."); }
+      button.disabled = false;
     });
     const del = document.getElementById("review-delete");
     if (del) del.addEventListener("click", async () => {
@@ -485,9 +505,8 @@ async function showCommunity(book) {
     });
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      const body = area.value.trim();
-      if (!body) return;
-      const button = form.querySelector("button");
+      const body = area.value.trim(), button = form.querySelector("button");
+      if (!body || button.disabled) return;   // disabled: already being sent
       button.disabled = true;
       try {
         await R.addComment(book.id, body, form.spoilers.checked);
@@ -506,11 +525,12 @@ async function showCommunity(book) {
     const comments = await R.commentsFor(book.id);
     const visible = comments.filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
     document.getElementById("chat-count").textContent = visible.length || "";
+    const revealed = new Set([...list.querySelectorAll(".chat-spoiler.shown")].map(b => b.closest(".comment").dataset.id));   // they stay shown
     list.innerHTML = visible.length ? visible.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
         <span class="chat-time" title="${new Date(c.created_at).toLocaleString()}">${ago(c.created_at)}</span>
         ${userLink(c.username)}${c.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}
         ${c.has_spoilers
-          ? `<span class="chat-spoiler" data-reveal tabindex="0" title="Spoiler. Click to show">${esc(c.body)}</span>`
+          ? `<span class="chat-spoiler${revealed.has(String(c.id)) ? " shown" : ""}" data-reveal tabindex="0" title="Spoiler. Click to show">${esc(c.body)}</span>`
           : `<span class="chat-text">${esc(c.body)}</span>`}
         <span class="chat-actions">
           ${me && c.user_id === me.id ? `<button class="link-button" data-delete>delete</button>` : ""}

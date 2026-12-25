@@ -6,6 +6,8 @@ import { supabase } from "./auth.js";
 import { allRows } from "./ratings.js";
 import { loadData } from "./data.js";
 
+// If any part can't be fetched there is no file: one with gaps would look complete.
+
 // every row, past Supabase's 1,000-row pages (an import can bring thousands of ratings);
 // pages follow the second column, which is unique per reader in every table asked for here
 const rows = (table, columns, me) =>
@@ -19,17 +21,18 @@ export async function myData(me) {
     rows("comments", "user_id, id, book_id, body, has_spoilers, created_at, hidden", me),
     rows("review_votes", "user_id, review_id, value", me),
     rows("favourites", "user_id, book_id, position", me),
-    rows("want_to_read", "user_id, book_id, created_at", me).catch(() => []),   // before the list existed
-    rows("read_books", "user_id, book_id, created_at", me).catch(() => []),   // the same
-    rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me).catch(() => []),
-    rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me).catch(() => []),
-    rows("list_votes", "user_id, list_id", me).catch(() => []),
+    rows("want_to_read", "user_id, book_id, created_at", me),
+    rows("read_books", "user_id, book_id, created_at", me),
+    rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me),
+    rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me),
+    rows("list_votes", "user_id, list_id", me),
   ]);
-  const matches = await import("./matches.js").then(M => M.myMatches(me)).catch(() => []);   // before the table existed
-  const suggestions = await import("./suggest.js").then(S => S.mySuggestions(me)).catch(() => []);   // the same
+  const matches = await import("./matches.js").then(M => M.myMatches(me));
+  const suggestions = await import("./suggest.js").then(S => S.mySuggestions(me));
   const ownLists = lists.filter(l => l.user_id === me.id);
   const listBooks = ownLists.length
-    ? (await supabase.from("list_books").select("list_id, book_id, position, note").in("list_id", ownLists.map(l => l.id))).data || []
+    ? await allRows((from, to) => supabase.from("list_books").select("list_id, book_id, position, note").in("list_id", ownLists.map(l => l.id))
+        .order("list_id").order("book_id").range(from, to))
     : [];
   // the database already only returns this reader's rows; the filter is a second safeguard
   const mine = list => list.filter(r => r.user_id === me.id).map(({ user_id, ...rest }) => rest);

@@ -4,12 +4,17 @@
 
 import { supabase, myProfile } from "./auth.js";
 import { reviewBlockers } from "./reviews.js";
+import { allRows } from "./ratings.js";
 
 export const LIST_MAX = 30, LIST_BOOKS_MAX = 250, TITLE_MAX = 100, DESC_MAX = 1000, NOTE_MAX = 300, LIST_COMMENT_MAX = 1500;
 const check = ({ data, error }) => { if (error) throw error; return data; };
 
-// every visible list: id, user_id, username, title, description, created_at, updated_at, books, first_books, votes
-export const overview = async () => check(await supabase.rpc("list_overview"));
+// every visible list, or only one reader's: id, user_id, username, title, description, created_at, updated_at, books,
+// first_books, votes
+export const overview = (username = null) => allRows((from, to) => {
+  const lists = supabase.rpc("list_overview").order("id").range(from, to);
+  return username == null ? lists : lists.eq("username", username);
+});
 
 // one list with its books in order and its owner's username (null if there's no such list)
 export async function getList(id) {
@@ -59,7 +64,7 @@ export async function myVote(id) {
 }
 export async function setVote(id, on) {
   const me = await myProfile();
-  check(on ? await supabase.from("list_votes").insert({ user_id: me.id, list_id: id })
+  check(on ? await supabase.from("list_votes").upsert({ user_id: me.id, list_id: id }, { onConflict: "user_id,list_id", ignoreDuplicates: true })
            : await supabase.from("list_votes").delete().eq("user_id", me.id).eq("list_id", id));
 }
 

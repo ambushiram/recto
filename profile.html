@@ -20,13 +20,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=58445813">
+  <link rel="stylesheet" href="style.css?v=009279c8">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
-      "./js/charts.js": "./js/charts.js?v=d51c92f5",
+      "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
@@ -38,10 +38,10 @@
       "./js/layout.js": "./js/layout.js?v=c40a0897",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=88401cac",
-      "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
-      "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
-      "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
-      "./js/reviews.js": "./js/reviews.js?v=b84779d5",
+      "./js/mydata.js": "./js/mydata.js?v=87dbb486",
+      "./js/ratings.js": "./js/ratings.js?v=20a28589",
+      "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
+      "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
@@ -49,7 +49,7 @@
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=d11ad37f",
+      "./js/ui.js": "./js/ui.js?v=a9704b10",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -67,10 +67,10 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
-  <link rel="modulepreload" href="./js/ui.js?v=d11ad37f">
+  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
   <link rel="modulepreload" href="./js/auth.js?v=8422dec7">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
-  <link rel="modulepreload" href="./js/ratings.js?v=c4c1feaa">
+  <link rel="modulepreload" href="./js/ratings.js?v=20a28589">
   <link rel="modulepreload" href="./js/matches.js?v=2ffe2a06">
   <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
@@ -113,13 +113,18 @@ const REVIEWS = 5;        // recent reviews shown
 try {
   const name = param("u") || "";
   // everything the page shows is asked for at once, by username, so nothing waits for the reader's id
-  const theirs = (table, columns, key) => supabase.from(table).select(`${columns}, profiles!${key}!inner(username)`).eq("profiles.username", name);
+  // (as part of the reader's own row: the other way round, the database would go through every reader's ratings)
+  const theirs = async (table, columns, sort, from, to) => {
+    const { data, error } = await supabase.from("profiles").select(`${table}!${table}_user_id_fkey(${columns})`).eq("username", name)
+      .order(sort, { ascending: false, referencedTable: table }).order("book_id", { referencedTable: table })
+      .range(from, to, { referencedTable: table }).maybeSingle();
+    return { data: data?.[table] || [], error };
+  };
   const asked = {
-    ratings: allRows((from, to) => theirs("ratings", "book_id, stars, updated_at", "ratings_user_id_fkey")
-      .order("updated_at", { ascending: false }).order("book_id").range(from, to)),
-    reviews: theirs("reviews", "id, book_id, body, has_spoilers, created_at", "reviews_user_id_fkey").order("created_at", { ascending: false }).limit(REVIEWS),
-    favourites: theirs("favourites", "book_id, position", "favourites_user_id_fkey"),
-    lists: import("./js/readerlists.js").then(L => L.overview()),
+    ratings: allRows((from, to) => theirs("ratings", "book_id, stars, updated_at", "updated_at", from, to)),
+    reviews: theirs("reviews", "id, book_id, body, has_spoilers, created_at", "created_at", 0, REVIEWS - 1),
+    favourites: theirs("favourites", "book_id, position", "position", 0, 4),
+    lists: import("./js/readerlists.js").then(L => L.overview(name)),
   };
   // your own profile has three private sections more. Whose it is shows in the name kept with the sign-in; only
   // after a username reset does that need the answer to myProfile(). The database gives out nobody else's rows.
@@ -128,9 +133,6 @@ try {
   asked.read = mine.then(id => id && readList());
   asked.matches = mine.then(id => id && myMatches({ id }));
   for (const answer of [asked.ratings, asked.lists, asked.want, asked.read, asked.matches]) answer.catch(() => {});   // looked at below
-  // supabase-js only sends a request once someone waits for it
-  asked.reviews = asked.reviews.then(answer => answer);
-  asked.favourites = asked.favourites.then(answer => answer);
   const [db, me, { data: person, error }] = await Promise.all([
     loadData(), myProfile(),
     supabase.from("profiles").select("id, username, created_at, ratings_public").eq("username", name).maybeSingle(),

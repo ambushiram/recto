@@ -4,8 +4,9 @@
 // Ratings are shown only under this sort.
 
 import { titleKey, titleCollator } from "./ui.js";
+import { MIN_RATINGS as CHART_MIN } from "./score.js";   // ratings a book needs to be ranked: as many as to show its score
 
-export const CHART_MIN = 5;   // ratings a book needs to be ranked; same as ratings.js MIN_RATINGS
+export { CHART_MIN };
 
 // Map book id -> { score, count } for every book with CHART_MIN+ ratings (one request per 1,000 books)
 export async function loadChartStats() {

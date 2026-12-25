@@ -40,7 +40,7 @@ export async function isWanted(bookId) {
 export async function setWanted(bookId, on) {
   const me = await myProfile();
   const { error } = on
-    ? await supabase.from("want_to_read").insert({ user_id: me.id, book_id: bookId })
+    ? await supabase.from("want_to_read").upsert({ user_id: me.id, book_id: bookId }, { onConflict: "user_id,book_id", ignoreDuplicates: true })
     : await supabase.from("want_to_read").delete().eq("user_id", me.id).eq("book_id", bookId);
   if (error) throw error;
 }
@@ -85,6 +85,16 @@ export async function allRows(query) {
   }
 }
 
+// The rows for a long list of ids. The ids go in the address, and a few hundred usernames' ids make it longer
+// than the server takes, so this asks for 100 at a time. query(some) builds the request for some of them.
+export async function inParts(ids, query) {
+  const parts = [];
+  for (let i = 0; i < ids.length; i += 100) parts.push(ids.slice(i, i + 100));
+  const answers = await Promise.all(parts.map(some => query(some)));
+  for (const { error } of answers) if (error) throw error;
+  return answers.flatMap(a => a.data || []);
+}
+
 // all ratings of one reader the visitor may see (none if they're hidden)
 export async function ratingsOf(userId) {
   return allRows((from, to) => supabase.from("ratings").select("book_id, stars, updated_at")
@@ -96,9 +106,10 @@ export function starsShown(stars) {
   return `<span class="stars small" aria-label="${asStars(stars)} stars"><span class="stars-base" aria-hidden="true">★★★★★</span><span class="stars-fill" style="width:${stars * 10}%" aria-hidden="true">★★★★★</span></span>`;
 }
 
-// the clickable widget: ten invisible halves over five stars; onPick(stars or null)
+// the clickable widget: ten invisible halves over five stars; onPick(stars or null) saves, and says so itself if
+// that fails. One is saved at a time and the last click wins, however slowly the answers come.
 export function starWidget(el, value, onPick) {
-  let current = value;
+  let current = value, saved = value, saving = false;
   el.innerHTML = `
     <span class="stars" role="group" aria-label="Your rating">
       <span class="stars-base" aria-hidden="true">★★★★★</span>
@@ -120,21 +131,21 @@ export function starWidget(el, value, onPick) {
     clear.hidden = current == null;
     el.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === current)));
   };
+  const pick = async v => {
+    current = v; settle();
+    if (saving) return;   // the loop below gets to it
+    saving = true;
+    try {
+      while (current !== saved) { const next = current; await onPick(next); saved = next; }
+    } catch (e) { console.warn("Rating not saved:", e); current = saved; settle(); }
+    finally { saving = false; }
+  };
   el.querySelectorAll("[data-v]").forEach(b => {
     b.addEventListener("mouseenter", () => paint(+b.dataset.v));
     b.addEventListener("focus", () => paint(+b.dataset.v));
-    b.addEventListener("click", async () => {
-      const v = +b.dataset.v;
-      const before = current;
-      current = v; settle();
-      try { await onPick(v); } catch (e) { current = before; settle(); throw e; }
-    });
+    b.addEventListener("click", () => pick(+b.dataset.v));
   });
   el.querySelector(".stars").addEventListener("mouseleave", () => paint(current));
-  clear.addEventListener("click", async () => {
-    const before = current;
-    current = null; settle();
-    try { await onPick(null); } catch (e) { current = before; settle(); throw e; }
-  });
+  clear.addEventListener("click", () => pick(null));
   settle();
 }

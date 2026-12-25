@@ -289,6 +289,8 @@ export function showError(container, error) {
     container.innerHTML = `<h1>${esc(error.title)}</h1><p class="lead muted">${esc(error.message)} <a href="index.html">Back to the front page</a></p>`;
     return;
   }
-  container.innerHTML = `<p class="notice">Something went wrong: ${esc(error.message)}</p>`;
+  // the browsers' own words for a lost connection: "Failed to fetch", "NetworkError ...", "Load failed"
+  container.innerHTML = `<p class="notice">${/failed to fetch|networkerror|load failed/i.test(error.message)
+    ? "Couldn't reach the server. Check your connection and reload the page." : `Something went wrong: ${esc(error.message)}`}</p>`;
   console.error(error);
 }
