@@ -192,7 +192,7 @@ export const positionShort = (position, positions) =>
 // The content label: shown under Content notes on the book's own page only (Iram, 18 Dec 2026: under
 // covers and in rows it read like a genre)
 export const EXPLICIT_LABEL = "Explicit sex";
-export const MINORS_LABEL = "Sexual abuse or sexual content involving minors";
+export const MINORS_LABEL = "Sexual content involving minors";
 
 // One shared term as HTML: a genre the book only has as an influence (not as a genre or a genre's parent)
 // is wrapped in <span class="inf">, shown smaller and dimmer than genres; traits and genres stay plain.
