@@ -1,7 +1,7 @@
 // tour.js - the tour of the site (18 Dec 2026; notes/2026-12-18-tour.md, tests t37)
-// A first visit, on whatever page, gets a small offer at the bottom of the screen. The tour is 13 steps
+// A first visit, on whatever page, gets a small offer in the corner (phones: the bottom) of the screen. The tour is 16 steps
 // across pages; each opens its page, darkens everything but one part (Iram, 25 Dec 2026) and explains
-// that part in a box fixed to the bottom of the screen. Remembered in this browser: localStorage "recto-tour" once the offer is answered
+// that part in a box beside it (on phones: at the bottom of the screen). Remembered in this browser: localStorage "recto-tour" once the offer is answered
 // (never offered again) and "recto-tour-step" while a tour is running, so it carries on across pages
 // (local, not session storage: a link opened from a chat app can land in another tab; a step older
 // than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and Info starts it again.
@@ -17,20 +17,26 @@ const STEP = "recto-tour-step", STALE = 30 * 60 * 1000;
 const STEPS = [
   { page: "index.html", match: /\/(index\.html)?$/, target: ".hero",
     text: "incunable is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour goes through each part of the site." },
+  { page: "index.html", match: /\/(index\.html)?$/, target: ".search-wrap",
+    text: "The search is on every page. It finds books, authors, series and genres." },
   { page: "browse.html", match: /\/browse\.html$/, target: ".fbar",
-    text: "Books has the whole catalogue, shuffled daily. The bar above it narrows it down: genres to include or leave out, when a book was published and traits such as pace or tone." },
+    text: "Books has the whole catalogue, shuffled daily. This bar narrows it down by genre, form, audience, year and traits such as pace or tone. It can also sort by highest rated. Random book, below it, opens one of the matches." },
   { page: "browse.html?g=psychological_fiction,-war&from=2000&t=tone:3-4", match: /\/browse\.html$/, target: ".fbar",
     text: "For example, these filters show psychological fiction published since 2000, on the bleak side, leaving out books about war." },
   { page: "series-all.html?sort=volumes", match: /\/series-all\.html$/, target: ".fbar",
-    text: "Series has the same filters for whole series, and sorts them by title, author, number of volumes or date. Here the longest series come first." },
+    text: "Series can be filtered by genre, year and traits too. Here the longest come first; they can also be sorted by title, author, date or rating." },
   { page: "book.html?id=6", match: /\/book(-\d+)?\.html$/, target: ".band",
-    text: "A book page shows the book's genres, its influences (genres it only borrows from) and its traits: where it differs most from the rest of the catalogue." },
+    text: "A book page shows the book's genres, its influences (genres it only borrows from), its rating and its traits: where it differs most from the rest of the catalogue. With an account, you can rate it here, mark it as read or add it to Want to read. Only you can see those two lists." },
   { page: "book.html?id=6", match: /\/book(-\d+)?\.html$/, target: "#similar",
-    text: "Similar books are matched on genres and traits. Further down each book has ratings, reviews and comments; posting needs an account." },
+    text: "Similar books are matched on genres and traits. Below them are readers' reviews and comments; posting needs an account." },
+  { page: "author.html?name=stephen_king", match: /\/author(-\w+)?\.html$/, target: ".band",
+    text: "Every author has a page with the genres and traits most typical of their books. Below are all their books in the catalogue, grouped by series, as a list or a grid." },
   { page: "series.html?id=66", match: /\/series(-\d+)?\.html$/, target: ".vol-rows",
     text: "Every series has a page with its volumes in reading order, then similar series and books. Recommendations only ever suggest a series' first book." },
+  { page: "genre.html?id=horror", match: /\/genre(-\w+)?\.html$/, target: ".genre-head",
+    text: "Genres, in the menu, lists every genre and its sub-genres. Each has a page like this one: what the genre is, its sub-genres, then books that have it as a genre and books that have it as an influence." },
   { page: "recommend.html", match: /\/recommend\.html$/, target: ".adder-box",
-    text: "Add a few books you liked and Recommend finds more like them, or try one of the ready-made sets. From your ratings, beside it, works once you've rated 5 books." },
+    text: "Add a few books you liked and Recommend finds more like them, or try one of the ready-made sets. Once you've rated 5 books, this page also suggests books from your ratings." },
   { page: "recommend.html", match: /\/recommend\.html$/, act: 'button[data-set="0"]', target: "#results:not(:empty)",
     text: "Here the first set (The Stranger, Notes from Underground and The Trial) has been run. Each suggestion lists what it shares with the picks. When picks point in different directions, they're split by taste." },
   { page: "start.html", match: /\/start\.html$/, target: "#quiz",
@@ -38,9 +44,9 @@ const STEPS = [
   { page: "lists.html", match: /\/lists\.html$/, target: "#lists",
     text: "Lists made by incunable and by readers. With an account you can make your own and upvote others." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: "#profile-band",
-    text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts." },
+    text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts. Once you've rated 20 books, yours also shows you readers with similar taste." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: ".site-foot",
-    text: `That's the tour. An account lets you rate, review and make lists (<a href="account.html?mode=signup">create one</a>). Down here you can switch colours or take the tour again.` },
+    text: `That's the tour. With an account (<a href="account.html?mode=signup">create one</a>) you can also import ratings from another site, in Settings. If a book is missing, send it with Suggest, in the menu. Down here you can switch colours or take the tour again.` },
 ];
 
 const store = {
@@ -53,17 +59,17 @@ const stepNow = () => {
 const setStep = n => store.set("localStorage", STEP, n ? JSON.stringify({ n, at: Date.now() }) : null);
 const pageUrl = page => new URL("../" + page, import.meta.url).href;
 
-let watch = null;   // keeps the lit part in place while the page around it changes
+let watch = null;   // stops keeping the lit part and the box in place
 
 function clear() {
-  watch?.disconnect();
+  watch?.();
   watch = null;
   document.querySelectorAll(".tour, .tour-dim").forEach(el => el.remove());
   document.querySelectorAll(".tour-mark").forEach(el => el.classList.remove("tour-mark"));
   document.body.style.paddingBottom = "";
 }
 
-// the box, fixed to the bottom of the screen; the page gets room underneath so nothing ends up hidden behind it
+// the box, at the bottom of the screen (light() moves a step's box beside its part on computers); the page gets room underneath so nothing ends up hidden behind it
 function showBox(html, focus) {
   clear();
   const box = document.createElement("div");
@@ -80,7 +86,7 @@ function showBox(html, focus) {
 // Everything but the part a step explains goes dark: an empty frame laid over that part, whose shadow covers
 // the rest of the page. It scrolls with the page and lets clicks through. Until the page has drawn the part,
 // all of the page is dark.
-function light(selector) {
+function light(selector, box) {
   const dim = document.createElement("div");
   dim.className = "tour-dim";
   document.body.append(dim);
@@ -88,19 +94,42 @@ function light(selector) {
     const root = document.documentElement, rect = document.querySelector(selector)?.getBoundingClientRect();
     dim.style.setProperty("--reach", root.scrollHeight + root.clientWidth + "px");
     dim.classList.toggle("lit", !!rect);
+    beside(box, rect);
     if (!rect) return;
     const gap = 6, left = Math.max(0, rect.left - gap), right = Math.min(root.clientWidth, rect.right + gap);
     const top = Math.max(0, rect.top + scrollY - gap), bottom = Math.min(root.scrollHeight, rect.bottom + scrollY + gap);
     Object.assign(dim.style, { left: left + scrollX + "px", top: top + "px", width: right - left + "px", height: bottom - top + "px" });
   };
   place();
-  watch = new ResizeObserver(place);
-  watch.observe(document.body);
+  const sizes = new ResizeObserver(place);
+  sizes.observe(document.body);
+  for (const type of ["scroll", "resize"]) addEventListener(type, place, { passive: true });
+  watch = () => {
+    sizes.disconnect();
+    for (const type of ["scroll", "resize"]) removeEventListener(type, place);
+  };
   return place;
 }
 
+// On computers a step's box sits under the part it explains (Iram, 25 Dec 2026). A part too tall for that has it
+// on its right if there's room, otherwise low in the middle of the screen, over the part.
+// Phones keep it at the bottom of the screen (style.css).
+function beside(box, rect) {
+  if (matchMedia("(max-width: 760px)").matches) { box.style.left = box.style.top = ""; return; }
+  const gap = 20, edge = 16, wide = document.documentElement.clientWidth, w = box.offsetWidth, h = box.offsetHeight;
+  const lowest = innerHeight - h - edge;
+  let left = (wide - w) / 2, top = lowest;
+  if (rect) {
+    const right = rect.right + gap;
+    if (rect.bottom + gap > lowest && right + w + edge <= wide) { left = right; top = Math.max(rect.top - 6, 80); }
+    else { left = (rect.left + rect.right - w) / 2; top = rect.bottom + gap; }
+  }
+  box.style.left = Math.max(edge, Math.min(left, wide - w - edge)) + "px";
+  box.style.top = Math.max(edge, Math.min(top, lowest)) + "px";
+}
+
 function offer() {
-  const box = showBox(`<p class="tour-text">New to incunable? A short tour of the site, about 4 minutes.</p>
+  const box = showBox(`<p class="tour-text">New to incunable? A short tour of the site, about 5 minutes.</p>
     <div class="tour-bar"><button type="button" class="button">Start tour</button><button type="button" class="link-button">No thanks</button></div>`);
   const [start, no] = box.querySelectorAll("button");
   start.addEventListener("click", startTour);
@@ -135,10 +164,12 @@ async function showStep(n, focus) {
     else if (which === "next") last ? endTour() : go(n + 1);
     else if (which === "end") endTour();
   });
+  box.classList.add("step");
+  document.body.style.paddingBottom = box.offsetHeight + 40 + "px";
   // the next step's page gets ready while this one is read (once this page is there)
   const after = STEPS[n]?.page;
   firstScreen().then(() => { if (box.isConnected) prepare(after && after !== step.page ? pageUrl(after) : null); });
-  const place = light(step.target);
+  const place = light(step.target, box);
   const header = document.querySelector(".top");
   const topRoom = () => (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 24;
   // while the page is still loading, the part can move (the footer, once a profile has drawn): scroll again,

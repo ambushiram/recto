@@ -916,7 +916,7 @@ h1 .half { font-size: .64em; }
 .link-button.inline-link { font: inherit; color: var(--link); text-decoration: none; }
 .link-button.inline-link:hover { text-decoration: underline; }
 
-/* the tour of the site (tour.js): a box fixed to the bottom of the screen, the part it explains outlined in brass
+/* the tour of the site (tour.js): a box beside the part it explains (phones: at the bottom of the screen), that part outlined in brass
    and the rest of the page darkened (.tour-dim is the frame around the part, its shadow the darkness).
    Under the phone menu (z-index 40+) so an open menu still covers it. */
 .tour {
@@ -925,6 +925,11 @@ h1 .half { font-size: .64em; }
   padding: 14px 16px; font-size: 14px;
 }
 .tour-text { margin: 0 0 12px; line-height: 1.5; }
+@media (min-width: 761px) {   /* a step's box: bigger than the offer, and placed beside its part by tour.js */
+  .tour.step { right: auto; bottom: auto; width: 520px; padding: 20px 22px; font-size: 16px; }
+  .tour.step .tour-text { margin-bottom: 16px; }
+  .tour.step .tour-count { font-size: 14px; }
+}
 .tour-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tour-bar .button { padding: 6px 14px; }
 .tour-count { color: var(--muted); font-size: 12px; margin-right: auto; }
