@@ -7,6 +7,7 @@ import { esc, slugify, bookUrl, seriesUrl, authorUrl, genreUrl, genreHtml, searc
 import { parentsOf } from "./engine.js";
 import { startGate, showWelcome, welcomeOnce } from "./gate.js";
 import { mayBeSignedIn, nameAtSignUp } from "./session.js";
+import { openAhead, shown } from "./ahead.js";
 
 const PAGES = [
   ["index.html", "Home", "home"],
@@ -106,6 +107,8 @@ export function renderHeader() {
   if (document.documentElement.classList.contains("gate-open")) import("./tour.js").then(m => m.resumeTour(false)).catch(() => {});
   gate.then(async state => {
     if (state !== "tester" && state !== "open") return;
+    await shown();
+    openAhead();
     if (state === "tester") {
       document.querySelectorAll(".beta-foot").forEach(el => { el.hidden = false; });
       if (current !== "mod") await welcomeOnce();

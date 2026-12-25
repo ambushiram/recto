@@ -16,6 +16,8 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) if (name.startsWith("recto-") && ![PAGES, FILES, COVERS].includes(name)) await caches.delete(name);
+    // the browser asks for a page while it's still starting this worker
+    await self.registration.navigationPreload?.enable();
     await self.clients.claim();
   })());
 });
@@ -23,34 +25,35 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
-  if (url.searchParams.has("v")) event.respondWith(url.pathname.includes("/covers/") ? versioned(req, COVERS, MAX_COVERS) : versioned(req));
-  else event.respondWith(networkFirst(req, req.mode === "navigate" || url.pathname.endsWith(".html") ? PAGES : FILES));
+  if (url.searchParams.has("v")) event.respondWith(url.pathname.includes("/covers/") ? versioned(event, COVERS, MAX_COVERS) : versioned(event));
+  else event.respondWith(networkFirst(event, req.mode === "navigate" || url.pathname.endsWith(".html") ? PAGES : FILES));
 });
 
-async function versioned(req, name = FILES, max = MAX_FILES) {
-  const cache = await caches.open(name);
+// Keeps a copy after the page has its answer, so nothing waits for the disk (slow on older computers)
+function keep(event, cache, res, max) {
+  const copy = res.clone();
+  event.waitUntil((async () => {
+    await cache.put(event.request, copy);
+    if (max >= 100 && Math.random() > 0.04) return;      // counting a big store takes a moment: about every 25th file is enough
+    const all = await cache.keys();                       // oldest first
+    for (const old of all.slice(0, Math.max(0, all.length - max))) await cache.delete(old);
+  })().catch(() => {}));                                  // no room left: the page works without a copy
+}
+
+async function versioned(event, name = FILES, max = MAX_FILES) {
+  const req = event.request, cache = await caches.open(name);
   const kept = await cache.match(req);
   if (kept) return kept;
   const res = await fetch(req);
-  if (res.ok) {
-    await cache.put(req, res.clone());
-    const all = await cache.keys();                     // oldest first
-    for (const old of all.slice(0, Math.max(0, all.length - max))) await cache.delete(old);
-  }
+  if (res.ok) keep(event, cache, res, max);
   return res;
 }
 
-async function networkFirst(req, name) {
-  const cache = await caches.open(name);
+async function networkFirst(event, name) {
+  const req = event.request, cache = await caches.open(name);
   try {
-    const res = await fetch(req);
-    if (res.ok && res.type === "basic") {
-      await cache.put(req, res.clone());
-      if (name === PAGES) {                              // keep the most recent pages only
-        const all = await cache.keys();
-        for (const old of all.slice(0, Math.max(0, all.length - MAX_PAGES))) await cache.delete(old);
-      }
-    }
+    const res = await event.preloadResponse || await fetch(req);
+    if (res.ok && res.type === "basic") keep(event, cache, res, name === PAGES ? MAX_PAGES : MAX_FILES);
     return res;
   } catch (error) {
     const kept = await cache.match(req);

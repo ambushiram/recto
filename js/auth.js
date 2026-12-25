@@ -4,7 +4,14 @@
 import { createClient } from "./supabase-lib.js";   // supabase-js 2.120.0, kept on incunable (see that file)
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+// says so when something was saved, so pages opened ahead of a click with the old state are dropped (ahead.js)
+const fetchAndTell = async (address, options = {}) => {
+  const answer = await fetch(address, options);
+  const reads = /\/auth\/v1\/token|\/rpc\/(?!import_ratings)/.test(address);
+  if (!["GET", "HEAD"].includes(options.method || "GET") && !reads) document.dispatchEvent(new Event("reader-saved"));
+  return answer;
+};
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: fetchAndTell } });
 
 // full address of a page next to this one, for links in emails (confirmation, password reset)
 export const here = page => new URL(page, location.href).href;

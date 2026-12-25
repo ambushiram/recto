@@ -3,7 +3,8 @@
 // Covers: the browser's own lazy loading also fetches covers up to a few screens further down at the same time,
 // and on a phone those slowed the visible ones by half a second (24 Dec 2026). ui.js cover() leaves a
 // cover's address in data-src; this moves it to src: first for the covers on screen, then, once those are there, for the
-// rest (the browser loads them as you scroll). layout.js loads this file, so it works on every page.
+// ones just below as you scroll toward them. The browser's own lazy loading reaches further: on Books it fetched
+// all 99 covers (1.9 MB) at once, and on a slow connection the next page waited behind them. layout.js loads this file, so it works on every page.
 //
 // Slow work: await firstScreen() before anything that takes a while and shows further down. Where part of it
 // can be on the first screen of a phone, await drawn(): the text shows first, but the covers aren't waited for.
@@ -22,9 +23,15 @@ function startRest() {
   loading = 0;
   const now = rest;
   rest = new Set();
-  now.forEach(start);
+  now.forEach(img => near.observe(img));
   waiting.splice(0).forEach(resolve => resolve());
 }
+
+// the rest: once they're within NEAR of the screen (sideways too: strips of covers scroll)
+const NEAR = "700px 400px";
+const near = new IntersectionObserver(entries => {
+  for (const { target: img, isIntersecting } of entries) if (isIntersecting) { near.unobserve(img); start(img); }
+}, { rootMargin: NEAR });
 
 const done = () => { if (loading && !--loading) startRest(); };
 

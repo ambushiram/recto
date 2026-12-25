@@ -7,6 +7,9 @@
 // than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and Info starts it again.
 // layout.js loads this on every page: resumeTour() shows the offer or the current step.
 
+import { prepare, shown } from "./ahead.js";
+import { firstScreen } from "./first-screen.js";
+
 const ANSWERED = "recto-tour";
 const STEP = "recto-tour-step", STALE = 30 * 60 * 1000;
 
@@ -132,6 +135,9 @@ async function showStep(n, focus) {
     else if (which === "next") last ? endTour() : go(n + 1);
     else if (which === "end") endTour();
   });
+  // the next step's page gets ready while this one is read (once this page is there)
+  const after = STEPS[n]?.page;
+  firstScreen().then(() => { if (box.isConnected) prepare(after && after !== step.page ? pageUrl(after) : null); });
   const place = light(step.target);
   const header = document.querySelector(".top");
   const topRoom = () => (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 24;
@@ -167,7 +173,8 @@ export function startTour() {
 
 // on every page load: carry on a running tour, or offer it once. layout.js calls this twice: at once
 // (only to carry on), then when the closed-beta check has answered
-export function resumeTour(mayOffer = true) {
+export async function resumeTour(mayOffer = true) {
+  await shown();   // opened ahead of a click: the step is only known once the reader is here
   if (document.querySelector(".tour")) return;
   const n = stepNow();
   if (n >= 1 && n <= STEPS.length) {
