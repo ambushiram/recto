@@ -4,7 +4,7 @@
 // Corrections to a book aren't suggestions: they go to the book's report box (moderation.js).
 
 import { supabase } from "./auth.js";
-import { esc, fold, titleKey, bookUrl, seriesUrl } from "./ui.js";
+import { esc, fold, titleKey, bookUrl, seriesUrl, bylineNames } from "./ui.js";
 import { allRows } from "./ratings.js";
 
 export const KINDS = { book: "Book", series: "Series", idea: "Idea", other: "Other" };
@@ -13,7 +13,8 @@ export const KINDS = { book: "Book", series: "Series", idea: "Idea", other: "Oth
 const key = t => fold(titleKey(String(t || ""))).replace(/[^\p{L}\p{N}]+/gu, "");
 // an author for comparing: the surname (last word) is enough, so "Camus" finds Albert Camus
 const surname = a => fold(a).split(/[\s.]+/).filter(Boolean).pop() || "";
-const sameAuthor = (a, b) => !!surname(a) && surname(a) === surname(b);
+// matches when any of a book's authors is one of the names given
+const sameAuthor = (a, b) => bylineNames(b).some(name => bylineNames(a).some(given => surname(given) === surname(name)));
 
 // the book or series already on incunable that this suggestion names, or null
 export function findInCatalogue(db, kind, title, author) {

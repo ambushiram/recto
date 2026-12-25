@@ -3,7 +3,7 @@
 // import_ratings checks both); books on a "to-read" shelf go to Want to read. Ratings already on
 // incunable are kept. Never name the other sites on the page.
 
-import { fold } from "./ui.js";
+import { fold, bylineNames } from "./ui.js";
 
 // RFC 4180-style CSV: commas, "quoted fields", "" inside quotes, line breaks inside quotes
 export function parseCsv(text) {
@@ -52,9 +52,13 @@ const titleKey = t => fold(t).replace(/\s*\([^)]*#[^)]*\)\s*$/, "").replace(/\s*
   .replace(/^(the|a|an)\s+/, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 const surname = a => fold(a).replace(/\b(jr|sr|ii|iii)\.?$/, "").replace(/[^a-z\s-]/g, " ").trim().split(/\s+/).pop() || "";
 
+// is this one of the book's authors? Books without a named author go by "Anonymous", "Unknown" or "Various"
+const writtenBy = (db, book, name) => !!name && (db.people.pages[book.people[0].key]?.gathers
+  ? ["anonymous", "unknown", "various", "authors"].includes(name) : bylineNames(book.author).some(n => surname(n) === name));
+
 // entries -> { ratings: [{ book_id, stars }], wants: [book_id], unmatched: [entry], found: [{ entry, book }] }
 // A book matches when the title (without series or subtitle) is the same and the author's surname
-// matches; same title by someone else stays unmatched rather than guessing.
+// matches any of its authors'; same title by someone else stays unmatched rather than guessing.
 export function matchBooks(db, entries) {
   const byTitle = new Map();
   for (const b of db.books) {
@@ -64,7 +68,7 @@ export function matchBooks(db, entries) {
   }
   const ratings = new Map(), wants = new Set(), unmatched = [], found = [];
   for (const e of entries) {
-    const book = (byTitle.get(titleKey(e.title)) || []).find(b => surname(b.author) === surname(e.author));
+    const book = (byTitle.get(titleKey(e.title)) || []).find(b => writtenBy(db, b, surname(e.author)));
     if (!book) { unmatched.push(e); continue; }
     found.push({ entry: e, book });
     if (e.stars) ratings.set(book.id, e.stars);

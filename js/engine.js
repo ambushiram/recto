@@ -522,18 +522,19 @@ export function similarSeries(db, series, n = 5) {
 
 // Books from outside the series that match its average profile.
 // Authors whose books are most like one author's. Author B's score = the mean, over the author's
-// books, of the best similarity to any of B's books. keyOf turns a byline into an author key
-// (ui.js authorKey, passed in because ui.js imports this file). Books from the author's own
-// series don't count, so a series' other writers don't come up just for sharing it.
-export function similarAuthors(db, key, keyOf, n = 4) {
-  const own = db.books.filter(b => keyOf(b.author) === key);
+// books, of the best similarity to any of B's books. Books from the author's own
+// series don't count, so a series' other writers don't come up just for sharing it, and neither do books
+// written with the author. Pages that gather books without a named author never come up.
+export function similarAuthors(db, key, n = 4) {
+  const own = db.authorPages.get(key)?.books || [];
   if (!own.length) return [];
   const ownSeries = new Set(own.map(b => b.series_id).filter(id => id != null));
   const byAuthor = new Map();
   for (const b of db.books) {
-    const k = keyOf(b.author);
-    if (k === key || ownSeries.has(b.series_id)) continue;
-    (byAuthor.get(k) || byAuthor.set(k, []).get(k)).push(b);
+    if (ownSeries.has(b.series_id) || b.people.some(p => p.key === key)) continue;
+    for (const k of new Set(b.people.map(p => p.key))) {
+      if (!db.people.pages[k]?.gathers) (byAuthor.get(k) || byAuthor.set(k, []).get(k)).push(b);
+    }
   }
   const scored = [];
   for (const [k, books] of byAuthor) {
@@ -547,12 +548,18 @@ export function similarAuthors(db, key, keyOf, n = 4) {
     const score = ownBest.reduce((sum, x) => sum + x, 0) / own.length;
     scored.push({ k, books, best, score });
   }
-  return scored.sort((x, y) => y.score - x.score).slice(0, n).map(({ k, books, best }) => {
+  // co-writers with only the same books here would come up side by side: the first of them is enough
+  const top = [];
+  for (const one of scored.sort((x, y) => y.score - x.score)) {
+    if (top.length === n) break;
+    if (!top.some(t => one.books.every(b => t.books.includes(b)))) top.push(one);
+  }
+  return top.map(({ k, books, best }) => {
     const counts = {};
     for (const b of books) for (const id of b.primary) counts[id] = (counts[id] || 0) + 1;
     return {
       key: k,
-      name: books[0].author,
+      name: db.authorPages.get(k).name,
       books: best.sort((x, y) => y.s - x.s).slice(0, 3).map(x => x.b),
       // a linked pair (existentialist fiction and existentialism) counts once
       genres: Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([id]) => id)

@@ -630,6 +630,17 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .file-pick:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
 .import-preview p { margin: 8px 0; }
 .import-missing { max-height: 200px; overflow-y: auto; margin: 6px 0; padding-left: 18px; font-size: 13px; }
+/* book page of an anthology: its stories and their writers, closed until clicked */
+.contents { margin-top: 20px; }
+.contents summary { cursor: pointer; list-style: none; }
+.contents summary::-webkit-details-marker { display: none; }
+.contents h2 { display: flex; justify-content: space-between; align-items: center; padding-right: 4px; }
+.contents summary:hover h2 { color: var(--link); }
+.contents ol { margin: 6px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+.contents li { break-inside: avoid; padding: 5px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.contents li .muted { text-align: right; }
+@media (max-width: 760px) { .contents ol { columns: 1; } }
+
 /* book page, under the summary: Want to read | Read, then your stars. The line keeps its height while they load */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 34px; margin: 2px 0 14px; }
 .pair { --pair-line: color-mix(in srgb, var(--fg) 38%, transparent); display: inline-flex; border: 1px solid var(--pair-line); }

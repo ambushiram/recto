@@ -148,7 +148,7 @@ function setUpMenu() {
 function setUpSearch() {
   const input = document.getElementById("site-search");
   const box = document.getElementById("search-results");
-  let db = null;
+  let db = null, names = null;
   loadData().then(d => { db = d; }).catch(() => {});
 
   input.addEventListener("input", () => {
@@ -157,7 +157,9 @@ function setUpSearch() {
 
     // best matches first (exact title, then starts with, then a word starts with, then anywhere)
     const books = searchItems(db.books, q, 6, b => b.title);
-    const authors = searchItems([...new Set(db.books.map(b => b.author))], q, 4, a => a);
+    // every name a book carries, each author page once: Barbara Vine leads to Ruth Rendell
+    names ||= [...db.authorPages.values()].flatMap(page => [...new Set([page.name, ...page.gathers ? [] : page.names])].map(name => ({ name, page })));
+    const authors = searchItems(names, q, 12, a => a.name).filter((a, i, all) => all.findIndex(x => x.page === a.page) === i).slice(0, 4);
     const series = searchItems(db.series, q, 4, s => s.name);
 
     const genres = searchGenres(db.genres.nodes, q, 4);
@@ -174,7 +176,7 @@ function setUpSearch() {
       `<a href="${bookUrl(b)}">${esc(b.title)} <span class="sub">${esc(b.author)}</span></a>`).join("");
     if (!genreFirst) html += genreRows;
     if (authors.length) html += `<div class="dd-label">Authors</div>` + authors.map(a =>
-      `<a href="${authorUrl(a)}">${esc(a)}</a>`).join("");
+      `<a href="${authorUrl(a.page.key)}">${esc(a.name)}${a.name !== a.page.name ? ` <span class="sub">${esc(a.page.name)}</span>` : ""}</a>`).join("");
     if (series.length) html += `<div class="dd-label">Series</div>` + series.map(s =>
       `<a href="${seriesUrl(s)}">${esc(s.name)} <span class="sub">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</span></a>`).join("");
     box.innerHTML = html || `<div class="dd-label">Nothing found</div><a href="suggest.html?title=${encodeURIComponent(q)}">Suggest "${esc(q)}" <span class="sub">as a missing book</span></a>`;

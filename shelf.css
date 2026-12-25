@@ -2,7 +2,7 @@
    the panel with the author's covers, books by series, List / Grid */
 .bk.by > .stack { grid-row: 1 / span 2; align-self: center; }
 .bk.by.one { grid-template-columns: 130px minmax(0, 1fr); }
-.by-count, .by-also { margin: 4px 0 0; }
+.by-count { margin: 4px 0 0; }
 .shelf { margin-top: 16px; }
 .shelf h2 .side { font-weight: 400; font-size: 12px; }
 .shelf h2 span + .side, .shelf #read-count:not(:empty) { margin-left: 10px; }

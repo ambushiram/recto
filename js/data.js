@@ -42,10 +42,12 @@ async function load() {
   const db = prepare(books, genres, series);
   db.genres = genres;
   setDimNames(genres);
+  db.people = packed.people;   // scripts/people.py site() says what's in it
+  onFirstUse(db, "authorPages", () => authorPages(db));
 
   // lists, front-page picks and a few pages refer to books by slug (made from title and author, the
   // same way as common.py book_slug); looked up on first use. Any that aren't in the catalogue are dropped.
-  onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${slugify(b.author)}`, b])));
+  onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${slugify(packed.people.printed[b.author] || b.author)}`, b])));
   onFirstUse(db, "lists", () => (lists || []).map(l => ({ ...l, books: l.books.map(s => db.bySlug[s]).filter(Boolean) })));
   onFirstUse(db, "listById", () => Object.fromEntries(db.lists.map(l => [l.id, l])));
   onFirstUse(db, "featured", () => (featured || []).map(f => ({ ...f, book: db.bySlug[f.book] })).filter(f => f.book));
@@ -68,6 +70,7 @@ export function unpackBooks(p) {
     const c = column.charCodeAt(i);
     return c === 45 ? NaN : (c - 65) * 5;
   };
+  const roles = new Map(Object.entries(p.people.roles).flatMap(([label, ids]) => ids.map(id => [id, label])));
   const primary = p.primary.split(","), influence = p.influence.split(",");
   const tags = letters => Array.from(letters, c => p.genres[c.charCodeAt(0) - 48]);
 
@@ -83,6 +86,9 @@ export function unpackBooks(p) {
     this.place = i;   // its place in the columns
   }
   keepOnFirstUse(Book.prototype, {
+    // the people in the byline: [{ name, key of their author page }]; two who always write together are one entry
+    people: book => (p.people.credits[book.author] || [[book.author, slugify(book.author)]]).map(([name, key]) => ({ name, key })),
+    role: book => roles.get(book.id) || "",   // "Edited by" or "Translated by", for anthologies and translations
     primary: book => tags(primary[book.place]),
     influence: book => tags(influence[book.place]),
     metrics: book => Object.fromEntries(scoreNames.map((name, k) => {
@@ -99,6 +105,36 @@ export function unpackBooks(p) {
 
   let id = 0;
   return p.id.map((step, i) => new Book(i, id += step));
+}
+
+// Every author page: key -> { key, name, names: every name its books carry, books }
+function authorPages(db) {
+  const pages = new Map();
+  for (const book of db.books) for (const { name, key } of book.people) {
+    let page = pages.get(key);
+    if (!page) pages.set(key, page = { key, name: "", names: [], books: [], ...db.people.pages[key] });
+    if (!page.names.includes(name)) page.names.push(name);
+    if (!page.books.includes(book)) page.books.push(book);
+  }
+  for (const page of pages.values()) page.name ||= page.names.find(name => slugify(name) === page.key) || page.names[0];
+  return pages;
+}
+
+// The author page a name or an address stands for. Addresses from before joint names were split lead to the
+// first writer, a person's other name to the page they have.
+export function authorPage(db, name) {
+  const key = slugify(name), own = db.authorPages.get(key);
+  if (own) return own;
+  const book = db.books.find(b => slugify(db.people.printed[b.author] || b.author) === key);
+  const person = book?.people[0] || db.books.flatMap(b => b.people).find(p => slugify(p.name) === key);
+  return person ? db.authorPages.get(person.key) : null;
+}
+
+// What's in an anthology (scripts/people.py contents), or null
+export async function loadContents(db, book) {
+  if (!db.people.contents.includes(book.id)) return null;
+  const contents = await detailFile(`contents-${book.id}`);
+  return contents.heading ? contents : null;   // the file couldn't be fetched
 }
 
 // series.json has only ids and names; the volumes are the books that say they belong to it
@@ -131,7 +167,7 @@ export async function loadDetails(books) {
     const [tagline, color, authorText] = (await detailFile(Math.floor(book.id / DETAILS_PER_FILE)))[book.id] || [];
     book.tagline = tagline || "";
     book.color = color || null;
-    book.authorText = authorText || "";   // the lines about its author, kept with the author's first book
+    book.authorTexts = authorText || {};   // { author page: the lines about them }, kept with each page's first book
   }));
 }
 // the same for a series page: the series' description and its volumes' taglines, from one file

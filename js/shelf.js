@@ -37,33 +37,33 @@ export function shelfTile(book, prefix = "", line = "") {
 
 // ---------- facts and traits ----------
 
-// The genres (or influences) of several books, most common first. A linked pair (absurdist fiction
-// and absurdism) counts once, under the more frequent name.
-export function commonGenres(db, books, key, n, without = []) {
-  const counts = new Map();
-  for (const b of books) for (const id of b[key]) counts.set(id, (counts.get(id) || 0) + 1);
+// The tags most of these books have, as a genre or as an influence, most common first (Iram, 25 Dec 2026). Equally
+// common ones: the one that is more often a genre. A linked pair (absurdist fiction and absurdism) counts once,
+// and a broad genre isn't repeated after its own sub-genre (no Horror after Supernatural horror).
+export function commonGenres(db, books, n) {
+  const all = new Map(), asGenre = new Map(), add = (counts, id) => counts.set(id, (counts.get(id) || 0) + 1);
+  for (const b of books) {
+    for (const id of new Set([...b.primary, ...b.influence])) add(all, id);
+    for (const id of b.primary) add(asGenre, id);
+  }
   const top = [];
-  for (const [id] of [...counts].sort((a, b) => b[1] - a[1])) {
+  for (const id of [...all.keys()].sort((a, b) => all.get(b) - all.get(a) || (asGenre.get(b) || 0) - (asGenre.get(a) || 0))) {
     if (top.length === n) break;
-    if (!without.includes(id) && !top.some(t => (db.linked[t] || []).includes(id))) top.push(id);
+    if (!top.some(t => (db.linked[t] || []).includes(id) || lineage(db.genreById, t).has(id))) top.push(id);
   }
   return top;
 }
 
-// the Genres and Influences rows of the panel; influences leave out what any of the books has as a genre,
-// also through a sub-genre (no Horror as an influence beside Supernatural horror)
-export function genreFacts(db, books) {
-  const links = ids => ids.map(id => `<a href="${genreUrl(id)}">${genreHtml(db.genreById[id].name)}</a>`).join(", ");
-  const influences = commonGenres(db, books, "influence", 4, [...new Set(books.flatMap(b => b.primary).flatMap(id => [...lineage(db.genreById, id).keys()]))]);
-  return [["Genres", links(commonGenres(db, books, "primary", 5))],
-          ...influences.length ? [["Influences", links(influences)]] : []];
-}
+// the Genres row of the panel
+export const genreFacts = (db, books) => [["Genres",
+  commonGenres(db, books, 5).map(id => `<a href="${genreUrl(id)}">${genreHtml(db.genreById[id].name)}</a>`).join(", ")]];
 
-// "Novel, short stories, 1984–2010"; the most common form first
+// "Novels, novella, 1984–2010": the most common form first, in the plural when several books have it
+const PLURALS = { novel: "novels", novella: "novellas", play: "plays", picture_book: "picture books", light_novel: "light novels", visual_novel: "visual novels", treatise: "treatises", anthology: "anthologies" };
 export function published(books) {
   const counts = new Map();
   for (const b of books) for (const f of b.forms) counts.set(f, (counts.get(f) || 0) + 1);
-  const forms = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f]) => f);
+  const forms = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, n]) => n > 1 && PLURALS[f] || f);
   const years = books.map(b => b.year), from = Math.min(...years), to = Math.max(...years);
   return `${formatForm(forms)}, ${formatYear(from)}${to > from ? `–${formatYear(to)}` : ""}`;
 }

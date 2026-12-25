@@ -54,7 +54,7 @@ export function searchItems(items, query, n, key, extraKey = null) {
 
 // Genre names are matched more loosely: hyphens and "&" don't matter ("coming of age"), nor do other
 // common ways of writing them ("sci-fi", "SF", "cozy", "non-fiction"), and the words can stand apart
-// ("epic fantasy" finds Epic / high fantasy). Works the same on the name and on what was typed.
+// ("epic fantasy" finds High / epic fantasy). Works the same on the name and on what was typed.
 const genreWords = text => fold(text).replace(/&/g, " and ").replace(/[^\p{L}\p{N}+]+/gu, " ").trim()
   .replace(/\bsci ?fi\b|\bsf\b/g, "science fiction").replace(/\bnon fiction\b/g, "nonfiction").replace(/\bcozy\b/g, "cosy");
 
@@ -75,15 +75,12 @@ export function searchGenres(nodes, query, n) {
 
 export const bookUrl = book => `book.html?id=${book.id}`;
 export const seriesUrl = series => `series.html?id=${series.id}`;
-// one person under several bylines: both names lead to one author page (books keep their printed byline).
-// Keep in step with AUTHOR_SAME in scripts/sitemap.py.
-const AUTHOR_SAME = { iain_m_banks: "iain_banks" };
-const authorKeys = new Map();   // author pages ask for every book's, so each name is worked out once
-export const authorKey = name => {
-  if (!authorKeys.has(name)) { const s = slugify(name); authorKeys.set(name, AUTHOR_SAME[s] || s); }
-  return authorKeys.get(name);
-};
-export const authorUrl = name => `author.html?name=${encodeURIComponent(authorKey(name))}`;
+export const authorUrl = key => `author.html?name=${encodeURIComponent(key)}`;   // key: book.people, or authorPage() in data.js
+// [{ name, key }] as links: "A, B and C"
+export const peopleLinks = people => inWords(people.map(p => `<a href="${authorUrl(p.key)}">${esc(p.name)}</a>`));
+export const inWords = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+// the names in a byline, one by one, for finding a book by any of its authors
+export const bylineNames = byline => String(byline || "").split(/\s*[,;&]\s*|\s+and\s+/).filter(Boolean);
 export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
 
 // Cover image, or a plain block with the title when there's no cover.
@@ -223,14 +220,14 @@ export function seriesGenreTerms(db, series) {
 export const termLine = (owner, terms) => terms.map((t, i) => termHtml(owner, t, i ? lowerTerm(t) : t)).join(", ");
 
 // One book as a row: cover, title, author and year, then an optional line of shared terms.
-// options.author = false leaves the author out (author pages); options.tagline = true adds the tagline.
+// options.author = false leaves the author out (author pages), a text replaces it; options.tagline = true adds the tagline.
 export function bookRow(book, terms = null, extra = "", options = {}) {
   const { author = true, tagline = false, prefix = "" } = options;   // prefix: e.g. "1" or "Prequel" in volume lists
   return `
     <a class="row${tagline ? " big" : ""}" href="${bookUrl(book)}" data-book="${book.id}">
       ${smallCover(book)}
       <div>
-        ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}<span class="read-mark"></span></span>
+        ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(author === true ? book.author : author)}, ` : ""}${formatYear(book.year)}<span class="read-mark"></span></span>
         ${tagline ? `<div class="tagline">${esc(book.tagline)}</div>` : ""}
         ${terms && terms.length ? `<div class="why">${terms.map((t, i) => termHtml(book, t, i ? lowerTerm(t) : t)).join(", ")}</div>` : ""}
         ${extra}
