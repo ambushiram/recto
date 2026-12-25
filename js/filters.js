@@ -90,7 +90,7 @@ export const GENRE_HOW = [["main", "genre"], ["inf", "influence"], ["any", "genr
 // picked like a genre: g=-nonfiction. Picked that way they mean the book's side, which comes from its
 // forms (engine prepare: a memoir is nonfiction whatever its genres).
 export const SIDES = { fiction: "Fiction", nonfiction: "Nonfiction" };
-const knownGenre = (db, id) => !!(db.genreById[id] || SIDES[id]);
+const knownGenre = (db, id) => !!db.genreById[id] || Object.hasOwn(SIDES, id);
 export const genreName = (db, id) => SIDES[id] || db.genreById[id].name;
 function sideOf(db, tag) {
   const root = ancestors(db, tag)[0]?.id || tag;
@@ -109,8 +109,8 @@ export function readRules(db, params) {
   }
   for (const part of (params.get("t") || "").split(",").filter(Boolean)) {
     const [key, value = ""] = part.split(":");
-    if (!TRAITS[key] || traits.some(r => r.key === key)) continue;
-    let range = OLD_THIRDS[value];
+    if (!Object.hasOwn(TRAITS, key) || traits.some(r => r.key === key)) continue;
+    let range = Object.hasOwn(OLD_THIRDS, value) ? OLD_THIRDS[value] : null;
     const m = value.match(/^([0-4])(?:-([0-4]))?$/);
     if (m) range = [+m[1], +(m[2] ?? m[1])].sort();
     if (range) traits.push({ key, lo: range[0], hi: range[1] });

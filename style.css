@@ -285,9 +285,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .toolbar label { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
 .toolbar .field { font-size: 13px; padding: 5px 8px; }
-.toolbar .years { display: flex; gap: 8px; }   /* "From year to year" stays on one line */
-.toolbar input[type="number"] { width: 84px; }
-.toolbar input[type="text"] { flex: 0 1 260px; min-width: 200px; }   /* a filter field keeps its placeholder readable; on phones it takes the line */
 .button {
   font: 700 13px var(--ui); padding: 7px 16px; background: var(--link); color: var(--bg);
   border: 0; cursor: pointer; white-space: nowrap;
@@ -323,8 +320,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .via { color: var(--muted); font-size: 12px; margin: 8px 0 -2px; }
 
 /* ---------- book / series / author ---------- */
-
-.head2 { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; }
 
 /* book page panel: cover | title and summary on top, then one grid of rows underneath:
    facts (label, value) | a thin line | rating and traits (label, value). The grid sits at the
@@ -363,7 +358,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .info td { padding: 3px 0; }
 .syn { margin: 12px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.6; }
 .report { margin: 10px 0 0; font-size: 12px; }
-.traits { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .trait { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trait .meter { width: 34px; height: 5px; background: color-mix(in srgb, var(--fg) 18%, transparent); display: inline-block; }
 .trait .meter i { display: block; height: 100%; background: var(--link); }
@@ -410,7 +404,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   .home-cols, .reviews, .two { grid-template-columns: minmax(0, 1fr); }
   .rev { grid-template-columns: 56px minmax(0, 1fr); padding: 12px 0; }
 
-  .head2 { grid-template-columns: minmax(0, 1fr); }
   .bk { grid-template-columns: 110px minmax(0, 1fr); grid-template-rows: auto; column-gap: 14px; }
   .bk > .cover { grid-row: 1; }
   .bk .mob-title { display: block; grid-column: 2; grid-row: 1; align-self: end; }
@@ -426,7 +419,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   .bk-grid .sk { border-left: 0; margin-left: 0; padding-left: 0; }
   .bk-grid .first { border-top: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); padding-top: 8px; margin-top: 6px; }
   .band { padding: 14px; margin: 0 -14px; }
-  .head2 .cover-col { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: end; }
   .mob-title { display: block; }
   .mob-title .muted { display: block; margin-top: 4px; }   /* the note under the title, as under page titles */
   .desk-title, .info .desk-only { display: none; }   /* title, author and year already sit beside the cover */
@@ -489,7 +481,6 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
   content: ""; display: inline-block; margin-right: 6px; vertical-align: 1px;
   border-style: solid; border-width: 4px 6px 4px 0; border-color: transparent currentColor transparent transparent;
 }
-.crumbs .sep { margin: 0 4px; }
 .stack { position: relative; height: 180px; }
 .stack .cover { position: absolute; top: 0; width: 120px; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
 .stack .cover:nth-child(1) { left: 0; z-index: 3; }
@@ -674,8 +665,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .review, .comment { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .review-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
 .review-head .who { font-weight: 700; }
-.review-body p, .comment-body p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; }
-.comment-body p { font-size: 14px; }
+.review-body p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; }
 .review-foot { display: flex; gap: 14px; align-items: center; margin-top: 8px; font-size: 12px; }
 .votes { display: inline-flex; align-items: center; gap: 6px; }
 .vote { background: none; border: 1px solid var(--line); color: var(--muted); font-size: 10px; padding: 2px 6px; cursor: pointer; line-height: 1.2; }
@@ -778,7 +768,6 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .genre-pop { position: absolute; top: 100%; left: 64px; z-index: 20; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.35); width: 340px; }
 .genre-pop .g-search { display: block; width: calc(100% - 16px); margin: 8px; padding: 5px 8px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 0; }
 .genre-pop .g-tree, .genre-pop .g-results { max-height: min(420px, 60vh); overflow-y: auto; padding-bottom: 6px; }
-.genre-pop .g-head { color: var(--muted); font-size: 12px; margin: 4px 0 0; padding: 4px 12px 2px; }
 .genre-pop ul { list-style: none; margin: 0; padding: 0; }
 .genre-pop ul ul { margin-left: 22px; border-left: 1px solid var(--line); }
 .genre-pop .g-line { display: flex; align-items: center; }

@@ -65,7 +65,7 @@ export const parentsOf = node => node ? [node.parent, node.parent2].filter(Boole
 // a genre and everything above it: Map of genre id -> steps up (itself 0), by the shortest way
 const LINEAGES = new WeakMap();   // kept per tree: filters ask for the same few hundred over and over
 export function lineage(genreById, id) {
-  if (!LINEAGES.has(genreById)) LINEAGES.set(genreById, {});
+  if (!LINEAGES.has(genreById)) LINEAGES.set(genreById, Object.create(null));
   const known = LINEAGES.get(genreById);
   if (known[id]) return known[id];
   const steps = known[id] = new Map();
@@ -77,7 +77,8 @@ export function lineage(genreById, id) {
 // ---------- setup: turn the raw data into something fast to compare ----------
 
 export function prepare(books, genres, series) {
-  const genreById = Object.fromEntries(genres.nodes.map(n => [n.id, n]));
+  const genreById = Object.create(null);   // no prototype: genre ids also come from addresses, and "constructor" isn't a genre
+  for (const n of genres.nodes) genreById[n.id] = n;
   const depthOf = id => (genreById[id].parent ? depthOf(genreById[id].parent) + 1 : 0);
 
   // genre links connect fiction and nonfiction branches, e.g. absurdism <-> absurdist fiction; pairs are
@@ -97,8 +98,9 @@ export function prepare(books, genres, series) {
   // What only some pages need is worked out per book the first time it's asked for: doing it for every
   // book up front took a third of a second on a phone at 6,458 books.
   const lazy = {
-    tagVector: book => buildTagVector(book, chains.linked),
-    ownTags: book => new Set(Object.keys(buildTagVector(book, chains.own))),   // without links, for wording
+    // { genre id: weight }, with parents inheriting a shrinking share
+    tagVector: ({ tagList: { ids, weights } }) => Object.fromEntries(ids.map((g, i) => [GENRE_IDS[g], weights[i]])),
+    ownTags: book => new Set(tagNumbers(book, chains.own).ids.map(g => GENRE_IDS[g])),   // without links, for wording
     // names of the book's genres and their parents (not influences): shared terms outside this set are
     // shown as influences under covers and in rows (ui.js termHtml)
     genreNames: book => {
@@ -254,20 +256,6 @@ function genreChains(genreById, linked, linkShare) {
   return chains;
 }
 
-// { genre id: weight } for a book, with parents inheriting a shrinking share
-function buildTagVector(book, chains) {
-  const vector = {};
-  const add = (id, weight) => {
-    for (const [g, share] of chains[id] || [[id, 1]]) {
-      const w = weight * share;
-      if (!(vector[g] >= w)) vector[g] = w;
-    }
-  };
-  for (const id of book.primary) add(id, SETTINGS.primaryWeight);
-  for (const id of book.influence) add(id, SETTINGS.influenceWeight);
-  return vector;
-}
-
 
 // ---------- similarity ----------
 
@@ -289,7 +277,7 @@ const withLength = (ids, weights) => ({ ids, weights, norm: weights.reduce((sum,
 // an average of several books (centroid) has only its tag vector; books get theirs straight from their tags
 const tagList = x => x.tagList ||= withLength(Object.keys(x.tagVector).map(genreNumber), Object.values(x.tagVector));
 
-// the same as buildTagVector, as numbers
+// a book's genres and influences with everything above and linked to them; of several weights for one genre the highest counts
 function tagNumbers(book, chains) {
   const ids = [], weights = [];
   const add = (id, weight) => {
@@ -520,7 +508,6 @@ export function similarSeries(db, series, n = 5) {
     .slice(0, n);
 }
 
-// Books from outside the series that match its average profile.
 // Authors whose books are most like one author's. Author B's score = the mean, over the author's
 // books, of the best similarity to any of B's books. Books from the author's own
 // series don't count, so a series' other writers don't come up just for sharing it, and neither do books
@@ -569,6 +556,7 @@ export function similarAuthors(db, key, n = 4) {
   });
 }
 
+// Books from outside the series that match its average profile.
 export function booksLikeSeries(db, series, n = 8) {
   const me = seriesProfile(db, series);
   const pool = candidates(db, me.volumes);
@@ -626,9 +614,8 @@ const METRIC_WORDS = {
   rigor:                 { high: "rigorous",             low: "speculative" },
 };
 
-function listWords(words) {
-  return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words.at(-1);
-}
+// "A, B and C"
+export const inWords = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 // "Your picks are all bleak, introspective and morally grey. They share existentialist fiction."
 // For a single book: its three most distinctive traits instead. "Distinctive" means far from
@@ -652,8 +639,8 @@ export function tasteSummary(db, liked) {
   const words = metrics.slice(0, 3).map(m => METRIC_WORDS[m.key][m.avg >= 50 ? "high" : "low"]);
   const genreNames = genres.slice(0, 2).map(id => lowerTerm(db.genreById[id].name));
   if (!words.length && !genreNames.length) return null;
-  let sentence = words.length ? `${subject} ${listWords(words)}.` : "";
-  if (genreNames.length) sentence += `${sentence ? " " : ""}They share ${listWords(genreNames)}.`;
+  let sentence = words.length ? `${subject} ${inWords(words)}.` : "";
+  if (genreNames.length) sentence += `${sentence ? " " : ""}They share ${inWords(genreNames)}.`;
   return sentence;
 }
 
@@ -664,8 +651,6 @@ export const lowerTerm = s => String(s).toLowerCase().replace(/\b(sf|ai|lgbtq)\b
 
 // ---------- common ground ----------
 
-// What ALL liked books agree on: metrics where every score is close together and clearly
-// high or low, plus genres every book has. Books are then ranked on those things only.
 // What a set of books agrees on: shared genres, and metrics where all scores are close
 // and clearly high or low.
 export function agreement(db, books) {
@@ -686,6 +671,7 @@ export function agreement(db, books) {
   return { terms, genres, metrics };
 }
 
+// Books that match what ALL liked books agree on, ranked on those things only.
 function commonGround(db, liked, pool, used) {
   const { terms, genres, metrics } = agreement(db, liked);
   if (terms.length < SETTINGS.minCommonTerms) return { terms, recommendations: [] }; // too little in common
@@ -762,11 +748,6 @@ function clusterLabel(db, center, group) {
 
 // ---------- a reader's taste, from their ratings ----------
 
-// ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than
-// the reader's own average they liked it, so "rates bleak books highest" means what it says.
-// Traits are read from tasteMetrics, so a level the book's genres explain counts for less: a reader
-// who rates grimdark above romance is "bleak" only as far as their grimdark is bleak for grimdark.
-// Returns { words: ["bleak", ...], genres: [genre ids] } or null with too few ratings.
 // A book's most distinctive traits: the metrics where it sits furthest from the catalogue
 // average (measured in standard deviations, so a scale where most books score low, like humor,
 // only counts when the book really stands out). Returns [{ key, term, value, high }].
@@ -792,6 +773,11 @@ export function bookTraits(db, book, n = 4) {
     .slice(0, n);
 }
 
+// ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than
+// the reader's own average they liked it, so "rates bleak books highest" means what it says.
+// Traits are read from tasteMetrics, so a level the book's genres explain counts for less: a reader
+// who rates grimdark above romance is "bleak" only as far as their grimdark is bleak for grimdark.
+// Returns { words: ["bleak", ...], genres: [genre ids] } or null with too few ratings.
 export function readerTaste(db, ratings, minRatings = 5) {
   if (ratings.length < minRatings) return null;
   prepareTaste(db, ratings.map(r => r.book));
@@ -822,5 +808,3 @@ export function readerTaste(db, ratings, minRatings = 5) {
 
   return words.length || genres.length ? { words, genres } : null;
 }
-
-export { listWords };

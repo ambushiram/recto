@@ -17,18 +17,21 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fet
 export const here = page => new URL(page, location.href).href;
 
 let cached;
-// the signed-in reader's profile row, or null when signed out
+// the signed-in reader's profile row, or null when signed out. Throws if the server can't say, so a
+// reader isn't taken for signed out because of a hiccup; the next call asks again.
 export function myProfile() {
-  cached ??= (async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) return null;
-    // private fields (settings, moderator, ban) only come through my_profile() since the privacy
-    // update (supabase/update-privacy.sql); the plain select is the fallback for before it
-    let { data, error } = await supabase.rpc("my_profile").maybeSingle();
-    if (error) ({ data } = await supabase.from("profiles").select("*").eq("id", session.user.id).maybeSingle());
-    return data ? { ...data, email: session.user.email } : null;
-  })();
-  return cached;
+  const asked = cached ??= askProfile();
+  asked.catch(() => { if (cached === asked) cached = undefined; });
+  return asked;
+}
+async function askProfile() {
+  const { data: { session }, error: noAnswer } = await supabase.auth.getSession();
+  if (noAnswer?.name === "AuthRetryableFetchError") throw noAnswer;   // renewing the sign-in failed, it hasn't ended
+  if (!session) return null;
+  // private fields (settings, moderator, ban) only come through my_profile() (supabase/update-privacy.sql)
+  const { data, error } = await supabase.rpc("my_profile").maybeSingle();
+  if (error) throw error;
+  return data ? { ...data, email: session.user.email } : null;
 }
 // just the signed-in reader's id (null when signed out), known without asking the server
 export async function myId() {

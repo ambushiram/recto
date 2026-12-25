@@ -11,7 +11,7 @@ import { esc } from "./ui.js";
 import { mayBeSignedIn, closedBetaNow } from "./session.js";
 
 const OPEN_PAGES = new Set(["account", "impressum", "privacy"]);
-const PASSED = "recto-beta";            // this browser's tester passed the last check: show pages at once
+const PASSED = "recto-beta";            // this browser's tester passed the last check: show pages at once (auth.js signOut forgets it)
 const WELCOMED = "recto-beta-welcome";  // the welcome note has been seen in this browser
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -117,6 +117,3 @@ export function showWelcome() {
 export async function welcomeOnce() {
   if (!store.get(WELCOMED)) await showWelcome();
 }
-
-// signing out forgets that this browser passed
-export function forgetPassed() { store.set(PASSED, null); }

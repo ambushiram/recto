@@ -61,7 +61,7 @@ export function booksIn(db, id) {
 }
 
 // a genre that was merged into another one (genres.json: moved) leads to that one, so old links still work
-export const currentId = (db, id) => (db.genres.moved || {})[id] || id;
+export const currentId = (db, id) => Object.hasOwn(db.genres.moved || {}, id) ? db.genres.moved[id] : id;
 
 // the other half of a subject split into fiction and nonfiction (genres.json: halves), or null
 export function otherHalf(db, id) {

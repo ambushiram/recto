@@ -2,17 +2,12 @@
 // Anyone signed in can report (up to 30 a day, checked by the database); only moderators can read reports.
 
 import { supabase, myProfile } from "./auth.js";
-
-// username, ban date and join date of some readers. Ban dates are moderator-only since the privacy
-// update: profile_status() returns them to moderators; the plain select is the fallback for before it.
-export async function profileStatus(ids) {
-  const { data, error } = await supabase.rpc("profile_status", { ids });
-  if (!error) return data;
-  return check(await supabase.from("profiles").select("id, username, banned_until, created_at").in("id", ids));
-}
+import { esc } from "./ui.js";
 
 const check = ({ data, error }) => { if (error) throw error; return data; };
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// username, ban date and join date of some readers; the database answers only moderators
+export const profileStatus = async ids => check(await supabase.rpc("profile_status", { ids }));
 
 export const REASONS = {
   review:  ["Spam", "Offensive or hateful", "Spoilers without a warning", "Not about the book", "Belongs in Comments", "Other"],

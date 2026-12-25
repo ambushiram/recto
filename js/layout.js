@@ -3,7 +3,7 @@
 
 import "./first-screen.js";
 import { loadData } from "./data.js";
-import { esc, slugify, bookUrl, seriesUrl, authorUrl, genreUrl, genreHtml, searchItems, searchGenres, matchRank, fold } from "./ui.js";
+import { esc, bookUrl, seriesUrl, authorUrl, genreUrl, genreHtml, searchItems, searchGenres, matchRank, fold } from "./ui.js";
 import { parentsOf } from "./engine.js";
 import { startGate, showWelcome, welcomeOnce } from "./gate.js";
 import { mayBeSignedIn, nameAtSignUp } from "./session.js";
@@ -156,11 +156,11 @@ function setUpSearch() {
   const input = document.getElementById("site-search");
   const box = document.getElementById("search-results");
   let db = null, names = null;
-  loadData().then(d => { db = d; }).catch(() => {});
+  loadData().then(d => { db = d; if (document.activeElement === input) search(); }).catch(() => {});   // something may be typed already
 
-  input.addEventListener("input", () => {
+  function search() {
     const q = input.value.trim();
-    if (!db || q.length < 2) { box.hidden = true; return; }
+    if (!db || q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }   // emptied, so Enter doesn't open an old result
 
     // best matches first (exact title, then starts with, then a word starts with, then anywhere)
     const books = searchItems(db.books, q, 6, b => b.title);
@@ -188,8 +188,9 @@ function setUpSearch() {
       `<a href="${seriesUrl(s)}">${esc(s.name)} <span class="sub">${s.volumes.length} ${s.volumes.length === 1 ? "volume" : "volumes"}</span></a>`).join("");
     box.innerHTML = html || `<div class="dd-label">Nothing found</div><a href="suggest.html?title=${encodeURIComponent(q)}">Suggest "${esc(q)}" <span class="sub">as a missing book</span></a>`;
     box.hidden = false;
-  });
+  }
 
+  input.addEventListener("input", search);
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") {
       const first = box.querySelector("a");
@@ -201,8 +202,6 @@ function setUpSearch() {
     if (!e.target.closest(".search-wrap")) box.hidden = true;
   });
 }
-
-export { slugify };
 
 // installable app: the service worker (docs/sw.js) keeps visited pages for offline use
 // (set up once the page has loaded, so it doesn't compete with a first visit's own work)

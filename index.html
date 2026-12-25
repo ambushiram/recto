@@ -20,24 +20,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=45cf7b74">
+  <link rel="stylesheet" href="style.css?v=58445813">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
-      "./js/auth.js": "./js/auth.js?v=cc1a5b9f",
+      "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=ee7c2401",
-      "./js/engine.js": "./js/engine.js?v=f44b000e",
-      "./js/filters.js": "./js/filters.js?v=5d0719ef",
+      "./js/engine.js": "./js/engine.js?v=f153ea47",
+      "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=be91ae74",
-      "./js/genres.js": "./js/genres.js?v=0e72f856",
+      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=ded3484c",
+      "./js/layout.js": "./js/layout.js?v=c40a0897",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=8af29afb",
+      "./js/moderation.js": "./js/moderation.js?v=88401cac",
       "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
       "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
@@ -49,7 +49,7 @@
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=21146017",
+      "./js/ui.js": "./js/ui.js?v=d11ad37f",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,12 +65,12 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=ded3484c">
+  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
-  <link rel="modulepreload" href="./js/engine.js?v=f44b000e">
-  <link rel="modulepreload" href="./js/ui.js?v=21146017">
+  <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
-  <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
+  <link rel="modulepreload" href="./js/ui.js?v=d11ad37f">
+  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
@@ -112,7 +112,8 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
 import { ALL_METRICS, METRIC_TERMS } from "./js/engine.js";
-import { esc, smallCover, bookUrl, formatYear, plainList, termsHtml, showError } from "./js/ui.js";
+import { firstScreen } from "./js/first-screen.js";
+import { esc, smallCover, bookUrl, dailyMix, formatYear, plainList, termsHtml, showError } from "./js/ui.js";
 
 // the three metrics furthest from the middle of the scale ("Fast-paced", "Bleak tone", ...)
 function strongestTraits(book) {
@@ -124,18 +125,11 @@ function strongestTraits(book) {
     .map(m => METRIC_TERMS[m.key][m.value >= 50 ? "high" : "low"]);
 }
 
-// a shuffle that stays the same for the whole day, so the wall changes daily, not on every click
-function dailyShuffle(items) {
-  let seed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  return [...items].sort(() => random() - 0.5);
-}
-
 try {
   const db = await loadData();
   document.getElementById("book-count").textContent = `${db.books.length.toLocaleString("en")} books, each with a reading profile.`;
 
-  const withCovers = dailyShuffle(db.books.filter(b => b.cover)).slice(0, 32);
+  const withCovers = dailyMix(db.books, "home").slice(0, 32);
   document.getElementById("wall").innerHTML = withCovers.map(smallCover).join("");
 
   // one review: the reviewer's name sits on the title line
@@ -152,8 +146,8 @@ try {
   featured.innerHTML = db.featured.map(({ book, reviewer, review }) => reviewCard(book, reviewer, review)).join("");
 
   // once readers have written five well-received reviews, show those instead of the examples
-  // (loaded separately, so the page works without the account server)
-  import("./js/reviews.js").then(R => R.latestGoodReviews(5)).then(recent => {
+  // (loaded separately, so the page works without the account server, and once the first screen is there)
+  firstScreen().then(() => import("./js/reviews.js")).then(R => R.latestGoodReviews(5)).then(recent => {
     const usable = recent.filter(r => db.bookById[r.book_id]);
     if (usable.length < 5) return;
     const short = text => text.length > 420 ? text.slice(0, 400).replace(/\s+\S*$/, "") + " …" : text;
@@ -161,7 +155,7 @@ try {
     document.getElementById("reviews-heading").textContent = "Recent reviews";
   }).catch(error => console.warn("Recent reviews not available:", error));
 
-  document.getElementById("home-lists").innerHTML = dailyShuffle(db.lists).slice(0, 2).map(list => `
+  document.getElementById("home-lists").innerHTML = dailyMix(db.lists, "home").slice(0, 2).map(list => `
     <a class="listcard" href="list.html?id=${list.id}">
       <div class="covers">${list.books.slice(0, 5).map(smallCover).join("")}</div>
       <b>${esc(list.title)}</b>

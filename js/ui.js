@@ -1,6 +1,6 @@
 // ui.js - small building blocks shared by all pages.
 
-import { METRIC_TERMS, lineage, lowerTerm } from "./engine.js";
+import { METRIC_TERMS, inWords, lineage, lowerTerm } from "./engine.js";
 
 // Safe way to put text into HTML (stops titles with < or & from breaking the page)
 export function esc(text) {
@@ -78,7 +78,6 @@ export const seriesUrl = series => `series.html?id=${series.id}`;
 export const authorUrl = key => `author.html?name=${encodeURIComponent(key)}`;   // key: book.people, or authorPage() in data.js
 // [{ name, key }] as links: "A, B and C"
 export const peopleLinks = people => inWords(people.map(p => `<a href="${authorUrl(p.key)}">${esc(p.name)}</a>`));
-export const inWords = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 // the names in a byline, one by one, for finding a book by any of its authors
 export const bylineNames = byline => String(byline || "").split(/\s*[,;&]\s*|\s+and\s+/).filter(Boolean);
 export const genreUrl = id => `genre.html?id=${encodeURIComponent(id)}`;
@@ -121,6 +120,9 @@ export function formatYear(year) {
   return year < 0 ? `${-year} BCE` : String(year);
 }
 
+// "3 Dec 2026", from the database's dates
+export const formatDate = date => new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
 // one form or a book's list of them: "Novel", ["life_writing", "comics"] -> "Life writing, comics"
 export function formatForm(form) {
   const text = [].concat(form).map(f => FORM_NAMES[f] || String(f).replace(/_/g, " ")).join(", ").toLowerCase();
@@ -131,7 +133,7 @@ const FORM_NAMES = { short_stories: "Short stories", general_nonfiction: "Genera
 // who a book was written for (books.json audience); adult books show nothing
 export const AUDIENCE_NAMES = { young_adult: "Young adult", middle_grade: "Middle grade", children: "Children's" };
 
-export { lowerTerm };
+export { inWords, lowerTerm };
 
 // "Dark academia, psychological fiction": terms as plain text, the first capitalised.
 // midSentence = true keeps the first one lowercase too ("mostly existentialist fiction, absurdism").
@@ -267,7 +269,6 @@ export function bookTile(book, terms = null, max = 2, badge = "") {
     </a>`;
 }
 
-// For pages whose book, series, author, list, genre or reader doesn't exist:
 // Link previews: once a book, series, author, genre or list page knows its item, the address bar
 // shows that item's share page (book-38.html, from scripts/share_pages.py), so a link copied from
 // there previews with the item's own title and cover. Same folder, so relative links keep working;
@@ -276,6 +277,7 @@ export function showShareAddress(name) {
   if (location.search) history.replaceState(history.state, "", name + location.hash);
 }
 
+// For pages whose book, series, author, list, genre or reader doesn't exist:
 // throw new NotFound("This book isn't in the catalogue.", "Book not found")
 export class NotFound extends Error {
   constructor(message, title = "Not found") { super(message); this.title = title; }

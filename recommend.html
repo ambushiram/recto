@@ -20,24 +20,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Recommend · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=45cf7b74">
+  <link rel="stylesheet" href="style.css?v=58445813">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
-      "./js/auth.js": "./js/auth.js?v=cc1a5b9f",
+      "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=ee7c2401",
-      "./js/engine.js": "./js/engine.js?v=f44b000e",
-      "./js/filters.js": "./js/filters.js?v=5d0719ef",
+      "./js/engine.js": "./js/engine.js?v=f153ea47",
+      "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=be91ae74",
-      "./js/genres.js": "./js/genres.js?v=0e72f856",
+      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=ded3484c",
+      "./js/layout.js": "./js/layout.js?v=c40a0897",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=8af29afb",
+      "./js/moderation.js": "./js/moderation.js?v=88401cac",
       "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
       "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
@@ -49,7 +49,7 @@
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=21146017",
+      "./js/ui.js": "./js/ui.js?v=d11ad37f",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,14 +65,14 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=ded3484c">
+  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
-  <link rel="modulepreload" href="./js/engine.js?v=f44b000e">
-  <link rel="modulepreload" href="./js/ui.js?v=21146017">
+  <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
+  <link rel="modulepreload" href="./js/ui.js?v=d11ad37f">
   <link rel="modulepreload" href="./js/start.js?v=14c485a7">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
-  <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
+  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
   <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
@@ -113,7 +113,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, param } from "./js/data.js";
 import { recommend, forYou, FOR_YOU_MIN } from "./js/engine.js";
-import { esc, smallCover, bookUrl, bookRow, termsHtml, showError, searchItems } from "./js/ui.js";
+import { esc, smallCover, bookUrl, bookRow, inWords, termsHtml, showError, searchItems } from "./js/ui.js";
 import { loadStart } from "./js/start.js";
 import { mayBeSignedIn } from "./js/session.js";
 
@@ -142,7 +142,7 @@ let active = -1;
 try {
   db = await loadData();
   const ids = (param("books") || "").split(",").map(Number).filter(Boolean);
-  picked = ids.map(id => db.bookById[id]).filter(Boolean);
+  picked = [...new Set(ids)].map(id => db.bookById[id]).filter(Boolean);
   sets = EXAMPLE_SETS.map(s => ({ ...s, books: s.slugs.map(slug => db.bySlug[slug]).filter(Boolean) })).filter(s => s.books.length);
   setsBox.innerHTML = `<p class="muted">Or try one of these:</p>${sets.map((s, i) =>
     `<button type="button" class="example-set" data-set="${i}"><span>${esc(s.books.map(b => b.title).join(" + "))}</span> <span class="muted">${esc(s.note)}</span></button>`).join("")}`;
@@ -274,16 +274,15 @@ function run() {
 let alreadyRead = [];   // marked as read without a rating: never suggested
 async function showForYou() {
   forYouBox.innerHTML = `${FOR_YOU_HEAD}<p class="muted">…</p>`;
-  let S, me = null, asked;
+  let S, me = null, rows, marked;
   try {
     if (mayBeSignedIn()) {
       const [A, ratings] = await Promise.all([import("./js/auth.js"), import("./js/ratings.js")]);
       S = ratings;
       me = await A.myId();
       // both at once with the profile, which a sign-in that has ended doesn't have
-      if (me) asked = [S.ratingsOf(me), S.readList().catch(e => { console.warn("Read not available:", e); return []; })];
-      asked?.[0].catch(() => {});   // looked at below
-      me = me && await A.myProfile();
+      if (me) [me, rows, marked] = await Promise.all([A.myProfile(), S.ratingsOf(me),
+        S.readList().catch(e => { console.warn("Read not available:", e); return []; })]);
     }
   } catch (error) {
     console.warn("Accounts not available:", error);
@@ -296,7 +295,6 @@ async function showForYou() {
         Not sure what to rate? <a href="start.html">Start here</a>.</p>`;
     return;
   }
-  const [rows, marked] = await Promise.all(asked);
   alreadyRead = marked.map(r => db.bookById[r.book_id]).filter(Boolean);
   const ratings = rows.map(r => ({ book: db.bookById[r.book_id], stars: r.stars })).filter(r => r.book);
   if (ratings.length >= FOR_YOU_MIN) return renderForYou(ratings);
@@ -335,11 +333,10 @@ async function showForYou() {
 function renderForYou(ratings) {
   const result = forYou(db, ratings, 12, alreadyRead);
   const names = books => books.map(b => `<i>${esc(b.title)}</i>`);
-  const joined = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
   forYouBox.innerHTML = `<h2>From your ratings <span class="side">${ratings.length} so far</span></h2>
     <p class="muted rec-help">Suggestions based on everything you've rated.</p>
     ${result.groups.map(g => `<div class="fy-group">
-      <p class="because">Because you liked ${joined(names(g.because))}</p>
+      <p class="because">Because you liked ${inWords(names(g.because))}</p>
       <div class="rows">${g.recommendations.map(r => bookRow(r.book, r.terms.slice(0, 3))).join("")}</div>
     </div>`).join("")}
     <p class="muted fy-foot">These change as you rate more books.</p>`;
