@@ -750,7 +750,8 @@ function clusterLabel(db, center, group) {
 
 // A book's most distinctive traits: the metrics where it sits furthest from the catalogue
 // average (measured in standard deviations, so a scale where most books score low, like humor,
-// only counts when the book really stands out). Returns [{ key, term, value, high }].
+// only counts when the book really stands out). Returns [{ key, term, value, high, ends, at }]: ends are the
+// words for low and high, at is where the book sits between them (0-1: the share of books that score lower).
 export function bookTraits(db, book, n = 4) {
   if (!db.metricSpread) {
     db.metricSpread = {};
@@ -770,7 +771,18 @@ export function bookTraits(db, book, n = 4) {
     .filter(t => t.z >= 0.75)
     .filter(t => t.high || !["prescriptiveness", "rigor"].includes(t.key))  // "not preachy" isn't a trait worth naming
     .sort((a, b) => b.z - a.z)
-    .slice(0, n);
+    .slice(0, n)
+    .map(t => {
+      const k = ALL_METRICS.indexOf(t.key);
+      let lower = 0, same = 0, count = 0;
+      for (const b of db.books) {
+        const v = b.metricList[k];
+        if (v !== v) continue;   // NaN: no score
+        count++;
+        if (v < t.value) lower++; else if (v === t.value) same++;
+      }
+      return { ...t, ends: [METRIC_TERMS[t.key].low, METRIC_TERMS[t.key].high], at: (lower + same / 2) / count };
+    });
 }
 
 // ratings: [{ book, stars }] (stars 1-10). Each book counts by how much more (or less) than

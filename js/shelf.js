@@ -1,7 +1,7 @@
 // shelf.js - what author and series pages share: List / Grid, the facts and traits of a group of books,
 // and what the reader has read of them (reference/pages.md, "Book, series and author pages").
 
-import { esc, cover, bookUrl, formatYear, formatForm, genreUrl, genreHtml } from "./ui.js";
+import { esc, cover, bookUrl, formatYear, formatForm, genreUrl, genreHtml, traitScale } from "./ui.js";
 import { lineage, bookTraits, ALL_METRICS } from "./engine.js";
 import { mayBeSignedIn, readPublic } from "./session.js";
 import { REPORT_FORM_LINK } from "./config.js";
@@ -80,7 +80,7 @@ export function groupTraits(db, books) {
 }
 
 export const traitRows = traits => traits.map((t, i) => [i ? "" : "Traits",
-  `<span class="trait" title="${esc(t.term)}"><span class="meter"><i style="width:${t.value}%"></i></span>${esc(t.term)}</span>`]);
+  traitScale(t)]);
 
 // The panel's rows as on book pages: facts on the left, ending at the bottom; side (rating, traits) on the right.
 // On phones the right-hand rows follow the facts.

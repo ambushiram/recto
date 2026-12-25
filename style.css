@@ -329,13 +329,14 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .bk-head h1 { margin: 0; }
 .lead-line { margin: 12px 0 12px; font-size: 16px; line-height: 1.5; max-width: 68ch; }
 .bk-grid { grid-column: 2; grid-row: 2; align-self: end; display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content max-content; }
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 108px max-content; }  /* the last three: a trait's low word, line, high word */
 .bk-grid > * { grid-row: var(--r); padding: 3px 0; }
 .bk-grid .k { grid-column: 1; text-align: right; padding-right: 12px; color: var(--muted); white-space: nowrap; }
 .bk-grid .v { grid-column: 2; }
 .bk-grid .sk { grid-column: 3; text-align: right; padding: 3px 12px 3px 18px; margin-left: 22px; color: var(--muted); white-space: nowrap;
   border-left: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); }
-.bk-grid .sv { grid-column: 4; white-space: nowrap; }
+.bk-grid .sv { grid-column: 4 / -1; white-space: nowrap; }
+.bk-grid .sv:has(.trait) { display: grid; grid-template-columns: subgrid; align-content: start; }
 .bk-grid .phone-only { display: none; }
 .band.tinted .bk-grid .k, .band.tinted .bk-grid .sk { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .bk .mob-title { display: none; }
@@ -343,7 +344,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 
 /* book page: the top half is tinted with the cover's main colour (set per book as --cover-color),
    mixed into the green so it stays dark enough for light text */
-.band { padding: 18px; margin: 0 -18px; border: 1px solid transparent; }
+.band { padding: 18px 16px; margin: 0 -16px; border: 1px solid transparent; }
 .band.tinted {
   background:
     linear-gradient(to bottom, transparent 55%, var(--bg)),
@@ -357,9 +358,20 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .info td { padding: 3px 0; }
 .syn { margin: 12px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.6; }
 .report { margin: 10px 0 0; font-size: 12px; }
-.trait { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.trait .meter { width: 34px; height: 5px; background: color-mix(in srgb, var(--fg) 18%, transparent); display: inline-block; }
-.trait .meter i { display: block; height: 100%; background: var(--link); }
+/* one trait (ui.js traitScale): low word, a thin line with a dot where the book sits, high word */
+.trait { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; white-space: nowrap; }
+.trait > :first-child { text-align: right; }
+.trait .other { color: var(--muted-2); }
+.trait .scale { position: relative; height: 7px; margin: 0 12px;
+  background: linear-gradient(color-mix(in srgb, var(--fg) 28%, transparent) 0 0) center / 100% 1px no-repeat; }
+.trait .scale i { position: absolute; top: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--fg); }
+/* small tablets: no room for both words beside the facts, so only the one that fits */
+@media (min-width: 761px) and (max-width: 960px) {
+  .bk-grid { grid-template-columns: max-content minmax(0, 1fr) max-content max-content; }
+  .bk-grid .sv:has(.trait), .trait { display: block; }
+  .trait .other, .trait .scale { display: none; }
+}
+@media (max-width: 350px) { .trait { white-space: normal; } }
 .report a { color: var(--muted); text-decoration: underline; }
 .profile-band { margin-top: -4px; }
 .profile-band.tinted {
@@ -409,12 +421,14 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   .bk-head { grid-column: 1 / -1; grid-row: 2; }
   .bk-head .desk-title { display: none; }
   .lead-line { margin: 12px 0 10px; }
-  .bk-grid { grid-column: 1 / -1; grid-row: 3; grid-template-columns: max-content minmax(0, 1fr); }
+  .bk-grid { grid-column: 1 / -1; grid-row: 3; grid-template-columns: max-content auto minmax(38px, 62px) 1fr; }
   .bk-grid > * { grid-row: var(--pr); }
   .bk-grid .desk-only, .bk-grid .empty { display: none; }
   .bk-grid .phone-only { display: block; }
   .bk-grid .k, .bk-grid .sk { grid-column: 1; padding-right: 8px; }
-  .bk-grid .v, .bk-grid .sv { grid-column: 2; }
+  .bk-grid .v, .bk-grid .sv { grid-column: 2 / -1; min-width: 0; }
+  .trait .scale { margin: 0 9px; }
+  .trait .long { white-space: normal; }
   .bk-grid .sk { border-left: 0; margin-left: 0; padding-left: 0; }
   .bk-grid .first { border-top: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); padding-top: 8px; margin-top: 6px; }
   .band { padding: 14px; margin: 0 -14px; }

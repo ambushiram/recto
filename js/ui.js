@@ -307,3 +307,12 @@ export function pagerHtml(current, total) {
   });
   return html + `<button class="pg" data-p="${current + 1}" ${current === total ? "disabled" : ""}>Next ›</button>`;
 }
+
+// One trait in a book's, series' or author's panel: a line between the two opposite words with a dot where the book
+// sits, the word that fits bright. trait: from engine.js bookTraits. Screen readers only get the word that fits.
+export function traitScale(trait) {
+  const at = Math.round(Math.min(96, Math.max(4, trait.at * 100)));
+  const word = (text, fits) =>
+    `<span class="${fits ? "fits" : "other"}${text.length > 16 ? " long" : ""}"${fits ? "" : ' aria-hidden="true"'}>${esc(text)}</span>`;
+  return `<span class="trait">${word(trait.ends[0], !trait.high)}<span class="scale" aria-hidden="true"><i style="left:${at}%"></i></span>${word(trait.ends[1], trait.high)}</span>`;
+}
