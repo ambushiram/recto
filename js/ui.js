@@ -124,18 +124,19 @@ export function plainList(items, midSentence = false) {
 export const termsHtml = (items, midSentence = false) =>
   items.map((s, i) => genreHtml(s, i || midSentence ? lowerTerm(s) : s)).join(", ");
 
-// A subject split into a fiction and a nonfiction genre (genres.json: halves) often has names like
-// "War fiction" / "War nonfiction". On pages that last word is smaller and dimmer (Iram, 25 Dec 2026);
-// names without it ("True crime") and genres that aren't half of a pair ("Science fiction") stay plain.
+// Some genres have "fiction" or "nonfiction" at the end that isn't part of a commonly used term
+// ("AI fiction", "War nonfiction"). On pages that word is smaller and dimmer. Names people do use as
+// they are ("Science fiction", "Psychological fiction") stay plain (Iram, 25 Dec 2026). The list is
+// dim_names in genres.json.
 // Browser tabs, aria-labels and link previews can't dim a word and use the name as it is.
-const HALF_NAMES = new Set();
-export function setHalves(genres) {   // data.js calls this once the genre tree is loaded
-  const halves = new Set((genres.halves || []).flat());
-  for (const n of genres.nodes) if (halves.has(n.id) && / (fiction|nonfiction)$/.test(n.name)) HALF_NAMES.add(n.name);
+const DIM_NAMES = new Set();
+export function setDimNames(genres) {   // data.js calls this once the genre tree is loaded
+  const dim = new Set(genres.dim_names || []);
+  for (const n of genres.nodes) if (dim.has(n.id)) DIM_NAMES.add(n.name);
 }
 // text: the name as shown here, e.g. in lowercase
 export function genreHtml(name, text = name) {
-  if (!HALF_NAMES.has(name)) return esc(text);
+  if (!DIM_NAMES.has(name)) return esc(text);
   const cut = text.lastIndexOf(" ");
   return `${esc(text.slice(0, cut))} <span class="half">${esc(text.slice(cut + 1))}</span>`;
 }

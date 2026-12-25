@@ -848,7 +848,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .content-label { color: var(--fg); font-size: 12.5px; }
 td.content-label { font-size: inherit; }
 .inf { color: var(--muted-2); font-size: .92em; }   /* an influence among shared genres (ui.js termHtml) */
-/* "fiction" or "nonfiction" at the end of a genre that is half of a pair (ui.js genreHtml) */
+/* "fiction" or "nonfiction" at the end of a genre name that isn't a common term (ui.js genreHtml) */
 .half { color: var(--muted-2); font-size: max(.84em, 10.5px); font-weight: 400; }
 h1 .half { font-size: .64em; }
 
