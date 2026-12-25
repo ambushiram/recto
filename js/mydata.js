@@ -12,7 +12,7 @@ const rows = (table, columns, me) =>
   allRows((from, to) => supabase.from(table).select(columns).eq("user_id", me.id).order(columns.split(",")[1].trim()).range(from, to));
 
 export async function myData(me) {
-  const [db, ratings, reviews, comments, votes, favourites, wants, lists, listComments, listVotes] = await Promise.all([
+  const [db, ratings, reviews, comments, votes, favourites, wants, read, lists, listComments, listVotes] = await Promise.all([
     loadData(),
     rows("ratings", "user_id, book_id, stars, updated_at", me),
     rows("reviews", "user_id, id, book_id, body, has_spoilers, created_at, edited_at, hidden", me),
@@ -20,6 +20,7 @@ export async function myData(me) {
     rows("review_votes", "user_id, review_id, value", me),
     rows("favourites", "user_id, book_id, position", me),
     rows("want_to_read", "user_id, book_id, created_at", me).catch(() => []),   // before the list existed
+    rows("read_books", "user_id, book_id, created_at", me).catch(() => []),   // the same
     rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me).catch(() => []),
     rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me).catch(() => []),
     rows("list_votes", "user_id, list_id", me).catch(() => []),
@@ -47,6 +48,8 @@ export async function myData(me) {
     book_comments: mine(comments).map(c => ({ book_id: c.book_id, ...book(c.book_id), text: c.body, spoilers: c.has_spoilers,
       written_at: c.created_at, hidden_by_moderator: c.hidden })),
     want_to_read: mine(wants).map(w => ({ book_id: w.book_id, ...book(w.book_id), added_at: w.created_at })),
+    read_not_rated: mine(read).filter(r => !ratings.some(x => x.user_id === me.id && x.book_id === r.book_id))
+      .map(r => ({ book_id: r.book_id, ...book(r.book_id), marked_at: r.created_at })),
     review_votes: mine(votes).map(v => ({ review_id: v.review_id, vote: v.value > 0 ? "up" : "down" })),
     lists: mine(ownLists).map(l => ({ list_id: l.id, title: l.title, description: l.description, made_at: l.created_at,
       updated_at: l.updated_at, hidden_by_moderator: l.hidden,

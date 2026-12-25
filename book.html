@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=c5bfb471">
+  <link rel="stylesheet" href="style.css?v=a6030e02">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -28,7 +28,7 @@
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=fc71a806",
-      "./js/engine.js": "./js/engine.js?v=0b50b6aa",
+      "./js/engine.js": "./js/engine.js?v=21b26abc",
       "./js/filters.js": "./js/filters.js?v=a2c251fc",
       "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
       "./js/gate.js": "./js/gate.js?v=be91ae74",
@@ -37,8 +37,8 @@
       "./js/layout.js": "./js/layout.js?v=ee69f76c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
-      "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
-      "./js/ratings.js": "./js/ratings.js?v=a37fd978",
+      "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
+      "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/score.js": "./js/score.js?v=98cb5507",
@@ -65,14 +65,14 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=ee69f76c">
   <link rel="modulepreload" href="./js/data.js?v=fc71a806">
-  <link rel="modulepreload" href="./js/engine.js?v=0b50b6aa">
+  <link rel="modulepreload" href="./js/engine.js?v=21b26abc">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
   <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/score.js?v=98cb5507">
   <link rel="modulepreload" href="./js/ui.js?v=55d91288">
   <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
-  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=00889d25", "./js/ratings.js?v=a37fd978", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
+  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=00889d25", "./js/ratings.js?v=c4c1feaa", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
   <link rel="preload" href="./data/books.json?v=2b57cbde" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=bed91f07" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
@@ -145,7 +145,6 @@ try {
 
   const side = [
     ["Rating", `<span id="score"><span class="muted">…</span></span>`],
-    ["Your rating", `<span id="my-rating"><span class="muted">…</span></span><span id="want-slot"></span>`],
     ...traits.map((t, i) => [i ? "" : "Traits",
       `<span class="trait" title="${esc(t.term)}"><span class="meter"><i style="width:${t.value}%"></i></span>${esc(t.term)}</span>`]),
   ];
@@ -185,6 +184,7 @@ try {
         <div class="bk-head">
           <h1 class="desk-title">${esc(book.title)}</h1>
           <p class="lead-line">${esc(book.tagline)}</p>
+          <div class="acts"><span class="pair" id="shelf" role="group" aria-label="Your lists" hidden></span><span id="my-rating"></span><span id="act-note" role="status"></span></div>
         </div>
         <div class="bk-grid">${cells.join("")}</div>
       </div>
@@ -209,25 +209,26 @@ try {
   showError(box, error);
 }
 
-// score and "your rating" come from the account service; loaded separately so the page
+// score, your rating and the Want to read and Read buttons come from the account service; loaded separately so the page
 // still works if it can't be reached
 async function askRatings(id) {
   if (!mayBeSignedIn()) return { signedIn: false, stats: await publicStats(id) };
   const [R, { myId }] = await Promise.all([import("./js/ratings.js"), import("./js/auth.js")]);
   const me = await myId();
   const wanted = me ? R.isWanted(id).catch(e => { console.warn("Want to read not available:", e); return null; }) : null;
-  const [stats, stars, want] = await Promise.all([R.bookStats(id), me ? R.myRating(id) : null, wanted]);
-  return { R, signedIn: !!me, stats, stars, wanted: want };
+  const marked = me ? R.isRead(id).catch(e => { console.warn("Read not available:", e); return null; }) : null;
+  const [stats, stars, want, read] = await Promise.all([R.bookStats(id), me ? R.myRating(id) : null, wanted, marked]);
+  return { R, signedIn: !!me, stats, stars, wanted: want, read };
 }
 async function showRatings(book) {
   const score = document.getElementById("score");
   const mine = document.getElementById("my-rating");
   try {
-    const { R, signedIn, stats, stars: myStars, wanted: onList } = await ratingsSoon;
+    const { R, signedIn, stats, stars: myStars, wanted: onList, read: marked } = await ratingsSoon;
     const refresh = async () => { score.innerHTML = scoreText(await R.bookStats(book.id)); };
     score.innerHTML = scoreText(stats);
     if (!signedIn) {
-      mine.innerHTML = `<a href="account.html">Sign in</a> <span class="muted">to rate this book</span>`;
+      mine.innerHTML = `<a href="account.html">Sign in</a> <span class="muted">to rate this book or mark it as read</span>`;
       return;
     }
     // signed-in readers report errors in incunable's own box
@@ -235,49 +236,69 @@ async function showRatings(book) {
     report.innerHTML = `<button class="link-button" type="button">Report an error</button>`;
     report.firstElementChild.addEventListener("click", () =>
       import("./js/moderation.js").then(m => m.openReport("book", book.id, `${book.title} by ${book.author}`)));
-    // "Want to read" (a private list): hidden if the list isn't set up in the database yet
-    let wanted = false, paintWant = () => {};
-    if (onList != null) {
-      wanted = onList;
-      const slot = document.getElementById("want-slot");
-      slot.innerHTML = `<button type="button" class="link-button want" id="want-btn" aria-pressed="false" title="A private list; only you can see it">Want to read</button>`;
-      const btn = slot.firstElementChild;
-      paintWant = on => { wanted = on; btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "✓ Want to read" : "Want to read"; };
-      paintWant(wanted);
-      btn.addEventListener("click", async () => {
-        btn.disabled = true;
-        try { await R.setWanted(book.id, !wanted); paintWant(!wanted); }
-        catch (e) {
-          console.warn("Want to read:", e);
-          const m = e?.message || "";
-          const text = /row-level security/i.test(m) ? "Your Want to read list is full (1,000 books)."
-            : /failed to fetch|network/i.test(m) ? "Couldn't reach the server. Try again."
-            : "That didn't save. Try again later.";
-          slot.querySelector(".msg-inline")?.remove();   // one note at a time, gone after a few seconds
-          slot.insertAdjacentHTML("beforeend", `<span class="msg-inline">${esc(text)}</span>`);
-          const note = slot.lastElementChild;
-          setTimeout(() => note.remove(), 6000);
-        }
-        finally { btn.disabled = false; }
-      });
-    }
+    // Want to read and Read (private lists): each is hidden if its list isn't set up in the database yet.
+    // A rated book counts as read, so Read can only be switched off once the rating is removed.
+    let rated = myStars != null;
+    const on = { want: onList, read: marked };   // null = that list isn't there
+    const pair = document.getElementById("shelf");
+    pair.innerHTML = `${on.want == null ? "" : `<button type="button" id="want-btn" title="A private list; only you can see it">Want to read</button>`}${
+      on.read == null ? "" : `<button type="button" id="read-btn">Read</button>`}`;
+    pair.hidden = !pair.children.length;
+    const wantBtn = document.getElementById("want-btn"), readBtn = document.getElementById("read-btn");
+    const paint = () => {
+      wantBtn?.setAttribute("aria-pressed", String(on.want));
+      readBtn?.setAttribute("aria-pressed", String(rated || on.read));
+      if (readBtn) readBtn.title = rated ? "You've rated this book" : "A private list; only you can see it";
+    };
+    let noteGone;
+    const tell = text => {   // one note at a time, gone after a few seconds
+      const note = document.getElementById("act-note");
+      note.textContent = text;
+      clearTimeout(noteGone);
+      noteGone = setTimeout(() => { note.textContent = ""; }, 6000);
+    };
+    const failed = (e, full) => {
+      console.warn("Want to read / Read:", e);
+      const m = e?.message || "";
+      tell(/row-level security/i.test(m) ? full : /failed to fetch|network/i.test(m) ? "Couldn't reach the server. Try again." : "That didn't save. Try again later.");
+    };
+    const READ_FULL = "You can mark up to 300 books a day as read, 5,000 in all.";
+    const set = async (list, value) => {
+      await (list === "want" ? R.setWanted : R.setRead)(book.id, value);
+      on[list] = value; paint();
+    };
+    const offWant = () => on.want ? set("want", false).catch(e => console.warn("Want to read:", e)) : null;   // read = no longer wanted
+    paint();
+    wantBtn?.addEventListener("click", async () => {
+      wantBtn.disabled = true;
+      try { await set("want", !on.want); }
+      catch (e) { failed(e, "Your Want to read list is full (1,000 books)."); }
+      finally { wantBtn.disabled = false; }
+    });
+    readBtn?.addEventListener("click", async () => {
+      if (rated) return tell("Rated books count as read. Remove your rating first.");
+      readBtn.disabled = true;
+      try { await set("read", !on.read); if (on.read) await offWant(); }
+      catch (e) { failed(e, READ_FULL); }
+      finally { readBtn.disabled = false; }
+    });
     R.starWidget(mine, myStars, async stars => {
-      try {
-        await R.setRating(book.id, stars); await refresh();
-        if (stars != null && wanted) { await R.setWanted(book.id, false).catch(() => {}); paintWant(false); }   // rated = read
-      }
+      try { await R.setRating(book.id, stars); }
       catch (e) {
         const { explain } = await import("./js/auth.js");
-        const text = /row-level security/i.test(e?.message || "")   // the database's 300-a-day rule (or a suspension)
-          ? "You've rated or changed 300 books in the last 24 hours. Try again tomorrow." : explain(e);
-        mine.querySelector(".msg-inline")?.remove();
-        mine.insertAdjacentHTML("beforeend", `<span class="msg-inline">${esc(text)}</span>`);
+        tell(/row-level security/i.test(e?.message || "")   // the database's 300-a-day rule (or a suspension)
+          ? "You've rated or changed 300 books in the last 24 hours. Try again tomorrow." : explain(e));
         throw e;
       }
+      rated = stars != null; paint();
+      if (rated) await offWant();
+      else if (on.read === false) await set("read", true).catch(e => failed(e, READ_FULL));   // without its rating the book is still read
+      await refresh().catch(e => console.warn("Rating not refreshed:", e));
     });
   } catch (error) {
     console.warn("Ratings not available:", error);
-    score.innerHTML = mine.innerHTML = `<span class="muted">Not available right now</span>`;
+    mine.innerHTML = "";
+    score.innerHTML = `<span class="muted">Not available right now</span>`;
   }
 }
 

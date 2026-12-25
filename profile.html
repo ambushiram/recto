@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=c5bfb471">
+  <link rel="stylesheet" href="style.css?v=a6030e02">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -28,7 +28,7 @@
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
       "./js/data.js": "./js/data.js?v=fc71a806",
-      "./js/engine.js": "./js/engine.js?v=0b50b6aa",
+      "./js/engine.js": "./js/engine.js?v=21b26abc",
       "./js/filters.js": "./js/filters.js?v=a2c251fc",
       "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
       "./js/gate.js": "./js/gate.js?v=be91ae74",
@@ -37,8 +37,8 @@
       "./js/layout.js": "./js/layout.js?v=ee69f76c",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=8af29afb",
-      "./js/mydata.js": "./js/mydata.js?v=89c9b8b0",
-      "./js/ratings.js": "./js/ratings.js?v=a37fd978",
+      "./js/mydata.js": "./js/mydata.js?v=768c9ea8",
+      "./js/ratings.js": "./js/ratings.js?v=c4c1feaa",
       "./js/readerlists.js": "./js/readerlists.js?v=5c2f3d1b",
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/score.js": "./js/score.js?v=98cb5507",
@@ -68,9 +68,9 @@
   <link rel="modulepreload" href="./js/ui.js?v=55d91288">
   <link rel="modulepreload" href="./js/auth.js?v=00889d25">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
-  <link rel="modulepreload" href="./js/ratings.js?v=a37fd978">
+  <link rel="modulepreload" href="./js/ratings.js?v=c4c1feaa">
   <link rel="modulepreload" href="./js/matches.js?v=2ffe2a06">
-  <link rel="modulepreload" href="./js/engine.js?v=0b50b6aa">
+  <link rel="modulepreload" href="./js/engine.js?v=21b26abc">
   <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
   <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
@@ -99,7 +99,7 @@ import { loadData, loadDetails, param } from "./js/data.js";
 import { esc, smallCover, warmCovers, bookTile, bookUrl, genreUrl, genreHtml, showError, NotFound, searchItems } from "./js/ui.js";
 import { supabase, myProfile, myId, explain } from "./js/auth.js";
 import { nameAtSignUp } from "./js/session.js";
-import { ratingsOf, allRows, wantList, starsShown, asStars } from "./js/ratings.js";
+import { ratingsOf, allRows, wantList, readList, starsShown, asStars } from "./js/ratings.js";
 import { myMatches, sharedFavourites, MATCH_MIN_RATINGS } from "./js/matches.js";
 import { readerTaste, listWords } from "./js/engine.js";
 
@@ -119,12 +119,13 @@ try {
     favourites: theirs("favourites", "book_id, position", "favourites_user_id_fkey"),
     lists: import("./js/readerlists.js").then(L => L.overview()),
   };
-  // your own profile has two private sections more. Whose it is shows in the name kept with the sign-in; only
+  // your own profile has three private sections more. Whose it is shows in the name kept with the sign-in; only
   // after a username reset does that need the answer to myProfile(). The database gives out nobody else's rows.
   const mine = nameAtSignUp() === name ? myId() : myProfile().then(me => me?.username === name ? me.id : null);
   asked.want = mine.then(id => id && wantList());
+  asked.read = mine.then(id => id && readList());
   asked.matches = mine.then(id => id && myMatches({ id }));
-  for (const answer of [asked.ratings, asked.lists, asked.want, asked.matches]) answer.catch(() => {});   // looked at below
+  for (const answer of [asked.ratings, asked.lists, asked.want, asked.read, asked.matches]) answer.catch(() => {});   // looked at below
   // supabase-js only sends a request once someone waits for it
   asked.reviews = asked.reviews.then(answer => answer);
   asked.favourites = asked.favourites.then(answer => answer);
@@ -199,7 +200,7 @@ try {
         <section id="favourites"></section>
         <section id="reviews"></section>
         <section id="lists"></section>
-        ${own ? `<section id="want"></section><section id="matches"></section>` : ""}
+        ${own ? `<section id="read"></section><section id="want"></section><section id="matches"></section>` : ""}
       </div>
       <section class="profile-right" id="ratings"></section>
     </div>
@@ -403,6 +404,18 @@ try {
   } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
   };
 
+  // ---------- read, not rated (your own profile only; nobody else can read the list) ----------
+  const showRead = async () => {
+    const readBox = document.getElementById("read");
+    try {
+      const rated = new Set(ratingRows.map(r => r.book_id));
+      const list = (await asked.read).filter(r => !rated.has(r.book_id)).map(r => byId[r.book_id]).filter(Boolean);
+      if (!list.length) return readBox.remove();
+      readBox.innerHTML = `<h2>Read, not rated <span class="side">${list.length.toLocaleString("en")} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>
+        <div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`;
+    } catch (e) { readBox.remove(); console.warn("Read not available:", e); }
+  };
+
   // ---------- want to read (your own profile only; nobody else can read the list) ----------
   const showWant = async () => {
     const wantBox = document.getElementById("want");
@@ -410,7 +423,7 @@ try {
       const list = (await asked.want).map(w => byId[w.book_id]).filter(Boolean);
       wantBox.innerHTML = `<h2>Want to read <span class="side">${list.length} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>${
         list.length ? `<div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`
-                    : `<p class="muted">Nothing yet. Use "Want to read" on a book's page; rating the book takes it off the list.</p>`}`;
+                    : `<p class="muted">Nothing yet. Use "Want to read" on a book's page; rating the book or marking it as read takes it off the list.</p>`}`;
     } catch (e) { wantBox.remove(); console.warn("Want to read not available:", e); }
   };
 
@@ -442,7 +455,7 @@ try {
       matchBox.innerHTML = head + body;
     } catch (e) { matchBox.remove(); console.warn("Readers like you not available:", e); }
   };
-  await Promise.all([showLists(), own && showWant(), own && showMatches()]);
+  await Promise.all([showLists(), own && showRead(), own && showWant(), own && showMatches()]);
 
   }  // end of the normal profile view
 } catch (error) {

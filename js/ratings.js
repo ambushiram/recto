@@ -52,6 +52,27 @@ export async function wantList() {
   return data || [];
 }
 
+// ---------- read, not rated: a private list (supabase/update-read-books.sql); a rated book counts as read without it ----------
+export async function isRead(bookId) {
+  const id = await myId();
+  const { data, error } = await supabase.from("read_books").select("book_id").eq("user_id", id).eq("book_id", bookId).maybeSingle();
+  if (error) throw error;
+  return !!data;
+}
+export async function setRead(bookId, on) {
+  const me = await myProfile();
+  const { error } = on
+    ? await supabase.from("read_books").upsert({ user_id: me.id, book_id: bookId }, { onConflict: "user_id,book_id", ignoreDuplicates: true })
+    : await supabase.from("read_books").delete().eq("user_id", me.id).eq("book_id", bookId);
+  if (error) throw error;
+}
+// the signed-in reader's whole list, newest first
+export async function readList() {
+  const id = await myId();
+  return allRows((from, to) => supabase.from("read_books").select("book_id, created_at")
+    .eq("user_id", id).order("created_at", { ascending: false }).order("book_id").range(from, to));
+}
+
 // Supabase sends at most 1,000 rows per request; this asks page by page until a short page comes back.
 // query(from, to) builds the request for one page.
 export async function allRows(query) {

@@ -586,7 +586,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 @media (max-width: 760px) {
   .profile-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .profile-left { display: contents; }             /* phone order: favourites, ratings, reviews */
-  .profile-cols #favourites { order: 1; } .profile-cols .profile-right { order: 2; } .profile-cols #reviews { order: 3; } .profile-cols :is(#lists, #want, #matches) { order: 4; }
+  .profile-cols #favourites { order: 1; } .profile-cols .profile-right { order: 2; } .profile-cols #reviews { order: 3; } .profile-cols :is(#lists, #read, #want, #matches) { order: 4; }
   .fav-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .fav-grid > * { flex: 0 0 104px; scroll-snap-align: start; }
 }
@@ -627,10 +627,19 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .file-pick:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
 .import-preview p { margin: 8px 0; }
 .import-missing { max-height: 200px; overflow-y: auto; margin: 6px 0; padding-left: 18px; font-size: 13px; }
-/* "Want to read" beside your stars (book page) */
-#want-slot .want { margin-left: 14px; font-size: 13px; color: var(--link); text-decoration: none; }
-#want-slot .want[aria-pressed="true"] { color: var(--fg); }
-#want-slot .want:hover { text-decoration: underline; }
+/* book page, under the summary: Want to read | Read, then your stars. The line keeps its height while they load */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 34px; margin: 2px 0 14px; }
+.pair { --pair-line: color-mix(in srgb, var(--fg) 38%, transparent); display: inline-flex; border: 1px solid var(--pair-line); }
+.pair[hidden] { display: none; }
+.pair button { font: 500 13px/1.3 var(--ui); color: var(--fg); background: none; border: 0; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+.pair button + button { border-left: 1px solid var(--pair-line); }
+.pair button:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.pair button[aria-pressed="true"] { background: var(--link); color: var(--bg); }
+.pair button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+#my-rating { white-space: nowrap; min-width: 190px; }   /* room for "4.5 Remove", so rating a book doesn't push the stars to a new line */
+#act-note { font-size: 12px; color: var(--bad); }
+#act-note:empty { display: none; }
+@media (max-width: 760px) { .acts { min-height: 39px; column-gap: 12px; } .pair button { padding: 10px 11px; } }
 .chat .comment:hover .chat-actions, .chat .comment:focus-within .chat-actions { opacity: 1; }
 .chat-empty { font-size: 14px; padding-top: 8px; }
 @media (hover: none) { .chat-actions { opacity: 1; } }

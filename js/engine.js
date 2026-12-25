@@ -462,7 +462,8 @@ export function recommend(db, likedBooks) {
 // Returns null below FOR_YOU_MIN ratings, else { groups: [ { because: [books], recommendations } ] }.
 export const FOR_YOU_MIN = 5;
 
-export function forYou(db, ratings, total = 12) {
+// `read`: books read but not rated; they are left out, and say nothing about taste
+export function forYou(db, ratings, total = 12, read = []) {
   const rated = ratings.filter(r => r.book);
   if (rated.length < FOR_YOU_MIN) return null;
   prepareTaste(db);
@@ -481,7 +482,7 @@ export function forYou(db, ratings, total = 12) {
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 3);
   const totalWeight = clusters.reduce((s, c) => s + c.weight, 0);
-  const pool = candidates(db, rated.map(r => r.book));
+  const pool = candidates(db, [...rated.map(r => r.book), ...read]);
   const used = new Set();
 
   const penalty = book => disliked.length ? 0.4 * Math.max(...disliked.map(d => similarity(d, book, "tasteMetrics"))) : 0;
