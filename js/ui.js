@@ -227,10 +227,10 @@ export const termLine = (owner, terms) => terms.map((t, i) => termHtml(owner, t,
 export function bookRow(book, terms = null, extra = "", options = {}) {
   const { author = true, tagline = false, prefix = "" } = options;   // prefix: e.g. "1" or "Prequel" in volume lists
   return `
-    <a class="row${tagline ? " big" : ""}" href="${bookUrl(book)}">
+    <a class="row${tagline ? " big" : ""}" href="${bookUrl(book)}" data-book="${book.id}">
       ${smallCover(book)}
       <div>
-        ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}</span>
+        ${prefix ? `<span class="pos">${esc(prefix)} ·</span> ` : ""}<span class="t">${esc(book.title)}</span> <span class="muted">${author ? `${esc(book.author)}, ` : ""}${formatYear(book.year)}<span class="read-mark"></span></span>
         ${tagline ? `<div class="tagline">${esc(book.tagline)}</div>` : ""}
         ${terms && terms.length ? `<div class="why">${terms.map((t, i) => termHtml(book, t, i ? lowerTerm(t) : t)).join(", ")}</div>` : ""}
         ${extra}

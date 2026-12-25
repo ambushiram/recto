@@ -1,0 +1,30 @@
+/* shelf.css - author.html and series.html only, so other pages don't load it (with js/shelf.js):
+   the panel with the author's covers, books by series, List / Grid */
+.bk.by > .stack { grid-row: 1 / span 2; align-self: center; }
+.bk.by.one { grid-template-columns: 130px minmax(0, 1fr); }
+.by-count, .by-also { margin: 4px 0 0; }
+.shelf { margin-top: 16px; }
+.shelf h2 .side { font-weight: 400; font-size: 12px; }
+.shelf h2 span + .side, .shelf #read-count:not(:empty) { margin-left: 10px; }
+.shelf .layout-pick { white-space: nowrap; }
+.shelf-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; align-items: start; }
+.shelf-group.wide { grid-column: 1 / -1; }
+.shelf-group h3 { font-size: 14px; margin: 8px 0 2px; }
+.shelf-group h3 .muted { font-weight: 400; font-size: 12.5px; }
+.shelf-group h3 + .grid { margin-top: 6px; }
+.shelf-group:not(.wide) > .author-rows { grid-template-columns: minmax(0, 1fr); }
+.shelf-groups.in-grid { display: flex; flex-wrap: wrap; gap: 8px 34px; }
+.shelf-groups.in-grid .wide { width: 100%; }
+.shelf-groups.in-grid .shelf-group:not(.wide) .grid { grid-template-columns: repeat(var(--n), 116px); }
+@media (max-width: 760px) {
+  .shelf-groups { grid-template-columns: minmax(0, 1fr); }
+  .shelf-groups.in-grid { display: grid; }
+  .shelf-groups.in-grid .shelf-group:not(.wide) .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bk.by, .bk.by.one { grid-template-columns: 110px minmax(0, 1fr); }
+  .bk.by > .stack { grid-row: 1; height: 100px; }
+  .bk.by .stack .cover { width: 64px; }
+  .bk.by .stack .cover:nth-child(2) { width: 60px; left: 22px; }
+  .bk.by .stack .cover:nth-child(3) { width: 56px; left: 44px; }
+  .bk.by .by-count { display: none; }
+  .bk.by .bk-head { padding-top: 8px; }
+}

@@ -21,13 +21,14 @@
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
   <link rel="stylesheet" href="style.css?v=406286e4">
+  <link rel="stylesheet" href="shelf.css?v=de0c5122">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/auth.js": "./js/auth.js?v=00889d25",
       "./js/charts.js": "./js/charts.js?v=d51c92f5",
       "./js/config.js": "./js/config.js?v=a3290110",
-      "./js/data.js": "./js/data.js?v=fc71a806",
+      "./js/data.js": "./js/data.js?v=f4178467",
       "./js/engine.js": "./js/engine.js?v=21b26abc",
       "./js/filters.js": "./js/filters.js?v=5d0719ef",
       "./js/first-screen.js": "./js/first-screen.js?v=44e88149",
@@ -43,11 +44,12 @@
       "./js/reviews.js": "./js/reviews.js?v=b84779d5",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
+      "./js/shelf.js": "./js/shelf.js?v=1e61394a",
       "./js/start.js": "./js/start.js?v=14c485a7",
       "./js/suggest.js": "./js/suggest.js?v=b3071846",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=8187960f",
-      "./js/ui.js": "./js/ui.js?v=3011cd51",
+      "./js/ui.js": "./js/ui.js?v=b4696dcf",
       "./data/books.json": "./data/books.json?v=2b57cbde",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=185b4010",
@@ -57,17 +59,18 @@
       "./data/lists.json": "./data/lists.json?v=d18e7b3b",
       "./data/series.json": "./data/series.json?v=0b1efe8d",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=5a82f155"
+      "./data/details": "./data/details?v=b53d5cba"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=d7053e42">
-  <link rel="modulepreload" href="./js/data.js?v=fc71a806">
+  <link rel="modulepreload" href="./js/data.js?v=f4178467">
   <link rel="modulepreload" href="./js/first-screen.js?v=44e88149">
-  <link rel="modulepreload" href="./js/ui.js?v=3011cd51">
+  <link rel="modulepreload" href="./js/ui.js?v=b4696dcf">
   <link rel="modulepreload" href="./js/engine.js?v=21b26abc">
+  <link rel="modulepreload" href="./js/shelf.js?v=1e61394a">
   <link rel="modulepreload" href="./js/gate.js?v=be91ae74">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/config.js?v=a3290110">
@@ -92,17 +95,21 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, loadDetails, param } from "./js/data.js";
 import { firstScreen, fillInSteps } from "./js/first-screen.js";
-import { esc, cover, warmCovers, bookRow, bookUrl, authorUrl, seriesUrl, slugify, authorKey, termsHtml, positionLabel, showError, NotFound, showShareAddress } from "./js/ui.js";
+import { esc, cover, warmCovers, bookRow, bookUrl, authorUrl, seriesUrl, slugify, authorKey, formatYear, termsHtml, positionLabel, positionShort, showError, NotFound, showShareAddress } from "./js/ui.js";
 import { similarAuthors } from "./js/engine.js";
+import { layoutSwitch, watchLayout, isGrid, shelfTile, genreFacts, published, traitRows, panelGrid, groupTraits, startWith, readOf, markRead } from "./js/shelf.js";
 
 const box = document.getElementById("author");
+const NOT_ONE_PERSON = ["anonymous", "various_authors"];   // no traits or Start with: these books have nothing in common
+const NARROW = 6;   // a series of up to 6 books takes one column of the list, a longer one the whole width
 
 try {
   const db = await loadData();
   const slug = authorKey(param("name") || "");  // old links to a merged byline still work
   const works = db.books.filter(b => authorKey(b.author) === slug).sort((a, b) => a.year - b.year);
   if (!works.length) throw new NotFound("There are no books by this author in the catalogue.", "Author not found");
-  warmCovers(works, true);
+  const front = [...works.filter(b => b.cover), ...works.filter(b => !b.cover)].slice(0, 3);   // the panel's covers
+  warmCovers(front);
   await loadDetails(works);
   // the page's own name, plus any other byline the same person published under
   const bylines = [...new Set(works.map(b => b.author))];
@@ -111,31 +118,96 @@ try {
   document.title = `${name} · incunable`;
   showShareAddress(`author-${slug}.html`);
 
-  // the genres this author is tagged with most often
-  const counts = {};
-  for (const b of works) for (const id of b.primary) counts[id] = (counts[id] || 0) + 1;
-  // a linked pair (absurdist fiction and absurdism) counts once, under the more frequent name
-  const top = [];
-  for (const [id] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
-    if (top.length === 3) break;
-    if (!top.some(t => (db.linked[t] || []).includes(id))) top.push(id);
-  }
-  const topNames = top.map(id => db.genreById[id].name);
+  const person = !NOT_ONE_PERSON.includes(slug), one = works.length === 1;
+  const facts = [["Published", published(works)], ...genreFacts(db, works)];
+  const start = person ? startWith(db, works) : null;
+  if (start) facts.push(["Start with", `<a href="${bookUrl(start)}">${esc(start.title)}</a>, ${formatYear(start.year)}`]);
+  const about = works.map(b => b.authorText).find(Boolean);
+  const count = `${works.length} ${one ? "book" : "books"} in the catalogue`;
+  const color = front[0].color;
+  if (color) box.style.setProperty("--cover-color", color);
 
   box.innerHTML = `
-    <p class="muted" style="margin:0">Author</p>
-    <h1>${esc(name)}</h1>${others.length ? `
-    <p class="muted" style="margin:2px 0 0">Also published as ${esc(others.join(", "))}</p>` : ""}
-    <p class="muted" style="margin:4px 0 14px">${works.length} ${works.length === 1 ? "book" : "books"} in the catalogue · mostly ${termsHtml(topNames, true)}</p>
-    <div class="rows author-rows"></div>`;
-  fillInSteps(box.querySelector(".author-rows"), works.map(b => {
-      const series = b.series_id != null ? db.seriesById[b.series_id] : null;
-      const where = series && positionLabel(b.series_position, series.volumes.map(v => v.position));
-      const extra = series ? `<div class="why">${where}${where.startsWith("Prequel") ? " to" : " of"} ${esc(series.name)}</div>` : "";
-      return bookRow(b, null, extra, { author: false, tagline: true });
-    }), 20);
+    <div class="band${color ? " tinted" : ""}">
+      <div class="bk by${one ? " one" : ""}">
+        ${one ? cover(front[0], true) : `<div class="stack">${front.map(b => cover(b)).join("")}</div>`}
+        <div class="mob-title"><h1>${esc(name)}</h1><span class="muted">${count}</span></div>
+        <div class="bk-head">
+          <h1 class="desk-title">${esc(name)}</h1>
+          <p class="muted by-count">${count}</p>${others.length ? `
+          <p class="muted by-also">Also published as ${esc(others.join(", "))}</p>` : ""}
+          ${about ? `<p class="lead-line">${esc(about)}</p>` : ""}
+        </div>
+        ${panelGrid(facts, person ? traitRows(groupTraits(db, works)) : [])}
+      </div>
+    </div>
+    <section class="shelf">
+      <h2><span>${one ? "Book" : "Books"}<span class="side" id="read-count"></span></span>${one ? "" : layoutSwitch()}</h2>
+      <div id="books"></div>
+    </section>`;
+
+  // the books by series, in the order the series began, then the rest; a series with only one
+  // book by this author stays among the rest
+  const bySeries = new Map();
+  for (const b of works) if (b.series_id != null) bySeries.set(b.series_id, [...bySeries.get(b.series_id) || [], b]);
+  const groups = [...bySeries].filter(([, books]) => books.length > 1)
+    .map(([id, books]) => ({ series: db.seriesById[id], books: books.sort((a, b) => a.series_position - b.series_position) }));
+  const rest = works.filter(b => !groups.some(g => g.books.includes(b)));
+  if (rest.length) groups.push({ books: rest });
+
+  const positions = series => series.volumes.map(v => v.position);
+  const place = b => {   // "Book 2 of Farseer", for a book listed outside its series
+    const series = db.seriesById[b.series_id], where = positionLabel(b.series_position, positions(series));
+    return `${where}${where.startsWith("Prequel") ? " to" : " of"} ${series.name}`;
+  };
+  const item = (b, series) => {
+    const prefix = series ? positionShort(b.series_position, positions(series)) : "";
+    const line = !series && b.series_id != null ? place(b) : "";
+    return isGrid() && !one ? shelfTile(b, prefix, line)
+      : bookRow(b, null, line ? `<div class="why">${esc(line)}</div>` : "", { author: false, tagline: true, prefix });
+  };
+  const heading = ({ series, books }) => {
+    if (groups.length === 1 && !series) return "";
+    if (!series) return `<h3>${books.some(b => b.series_id != null) ? "Other books" : "Outside a series"}</h3>`;
+    const years = books.map(b => b.year), from = Math.min(...years), to = Math.max(...years);
+    return `<h3><a href="${seriesUrl(series)}">${esc(series.name)}</a> <span class="muted">series, ${books.length} books, ${formatYear(from)}${to > from ? `–${formatYear(to)}` : ""}</span></h3>`;
+  };
+
+  // which groups take the whole width: long ones, and a short one with no other short one beside it
+  const wide = [];
+  for (let i = 0, open = false; i < groups.length; i++) {
+    wide[i] = groups[i].books.length > NARROW;
+    open = !wide[i] && !open;   // open: this short group starts a row and the place beside it is free
+    if (open && (i + 1 === groups.length || groups[i + 1].books.length > NARROW)) { wide[i] = true; open = false; }
+  }
+
+  const booksBox = document.getElementById("books");
+  let read = null;
+  const draw = () => {
+    const grid = isGrid() && !one;
+    booksBox.className = groups.length > 1 ? `shelf-groups${grid ? " in-grid" : ""}` : "";
+    // each group in two steps, so a long list doesn't hold up the first screen
+    booksBox.innerHTML = groups.map((g, i) => `<div class="shelf-group${wide[i] ? " wide" : ""}" style="--n:${g.books.length}">${heading(g)}
+      <div class="${grid ? "grid" : "rows author-rows"}"></div></div>`).join("");
+    let left = 20;
+    groups.forEach((g, i) => {
+      fillInSteps(booksBox.children[i].lastElementChild, g.books.map(b => item(b, g.series)), Math.max(left, 0));
+      left -= g.books.length;
+    });
+    markRead(box, read);
+    if (read) firstScreen().then(() => markRead(box, read));   // the second step's books
+  };
+  draw();
+  watchLayout(box, draw);
 
   await firstScreen();   // comparing all authors takes a moment
+  readOf(works).then(ids => {
+    if (!ids?.size) return;
+    read = ids;
+    markRead(box, read);
+    document.getElementById("read-count").textContent = one ? "" : `You've read ${read.size} of ${works.length}`;
+  }).catch(e => console.warn("Read books not available:", e));
+
   const similar = similarAuthors(db, slug, authorKey, 4);
   if (similar.length) box.insertAdjacentHTML("beforeend", `<section class="similar-authors">
       <h2>Similar authors</h2>

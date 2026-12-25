@@ -128,9 +128,11 @@ function detailFile(name) {
 }
 export async function loadDetails(books) {
   await Promise.all(books.map(async book => {
-    const [tagline, color] = (await detailFile(Math.floor(book.id / DETAILS_PER_FILE)))[book.id] || [];
+    const [tagline, color, authorText, start] = (await detailFile(Math.floor(book.id / DETAILS_PER_FILE)))[book.id] || [];
     book.tagline = tagline || "";
     book.color = color || null;
+    book.authorText = authorText || "";   // the lines about its author, kept with the author's first book
+    book.startHere = !!start;             // picked by hand as the book to start this author with (data/author_notes.json)
   }));
 }
 // the same for a series page: the series' description and its volumes' taglines, from one file
