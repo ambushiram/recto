@@ -52,6 +52,27 @@ export function searchItems(items, query, n, key, extraKey = null) {
   return ranked.slice(0, n).map(x => x[2]);
 }
 
+// Genre names are matched more loosely: hyphens and "&" don't matter ("coming of age"), nor do other
+// common ways of writing them ("sci-fi", "SF", "cozy", "non-fiction"), and the words can stand apart
+// ("epic fantasy" finds Epic / high fantasy). Works the same on the name and on what was typed.
+const genreWords = text => fold(text).replace(/&/g, " and ").replace(/[^\p{L}\p{N}+]+/gu, " ").trim()
+  .replace(/\bsci ?fi\b|\bsf\b/g, "science fiction").replace(/\bnon fiction\b/g, "nonfiction").replace(/\bcozy\b/g, "cosy");
+
+// The best n genres for the site search, as { genre, exact }; exact = the whole name was typed.
+export function searchGenres(nodes, query, n) {
+  const q = genreWords(query);
+  if (q.length < 2) return [];
+  const typed = q.split(" "), ranked = [];
+  for (const genre of nodes) {
+    const name = genreWords(genre.name);
+    const r = matchRank(name, q) ?? (typed.every(w => ` ${name}`.includes(` ${w}`)) ? 4 : null);
+    // the middle of a word counts from 4 letters: "punk" finds Cyberpunk, "it" doesn't find Maritime
+    if (r != null && (r !== 3 || q.length > 3)) ranked.push([r, name, genre]);
+  }
+  ranked.sort((a, b) => a[0] - b[0] || a[1].length - b[1].length || a[1].localeCompare(b[1]));
+  return ranked.slice(0, n).map(([r, , genre]) => ({ genre, exact: r === 0 }));
+}
+
 export const bookUrl = book => `book.html?id=${book.id}`;
 export const seriesUrl = series => `series.html?id=${series.id}`;
 // one person under several bylines: both names lead to one author page (books keep their printed byline).

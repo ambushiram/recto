@@ -3,7 +3,8 @@
 
 import "./first-screen.js";
 import { loadData } from "./data.js";
-import { esc, slugify, bookUrl, seriesUrl, authorUrl, searchItems } from "./ui.js";
+import { esc, slugify, bookUrl, seriesUrl, authorUrl, genreUrl, genreHtml, searchItems, searchGenres, matchRank, fold } from "./ui.js";
+import { parentsOf } from "./engine.js";
 import { startGate, showWelcome, welcomeOnce } from "./gate.js";
 import { mayBeSignedIn, nameAtSignUp } from "./session.js";
 
@@ -69,7 +70,7 @@ export function renderHeader() {
         <nav class="nav" aria-label="Main">${links("")}</nav>
         <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="drawer"><span aria-hidden="true"></span>Menu</button>
         <div class="search-wrap">
-          <input class="search" id="site-search" type="search" placeholder="Search books, authors, series" aria-label="Search books, authors, series" autocomplete="off">
+          <input class="search" id="site-search" type="search" placeholder="Search books, authors, series, genres" aria-label="Search books, authors, series, genres" autocomplete="off">
           <div class="dropdown" id="search-results" hidden></div>
         </div>
         <a class="account-link" id="account-link" href="account.html">Sign in</a>
@@ -143,7 +144,7 @@ function setUpMenu() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
 }
 
-// Site search: books, authors and series in one dropdown
+// Site search: books, genres, authors and series in one dropdown
 function setUpSearch() {
   const input = document.getElementById("site-search");
   const box = document.getElementById("search-results");
@@ -159,9 +160,19 @@ function setUpSearch() {
     const authors = searchItems([...new Set(db.books.map(b => b.author))], q, 4, a => a);
     const series = searchItems(db.series, q, 4, s => s.name);
 
-    let html = "";
+    const genres = searchGenres(db.genres.nodes, q, 4);
+
+    const genreRows = genres.length ? `<div class="dd-label">Genres</div>` + genres.map(({ genre: g }) => {
+      const parents = parentsOf(g).map(p => db.genreById[p].name).sort().map(name => genreHtml(name)).join(" + ");
+      return `<a href="${genreUrl(g.id)}">${genreHtml(g.name)}${parents ? ` <span class="sub">in ${parents}</span>` : ""}</a>`;
+    }).join("") : "";
+    // a genre typed in full comes first (Enter opens the first line), unless a book has that very title
+    const genreFirst = genres[0]?.exact && !(books.length && matchRank(books[0].title, fold(q)) === 0);
+
+    let html = genreFirst ? genreRows : "";
     if (books.length) html += `<div class="dd-label">Books</div>` + books.map(b =>
       `<a href="${bookUrl(b)}">${esc(b.title)} <span class="sub">${esc(b.author)}</span></a>`).join("");
+    if (!genreFirst) html += genreRows;
     if (authors.length) html += `<div class="dd-label">Authors</div>` + authors.map(a =>
       `<a href="${authorUrl(a)}">${esc(a)}</a>`).join("");
     if (series.length) html += `<div class="dd-label">Series</div>` + series.map(s =>
