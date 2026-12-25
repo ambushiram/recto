@@ -124,10 +124,10 @@ export function plainList(items, midSentence = false) {
 export const termsHtml = (items, midSentence = false) =>
   items.map((s, i) => genreHtml(s, i || midSentence ? lowerTerm(s) : s)).join(", ");
 
-// Some genres have "fiction" or "nonfiction" at the end that isn't part of a commonly used term
-// ("AI fiction", "War nonfiction"). On pages that word is smaller and dimmer. Names people do use as
-// they are ("Science fiction", "Psychological fiction") stay plain (Iram, 25 Dec 2026). The list is
-// dim_names in genres.json.
+// Some genres have "fiction" or "nonfiction" at the end only as this site's label: people don't call
+// them that, but without it the name would be confusing here ("War fiction" / "War nonfiction").
+// On pages that word is smaller and dimmer. Where it's simply part of the name ("Science fiction",
+// "Prison fiction") it stays plain (Iram, 25 Dec 2026). The list is dim_names in genres.json.
 // Browser tabs, aria-labels and link previews can't dim a word and use the name as it is.
 const DIM_NAMES = new Set();
 export function setDimNames(genres) {   // data.js calls this once the genre tree is loaded
