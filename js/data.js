@@ -1,7 +1,7 @@
 // data.js - loads the JSON files once and prepares them for the engine.
 
 import { prepare, keepOnFirstUse, ALL_METRICS } from "./engine.js";
-import { slugify } from "./ui.js";
+import { slugify, setHalves } from "./ui.js";
 
 // data/x.json with its fingerprint (?v=...) from the page's import map (see scripts/stamp.py),
 // so browsers fetch a fresh copy after a push. Without a map it's just data/x.json.
@@ -41,6 +41,7 @@ async function load() {
   books.sort((a, b) => a.title.localeCompare(b.title));
   const db = prepare(books, genres, series);
   db.genres = genres;
+  setHalves(genres);
 
   // lists, front-page picks and a few pages refer to books by slug (made from title and author, the
   // same way as common.py book_slug); looked up on first use. Any that aren't in the catalogue are dropped.

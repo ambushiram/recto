@@ -60,6 +60,12 @@ export function booksIn(db, id) {
 // a genre that was merged into another one (genres.json: moved) leads to that one, so old links still work
 export const currentId = (db, id) => (db.genres.moved || {})[id] || id;
 
+// the other half of a subject split into fiction and nonfiction (genres.json: halves), or null
+export function otherHalf(db, id) {
+  const pair = (db.genres.halves || []).find(h => h.includes(id));
+  return pair ? db.genreById[pair.find(g => g !== id)] : null;
+}
+
 // how many books have each genre (or one of its sub-genres) as a genre, for all genres in one pass:
 // the Genres page needs every count, and booksIn once per genre gets slow as the catalogue grows
 export function mainCounts(db) {

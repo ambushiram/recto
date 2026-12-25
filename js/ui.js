@@ -1,6 +1,6 @@
 // ui.js - small building blocks shared by all pages.
 
-import { METRIC_TERMS, lineage } from "./engine.js";
+import { METRIC_TERMS, lineage, lowerTerm } from "./engine.js";
 
 // Safe way to put text into HTML (stops titles with < or & from breaking the page)
 export function esc(text) {
@@ -113,13 +113,31 @@ const FORM_NAMES = { short_stories: "Short stories", general_nonfiction: "Genera
 // who a book was written for (books.json audience); adult books show nothing
 export const AUDIENCE_NAMES = { young_adult: "Young adult", middle_grade: "Middle grade", children: "Children's" };
 
-// A genre or trait in lowercase for use inside a sentence; "SF" stays in capitals ("hard SF")
-export const lowerTerm = s => String(s).toLowerCase().replace(/\bsf\b/g, "SF");
+export { lowerTerm };
 
 // "Dark academia, psychological fiction": terms as plain text, the first capitalised.
 // midSentence = true keeps the first one lowercase too ("mostly existentialist fiction, absurdism").
 export function plainList(items, midSentence = false) {
   return items.map((s, i) => (i || midSentence ? lowerTerm(s) : s)).join(", ");
+}
+// the same as html, with genre names as genreHtml writes them
+export const termsHtml = (items, midSentence = false) =>
+  items.map((s, i) => genreHtml(s, i || midSentence ? lowerTerm(s) : s)).join(", ");
+
+// A subject split into a fiction and a nonfiction genre (genres.json: halves) often has names like
+// "War fiction" / "War nonfiction". On pages that last word is smaller and dimmer (Iram, 25 Dec 2026);
+// names without it ("True crime") and genres that aren't half of a pair ("Science fiction") stay plain.
+// Browser tabs, aria-labels and link previews can't dim a word and use the name as it is.
+const HALF_NAMES = new Set();
+export function setHalves(genres) {   // data.js calls this once the genre tree is loaded
+  const halves = new Set((genres.halves || []).flat());
+  for (const n of genres.nodes) if (halves.has(n.id) && / (fiction|nonfiction)$/.test(n.name)) HALF_NAMES.add(n.name);
+}
+// text: the name as shown here, e.g. in lowercase
+export function genreHtml(name, text = name) {
+  if (!HALF_NAMES.has(name)) return esc(text);
+  const cut = text.lastIndexOf(" ");
+  return `${esc(text.slice(0, cut))} <span class="half">${esc(text.slice(cut + 1))}</span>`;
 }
 
 // Titles sort without leading punctuation or "The/A/An": 'Salem's Lot under S, The Road under R.
@@ -159,7 +177,7 @@ export const MINORS_LABEL = "Sexual abuse or sexual content involving minors";
 // is wrapped in <span class="inf">, shown smaller and dimmer than genres; traits and genres stay plain.
 const isInfluence = (book, term) => book.genreNames && !TRAIT_NAMES.has(term) && !book.genreNames.has(term);
 function termHtml(book, term, text = term) {
-  return isInfluence(book, term) ? `<span class="inf">${esc(text)}</span>` : esc(text);
+  return isInfluence(book, term) ? `<span class="inf">${genreHtml(term, text)}</span>` : genreHtml(term, text);
 }
 
 // A series' own genres, then its influences, for rows on series pages (like a book's ownGenreTerms):

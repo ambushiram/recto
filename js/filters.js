@@ -2,7 +2,7 @@
 // plain-text rows (Sort / Include / Exclude / Traits), genres counted "as a genre", "as an
 // influence" or either, and traits picked on a five-step scale, one level or a span.
 import { ALL_METRICS } from "./engine.js";
-import { esc, fold } from "./ui.js";
+import { esc, fold, genreHtml } from "./ui.js";
 import { groups, children, ancestors, currentId, isUnder } from "./genres.js";
 
 // Each trait's short name and the words at its two ends (the scale reads low → high).
@@ -162,7 +162,7 @@ export function filterBar(db, state, changed, box) {
   const branch = id => children(db, id).map(node).join("");
   const node = n => {
     const kids = children(db, n.id).length;
-    return `<li><div class="g-line"><button type="button" class="g-pick" data-id="${n.id}">${esc(n.name)}</button>${kids
+    return `<li><div class="g-line"><button type="button" class="g-pick" data-id="${n.id}">${genreHtml(n.name)}</button>${kids
       ? `<button type="button" class="g-open" tabindex="-1" data-id="${n.id}" aria-expanded="false" aria-label="Show the sub-genres of ${esc(n.name)} (${kids})">▸</button>` : ""}</div>${
       kids ? `<ul hidden>${branch(n.id)}</ul>` : ""}</li>`;
   };
@@ -173,10 +173,10 @@ export function filterBar(db, state, changed, box) {
     <div class="g-results" hidden></div>`;
   const gsearch = gpop.querySelector(".g-search"), gtree = gpop.querySelector(".g-tree"), gresults = gpop.querySelector(".g-results");
   // "Fiction › Romance and Comedy" for a genre with two places
-  const place = id => [SIDES[sideOf(db, id)], ...ancestors(db, id).map(n => n.name)].join(" › ");
+  const place = id => [SIDES[sideOf(db, id)], ...ancestors(db, id).map(n => genreHtml(n.name))].join(" › ");
   const path = id => {
     const second = db.genreById[id].parent2;
-    return place(id) + (second ? ` and ${[...ancestors(db, second).map(n => n.name), db.genreById[second].name].join(" › ")}` : "");
+    return place(id) + (second ? ` and ${[...ancestors(db, second), db.genreById[second]].map(n => genreHtml(n.name)).join(" › ")}` : "");
   };
   gsearch.addEventListener("input", () => {
     const q = fold(gsearch.value.trim());
@@ -184,8 +184,8 @@ export function filterBar(db, state, changed, box) {
     if (!q) return;
     const hits = db.genres.nodes.filter(n => fold(n.name).includes(q))
       .sort((a, b) => (fold(a.name).startsWith(q) ? 0 : 1) - (fold(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name));
-    gresults.innerHTML = hits.length ? hits.map(n => `<button type="button" class="g-pick" data-id="${n.id}">${esc(n.name)}${
-      ` <span class="g-path">in ${esc(path(n.id))}</span>`}</button>`).join("") : `<p class="g-none">No genre matches.</p>`;
+    gresults.innerHTML = hits.length ? hits.map(n => `<button type="button" class="g-pick" data-id="${n.id}">${genreHtml(n.name)}${
+      ` <span class="g-path">in ${path(n.id)}</span>`}</button>`).join("") : `<p class="g-none">No genre matches.</p>`;
   });
   gsearch.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); gresults.querySelector("button.g-pick")?.click(); } });
   // keyboard: Down/Up through the genres on screen, Right opens a genre or steps into it, Left folds it
@@ -309,7 +309,7 @@ export function filterBar(db, state, changed, box) {
 
   const genreChip = (r, i) => {
     const name = genreName(db, r.id);
-    return `<span class="f-chip">${esc(name)} <select class="how" data-i="${i}" aria-label="${esc(name)}: count it as">${GENRE_HOW.map(([v, text]) =>
+    return `<span class="f-chip"><span>${genreHtml(name)}</span> <select class="how" data-i="${i}" aria-label="${esc(name)}: count it as">${GENRE_HOW.map(([v, text]) =>
       `<option value="${v}"${v === r.how ? " selected" : ""}>${text}</option>`).join("")}</select><button type="button" class="x" data-i="${i}" aria-label="Remove ${esc(name)}">✕</button></span>`;
   };
   const draw = () => {

@@ -642,12 +642,16 @@ export function tasteSummary(db, liked) {
   }
   metrics = [...metrics].sort((a, b) => unusual(b) - unusual(a));
   const words = metrics.slice(0, 3).map(m => METRIC_WORDS[m.key][m.avg >= 50 ? "high" : "low"]);
-  const genreNames = genres.slice(0, 2).map(id => db.genreById[id].name.toLowerCase());
+  const genreNames = genres.slice(0, 2).map(id => lowerTerm(db.genreById[id].name));
   if (!words.length && !genreNames.length) return null;
   let sentence = words.length ? `${subject} ${listWords(words)}.` : "";
   if (genreNames.length) sentence += `${sentence ? " " : ""}They share ${listWords(genreNames)}.`;
   return sentence;
 }
+
+
+// A genre or trait in lowercase for use inside a sentence; abbreviations stay in capitals ("hard SF", "AI fiction")
+export const lowerTerm = s => String(s).toLowerCase().replace(/\b(sf|ai|lgbtq)\b/g, m => m.toUpperCase());
 
 
 // ---------- common ground ----------

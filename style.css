@@ -355,7 +355,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
     color-mix(in srgb, var(--cover-color) var(--tint), var(--bg));
   border-color: color-mix(in srgb, var(--cover-color) 45%, var(--line));
 }
-.band.tinted .info th, .band.tinted .muted { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
+.band.tinted .info th, .band.tinted .muted, .band.tinted .half { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .mob-title { display: none; }
 .info { border-collapse: collapse; margin-top: 10px; }
 .info th { text-align: right; vertical-align: top; color: var(--muted); font-weight: 400; padding: 3px 12px 3px 0; white-space: nowrap; }
@@ -372,7 +372,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   background: linear-gradient(to bottom, transparent 30%, var(--bg) 92%), var(--fav-gradient);
   border-color: transparent;
 }
-.profile-band.tinted .muted, .profile-band.tinted .lead { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
+.profile-band.tinted .muted, .profile-band.tinted .lead, .profile-band.tinted .half { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 :where(.band.tinted, .profile-band.tinted) a { color: var(--band-link); }   /* :where = no extra weight, so tiles keep their own colour */
 .band.tinted .report a { color: color-mix(in srgb, var(--fg) 75%, var(--cover-color)); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
@@ -844,6 +844,10 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .content-label { color: var(--fg); font-size: 12.5px; }
 td.content-label { font-size: inherit; }
 .inf { color: var(--muted-2); font-size: .92em; }   /* an influence among shared genres (ui.js termHtml) */
+/* "fiction" or "nonfiction" at the end of a genre that is half of a pair (ui.js genreHtml) */
+.half { color: var(--muted-2); font-size: max(.84em, 10.5px); font-weight: 400; }
+h1 .half { font-size: .64em; }
+
 
 /* footer: legal notice and privacy links */
 .site-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 14px 0 24px; font-size: 13px; color: var(--muted); }
