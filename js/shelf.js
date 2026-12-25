@@ -78,24 +78,6 @@ export function groupTraits(db, books) {
   return bookTraits(db, { metrics });
 }
 
-// "Start with" on author pages: the book that's easiest to get into, by prose, structure and abstraction.
-// Never a later volume of a series; from the side (fiction or nonfiction) the author mostly writes, and not a
-// children's book unless most of the author's are. Only for authors with 4 or more books. Where that gives an odd
-// answer, the book is picked by hand (data/author_notes.json; book.startHere, after data.js loadDetails).
-const EASE = ["prose_density", "structural_complexity", "abstraction"];
-export function startWith(db, books) {
-  if (books.length < 4) return null;
-  const picked = books.find(b => b.startHere);
-  if (picked) return picked;
-  const mostly = test => books.filter(test).length * 2 >= books.length;
-  const isFiction = b => b.side === "fiction", forChildren = b => b.audience === "children" || b.audience === "middle_grade";
-  const fiction = mostly(isFiction), children = mostly(forChildren);
-  const ease = b => EASE.reduce((sum, key) => sum + (b.metrics[key] ?? 50), 0);
-  return books.filter(b => (b.series_id == null || db.entryPoint[b.series_id] === b.id)
-      && isFiction(b) === fiction && (children || !forChildren(b)))
-    .sort((a, b) => ease(a) - ease(b) || a.year - b.year)[0] || null;
-}
-
 export const traitRows = traits => traits.map((t, i) => [i ? "" : "Traits",
   `<span class="trait" title="${esc(t.term)}"><span class="meter"><i style="width:${t.value}%"></i></span>${esc(t.term)}</span>`]);
 
