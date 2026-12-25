@@ -1,7 +1,7 @@
 // tour.js - the tour of the site (18 Dec 2026; notes/2026-12-18-tour.md, tests t37)
 // A first visit, on whatever page, gets a small offer at the bottom of the screen. The tour is 13 steps
-// across pages; each opens its page, outlines one part and explains it in a box fixed to the bottom
-// of the screen. Remembered in this browser: localStorage "recto-tour" once the offer is answered
+// across pages; each opens its page, darkens everything but one part (Iram, 25 Dec 2026) and explains
+// that part in a box fixed to the bottom of the screen. Remembered in this browser: localStorage "recto-tour" once the offer is answered
 // (never offered again) and "recto-tour-step" while a tour is running, so it carries on across pages
 // (local, not session storage: a link opened from a chat app can land in another tab; a step older
 // than 30 minutes counts as abandoned). "Tour" in the footer, the phone menu and Info starts it again.
@@ -50,8 +50,12 @@ const stepNow = () => {
 const setStep = n => store.set("localStorage", STEP, n ? JSON.stringify({ n, at: Date.now() }) : null);
 const pageUrl = page => new URL("../" + page, import.meta.url).href;
 
+let watch = null;   // keeps the lit part in place while the page around it changes
+
 function clear() {
-  document.querySelector(".tour")?.remove();
+  watch?.disconnect();
+  watch = null;
+  document.querySelectorAll(".tour, .tour-dim").forEach(el => el.remove());
   document.querySelectorAll(".tour-mark").forEach(el => el.classList.remove("tour-mark"));
   document.body.style.paddingBottom = "";
 }
@@ -68,6 +72,28 @@ function showBox(html, focus) {
   document.body.style.paddingBottom = box.offsetHeight + 24 + "px";
   if (focus) box.querySelector(".button")?.focus({ preventScroll: true });
   return box;
+}
+
+// Everything but the part a step explains goes dark: an empty frame laid over that part, whose shadow covers
+// the rest of the page. It scrolls with the page and lets clicks through. Until the page has drawn the part,
+// all of the page is dark.
+function light(selector) {
+  const dim = document.createElement("div");
+  dim.className = "tour-dim";
+  document.body.append(dim);
+  const place = () => {
+    const root = document.documentElement, rect = document.querySelector(selector)?.getBoundingClientRect();
+    dim.style.setProperty("--reach", root.scrollHeight + root.clientWidth + "px");
+    dim.classList.toggle("lit", !!rect);
+    if (!rect) return;
+    const gap = 6, left = Math.max(0, rect.left - gap), right = Math.min(root.clientWidth, rect.right + gap);
+    const top = Math.max(0, rect.top + scrollY - gap), bottom = Math.min(root.scrollHeight, rect.bottom + scrollY + gap);
+    Object.assign(dim.style, { left: left + scrollX + "px", top: top + "px", width: right - left + "px", height: bottom - top + "px" });
+  };
+  place();
+  watch = new ResizeObserver(place);
+  watch.observe(document.body);
+  return place;
 }
 
 function offer() {
@@ -91,7 +117,7 @@ function go(n) {
   else location.href = pageUrl(step.page);
 }
 
-// the box shows at once; the part is outlined and scrolled to as soon as the page has drawn it
+// the box shows at once; the part is lit and scrolled to as soon as the page has drawn it
 // (book and profile pages draw after their data loads), and again if the page redraws it
 async function showStep(n, focus) {
   const step = STEPS[n - 1], last = n === STEPS.length;
@@ -106,6 +132,7 @@ async function showStep(n, focus) {
     else if (which === "next") last ? endTour() : go(n + 1);
     else if (which === "end") endTour();
   });
+  const place = light(step.target);
   const header = document.querySelector(".top");
   const topRoom = () => (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 24;
   // while the page is still loading, the part can move (the footer, once a profile has drawn): scroll again,
@@ -124,6 +151,7 @@ async function showStep(n, focus) {
     } else if (target && i < 50 && !readerMoved && Math.abs(target.getBoundingClientRect().top - topRoom()) > 40) {
       scrollTo(target);   // at the end of the page this goes as far as it can
     }
+    place();
     await new Promise(r => setTimeout(r, 100));
   }
   for (const type of ["wheel", "touchstart", "keydown"]) removeEventListener(type, moved);
@@ -137,13 +165,15 @@ export function startTour() {
   go(1);
 }
 
-// on every page load: carry on a running tour, or offer it once
-export function resumeTour() {
+// on every page load: carry on a running tour, or offer it once. layout.js calls this twice: at once
+// (only to carry on), then when the closed-beta check has answered
+export function resumeTour(mayOffer = true) {
+  if (document.querySelector(".tour")) return;
   const n = stepNow();
   if (n >= 1 && n <= STEPS.length) {
     if (STEPS[n - 1].match.test(location.pathname)) showStep(n, true);
     else setStep(0);   // the reader went elsewhere: the tour ends quietly
     return;
   }
-  if (!store.get("localStorage", ANSWERED) && document.getElementById("header")?.dataset.page !== "mod") offer();
+  if (mayOffer && !store.get("localStorage", ANSWERED) && document.getElementById("header")?.dataset.page !== "mod") offer();
 }

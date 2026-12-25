@@ -100,7 +100,11 @@ export function renderHeader() {
   setUpAccount();
   // the closed beta (gate.js): visitors who aren't testers see a "closed beta" page instead; testers
   // get the welcome note once, then the tour offer (offered once, carried across pages)
-  startGate(current).then(async state => {
+  const gate = startGate(current);
+  // a running tour carries on at once in a browser that passed the last check, without waiting for the
+  // database's answer; if access turns out to be gone, the gate page hides it with the rest
+  if (document.documentElement.classList.contains("gate-open")) import("./tour.js").then(m => m.resumeTour(false)).catch(() => {});
+  gate.then(async state => {
     if (state !== "tester" && state !== "open") return;
     if (state === "tester") {
       document.querySelectorAll(".beta-foot").forEach(el => { el.hidden = false; });

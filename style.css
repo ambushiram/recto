@@ -18,6 +18,7 @@
   --tint-soft: 34%;
   --band-link: var(--link); /* links on that tinted panel */
   --muted-2: #869386;   /* influences under covers and in rows: a step dimmer than muted, still easy to read (t36) */
+  --dim: rgba(0, 0, 0, .65); /* the tour: over everything but the part it explains */
   --badge-bg: rgba(0, 0, 0, .82); /* Highest rated: the rating badge on a cover, the same in every theme */
   --badge-fg: #f2efe6;
   --badge-muted: #c9c4b6;
@@ -915,7 +916,8 @@ h1 .half { font-size: .64em; }
 .link-button.inline-link { font: inherit; color: var(--link); text-decoration: none; }
 .link-button.inline-link:hover { text-decoration: underline; }
 
-/* the tour of the site (tour.js): a box fixed to the bottom of the screen, the part it explains outlined in brass.
+/* the tour of the site (tour.js): a box fixed to the bottom of the screen, the part it explains outlined in brass
+   and the rest of the page darkened (.tour-dim is the frame around the part, its shadow the darkness).
    Under the phone menu (z-index 40+) so an open menu still covers it. */
 .tour {
   position: fixed; right: 16px; bottom: 16px; z-index: 35; width: min(400px, calc(100vw - 32px));
@@ -926,7 +928,8 @@ h1 .half { font-size: .64em; }
 .tour-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tour-bar .button { padding: 6px 14px; }
 .tour-count { color: var(--muted); font-size: 12px; margin-right: auto; }
-.tour-mark { outline: 2px solid var(--link); outline-offset: 4px; }
+.tour-dim { position: absolute; top: 0; left: 0; z-index: 34; pointer-events: none; box-shadow: 0 0 0 var(--reach, 100vmax) var(--dim); }
+.tour-dim.lit { outline: 2px solid var(--link); outline-offset: -2px; }
 @media (max-width: 760px) {
   .tour { left: 8px; right: 8px; bottom: 8px; width: auto; }
 }
