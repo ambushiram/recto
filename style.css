@@ -549,7 +549,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .stars-hit { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); }
 .stars-hit button { background: none; border: 0; padding: 0; cursor: pointer; }
 .stars-hit button:focus-visible { outline: 1px solid var(--link); }
-.stars-label { margin: 0 8px; font-size: 13px; color: var(--muted); }
+.stars-label { display: inline-block; min-width: 20px; margin: 0 8px; font-size: 13px; color: var(--muted); }   /* room kept for "4.5", so nothing moves while the pointer is over the stars */
 .stars.small { font-size: 13px; letter-spacing: 0; }
 .stars.small :is(.stars-base, .stars-fill) { -webkit-text-stroke-width: .7px; }
 .link-button { background: none; border: 0; padding: 0; font: 12px var(--ui); color: var(--muted); text-decoration: underline; cursor: pointer; }
