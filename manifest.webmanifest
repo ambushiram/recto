@@ -1,7 +1,7 @@
 {
   "name": "incunable",
   "short_name": "incunable",
-  "description": "Books, reading profiles and recommendations.",
+  "description": "Books sorted by genre and by how they read, with recommendations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

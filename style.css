@@ -222,7 +222,6 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
   padding: 3px 5px; text-align: right; line-height: 1.2; font-size: 12px; }
 .chart-badge b { display: block; font-weight: 700; }
 .chart-badge .n { display: block; color: var(--badge-muted); font-size: 11px; }
-.layout-pick button[aria-pressed="false"] { color: var(--muted); }
 @media (max-width: 760px) { .book-list { grid-template-columns: minmax(0, 1fr); } }
 
 /* Settings: account and privacy on the left, password and leaving on the right */
@@ -731,7 +730,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .quiz .q { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .q-text { font-weight: 700; font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font: 13px var(--ui); background: none; color: var(--fg); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.chip { font: 13px var(--ui); background: none; color: var(--fg); border: 1px solid var(--line); padding: 5px 11px; cursor: pointer; }
 .chip:hover { border-color: var(--link); }
 .chip[aria-pressed="true"] { background: var(--link); color: var(--bg); border-color: var(--link); font-weight: 700; }
 .quiz-reset { justify-self: start; font-size: 12.5px; }
@@ -805,9 +804,8 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
   .trait-line .t-end:not(.l) { grid-area: h; }
   .trait-line button.box { width: 24px; height: 20px; }
 }
-.count-row { display: flex; align-items: baseline; gap: 16px; margin: 4px 0 12px; }
+.count-row { display: flex; align-items: center; gap: 16px; margin: 4px 0 12px; }
 .count-row .browse-count { margin: 0; }
-.count-row #random { font-size: 13px; }
 .browse-count { font-size: 13px; margin: 4px 0 12px; }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 26px 0 6px; }
 .pager:empty { display: none; }
@@ -961,3 +959,33 @@ a.button.plain:hover { color: var(--fg); }
 .invite-rows td, .invite-rows th { padding: 5px 12px 5px 0; text-align: left; font-size: 13.5px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
 .invite-rows th { color: var(--muted); font-weight: 400; }
 .invite-rows code { font: 700 13.5px var(--ui); letter-spacing: .03em; }
+
+/* ---------- look and wording review (25 Dec 2026; reference/pages.md) ---------- */
+:root { accent-color: var(--link); }
+.count-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.pair.small button { font-size: 12px; font-weight: 400; padding: 4px 12px; }
+.view-pick { --pair-line: var(--line); }
+.view-pick button { color: var(--muted); }
+.view-pick button[aria-pressed="true"] { background: var(--panel-2); color: var(--link); }
+#report-page { text-align: right; margin: 8px 0 0; }
+h2 .view-pick { margin-bottom: 2px; }
+.missing { font-size: 13px; margin: 0; }
+.rev .by { font-size: 12.5px; }
+.qr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.qr-row .muted { display: block; }
+.two-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.info-page { display: grid; grid-template-columns: 170px minmax(0, 680px); gap: 40px; align-items: start; }
+.info-page .toc { position: sticky; top: 76px; font-size: 13.5px; }
+.info-page .toc a { display: block; padding: 4px 0; color: var(--muted); }
+.info-page .toc a:hover { color: var(--fg); }
+.info-page .prose h2 { margin-top: 24px; scroll-margin-top: 72px; }
+.info-page .prose h2:first-child { margin-top: 0; }
+.info-page dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+.info-page dt { color: var(--muted); }
+.info-page dd { margin: 0; }
+@media (max-width: 760px) {
+  .two-cols, .qr-list { grid-template-columns: minmax(0, 1fr); }
+  .info-page { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .info-page .toc { position: static; columns: 2; }
+  .group .t + .muted { display: block; font-size: 12.5px; }
+}

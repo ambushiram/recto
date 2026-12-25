@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
-  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta name="description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:site_name" content="incunable">
   <meta property="og:title" content="incunable">
-  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,36 +20,36 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Genres · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=009279c8">
+  <link rel="stylesheet" href="style.css?v=03324c3f">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
-      "./js/config.js": "./js/config.js?v=a3290110",
+      "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=c40a0897",
+      "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=88401cac",
+      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
       "./js/mydata.js": "./js/mydata.js?v=87dbb486",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
-      "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
-      "./js/start.js": "./js/start.js?v=14c485a7",
+      "./js/shelf.js": "./js/shelf.js?v=3425abf4",
+      "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=a9704b10",
+      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/ui.js": "./js/ui.js?v=3f59e9fd",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,16 +65,16 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
+  <link rel="modulepreload" href="./js/layout.js?v=36662fed">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
   <link rel="modulepreload" href="./js/genres.js?v=63d443c5">
-  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
+  <link rel="modulepreload" href="./js/ui.js?v=3f59e9fd">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
-  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
+  <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="modulepreload" href="./js/config.js?v=a737eef1">
   <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
@@ -108,9 +108,8 @@ try {
   await loadExtra(db, "genre_descriptions");
   const counts = mainCounts(db), count = id => counts[id] || 0;
   const books = n => `${n.toLocaleString("en")} ${n === 1 ? "book" : "books"}`;
-  // "4 sub-genres, 18 in all" when the sub-genres have their own
-  const subs = id => { const n = children(db, id).length, all = below(db, id).length;
-    return `${n} ${n === 1 ? "sub-genre" : "sub-genres"}${all > n ? `, ${all} in all` : ""}`; };
+  // every sub-genre the arrow opens, at any depth
+  const subs = id => { const n = below(db, id).length; return `${n} ${n === 1 ? "sub-genre" : "sub-genres"}`; };
 
   // sub-genres as a nested list, A-Z at every level
   const branch = id => {
@@ -137,7 +136,7 @@ try {
 
   const { fiction, nonfiction } = groups(db);
   document.getElementById("count").textContent =
-    `${db.genres.nodes.length} genres. Counts leave out influences; the arrow shows sub-genres.`;
+    `${db.genres.nodes.length} genres. The arrow opens a genre's sub-genres.`;
   box.innerHTML = `
     <div class="two">
       <section><h2>Fiction</h2>${fiction.map(group).join("")}</section>

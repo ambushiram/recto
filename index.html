@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
-  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta name="description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:site_name" content="incunable">
   <meta property="og:title" content="incunable">
-  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,36 +20,36 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=009279c8">
+  <link rel="stylesheet" href="style.css?v=03324c3f">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
-      "./js/config.js": "./js/config.js?v=a3290110",
+      "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=c40a0897",
+      "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=88401cac",
+      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
       "./js/mydata.js": "./js/mydata.js?v=87dbb486",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
-      "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
-      "./js/start.js": "./js/start.js?v=14c485a7",
+      "./js/shelf.js": "./js/shelf.js?v=3425abf4",
+      "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=a9704b10",
+      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/ui.js": "./js/ui.js?v=3f59e9fd",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,15 +65,15 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
+  <link rel="modulepreload" href="./js/layout.js?v=36662fed">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
   <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
-  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
-  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
+  <link rel="modulepreload" href="./js/ui.js?v=3f59e9fd">
+  <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="modulepreload" href="./js/config.js?v=a737eef1">
   <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
@@ -91,8 +91,8 @@
     <div class="wall" id="wall" aria-hidden="true"></div>
     <div class="hero-text">
       <h1>Welcome to incunable</h1>
-      <p id="book-count">Books, each with a reading profile.</p>
-      <p class="hero-links"><a href="browse.html">Books</a> · <a href="recommend.html">Recommendations</a> · <a href="lists.html">Lists</a> · New to reading? <a href="start.html">Start here</a></p>
+      <p id="book-count">Books, sorted by genre and by how they read.</p>
+      <p class="hero-links"><a href="browse.html">Books</a> · <a href="recommend.html">Recommendations</a> · <a href="lists.html">Lists</a> · <a href="start.html">New to reading</a></p>
     </div>
   </section>
   <div class="home-cols">
@@ -127,7 +127,7 @@ function strongestTraits(book) {
 
 try {
   const db = await loadData();
-  document.getElementById("book-count").textContent = `${db.books.length.toLocaleString("en")} books, each with a reading profile.`;
+  document.getElementById("book-count").textContent = `${db.books.length.toLocaleString("en")} books, sorted by genre and by how they read.`;
 
   const withCovers = dailyMix(db.books, "home").slice(0, 32);
   document.getElementById("wall").innerHTML = withCovers.map(smallCover).join("");
@@ -137,13 +137,14 @@ try {
     <article class="rev">
       <a href="${bookUrl(book)}">${smallCover(book)}</a>
       <div>
-        <div class="rev-title"><a href="${bookUrl(book)}"><b>${esc(book.title)}</b></a> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span> <span class="by">— ${esc(reviewer)}</span></div>
+        <div class="rev-title"><a href="${bookUrl(book)}"><b>${esc(book.title)}</b></a> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span></div>
         <div class="why">${termsHtml(book.primary.map(id => db.genreById[id].name))} · <b>${esc(plainList(strongestTraits(book), true))}</b></div>
         <p>${esc(text)}</p>
+        <div class="by">by ${esc(reviewer)}</div>
       </div>
     </article>`;
   const featured = document.getElementById("featured");
-  featured.innerHTML = db.featured.map(({ book, reviewer, review }) => reviewCard(book, reviewer, review)).join("");
+  featured.innerHTML = db.featured.slice(0, 4).map(({ book, reviewer, review }) => reviewCard(book, reviewer, review)).join("");
 
   // once readers have written five well-received reviews, show those instead of the examples
   // (loaded separately, so the page works without the account server, and once the first screen is there)
@@ -155,7 +156,7 @@ try {
     document.getElementById("reviews-heading").textContent = "Recent reviews";
   }).catch(error => console.warn("Recent reviews not available:", error));
 
-  document.getElementById("home-lists").innerHTML = dailyMix(db.lists, "home").slice(0, 2).map(list => `
+  document.getElementById("home-lists").innerHTML = dailyMix(db.lists, "home").slice(0, 3).map(list => `
     <a class="listcard" href="list.html?id=${list.id}">
       <div class="covers">${list.books.slice(0, 5).map(smallCover).join("")}</div>
       <b>${esc(list.title)}</b>

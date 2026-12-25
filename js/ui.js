@@ -294,3 +294,16 @@ export function showError(container, error) {
     ? "Couldn't reach the server. Check your connection and reload the page." : `Something went wrong: ${esc(error.message)}`}</p>`;
   console.error(error);
 }
+
+// The page numbers under Books and Series
+// 1 2 3 … 9 10 11 … 21, with the current page highlighted
+export function pagerHtml(current, total) {
+  const nums = [...new Set([1, 2, current - 1, current, current + 1, total - 1, total])]
+    .filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+  let html = `<button class="pg" data-p="${current - 1}" ${current === 1 ? "disabled" : ""}>‹ Previous</button>`;
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] > 1) html += `<span class="gap">…</span>`;
+    html += `<button class="pg${n === current ? " on" : ""}" data-p="${n}" ${n === current ? 'aria-current="page"' : ""}>${n}</button>`;
+  });
+  return html + `<button class="pg" data-p="${current + 1}" ${current === total ? "disabled" : ""}>Next ›</button>`;
+}

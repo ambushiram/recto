@@ -14,10 +14,12 @@ export const REASONS = {
   comment: ["Spam", "Offensive or hateful", "Spoilers without a warning", "Other"],
   profile: ["Offensive username", "Spam account", "Other"],
   book:    ["Wrong cover", "Wrong details or description", "Duplicate book", "Other"],
+  series:  ["Wrong or missing volumes", "Wrong order", "Wrong details or description", "Other"],
+  author:  ["Wrong or missing books", "Wrong name or details", "Two authors on one page", "Other"],
   list:    ["Spam", "Offensive or hateful", "Offensive title or description", "Other"],
   list_comment: ["Spam", "Offensive or hateful", "Spoilers", "Other"],
 };
-const WHAT = { review: "review", comment: "comment", profile: "profile", book: "book page", list: "list", list_comment: "comment" };
+const WHAT = { review: "review", comment: "comment", profile: "profile", book: "book page", series: "series page", author: "author page", list: "list", list_comment: "comment" };
 // what each reportable thing is stored in (for loading and hiding)
 const TABLE = { review: "reviews", comment: "comments", list: "reader_lists", list_comment: "list_comments" };
 
@@ -28,6 +30,7 @@ export async function fileReport(type, id, reason, note) {
     reporter: me.id, target_type: type, target_id: String(id), reason, note: note.trim() || null,
   });
   if (error) {
+    if (error.code === "23514" && (type === "series" || type === "author")) throw new Error("Reports about series and authors can't be sent yet. Please try again in a few days.");
     if (/row-level security|violates/i.test(error.message)) throw new Error("You've sent a lot of reports today. Try again tomorrow.");
     throw error;
   }

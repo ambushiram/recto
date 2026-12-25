@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
-  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta name="description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:site_name" content="incunable">
   <meta property="og:title" content="incunable">
-  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,36 +20,36 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Info · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=009279c8">
+  <link rel="stylesheet" href="style.css?v=03324c3f">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
-      "./js/config.js": "./js/config.js?v=a3290110",
+      "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=c40a0897",
+      "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=88401cac",
+      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
       "./js/mydata.js": "./js/mydata.js?v=87dbb486",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
-      "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
-      "./js/start.js": "./js/start.js?v=14c485a7",
+      "./js/shelf.js": "./js/shelf.js?v=3425abf4",
+      "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=a9704b10",
+      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/ui.js": "./js/ui.js?v=3f59e9fd",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,62 +65,81 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
+  <link rel="modulepreload" href="./js/layout.js?v=36662fed">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
-  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
+  <link rel="modulepreload" href="./js/ui.js?v=3f59e9fd">
   <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
-  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
+  <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="modulepreload" href="./js/config.js?v=a737eef1">
   <!-- /preload -->
 </head>
 <body>
 <div id="header" data-page="info"></div>
 <div class="page">
 <main id="main">
+  <h1>Info</h1>
+  <div class="info-page">
+  <nav class="toc" aria-label="On this page"><a href="#about">What incunable is</a><a href="#reading-a-page">Genres, influences, traits</a><a href="#recommendations">Recommendations</a><a href="#how-to-rate">Ratings</a><a href="#reviews">Reviews and comments</a><a href="#rules">Rules</a><a href="#content">What's in the catalogue</a><a href="#plans">Plans</a></nav>
   <article class="prose">
-    <h1>Info</h1>
-    <h2>What incunable is</h2>
-    <p>incunable is an alternative to the larger, more established book sites. Its focus is on complex, deep and thought-provoking books rather than on whatever is currently most popular. Many of its features are meant to help books that are less popular, but still great, find readers.</p>
-    <p>The community it aims for will most likely be small, but dedicated, mature and respectful. The rules below exist to keep it that way.</p>
-    <p>New here? The <button type="button" class="link-button inline-link" data-tour-start>tour of the site</button> goes through each part of the site in about 5 minutes.</p>
+    <h2 id="about">What incunable is</h2>
+    <p>incunable is a site for finding books. It focuses on complex, deep and thought-provoking books rather than on what is most popular now, and much of it is built to help good books that few people know find readers.</p>
+    <p>New here? The <button type="button" class="link-button inline-link" data-tour-start>tour of the site</button> takes about 5 minutes. If you're new to reading altogether, <a href="start.html">New to reading</a> has books that are easy to get into.</p>
 
-    <h2>How recommendations work</h2>
-    <p>Every book has a reading profile, which describes things like its pace, tone and density, and a place in a tree of genres. When you enter books you liked, incunable groups them by taste, finds books that match each group and shows what each suggestion has in common with your picks. If your picks have little in common, it says so and suggests books for each group separately.</p>
-    <p>Once you've rated 5 books, the Recommend page also suggests books from your own ratings. Once you've rated 20 books, your profile also lists readers whose taste is close to yours, which only you can see (you can switch this off in Settings).</p>
-    <p>The reading profiles and genres are currently generated from a fixed set of criteria. A later version will let readers vote on them, so they reflect the community over time.</p>
+    <h2 id="reading-a-page">Genres, influences and traits</h2>
+    <p>Every book is described in three ways:</p>
+    <dl>
+      <dt>Genres</dt><dd>What the book is. A book can have several.</dd>
+      <dt>Influences</dt><dd>Genres it borrows from without belonging to them, such as a war novel with a romance in it.</dd>
+      <dt>Traits</dt><dd>How it reads: pace, prose, tone, structure and so on. A book's page shows the traits that set it apart most from the rest of the catalogue.</dd>
+    </dl>
+    <p>For now, genres and traits follow a fixed set of criteria, which is only a starting point: some will be off. "Report an error" on a book, series or author page sends a correction. In a later version readers will vote on them.</p>
 
-    <h2>Content</h2>
-    <p>incunable doesn't include works whose only purpose is sexual arousal. Works with sexual content are included when there's more to them (story, characters, ideas), and those with explicit sexual content are labelled "Explicit sex" (under Content notes on their page). Some books contain sexual abuse or sexual content involving minors as part of a larger story. They can be included, with a content note on their page. Works where presenting minors sexually is a main purpose or part of the appeal aren't included, and neither are sexual images of minors. Suggested books follow the same rule.</p>
+    <h2 id="recommendations">Recommendations</h2>
+    <p><a href="recommend.html">Recommend</a> compares genres and traits. Give it a few books you liked and it finds books that share something with them, and says what. If your picks have little in common, it says so and suggests books for each kind separately.</p>
+    <ul>
+      <li>After 5 ratings, it also suggests books from your own ratings.</li>
+      <li>After 20 ratings, your profile lists readers with similar taste. Only you see that list, and you can switch it off in Settings.</li>
+    </ul>
 
-    <h2>Rules</h2>
-    <p>For reviews, comments, lists and profiles:</p>
+    <h2 id="how-to-rate">Ratings</h2>
+    <p>Rate a book against everything you've read. Most should land around 3 to 3.5 stars, with the lowest ratings for the worst books you've read and the highest for the best.</p>
+    <p>A book shows its score once it has 5 ratings. An account that gives nearly every book the same rating will eventually count for less.</p>
+
+    <h2 id="reviews">Reviews and comments</h2>
+    <p>Reviews are for writing you have put some thought into: what the book does, how well and why you think so. Short reactions, plot summaries and jokes belong in Comments, and a review like that may be hidden. Comments can be anything about the book, within the rules below.</p>
+
+    <h2 id="rules">Rules</h2>
+    <p>These apply to reviews, comments, lists and profiles.</p>
     <ul>
       <li>Disagree with opinions as much as you like, but don't attack the people who hold them.</li>
-      <li>No harassment, slurs, spam or coordinated attacks on other users.</li>
-      <li>Reviews should be about the book, not about the author's personal life, its fans or its adaptations.</li>
-      <li>Mark spoilers.</li>
+      <li>No harassment, spam or coordinated attacks.</li>
+      <li>No slurs. Text with a slur in it can't be posted, usernames included.</li>
       <li>No sexual content involving minors.</li>
-      <li>Use one account per person. Don't rate books you haven't read, and don't coordinate ratings with others.</li>
+      <li>Write about the book, not the author's personal life, its fans or its adaptations.</li>
+      <li>Mark spoilers.</li>
+      <li>One account per person. Don't rate books you haven't read, and don't coordinate ratings.</li>
     </ul>
-    <p>Reviews are for considered writing about the book: what it does, how well and why you think so. A short reaction, a plot summary or a joke belongs in Comments, and a review like that may be hidden. Comments can be anything about the book, within the rules above.</p>
-    <p>Text with a slur in it can't be posted anywhere on incunable, usernames included.</p>
-    <p>Breaking these rules can lead to removed content, warnings, a temporary suspension and, for serious or repeated cases, a permanent ban. To point out a review, comment, list or profile that breaks them, use its Report link.</p>
+    <p>To point out something that breaks a rule, use its Report link. It can be removed, and its writer warned, suspended or, for serious or repeated cases, banned.</p>
 
-    <h2 id="how-to-rate">How to rate</h2>
-    <p>Rate against everything you've read: your lowest ratings for the worst books you've read and your highest for the best. Most books should land somewhere in between, around 3 to 3.5 stars. If almost everything gets 5 stars, your ratings can't tell books apart, for you or for others.</p>
-    <p>Ratings that clearly don't follow this, such as an account that gives nearly every book the same rating, will eventually count for less in each book's score.</p>
+    <h2 id="content">What's in the catalogue</h2>
+    <p>Books that are acclaimed, respected or discussed, in any genre. If one is missing, <a href="suggest.html">suggest it</a>. Suggested books follow the same rules.</p>
+    <ul>
+      <li>Works whose only purpose is sexual arousal aren't included.</li>
+      <li>Works with sexual content are included when there's more to them (story, characters, ideas). Explicit ones say "Explicit sex" under Content notes on their page.</li>
+      <li>Books in which sexual abuse of minors, or sexual content involving them, is part of a larger story can be included, with a content note. Works where presenting minors sexually is a main purpose or part of the appeal aren't, and neither are sexual images of minors.</li>
+    </ul>
 
     <h2 id="plans">Plans</h2>
-    <p>Plans further out are more likely to change.</p>
-    <ul>
-      <li><b>Version 1</b>: books with reading profiles, recommendations, browsing, lists, series, author and genre pages</li>
-      <li><b>Version 2 (current)</b>: about 2,500 books, accounts, ratings, reviews, comments, profiles, recommendations from your ratings, charts, readers like you, reader-made lists, importing ratings, suggestions and moderation; later voting on genres and reading profiles</li>
-      <li><b>Version 3</b>: other kinds of reading, such as manga, light novels and visual novels, if readers want them</li>
-    </ul>
+    <dl>
+      <dt>Now</dt><dd>Version 2: accounts, ratings, reviews, lists and recommendations from your ratings</dd>
+      <dt>Next</dt><dd>Voting on genres and traits</dd>
+      <dt>Later</dt><dd>Version 3: other kinds of reading, such as manga, light novels and visual novels, if readers want them</dd>
+    </dl>
   </article>
+  </div>
 </main>
 </div>
 <script type="module">

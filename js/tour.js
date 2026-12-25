@@ -46,7 +46,7 @@ const STEPS = [
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: "#profile-band",
     text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts. Once you've rated 20 books, yours also shows you readers with similar taste." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: ".site-foot",
-    text: `That's the tour. With an account (<a href="account.html?mode=signup">create one</a>) you can also import ratings from another site, in Settings. If a book is missing, send it with Suggest, in the menu. Down here you can switch colours or take the tour again.` },
+    text: `That's the tour. With an account (<a href="account.html?mode=signup">create one</a>) you can also import ratings from another site, in Settings. If a book is missing, send it with Suggest a book, down here. You can also switch colours or take the tour again.` },
 ];
 
 const store = {

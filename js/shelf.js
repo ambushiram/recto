@@ -4,6 +4,7 @@
 import { esc, cover, bookUrl, formatYear, formatForm, genreUrl, genreHtml } from "./ui.js";
 import { lineage, bookTraits, ALL_METRICS } from "./engine.js";
 import { mayBeSignedIn, readPublic } from "./session.js";
+import { REPORT_FORM_LINK } from "./config.js";
 
 // ---------- List or Grid ----------
 
@@ -13,8 +14,8 @@ let layout = "list";
 try { if (localStorage.getItem(KEY) === "grid") layout = "grid"; } catch { /* storage switched off: list */ }
 export const isGrid = () => layout === "grid";
 
-export const layoutSwitch = () => `<span class="side layout-pick">${["list", "grid"].map(l =>
-  `<button type="button" class="f-link" data-layout="${l}" aria-pressed="${l === layout}">${l === "list" ? "List" : "Grid"}</button>`).join(" · ")}</span>`;
+export const layoutSwitch = () => `<span class="pair small view-pick" role="group" aria-label="Layout">${["list", "grid"].map(l =>
+  `<button type="button" data-layout="${l}" aria-pressed="${l === layout}">${l === "list" ? "List" : "Grid"}</button>`).join("")}</span>`;
 
 // draw() is called after every change
 export function watchLayout(box, draw) {
@@ -95,6 +96,20 @@ export function panelGrid(facts, side) {
     cells.push(cell(`sk${cls}`, i + 1, facts.length + 1 + i, k), cell(`sv${cls}`, i + 1, facts.length + 1 + i, v));
   }
   return `<div class="bk-grid">${cells.join("")}</div>`;
+}
+
+// ---------- Report an error ----------
+
+// Under the panel, as on book pages: signed-in readers get incunable's own report box, everyone else the
+// Google Form with the page's name filled in. type: "series" or "author"
+export const reportLink = name => REPORT_FORM_LINK || mayBeSignedIn()
+  ? `<p class="report" id="report-page"><a href="${esc(REPORT_FORM_LINK.replace("=BOOK", "=" + encodeURIComponent(name)))}" target="_blank" rel="noopener">Report an error</a></p>` : "";
+export function watchReport(type, id, name) {
+  document.querySelector("#report-page a")?.addEventListener("click", event => {
+    if (!mayBeSignedIn()) return;
+    event.preventDefault();
+    import("./moderation.js").then(M => M.openReport(type, id, name));
+  });
 }
 
 // ---------- ratings and what you've read ----------

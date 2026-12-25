@@ -11,13 +11,12 @@ import { openAhead, shown } from "./ahead.js";
 
 const PAGES = [
   ["index.html", "Home", "home"],
-  ["start.html", "Start here", "start"],
   ["browse.html", "Books", "browse"],
   ["series-all.html", "Series", "series"],
   ["genres.html", "Genres", "genres"],
   ["lists.html", "Lists", "lists"],
   ["recommend.html", "Recommend", "recommend"],
-  ["suggest.html", "Suggest", "suggest"],
+  ["start.html", "New to reading", "start"],
   ["info.html", "Info", "info"],
 ];
 
@@ -81,6 +80,7 @@ export function renderHeader() {
     <nav class="drawer" id="drawer" aria-label="Menu" hidden>
       <div class="drawer-head"><a class="wordmark" href="index.html">incunable</a><button id="menu-close" aria-label="Close menu">×</button></div>
       ${links("item")}
+      <a class="item" href="suggest.html"${current === "suggest" ? ' aria-current="page"' : ""}>${icon("suggest")}Suggest a book</a>
       <a class="item" id="account-link-menu" href="account.html">${icon("account")}<span class="label">Sign in</span></a>
       <button type="button" class="drawer-tour plain-link" data-tour-start>Tour of the site</button>
       ${themePicker()}
@@ -88,7 +88,7 @@ export function renderHeader() {
 
   // footer with the legal pages, on every page
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="site-foot"><div class="page"><a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <span class="tour-foot"><button type="button" class="plain-link" data-tour-start>Tour</button> · </span><span class="beta-foot" hidden><button type="button" class="plain-link" data-beta-info>Closed beta</button> · </span>${themePicker()}</div></footer>`);
+    <footer class="site-foot"><div class="page"><a href="suggest.html">Suggest a book</a> · <a href="impressum.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <span class="tour-foot"><button type="button" class="plain-link" data-tour-start>Tour</button> · </span><span class="beta-foot" hidden><button type="button" class="plain-link" data-beta-info>Closed beta</button> · </span>${themePicker()}</div></footer>`);
 
   document.addEventListener("click", event => {
     const pick = event.target.closest("[data-theme-pick]");

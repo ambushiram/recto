@@ -93,7 +93,7 @@ export function welcomeText() {
     <ul>
       <li>Use it as you normally would: rate books you've read, write reviews and comments, make lists and pick your favourites. You can bring your ratings from another site in Settings &gt; Your data.</li>
       <li>Try to break it: unusual searches, long reviews, odd filters, your phone and other browsers.</li>
-      <li>Tell me about anything that doesn't work or doesn't make sense, however small. Missing books can be sent with Suggest.</li>
+      <li>Tell me about anything that doesn't work or doesn't make sense, however small. Missing books can be sent with Suggest a book, at the bottom of every page.</li>
     </ul>
     ${discord}
     <p>Things may still change or break. Please keep your invite code to yourself; if someone you know would like to join, ask me.</p>`;

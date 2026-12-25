@@ -1,4 +1,4 @@
-// start.js - the Start here page: a hand-picked pool of acclaimed but approachable books,
+// start.js - the New to reading page: a hand-picked pool of acclaimed but approachable books,
 // and a short optional quiz that picks from it. The pool lives in data/start.json.
 
 import { dataUrl } from "./data.js";
@@ -15,7 +15,7 @@ export function loadStartFile() {
 
 export async function loadStart(db) {
   const start = await loadStartFile();
-  if (!start) { file = null; throw new Error("Couldn't load the Start here books."); }
+  if (!start) { file = null; throw new Error("Couldn't load these books."); }
   TAG_CACHE.db = db;
   // the site's copy brings the books' taglines (scripts/common.py site_start)
   for (const [slug, tagline] of Object.entries(start.taglines || {})) if (db.bySlug[slug]) db.bySlug[slug].tagline = tagline;

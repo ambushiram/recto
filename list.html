@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#12201a">
   <script>/* colour theme chosen in the footer (layout.js), applied before anything is drawn */try{var t=localStorage.getItem("recto-theme");if(t==="light"||t==="black"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="light"?"#f2f5f0":"#0f0f0f"}}catch(e){}</script>
-  <meta name="description" content="Books, reading profiles and recommendations.">
+  <meta name="description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:site_name" content="incunable">
   <meta property="og:title" content="incunable">
-  <meta property="og:description" content="Books, reading profiles and recommendations.">
+  <meta property="og:description" content="Books sorted by genre and by how they read, with recommendations.">
   <meta property="og:url" content="https://ambushiram.github.io/recto/">
   <meta property="og:image" content="https://ambushiram.github.io/recto/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,36 +20,36 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=009279c8">
+  <link rel="stylesheet" href="style.css?v=03324c3f">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
-      "./js/config.js": "./js/config.js?v=a3290110",
+      "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=ee7c2401",
       "./js/engine.js": "./js/engine.js?v=f153ea47",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
-      "./js/gate.js": "./js/gate.js?v=c35e7e7e",
+      "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=9929da5e",
-      "./js/layout.js": "./js/layout.js?v=c40a0897",
+      "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=88401cac",
+      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
       "./js/mydata.js": "./js/mydata.js?v=87dbb486",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
-      "./js/shelf.js": "./js/shelf.js?v=b6919cd8",
-      "./js/start.js": "./js/start.js?v=14c485a7",
+      "./js/shelf.js": "./js/shelf.js?v=3425abf4",
+      "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=08a83d5e",
-      "./js/ui.js": "./js/ui.js?v=a9704b10",
+      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/ui.js": "./js/ui.js?v=3f59e9fd",
       "./data/books.json": "./data/books.json?v=9f76f35b",
       "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
       "./data/covers.json": "./data/covers.json?v=928f0ee9",
@@ -65,15 +65,15 @@
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
-  <link rel="modulepreload" href="./js/layout.js?v=c40a0897">
+  <link rel="modulepreload" href="./js/layout.js?v=36662fed">
   <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
-  <link rel="modulepreload" href="./js/ui.js?v=a9704b10">
+  <link rel="modulepreload" href="./js/ui.js?v=3f59e9fd">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/engine.js?v=f153ea47">
-  <link rel="modulepreload" href="./js/gate.js?v=c35e7e7e">
+  <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <link rel="modulepreload" href="./js/config.js?v=a3290110">
+  <link rel="modulepreload" href="./js/config.js?v=a737eef1">
   <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
@@ -94,10 +94,9 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, loadDetails, param } from "./js/data.js";
-import { esc, smallCover, warmCovers, bookUrl, formatYear, showError, NotFound, showShareAddress, searchItems } from "./js/ui.js";
+import { esc, smallCover, warmCovers, bookUrl, formatDate, formatYear, showError, NotFound, showShareAddress, searchItems } from "./js/ui.js";
 
 const box = document.getElementById("list");
-const when = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const bookLine = (book, note, tools = "") => `
   <li${tools ? ` data-book="${book.id}"` : ""}><a class="row" href="${bookUrl(book)}">
     ${smallCover(book)}
@@ -123,7 +122,7 @@ try {
       <p class="muted" style="margin:0"><a href="lists.html">Lists</a> › incunable lists</p>
       <h1>${esc(list.title)}</h1>
       <p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>
-      <ol class="ranked list-books" style="max-width:820px">${list.books.map(b => bookLine(b, "")).join("")}</ol>`;
+      <ol class="ranked list-books two-cols">${list.books.map(b => bookLine(b, "")).join("")}</ol>`;
   }
 } catch (error) {
   showError(box, error);
@@ -177,7 +176,7 @@ async function readerList(db, id) {
           <p><button class="button" type="submit">Save</button> <span class="out" id="meta-out"></span></p></form>`
         : `<h1>${esc(list.title)}</h1>${list.description ? `<p class="list-desc">${esc(list.description)}</p>` : ""}`}
       <p class="muted list-by">by <a href="profile.html?u=${encodeURIComponent(list.username)}">${esc(list.username)}</a> ·
-        ${books.length} ${books.length === 1 ? "book" : "books"} · updated ${when(list.updated_at)}${list.hidden ? ` · <span class="tag-hidden">Hidden</span>` : ""}</p>
+        ${books.length} ${books.length === 1 ? "book" : "books"} · updated ${formatDate(list.updated_at)}${list.hidden ? ` · <span class="tag-hidden">Hidden</span>` : ""}</p>
       <p class="list-actions">
         ${own ? `<button class="link-button" type="button" id="edit-list">${editing ? "Done editing" : "Edit list"}</button>`
               : me ? `<button class="button plain small" type="button" id="list-vote" aria-pressed="${voted}">${voted ? "Upvoted" : "Upvote"}</button>` : ""}
@@ -187,7 +186,7 @@ async function readerList(db, id) {
       </p>
       ${editing ? `<div class="lb-add-row"><input class="field" id="lb-add" placeholder="Add a book: title or author" autocomplete="off"
           ${books.length >= L.LIST_BOOKS_MAX ? "disabled" : ""}><div class="lb-hits" id="lb-hits"></div></div>` : ""}
-      <ol class="ranked list-books" style="max-width:820px">${books.map((b, i) => bookLine(db.bookById[b.book_id], b.note, tools(b, i) || " ")).join("")}</ol>
+      <ol class="ranked list-books${editing ? "" : " two-cols"}"${editing ? ' style="max-width:820px"' : ""}>${books.map((b, i) => bookLine(db.bookById[b.book_id], b.note, tools(b, i) || " ")).join("")}</ol>
       ${!books.length ? `<p class="muted">${own ? "No books yet. Add some above." : "No books yet."}</p>` : ""}
       ${editing ? `<p><button class="link-button danger" type="button" id="delete-list">Delete this list</button></p>` : ""}
       <section class="list-comments-wrap"><h2>Comments</h2>
@@ -208,7 +207,7 @@ async function readerList(db, id) {
     const out = document.getElementById("list-comments");
     const rows = (await L.listComments(id)).filter(c => !c.hidden || (me && (me.is_moderator || c.user_id === me.id)));
     out.innerHTML = rows.length ? rows.map(c => `<div class="comment${c.hidden ? " is-hidden" : ""}" data-id="${c.id}">
-        <span class="chat-time">${when(c.created_at)}</span>
+        <span class="chat-time">${formatDate(c.created_at)}</span>
         <a href="profile.html?u=${encodeURIComponent(c.username)}">${esc(c.username)}</a>${c.hidden ? ` <span class="tag-hidden">Hidden</span>` : ""}
         <span class="chat-text">${esc(c.body)}</span>
         <span class="chat-actions">

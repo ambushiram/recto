@@ -6,7 +6,6 @@
 .shelf { margin-top: 16px; }
 .shelf h2 .side { font-weight: 400; font-size: 12px; }
 .shelf h2 span + .side, .shelf #read-count:not(:empty) { margin-left: 10px; }
-.shelf .layout-pick { white-space: nowrap; }
 .shelf-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; align-items: start; }
 .shelf-group.wide { grid-column: 1 / -1; }
 .shelf-group h3 { font-size: 14px; margin: 8px 0 2px; }
