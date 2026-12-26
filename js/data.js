@@ -88,6 +88,7 @@ export function unpackBooks(p) {
     this.year = p.year[i];
     this.forms = p.form_sets[p.forms[i]];
     this.audience = p.audiences[p.audience[i]];
+    this.languages = p.language_sets[p.languages.charCodeAt(i) - 48];   // codes; names are in genres.json
     this.series_id = p.series[i] || null;
     this.series_position = p.position[i];
     this.place = i;   // its place in the columns

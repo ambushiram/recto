@@ -28,7 +28,7 @@
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=17e7b8f8",
+      "./js/data.js": "./js/data.js?v=aacf2908",
       "./js/engine.js": "./js/engine.js?v=4eabea28",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
@@ -48,26 +48,26 @@
       "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/tour.js": "./js/tour.js?v=c633a0d8",
       "./js/ui.js": "./js/ui.js?v=98f2ba27",
-      "./data/books.json": "./data/books.json?v=f16413c2",
-      "./data/content_labels.json": "./data/content_labels.json?v=cc63ddf7",
-      "./data/covers.json": "./data/covers.json?v=928dab77",
+      "./data/books.json": "./data/books.json?v=6f9e8da3",
+      "./data/content_labels.json": "./data/content_labels.json?v=d2847eae",
+      "./data/covers.json": "./data/covers.json?v=8e317c58",
       "./data/featured.json": "./data/featured.json?v=3747b547",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
-      "./data/genres.json": "./data/genres.json?v=1257355e",
+      "./data/genres.json": "./data/genres.json?v=74e27766",
       "./data/list_notes.json": "./data/list_notes.json?v=c2ad9f08",
       "./data/lists.json": "./data/lists.json?v=26ee3b01",
       "./data/series.json": "./data/series.json?v=c1b8eeb5",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=45a4aba6"
+      "./data/details": "./data/details?v=8f9125a2"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=36662fed">
-  <link rel="modulepreload" href="./js/data.js?v=17e7b8f8">
+  <link rel="modulepreload" href="./js/data.js?v=aacf2908">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/ui.js?v=98f2ba27">
   <link rel="modulepreload" href="./js/charts.js?v=b77e4856">
@@ -79,13 +79,13 @@
   <link rel="modulepreload" href="./js/score.js?v=98cb5507">
   <link rel="modulepreload" href="./js/genres.js?v=63d443c5">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
-  <link rel="preload" href="./data/books.json?v=f16413c2" as="fetch" crossorigin>
-  <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=6f9e8da3" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genres.json?v=74e27766" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=928dab77" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=8e317c58" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=26ee3b01" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=3747b547" as="fetch" crossorigin>
-  <link rel="preload" href="./data/content_labels.json?v=cc63ddf7" as="fetch" crossorigin>
+  <link rel="preload" href="./data/content_labels.json?v=d2847eae" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 <body>
@@ -106,6 +106,7 @@
       <span class="f-pair"><span class="f-label f-second">Form</span><select class="f-pick" id="form" aria-label="Form"><option value="">All forms</option></select></span>
       <span class="f-pair"><span class="f-label f-second">Audience</span><select class="f-pick" id="audience" aria-label="Audience"><option value="">Everyone</option><option value="adult">Adult</option><option value="young_adult">Young adult</option><option value="middle_grade">Middle grade</option><option value="children">Children's</option></select></span>
       <span class="f-pair"><span class="f-label f-second">Published</span><span class="f-years"><input id="from" type="number" placeholder="any" aria-label="Published from year"> to <input id="to" type="number" placeholder="any" aria-label="Published up to year"></span></span>
+      <span class="f-pair"><span class="f-label f-second">Written in</span><select class="f-pick" id="language" aria-label="Written in"><option value="">Any language</option></select></span>
       <button type="button" class="f-link f-clear" id="reset">Clear all</button></div>
     <div id="filter-rows"></div>
   </div>
@@ -120,7 +121,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
 import { fillInSteps } from "./js/first-screen.js";
-import { bookTile, bookListRow, bookUrl, warmCovers, formatForm, showError, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
+import { esc, bookTile, bookListRow, bookUrl, warmCovers, formatForm, showError, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
 import { CHART_MIN, loadChartStats, rankBooks, chartBadge, chartScore, rankCell } from "./js/charts.js";
 import { readRules, writeRules, prettyQuery, bookPasses, traitPasses, traitLevel, filterBar } from "./js/filters.js";
 
@@ -149,6 +150,12 @@ try {
   const forms = [...new Set(db.books.flatMap(b => b.forms))].sort();   // a book can have several
   $("form").innerHTML += forms.map(f => `<option value="${f}">${formatForm(f)}</option>`).join("");
 
+  // the language a book was first written in: "Not English" on top, then every language the catalogue has, A to Z
+  const written = new Set(db.books.flatMap(b => b.languages));
+  $("language").innerHTML += `<option value="-en">Not English</option>` + Object.entries(db.genres.languages)
+    .filter(([code]) => written.has(code)).map(([code, name]) => `<option value="${code}">${esc(name)}</option>`).join("");
+  const inLanguage = (book, pick) => pick === "-en" ? !book.languages.includes("en") : book.languages.includes(pick);
+
   // the filters live in the address, so links (and the back button) keep them:
   // browse.html?g=horror,war:main,-romance:inf&t=momentum:3-4&form=novel&page=2
   const fromAddress = () => {
@@ -156,6 +163,8 @@ try {
     Object.assign(state, readRules(db, q));
     $("form").value = q.get("form") || "";
     $("audience").value = q.get("audience") || "";
+    $("language").value = q.get("language") || "";
+    if ($("language").selectedIndex < 0) $("language").value = "";   // a language that isn't in the list
     $("from").value = q.get("from") || "";
     $("to").value = q.get("to") || "";
     $("sort").value = Object.hasOwn(sorters, q.get("sort") ?? "") ? q.get("sort") : "shuffle";
@@ -164,14 +173,14 @@ try {
   const toAddress = push => {
     const q = new URLSearchParams();
     writeRules(q, state);
-    for (const id of ["form", "audience", "from", "to"]) if ($(id).value) q.set(id, $(id).value);
+    for (const id of ["form", "audience", "language", "from", "to"]) if ($(id).value) q.set(id, $(id).value);
     if ($("sort").value !== "shuffle") q.set("sort", $("sort").value);
     if (page > 1) q.set("page", page);
     history[push ? "pushState" : "replaceState"](null, "", "browse.html" + (q.toString() ? "?" + prettyQuery(q) : ""));
   };
 
   const render = () => {
-    const form = $("form").value, audience = $("audience").value;
+    const form = $("form").value, audience = $("audience").value, language = $("language").value;
     const from = $("from").value === "" ? null : Number($("from").value);
     const to = $("to").value === "" ? null : Number($("to").value);
     const books = db.books
@@ -179,6 +188,7 @@ try {
       .filter(b => traitPasses(key => traitLevel(db, key, b), state.traits))
       .filter(b => !form || b.forms.includes(form))
       .filter(b => !audience || b.audience === audience)
+      .filter(b => !language || inLanguage(b, language))
       .filter(b => from == null || b.year >= from)
       .filter(b => to == null || b.year <= to);
     const rating = $("sort").value === "rating";
@@ -219,7 +229,7 @@ try {
   $("random").addEventListener("click", () => { if (pool.length) location.href = bookUrl(pool[Math.floor(Math.random() * pool.length)]); });
   const changed = () => { page = 1; render(); toAddress(false); };
   const bar = filterBar(db, state, changed, $("filter-rows"));
-  for (const id of ["form", "audience", "from", "to", "sort"]) $(id).addEventListener("input", changed);
+  for (const id of ["form", "audience", "language", "from", "to", "sort"]) $(id).addEventListener("input", changed);
   for (const b of document.querySelectorAll("[data-layout]")) b.addEventListener("click", () => {
     layout = b.dataset.layout;
     try { localStorage.setItem("recto-layout", layout); } catch { /* then only until the page is left */ }
@@ -236,7 +246,7 @@ try {
   $("reset").addEventListener("click", () => {
     state.genres = [];
     state.traits = [];
-    for (const id of ["form", "audience", "from", "to"]) $(id).value = "";
+    for (const id of ["form", "audience", "language", "from", "to"]) $(id).value = "";
     $("sort").value = "shuffle";
     changed();
   });
