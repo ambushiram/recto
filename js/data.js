@@ -190,6 +190,8 @@ export async function loadSeriesDetails(series, volumes) {
 const EXTRAS = {
   // short descriptions (from scripts/describe.py), keyed by genre id
   genre_descriptions: (db, texts) => { for (const node of db.genres.nodes) node.description = texts[node.id]?.text || ""; },
+  // the comments beside the books on incunable's own lists: list.notes, by book id (from data/lists.json)
+  list_notes: (db, notes) => { for (const list of db.lists) list.notes = Object.fromEntries(Object.entries(notes[list.id] || {}).map(([slug, note]) => [db.bySlug[slug]?.id, note])); },
 };
 export async function loadExtra(db, name) {
   EXTRAS[name](db, await getJson(`${name}.json`, true) || {});
