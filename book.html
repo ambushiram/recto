@@ -143,6 +143,8 @@ try {
       next ? ` · next: <a href="book.html?id=${next.book_id}">${esc(next.title)}</a>` : ""}`]);
   }
   if (AUDIENCE_NAMES[book.audience]) facts.push(["Audience", `<a href="browse.html?audience=${book.audience}">${AUDIENCE_NAMES[book.audience]}</a>`]);
+  facts.push(["Written in", inWords(book.languages.map(code =>
+    `<a href="browse.html?language=${code}">${esc(db.genres.languages[code])}</a>`))]);
   facts.push(["Genres", genreLinks(book.primary)]);
   if (book.influence.length) facts.push(["Influences", genreLinks(book.influence)]);
   const notes = [book.explicit && EXPLICIT_LABEL, book.minors && MINORS_LABEL].filter(Boolean);
