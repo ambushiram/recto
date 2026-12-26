@@ -28,7 +28,7 @@
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=ee7c2401",
+      "./js/data.js": "./js/data.js?v=13f725db",
       "./js/engine.js": "./js/engine.js?v=4eabea28",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
@@ -50,23 +50,23 @@
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=262a28db",
       "./js/ui.js": "./js/ui.js?v=98f2ba27",
-      "./data/books.json": "./data/books.json?v=9f76f35b",
-      "./data/content_labels.json": "./data/content_labels.json?v=b9387439",
-      "./data/covers.json": "./data/covers.json?v=928f0ee9",
+      "./data/books.json": "./data/books.json?v=bd8655f7",
+      "./data/content_labels.json": "./data/content_labels.json?v=3fa8e1d6",
+      "./data/covers.json": "./data/covers.json?v=2a686bee",
       "./data/featured.json": "./data/featured.json?v=a86d5875",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
       "./data/genres.json": "./data/genres.json?v=1257355e",
       "./data/lists.json": "./data/lists.json?v=d18e7b3b",
-      "./data/series.json": "./data/series.json?v=0b1efe8d",
+      "./data/series.json": "./data/series.json?v=c1b8eeb5",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=bbd1429c"
+      "./data/details": "./data/details?v=db5aa88a"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=36662fed">
-  <link rel="modulepreload" href="./js/data.js?v=ee7c2401">
+  <link rel="modulepreload" href="./js/data.js?v=13f725db">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/ui.js?v=98f2ba27">
   <link rel="modulepreload" href="./js/charts.js?v=b77e4856">
@@ -78,13 +78,13 @@
   <link rel="modulepreload" href="./js/score.js?v=98cb5507">
   <link rel="modulepreload" href="./js/genres.js?v=63d443c5">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
-  <link rel="preload" href="./data/books.json?v=9f76f35b" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=bd8655f7" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
-  <link rel="preload" href="./data/series.json?v=0b1efe8d" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=928f0ee9" as="fetch" crossorigin>
+  <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=2a686bee" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=d18e7b3b" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=a86d5875" as="fetch" crossorigin>
-  <link rel="preload" href="./data/content_labels.json?v=b9387439" as="fetch" crossorigin>
+  <link rel="preload" href="./data/content_labels.json?v=3fa8e1d6" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 <body>
@@ -119,7 +119,7 @@ import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData } from "./js/data.js";
 import { fillInSteps } from "./js/first-screen.js";
-import { bookTile, bookListRow, bookUrl, formatForm, showError, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
+import { bookTile, bookListRow, bookUrl, warmCovers, formatForm, showError, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
 import { CHART_MIN, loadChartStats, rankBooks, chartBadge, chartScore, rankCell } from "./js/charts.js";
 import { readRules, writeRules, prettyQuery, bookPasses, traitPasses, traitLevel, filterBar } from "./js/filters.js";
 
@@ -200,6 +200,7 @@ try {
     page = Math.min(page, pages);
     const first = (page - 1) * PER_PAGE;
     const shown = sorted.slice(first, first + PER_PAGE);
+    warmCovers(shown, layout === "list", 9);   // the top row, while the tiles are being made
     const what = (rating ? ` with ${CHART_MIN}+ ratings` : "");
     $("count").textContent = sorted.length > PER_PAGE
       ? `${first + 1}–${first + shown.length} of ${sorted.length.toLocaleString("en")} books${what}`

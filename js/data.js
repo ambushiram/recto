@@ -47,11 +47,18 @@ async function load() {
 
   // lists, front-page picks and a few pages refer to books by slug (made from title and author, the
   // same way as common.py book_slug); looked up on first use. Any that aren't in the catalogue are dropped.
-  onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${slugify(packed.people.printed[b.author] || b.author)}`, b])));
+  onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${keyOf(packed.people.printed[b.author] || b.author)}`, b])));
   onFirstUse(db, "lists", () => (lists || []).map(l => ({ ...l, books: l.books.map(s => db.bySlug[s]).filter(Boolean) })));
   onFirstUse(db, "listById", () => Object.fromEntries(db.lists.map(l => [l.id, l])));
   onFirstUse(db, "featured", () => (featured || []).map(f => ({ ...f, book: db.bySlug[f.book] })).filter(f => f.book));
   return db;
+}
+
+// slugify for bylines: working one out takes a moment, and a writer's books share it, so each is kept
+const keys = new Map();
+function keyOf(author) {
+  if (!keys.has(author)) keys.set(author, slugify(author));
+  return keys.get(author);
 }
 
 function onFirstUse(object, name, make) {
@@ -87,7 +94,7 @@ export function unpackBooks(p) {
   }
   keepOnFirstUse(Book.prototype, {
     // the people in the byline: [{ name, key of their author page }]; two who always write together are one entry
-    people: book => (p.people.credits[book.author] || [[book.author, slugify(book.author)]]).map(([name, key]) => ({ name, key })),
+    people: book => (p.people.credits[book.author] || [[book.author, keyOf(book.author)]]).map(([name, key]) => ({ name, key })),
     role: book => roles.get(book.id) || "",   // "Edited by" or "Translated by", for anthologies and translations
     primary: book => tags(primary[book.place]),
     influence: book => tags(influence[book.place]),
@@ -107,23 +114,24 @@ export function unpackBooks(p) {
   return p.id.map((step, i) => new Book(i, id += step));
 }
 
-// Every author page: key -> { key, name, names: every name its books carry, books }
-function authorPages(db) {
+// Every author page: key -> { key, name, names: every name its books carry, books }. With `only`, just that key's
+function authorPages(db, only) {
   const pages = new Map();
   for (const book of db.books) for (const { name, key } of book.people) {
+    if (only !== undefined && key !== only) continue;
     let page = pages.get(key);
     if (!page) pages.set(key, page = { key, name: "", names: [], books: [], ...db.people.pages[key] });
     if (!page.names.includes(name)) page.names.push(name);
     if (!page.books.includes(book)) page.books.push(book);
   }
-  for (const page of pages.values()) page.name ||= page.names.find(name => slugify(name) === page.key) || page.names[0];
+  for (const page of pages.values()) page.name ||= page.names.length > 1 && page.names.find(name => slugify(name) === page.key) || page.names[0];
   return pages;
 }
 
 // The author page a name or an address stands for. Addresses from before joint names were split lead to the
 // first writer, a person's other name to the page they have.
 export function authorPage(db, name) {
-  const key = slugify(name), own = db.authorPages.get(key);
+  const key = slugify(name), own = authorPages(db, key).get(key);   // one page: making all of them held up the first screen
   if (own) return own;
   const book = db.books.find(b => slugify(db.people.printed[b.author] || b.author) === key);
   const person = book?.people[0] || db.books.flatMap(b => b.people).find(p => slugify(p.name) === key);
