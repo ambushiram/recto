@@ -860,6 +860,10 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .sug-row { display: grid; gap: 2px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .sug-row .sug-status { color: var(--muted); font-size: 13px; }
 .sug-head { margin-top: 24px; }
+.sug-imported { padding: 6px 0; font-size: 14px; }
+.sug-imported summary { cursor: pointer; }
+.sug-scroll, .sug-imports { max-height: 320px; overflow-y: auto; }
+.sug-imports { display: grid; gap: 4px; max-width: 820px; margin: 8px 0 12px; }
 .sug-csv { width: 100%; max-width: 820px; font: 13px/1.5 ui-monospace, Consolas, monospace; }
 .case-what { margin: 0; font-weight: 700; }
 .case-count { font-weight: 400; font-size: 12px; color: var(--bad); margin-left: 6px; }

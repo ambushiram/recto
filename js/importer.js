@@ -77,3 +77,18 @@ export function matchBooks(db, entries) {
   for (const id of ratings.keys()) wants.delete(id);
   return { ratings: [...ratings].map(([book_id, stars]) => ({ book_id, stars })), wants: [...wants], unmatched, found };
 }
+
+// Books the file has and incunable doesn't, ready for "Suggest these" (at most 500, rated ones first,
+// each once). "The Way of Kings (The Stormlight Archive, #1)" goes as the title with the series as a note,
+// so the same book from several readers counts as one.
+export const MISSING_MAX = 500;
+export function missingBooks(unmatched) {
+  const seen = new Set();
+  return [...unmatched].sort((a, b) => (b.stars ? 1 : 0) - (a.stars ? 1 : 0)).flatMap(e => {
+    const [, title, series] = /^(.+?)\s*\(([^)]*#[^)]*)\)\s*$/.exec(e.title) || [null, e.title, ""];
+    const key = `${titleKey(title)}|${surname(e.author)}`;
+    if (!e.author || seen.has(key)) return [];
+    seen.add(key);
+    return [{ title: title.slice(0, 300), author: e.author.slice(0, 200), note: series.slice(0, 200) }];
+  }).slice(0, MISSING_MAX);
+}

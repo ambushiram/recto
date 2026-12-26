@@ -34,7 +34,7 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=79b1937a">
+  <link rel="stylesheet" href="style.css?v=833c061d">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -42,17 +42,17 @@
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=17e7b8f8",
+      "./js/data.js": "./js/data.js?v=aacf2908",
       "./js/engine.js": "./js/engine.js?v=4eabea28",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
-      "./js/importer.js": "./js/importer.js?v=9929da5e",
+      "./js/importer.js": "./js/importer.js?v=39338536",
       "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=1be4395b",
-      "./js/mydata.js": "./js/mydata.js?v=87dbb486",
+      "./js/mydata.js": "./js/mydata.js?v=96f69170",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
@@ -60,28 +60,28 @@
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=0c299dc0",
       "./js/start.js": "./js/start.js?v=dd629696",
-      "./js/suggest.js": "./js/suggest.js?v=da6b69bb",
+      "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=262a28db",
+      "./js/tour.js": "./js/tour.js?v=c633a0d8",
       "./js/ui.js": "./js/ui.js?v=98f2ba27",
-      "./data/books.json": "./data/books.json?v=f16413c2",
-      "./data/content_labels.json": "./data/content_labels.json?v=cc63ddf7",
-      "./data/covers.json": "./data/covers.json?v=928dab77",
+      "./data/books.json": "./data/books.json?v=6f9e8da3",
+      "./data/content_labels.json": "./data/content_labels.json?v=d2847eae",
+      "./data/covers.json": "./data/covers.json?v=8e317c58",
       "./data/featured.json": "./data/featured.json?v=3747b547",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
-      "./data/genres.json": "./data/genres.json?v=1257355e",
+      "./data/genres.json": "./data/genres.json?v=74e27766",
       "./data/list_notes.json": "./data/list_notes.json?v=c2ad9f08",
       "./data/lists.json": "./data/lists.json?v=26ee3b01",
       "./data/series.json": "./data/series.json?v=c1b8eeb5",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=45a4aba6"
+      "./data/details": "./data/details?v=8f9125a2"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=36662fed">
-  <link rel="modulepreload" href="./js/data.js?v=17e7b8f8">
+  <link rel="modulepreload" href="./js/data.js?v=aacf2908">
   <link rel="modulepreload" href="./js/ui.js?v=98f2ba27">
   <link rel="modulepreload" href="./js/auth.js?v=8422dec7">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
@@ -91,13 +91,13 @@
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
   <link rel="modulepreload" href="./js/supabase-lib.js?v=ca484fe4">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
-  <link rel="preload" href="./data/books.json?v=f16413c2" as="fetch" crossorigin>
-  <link rel="preload" href="./data/genres.json?v=1257355e" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=6f9e8da3" as="fetch" crossorigin>
+  <link rel="preload" href="./data/genres.json?v=74e27766" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=928dab77" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=8e317c58" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=26ee3b01" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=3747b547" as="fetch" crossorigin>
-  <link rel="preload" href="./data/content_labels.json?v=cc63ddf7" as="fetch" crossorigin>
+  <link rel="preload" href="./data/content_labels.json?v=d2847eae" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 </head>
@@ -276,6 +276,7 @@ function settingsView(me, note = "") {
         Ratings you already have here are kept, and books marked "to read" go to your Want to read list. Up to 3,000 books, once a week.</p>
       <label class="button plain file-pick">Choose a CSV file <input type="file" id="import-file" accept=".csv,text/csv"></label>
       <div class="import-preview" id="import-preview" aria-live="polite"></div>
+      <div class="import-preview" id="import-suggest" aria-live="polite"></div>
     </section>
     </div>
     <div>
@@ -326,6 +327,7 @@ function settingsView(me, note = "") {
     const file = e.target.files[0], box = document.getElementById("import-preview");
     e.target.value = "";
     if (!file) return;
+    document.getElementById("import-suggest").innerHTML = "";
     box.innerHTML = `<p class="muted">Reading ${esc(file.name)}…</p>`;
     try {
       const [I, R, { loadData }] = await Promise.all([import("./js/importer.js"), import("./js/ratings.js"), import("./js/data.js")]);
@@ -345,6 +347,7 @@ function settingsView(me, note = "") {
         ${m.unmatched.length ? `<details><summary>Show the ${m.unmatched.length.toLocaleString("en")} not found</summary><ul class="import-missing">${
           m.unmatched.slice(0, 500).map(x => `<li>${esc(x.title)} <span class="muted">${esc(x.author)}</span></li>`).join("")}</ul></details>` : ""}
         ${what ? `<p><button class="button" type="button" id="import-go">Import ${what}</button></p>` : `<p class="muted">Nothing new to import.</p>`}`;
+      offerMissing(me, I.missingBooks(m.unmatched), m.unmatched.length);
       document.getElementById("import-go")?.addEventListener("click", async ev => {
         ev.currentTarget.disabled = true;
         const { data, error } = await supabase.rpc("import_ratings", { items, wants });
@@ -362,6 +365,23 @@ function settingsView(me, note = "") {
   });
 }
 
+// the books in the file that aren't on incunable: one button sends them to the moderators
+function offerMissing(me, books, all) {
+  const box = document.getElementById("import-suggest");
+  if (!books.length) return;
+  const many = books.length.toLocaleString("en");
+  box.innerHTML = `<p><button class="button plain" type="button" id="suggest-go">Suggest ${books.length === 1 ? "this book" : `these ${many} books`}</button></p>
+    <p class="help">${books.length === 1 ? "It isn't on incunable. It goes" : `They aren't on incunable${all > 500 ? " (500 at a time, the ones you rated first)" : ""}. They go`} to the moderators, and the books most readers ask for are looked at first.</p>`;
+  document.getElementById("suggest-go").addEventListener("click", async ev => {
+    ev.currentTarget.disabled = true;
+    try {
+      const added = await (await import("./js/suggest.js")).suggestMissing(books);
+      box.innerHTML = message(added ? `Suggested ${added.toLocaleString("en")} ${added === 1 ? "book" : "books"}. You can follow them under Your suggestions.` : "You've already suggested these.", true);
+      showSuggestions(me);
+    } catch (error) { box.innerHTML = message(explain(error)); }
+  });
+}
+
 // "Your suggestions": hidden while the table doesn't exist yet (before the SQL is run)
 async function showSuggestions(me) {
   const section = document.getElementById("suggestions"), list = document.getElementById("suggestion-rows");
@@ -372,21 +392,33 @@ async function showSuggestions(me) {
     [rows, db] = await Promise.all([S.mySuggestions(me), D.loadData()]);
   } catch { return; }
   section.hidden = false;
+  const row = s => `<div class="sug-row" data-id="${s.id}"><span class="sug-what">${S.what(s)}</span>
+        <span class="sug-status">${S.statusHtml(db, s)}${s.status === "waiting" ? ` <button class="link-button" type="button">Take back</button>` : ""}</span></div>`;
+  // books from an import can be hundreds: folded under one line
+  const imported = from => from.length ? `<details class="sug-imported"><summary>${from.length.toLocaleString("en")} ${from.length === 1 ? "book" : "books"} from an import</summary>
+        ${from.some(s => s.status === "waiting") ? `<p><button class="link-button" type="button" id="sug-back-all">Take back all that are waiting</button></p>` : ""}
+        <div class="sug-scroll">${from.map(row).join("")}</div></details>` : "";
   const draw = () => {
-    list.innerHTML = rows.length ? rows.map(s => `<div class="sug-row" data-id="${s.id}"><span class="sug-what">${S.what(s)}</span>
-        <span class="sug-status">${S.statusHtml(db, s)}${s.status === "waiting" ? ` <button class="link-button" type="button">Take back</button>` : ""}</span></div>`).join("")
+    list.innerHTML = rows.length ? rows.filter(s => !s.from_import).map(row).join("") + imported(rows.filter(s => s.from_import))
         + `<p class="help"><a href="suggest.html">Suggest something else</a></p>`
       : `<p class="help">You haven't suggested anything yet. <a href="suggest.html">Suggest a book or an idea</a></p>`;
   };
   draw();
-  list.addEventListener("click", async e => {
+  list.onclick = async e => {   // one handler, also when the list is loaded again after an import
+    if (e.target.id === "sug-back-all") {
+      if (!confirm("Take back all books from an import that are still waiting?")) return;
+      e.target.disabled = true;
+      try { await S.takeBackImported(me); rows = rows.filter(s => !(s.from_import && s.status === "waiting")); draw(); }
+      catch (error) { e.target.disabled = false; e.target.insertAdjacentHTML("afterend", `<span class="msg-inline">${esc(explain(error))}</span>`); }
+      return;
+    }
     const b = e.target.closest(".sug-row button");
     if (!b || !confirm("Take back this suggestion?")) return;
     const id = +b.closest(".sug-row").dataset.id;
     b.disabled = true;
     try { await S.takeBack(id); rows = rows.filter(s => s.id !== id); draw(); }
     catch (error) { b.disabled = false; b.insertAdjacentHTML("afterend", `<span class="msg-inline">${esc(explain(error))}</span>`); }
-  });
+  };
   if (location.hash === "#suggestions") section.scrollIntoView();
 }
 

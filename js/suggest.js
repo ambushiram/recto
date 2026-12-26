@@ -44,7 +44,15 @@ export async function sendSuggestion(me, s) {
   }
 }
 
-const COLS = "id, user_id, kind, title, author, note, status, reason, created_at, decided_at";
+// the books a reader's import file had and incunable doesn't, in one call (importer.js missingBooks;
+// the database allows 500 a week and leaves out ones suggested before). Returns how many were added.
+export async function suggestMissing(items) {
+  const { data, error } = await supabase.rpc("suggest_missing", { items });
+  if (error) throw error;
+  return data || 0;
+}
+
+const COLS = "*";   // every column here is one the reader or moderator may see; from_import is new since 26 Dec 2026
 const newestFirst = rows => rows.sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
 
 export async function mySuggestions(me) {
@@ -57,6 +65,12 @@ export async function takeBack(id) {
   const { data, error } = await supabase.from("suggestions").delete().eq("id", id).select("id");
   if (error) throw error;
   if (!data || !data.length) throw new Error("This has already been decided, so it can't be taken back. Reload to see how.");
+}
+
+// everything from imports that's still waiting
+export async function takeBackImported(me) {
+  const { error } = await supabase.from("suggestions").delete().eq("user_id", me.id).eq("from_import", true).eq("status", "waiting");
+  if (error) throw error;
 }
 
 // what a suggestion is about, as one line ("Dune by Frank Herbert", "Idea: ...")
@@ -103,8 +117,10 @@ export async function usernames(ids) {
 }
 
 export async function decide(ids, status, reason = "") {
-  const { error } = await supabase.from("suggestions").update(status === "turned_down" ? { status, reason } : { status }).in("id", ids);
-  if (error) throw error;
+  for (let i = 0; i < ids.length; i += 100) {   // a request's address only holds so many ids
+    const { error } = await supabase.from("suggestions").update(status === "turned_down" ? { status, reason } : { status }).in("id", ids.slice(i, i + 100));
+    if (error) throw error;
+  }
 }
 
 // accepted suggestions not on incunable yet (the same one from several readers once)

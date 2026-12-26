@@ -61,7 +61,7 @@ export async function myData(me) {
     list_comments: mine(listComments).map(c => ({ list_id: c.list_id, text: c.body, written_at: c.created_at, hidden_by_moderator: c.hidden })),
     list_upvotes: mine(listVotes).map(v => ({ list_id: v.list_id })),
     reader_matches: matches.map(m => ({ place: m.rank, username: m.username, books_in_common: m.shared, worked_out_at: m.computed_at })),
-    suggestions: suggestions.map(s => ({ kind: s.kind, title: s.title, author: s.author, note: s.note, status: s.status, reason: s.reason, suggested_at: s.created_at, decided_at: s.decided_at })),
+    suggestions: suggestions.map(s => ({ kind: s.kind, title: s.title, author: s.author, note: s.note, status: s.status, reason: s.reason, from_import: !!s.from_import, suggested_at: s.created_at, decided_at: s.decided_at })),
   };
 }
 
