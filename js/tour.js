@@ -20,7 +20,7 @@ const STEPS = [
   { page: "index.html", match: /\/(index\.html)?$/, target: ".search-wrap",
     text: "The search is on every page. It finds books, authors, series and genres." },
   { page: "browse.html", match: /\/browse\.html$/, target: ".fbar",
-    text: "Books has the whole catalogue, shuffled daily. This bar narrows it down by genre, form, audience, year, language and traits such as pace or tone. It can also sort by highest rated. Random book, below it, opens one of the matches." },
+    text: "Books has the whole catalogue, shuffled daily. This bar narrows it down by genre, form, audience, year and traits such as pace or tone. It can also sort by highest rated. Random book, below it, opens one of the matches." },
   { page: "browse.html?g=psychological_fiction,-war&from=2000&t=tone:3-4", match: /\/browse\.html$/, target: ".fbar",
     text: "For example, these filters show psychological fiction published since 2000, on the bleak side, leaving out books about war." },
   { page: "series-all.html?sort=volumes", match: /\/series-all\.html$/, target: ".fbar",
