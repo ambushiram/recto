@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Recommend · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=51bb51a8">
+  <link rel="stylesheet" href="style.css?v=da6e7701">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -29,7 +29,7 @@
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=39c4d2b4",
-      "./js/engine.js": "./js/engine.js?v=15ce9bfc",
+      "./js/engine.js": "./js/engine.js?v=cf95921b",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
@@ -67,7 +67,7 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=00aaae5a">
   <link rel="modulepreload" href="./js/data.js?v=39c4d2b4">
-  <link rel="modulepreload" href="./js/engine.js?v=15ce9bfc">
+  <link rel="modulepreload" href="./js/engine.js?v=cf95921b">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/start.js?v=dd629696">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
@@ -128,7 +128,7 @@ const forYouBox = document.getElementById("for-you");
 const EXAMPLE_SETS = [
   { slugs: ["the_stranger__albert_camus", "notes_from_underground__fyodor_dostoevsky", "the_trial__franz_kafka"], note: "Existentialist fiction" },
   { slugs: ["sapiens_a_brief_history_of_humankind__yuval_noah_harari", "guns_germs_and_steel__jared_diamond", "the_selfish_gene__richard_dawkins"], note: "Nonfiction" },
-  { slugs: ["the_secret_history__donna_tartt", "in_cold_blood__truman_capote", "the_haunting_of_hill_house__shirley_jackson"], note: "Two directions with something in common" },
+  { slugs: ["the_secret_history__donna_tartt", "in_cold_blood__truman_capote", "the_haunting_of_hill_house__shirley_jackson"], note: "Three directions with something in common" },
 ];
 const setsBox = document.getElementById("sets");
 // the right half's heading and help line, the same shape as the left half's
@@ -248,6 +248,11 @@ goButton.addEventListener("click", () => picked.length ? run() : field.focus());
 
 // ---------- results ----------
 
+// a group's tab: its first book, and how many more
+function tabName(g) {
+  return `${esc(g.liked[0].title.split(":")[0])}${g.liked.length > 1 ? ` <span class="n">+ ${g.liked.length - 1} more</span>` : ""}`;
+}
+
 function run() {
   history.replaceState(null, "", `?books=${picked.map(b => b.id).join(",")}`);
   const result = recommend(db, picked);
@@ -256,30 +261,28 @@ function run() {
 
   if (result.summary) html += `<p class="summary">${esc(result.summary)}</p>`;
   if (!result.oneTaste) {
-    html += `<p class="notice">Your picks point in ${groups.length} different directions, so there is no single best match.
-      Each tab has suggestions for one group, then comes what all of them have in common.</p>`;
+    html += `<p class="notice">Your picks point in ${groups.length} different directions. Choose one to see its suggestions.${result.commonGround.recommendations.length ? " Books that fit all your picks are further down." : ""}</p>`;
     // the groups are tabs (the column is narrow)
     html += `<div class="gtabs" role="tablist">${groups.map((g, i) =>
-      `<button role="tab" data-g="${i}" aria-selected="${i === 0}">${esc(g.liked.map(b => b.title).join(" + "))}</button>`).join("")}</div>`;
+      `<button role="tab" data-g="${i}" aria-selected="${i === 0}">${tabName(g)}</button>`).join("")}</div>`;
   }
 
   html += `<div class="cols${result.oneTaste ? "" : " tabbed"}" style="--n:${Math.min(groups.length, 3)}">`;
   groups.forEach((group, i) => {
     html += `<div class="${i === 0 ? "on" : ""}" data-g="${i}">
       <h2>${result.oneTaste ? "Recommended for you" : esc(group.liked.map(b => b.title).join(", "))}</h2>
+      ${!result.oneTaste && group.liked.length > 1 ? `<p class="shared">For ${inWords(group.liked.map(b => `<i>${esc(b.title)}</i>`))}</p>` : ""}
       ${group.shared.length ? `<p class="shared">In common: ${termsHtml(group.shared, true)}</p>` : ""}
       <div class="rows">${group.recommendations.map(r => bookRow(r.book, r.terms)).join("") || `<p class="muted">Nothing close enough yet.</p>`}</div>
     </div>`;
   });
   html += `</div>`;
 
-  if (result.commonGround) {
-    const cg = result.commonGround;
-    html += `<section><h2>Common ground <span class="side">for all ${picked.length} of your picks</span></h2>`;
-    html += cg.recommendations.length
-      ? `<p class="shared">In common: ${termsHtml(cg.terms, true)}</p><div class="rows">${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}</div>`
-      : `<p class="muted">Your picks have almost nothing measurable in common${cg.terms.length ? ` (only: ${termsHtml(cg.terms, true)})` : ""}.</p>`;
-    html += `</section>`;
+  const cg = result.commonGround;
+  if (cg?.recommendations.length) {
+    html += `<section><h2>Common ground <span class="side">for all ${picked.length} of your picks</span></h2>
+      <p class="shared">In common: ${termsHtml(cg.terms, true)}</p>
+      <div class="rows">${cg.recommendations.map(r => bookRow(r.book, r.terms)).join("")}</div></section>`;
   }
 
   if (result.adventurous.length) {

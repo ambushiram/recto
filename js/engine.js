@@ -22,6 +22,8 @@ export const SETTINGS = {
   linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
   clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
   kinThreshold: 0.3,      // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
+  clusterMinGenre: 0.25,  // groups whose genres are less alike than this never merge, however alike their traits
+  worldWeight: 0.1,       // how much a realistic book loses as a match for fantasy, SF or horror, and the other way round
   metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
   singleTasteResults: 5,  // how many recs when all liked books are one taste
   perClusterResults: 2,   // how many recs per taste when there are several
@@ -136,7 +138,7 @@ export function prepare(books, genres, series) {
   const entryPoint = {};
   for (const s of series) entryPoint[s.id] = (s.volumes.find(v => v.position >= 1) || s.volumes[0]).book_id;
 
-  let means = null;
+  let means = null, spread = null;
   const bookById = {};
   for (const b of books) bookById[b.id] = b;
 
@@ -152,6 +154,8 @@ export function prepare(books, genres, series) {
     entryPoint,
     // catalogue average per metric, so summaries can name what is unusual about a taste
     get metricMeans() { return means ||= averages(books); },
+    // how far books usually are from that average (standard deviation)
+    get metricSpread() { return spread ||= spreads(books, this.metricMeans); },
   };
 }
 
@@ -161,6 +165,16 @@ function averages(books) {
     let sum = 0, count = 0;
     for (const b of books) { const v = b.metricList[k]; if (v === v) { sum += v; count++; } }   // NaN: no score
     out[key] = sum / count;
+  });
+  return out;
+}
+
+function spreads(books, means) {
+  const out = {};
+  ALL_METRICS.forEach((key, k) => {
+    let sum = 0, count = 0;
+    for (const b of books) { const v = b.metricList[k]; if (v === v) { sum += (v - means[key]) ** 2; count++; } }
+    out[key] = Math.sqrt(sum / count) || 1;
   });
   return out;
 }
@@ -354,14 +368,20 @@ export function clusterBooks(books, db = null) {
     for (const a of g1) for (const b of g2) sum += similarity(a, b);
     return sum / (g1.length * g2.length);
   };
+  // alike in traits only, two books can't share suggestions: every one would leave one of them out
+  const genresAlike = (g1, g2) => {
+    let sum = 0;
+    for (const a of g1) for (const b of g2) sum += tagSimilarity(a, b);
+    return sum / (g1.length * g2.length) >= SETTINGS.clusterMinGenre;
+  };
   while (clusters.length > 1) {
     let best = null;
     for (let i = 0; i < clusters.length; i++) {
       for (let j = i + 1; j < clusters.length; j++) {
         const s = groupSimilarity(clusters[i], clusters[j]);
-        const close = s >= SETTINGS.clusterThreshold ||
+        const close = genresAlike(clusters[i], clusters[j]) && (s >= SETTINGS.clusterThreshold ||
           (db && s >= SETTINGS.kinThreshold && sameGenre(db, clusters[i], clusters[j])) ||
-          (db && stronglyAgree(db, [...clusters[i], ...clusters[j]]));
+          (db && stronglyAgree(db, [...clusters[i], ...clusters[j]])));
         if (close && (!best || s > best.s)) best = { i, j, s };
       }
     }
@@ -411,10 +431,25 @@ function sameSide(liked, pool) {
   return liked.every(b => b.side === liked[0].side) ? pool.filter(b => b.side === liked[0].side) : pool;
 }
 
+// How far a book is from the everyday world: 1 = fantasy, science fiction or horror (or a genre right
+// under them), less when that's only an influence, 0 = none of it. Without this a political fantasy novel
+// got only realistic political novels, because they match its other genres.
+const OTHER_WORLDS = ["fantasy", "science_fiction", "horror"];
+let otherWorlds = null;   // their genre numbers
+function unreal(x) {
+  if (x.unreal != null) return x.unreal;
+  otherWorlds ||= OTHER_WORLDS.map(genreNumber);
+  const { ids, weights } = tagList(x);
+  let most = 0;
+  for (let i = 0; i < ids.length; i++) if (weights[i] > most && otherWorlds.includes(ids[i])) most = weights[i];
+  return x.unreal = Math.min(1, most / SETTINGS.parentDecay);
+}
+const worldGap = (a, b) => SETTINGS.worldWeight * Math.abs(unreal(a) - unreal(b));
+
 function topMatches(target, pool, n, skipIds = new Set()) {
   return pool
     .filter(b => !skipIds.has(b.id))
-    .map(b => ({ book: b, score: similarity(target, b) }))
+    .map(b => ({ book: b, score: similarity(target, b) - worldGap(target, b) }))
     .sort((x, y) => y.score - x.score)
     .slice(0, n);
 }
@@ -493,7 +528,7 @@ export function forYou(db, ratings, total = 12, read = []) {
     const n = clusters.length === 1 ? total : Math.max(3, Math.round(total * weight / totalWeight));
     const center = centroid(group);
     const picks = pool.filter(b => !used.has(b.id))
-      .map(b => ({ book: b, score: similarity(center, b, "tasteMetrics") - penalty(b) }))
+      .map(b => ({ book: b, score: similarity(center, b, "tasteMetrics") - worldGap(center, b) - penalty(b) }))
       .sort((x, y) => y.score - x.score)
       .slice(0, n);
     picks.forEach(p => used.add(p.book.id));
@@ -665,7 +700,8 @@ export const lowerTerm = s => String(s).toLowerCase().replace(/\b(sf|ai|lgbtq)\b
 // ---------- common ground ----------
 
 // What a set of books agrees on: shared genres, and metrics where all scores are close
-// and clearly high or low.
+// and clearly high or low; the most unusual first (measured like bookTraits: nearly every book is
+// serious, so "Serious" says less than "Dense prose").
 export function agreement(db, books) {
   const metrics = [];
   for (const key of ALL_METRICS) {
@@ -673,7 +709,7 @@ export function agreement(db, books) {
     if (values.some(v => v == null)) continue;
     if (Math.max(...values) - Math.min(...values) > SETTINGS.commonSpread) continue;
     const avg = values.reduce((s, v) => s + v, 0) / values.length;
-    if (avg >= 65 || avg <= 35) metrics.push({ key, avg, strength: Math.abs(avg - 50) });
+    if (avg >= 65 || avg <= 35) metrics.push({ key, avg, strength: Math.abs(avg - db.metricMeans[key]) / db.metricSpread[key] });
   }
   metrics.sort((a, b) => b.strength - a.strength);
   const genres = sharedGenreIds(db, books);
@@ -736,7 +772,7 @@ function sharedGenreIds(db, books, namedFor = null) {
 
 // Up to maxTerms dry labels like "Dark academia", "Fast-paced", "Concrete":
 // shared genres first, then metrics where the liked books and the recommendation
-// are all close together and clearly high or low (strongest first).
+// are all close together and clearly high or low (most unusual first).
 export function sharedTerms(db, liked, rec) {
   const genres = sharedGenreIds(db, [rec, ...liked], rec)
     .slice(0, 2)
@@ -778,15 +814,6 @@ function clusterLabel(db, center, group) {
 // only counts when the book really stands out). Returns [{ key, term, value, high, ends, at }]: ends are the
 // words for low and high, at is where the book sits between them (0-1: the share of books that score lower).
 export function bookTraits(db, book, n = 4) {
-  if (!db.metricSpread) {
-    db.metricSpread = {};
-    ALL_METRICS.forEach((key, k) => {
-      const mean = db.metricMeans[key];
-      let sum = 0, count = 0;
-      for (const b of db.books) { const v = b.metricList[k]; if (v === v) { sum += (v - mean) ** 2; count++; } }
-      db.metricSpread[key] = Math.sqrt(sum / count) || 1;
-    });
-  }
   return ALL_METRICS.filter(key => book.metrics[key] != null)
     .map(key => {
       const value = book.metrics[key], high = value > db.metricMeans[key];
