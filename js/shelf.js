@@ -85,17 +85,13 @@ export const traitRows = traits => traits.map((t, i) => [i ? "" : "Traits",
 // The panel's rows as on book pages: facts on the left, ending at the bottom; side (rating, traits) on the right.
 // On phones the right-hand rows follow the facts.
 export function panelGrid(facts, side) {
-  const rows = Math.max(facts.length, side.length), cells = [];
-  const cell = (cls, r, pr, html) => `<div class="${cls}" style="--r:${r};--pr:${pr}">${html}</div>`;
-  facts.forEach(([k, v], i) => {
-    const r = rows - facts.length + i + 1;
-    cells.push(cell("k", r, i + 1, k), cell("v", r, i + 1, v));
+  const cell = (cls, pr, html) => `<div class="${cls}" style="--pr:${pr}">${html}</div>`;
+  const left = facts.map(([k, v], i) => cell("k", i + 1, k) + cell("v", i + 1, v));
+  const right = side.map(([k, v], i) => {
+    const pr = facts.length + 1 + i, first = i ? "" : " first";
+    return cell(`sk${first}`, pr, k) + cell(`sv${first}`, pr, v);
   });
-  if (side.length) for (let i = 0; i < rows; i++) {
-    const [k, v] = side[i] || ["", ""], cls = `${side[i] ? "" : " empty"}${i ? "" : " first"}`;
-    cells.push(cell(`sk${cls}`, i + 1, facts.length + 1 + i, k), cell(`sv${cls}`, i + 1, facts.length + 1 + i, v));
-  }
-  return `<div class="bk-grid">${cells.join("")}</div>`;
+  return `<div class="bk-grid"><div class="bk-facts">${left.join("")}</div>${side.length ? `<div class="bk-side">${right.join("")}</div>` : ""}</div>`;
 }
 
 // ---------- Report an error ----------

@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=833c061d">
+  <link rel="stylesheet" href="style.css?v=8934cd0d">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -28,7 +28,7 @@
       "./js/auth.js": "./js/auth.js?v=8422dec7",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=aacf2908",
+      "./js/data.js": "./js/data.js?v=39c4d2b4",
       "./js/engine.js": "./js/engine.js?v=4eabea28",
       "./js/filters.js": "./js/filters.js?v=afd1e4a5",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
@@ -38,37 +38,36 @@
       "./js/layout.js": "./js/layout.js?v=36662fed",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=1be4395b",
-      "./js/mydata.js": "./js/mydata.js?v=96f69170",
+      "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
-      "./js/readerlists.js": "./js/readerlists.js?v=5ff8c958",
+      "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
       "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
-      "./js/shelf.js": "./js/shelf.js?v=0c299dc0",
+      "./js/shelf.js": "./js/shelf.js?v=12e3d375",
       "./js/start.js": "./js/start.js?v=dd629696",
       "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=c633a0d8",
-      "./js/ui.js": "./js/ui.js?v=98f2ba27",
+      "./js/tour.js": "./js/tour.js?v=a57aba03",
+      "./js/ui.js": "./js/ui.js?v=b0d04ba6",
       "./data/books.json": "./data/books.json?v=6f9e8da3",
       "./data/content_labels.json": "./data/content_labels.json?v=d2847eae",
-      "./data/covers.json": "./data/covers.json?v=70d8a413",
+      "./data/covers.json": "./data/covers.json?v=b267b5a6",
       "./data/featured.json": "./data/featured.json?v=3747b547",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
       "./data/genres.json": "./data/genres.json?v=74e27766",
-      "./data/list_notes.json": "./data/list_notes.json?v=c2ad9f08",
-      "./data/lists.json": "./data/lists.json?v=26ee3b01",
+      "./data/lists.json": "./data/lists.json?v=4ae6db17",
       "./data/series.json": "./data/series.json?v=c1b8eeb5",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=9b259318"
+      "./data/details": "./data/details?v=9be84b59"
     }
   }
   </script>
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=36662fed">
-  <link rel="modulepreload" href="./js/data.js?v=aacf2908">
-  <link rel="modulepreload" href="./js/ui.js?v=98f2ba27">
+  <link rel="modulepreload" href="./js/data.js?v=39c4d2b4">
+  <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/engine.js?v=4eabea28">
   <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
@@ -78,11 +77,10 @@
   <link rel="preload" href="./data/books.json?v=6f9e8da3" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=74e27766" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
-  <link rel="preload" href="./data/covers.json?v=70d8a413" as="fetch" crossorigin>
-  <link rel="preload" href="./data/lists.json?v=26ee3b01" as="fetch" crossorigin>
+  <link rel="preload" href="./data/covers.json?v=b267b5a6" as="fetch" crossorigin>
+  <link rel="preload" href="./data/lists.json?v=4ae6db17" as="fetch" crossorigin>
   <link rel="preload" href="./data/featured.json?v=3747b547" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=d2847eae" as="fetch" crossorigin>
-  <link rel="preload" href="./data/list_notes.json?v=c2ad9f08" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
 <body>
@@ -95,16 +93,17 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData, loadDetails, loadExtra, param } from "./js/data.js";
-import { esc, smallCover, warmCovers, bookUrl, formatDate, formatYear, showError, NotFound, showShareAddress, searchItems } from "./js/ui.js";
+import { loadData, loadDetails, param } from "./js/data.js";
+import { esc, cover, smallCover, warmCovers, formatDate, formatYear, showError, NotFound, showShareAddress, searchItems, listItem } from "./js/ui.js";
 
 const box = document.getElementById("list");
-const bookLine = (book, note, tools = "") => `
-  <li${tools ? ` data-book="${book.id}"` : ""}><a class="row" href="${bookUrl(book)}">
-    ${smallCover(book)}
+// a row in a reader's list: a book, or a whole series
+const line = (item, note, tools) => `
+  <li data-entry><a class="row" href="${item.url}">
+    ${smallCover(item.book)}
     <div>
-      <span class="t">${esc(book.title)}</span> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span>
-      <div style="margin-top:3px">${esc(book.tagline)}</div>
+      <span class="t">${esc(item.title)}</span> <span class="muted">${esc(item.author)}${item.series ? "" : `, ${formatYear(item.book.year)}`}</span>
+      <div style="margin-top:3px">${item.series ? `<span class="muted">${item.size}</span>` : esc(item.book.tagline)}</div>
       ${note ? `<p class="lb-note">${esc(note)}</p>` : ""}
     </div>
   </a>${tools}</li>`;
@@ -113,18 +112,22 @@ try {
   const db = await loadData();
   if (param("l")) await readerList(db, Number(param("l")));
   else {
-    // incunable's own lists (data/lists.json)
-    const list = db.listById[Number(param("id"))];
+    // incunable 126 (data/lists.json): covers in a new order on every visit
+    const id = Number(param("id"));
+    // the 20 lists that were here until 27 Dec 2026 are ifh's now, with 1000 added to their number
+    if (id >= 1 && id <= 20) { location.replace(`list.html?l=${1000 + id}`); await new Promise(() => {}); }
+    const list = db.listById[id];
     if (!list) throw new NotFound("There's no list with this address.", "List not found");
     document.title = `${list.title} · incunable`;
     showShareAddress(`list-${list.id}.html`);
-    warmCovers(list.books, true);
-    await Promise.all([loadDetails(list.books), loadExtra(db, "list_notes")]);
+    const items = list.items.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    warmCovers(items.map(x => x.book), false, 12);
     box.innerHTML = `
-      <p class="muted" style="margin:0"><a href="lists.html">Lists</a> › incunable lists</p>
+      <p class="muted" style="margin:0"><a href="lists.html">Lists</a></p>
       <h1>${esc(list.title)}</h1>
-      ${list.description ? `<p class="muted" style="margin:4px 0 14px">${esc(list.description)}</p>` : ""}
-      <ol class="ranked list-books two-cols">${list.books.map(b => bookLine(b, list.notes[b.id])).join("")}</ol>`;
+      <div class="shuffled-text">${list.description.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>
+      <div class="grid">${items.map(x => `<a href="${x.url}">${cover(x.book)}<span class="t">${esc(x.title)}</span>
+        <span class="muted">${esc(x.author)}</span>${x.series ? `<span class="muted">${x.size}</span>` : ""}</a>`).join("")}</div>`;
   }
 } catch (error) {
   showError(box, error);
@@ -138,7 +141,9 @@ async function readerList(db, id) {
   const [list, me] = await Promise.all([L.getList(id), myProfile()]);
   if (!list) throw missing();
   const own = me && me.id === list.user_id;
-  const booksOf = rows => rows.map(r => db.bookById[r.book_id]).filter(Boolean);
+  const itemOf = r => listItem(db, r.series_id != null ? { series: r.series_id } : { book: db.bookById[r.book_id] });
+  const booksOf = rows => rows.filter(r => r.series_id == null).map(r => db.bookById[r.book_id]).filter(Boolean);
+  const several = rows => { const n = rows.length, word = rows.some(r => r.series_id != null) ? ["entry", "entries"] : ["book", "books"]; return `${n} ${word[n === 1 ? 0 : 1]}`; };
   await loadDetails(booksOf(list.books));
   let editing = own && param("edit") === "1";
   let [votes, voted] = await Promise.all([L.voteCount(id), L.myVote(id)]);
@@ -164,7 +169,7 @@ async function readerList(db, id) {
   function render() {
     // what's typed but not sent yet survives the page being drawn again
     const typed = TYPED.map(x => [x, document.getElementById(x)?.value]);
-    const books = list.books.filter(b => db.bookById[b.book_id]);
+    const books = list.books.filter(itemOf);
     const tools = (b, i) => editing ? `<div class="lb-tools">
         <button class="link-button lb-up" type="button" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
         <button class="link-button lb-down" type="button" ${i === books.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
@@ -178,7 +183,7 @@ async function readerList(db, id) {
           <p><button class="button" type="submit">Save</button> <span class="out" id="meta-out"></span></p></form>`
         : `<h1>${esc(list.title)}</h1>${list.description ? `<p class="list-desc">${esc(list.description)}</p>` : ""}`}
       <p class="muted list-by">by <a href="profile.html?u=${encodeURIComponent(list.username)}">${esc(list.username)}</a> ·
-        ${books.length} ${books.length === 1 ? "book" : "books"} · updated ${formatDate(list.updated_at)}${list.hidden ? ` · <span class="tag-hidden">Hidden</span>` : ""}</p>
+        ${several(books)} · updated ${formatDate(list.updated_at)}${list.hidden ? ` · <span class="tag-hidden">Hidden</span>` : ""}</p>
       <p class="list-actions">
         ${own ? `<button class="link-button" type="button" id="edit-list">${editing ? "Done editing" : "Edit list"}</button>`
               : me ? `<button class="button plain small" type="button" id="list-vote" aria-pressed="${voted}">${voted ? "Upvoted" : "Upvote"}</button>` : ""}
@@ -186,9 +191,9 @@ async function readerList(db, id) {
         ${me && !own ? `<button class="link-button side" type="button" id="report-list">Report</button>` : ""}
         <span class="out" id="list-note" role="status"></span>
       </p>
-      ${editing ? `<div class="lb-add-row"><input class="field" id="lb-add" placeholder="Add a book: title or author" autocomplete="off"
+      ${editing ? `<div class="lb-add-row"><input class="field" id="lb-add" placeholder="Add a book or series: title or author" autocomplete="off"
           ${books.length >= L.LIST_BOOKS_MAX ? "disabled" : ""}><div class="lb-hits" id="lb-hits"></div></div>` : ""}
-      <ol class="ranked list-books${editing ? "" : " two-cols"}"${editing ? ' style="max-width:820px"' : ""}>${books.map((b, i) => bookLine(db.bookById[b.book_id], b.note, tools(b, i) || " ")).join("")}</ol>
+      <ol class="ranked list-books${editing ? "" : " two-cols"}"${editing ? ' style="max-width:820px"' : ""}>${books.map((b, i) => line(itemOf(b), b.note, tools(b, i))).join("")}</ol>
       ${!books.length ? `<p class="muted">${own ? "No books yet. Add some above." : "No books yet."}</p>` : ""}
       ${editing ? `<p><button class="link-button danger" type="button" id="delete-list">Delete this list</button></p>` : ""}
       <section class="list-comments-wrap"><h2>Comments</h2>
@@ -254,32 +259,36 @@ async function readerList(db, id) {
     const add = $("lb-add"), hits = $("lb-hits");
     add?.addEventListener("input", () => {
       const q = add.value.trim();
-      const have = new Set(list.books.map(b => b.book_id));
-      const found = q.length < 2 ? [] : searchItems(db.books.filter(b => !have.has(b.id)), q, 8, x => x.title, x => x.author);
-      hits.innerHTML = found.map(b => `<button type="button" class="lb-hit" data-id="${b.id}">${esc(b.title)} <span class="muted">${esc(b.author)}</span></button>`).join("");
+      if (q.length < 2) { hits.innerHTML = ""; return; }
+      const have = new Set(list.books.map(b => b.book_id)), haveSeries = new Set(list.books.map(b => b.series_id));
+      const bookHit = b => `<button type="button" class="lb-hit" data-id="${b.id}">${esc(b.title)} <span class="muted">${esc(b.author)}</span></button>`;
+      const books = searchItems(db.books.filter(b => !have.has(b.id)), q, 8, x => x.title, x => x.author);
+      const series = searchItems(db.series.filter(s => !haveSeries.has(s.id)).map(s => listItem(db, { series: s.id })).filter(Boolean), q, 3, x => x.title);
+      hits.innerHTML = books.slice(0, 1).map(bookHit).join("") + series.map(x => `<button type="button" class="lb-hit" data-series="${x.series.id}">${esc(x.title)} <span class="muted">${esc(x.author)} · ${x.size}</span></button>`).join("")
+        + books.slice(1).map(bookHit).join("");
     });
     hits?.addEventListener("click", e => {
       const b = e.target.closest(".lb-hit"); if (!b) return;
       act(async () => {
         const position = Math.max(0, ...list.books.map(x => x.position)) + 1;
-        await L.addBook(id, Number(b.dataset.id), position);
-        list.books.push({ book_id: Number(b.dataset.id), position, note: "" });
+        const what = b.dataset.series ? { series_id: Number(b.dataset.series) } : { book_id: Number(b.dataset.id) };
+        list.books.push(await L.addEntry(id, what, position));
         await loadDetails(booksOf(list.books));
         render(); document.getElementById("lb-add")?.focus();
-      }, `A list can have up to ${L.LIST_BOOKS_MAX} books.`);
+      }, `A list can have up to ${L.LIST_BOOKS_MAX} entries.`);
     });
-    document.querySelectorAll(".list-books li[data-book]").forEach((li, i) => {
+    document.querySelectorAll(".list-books li[data-entry]").forEach((li, i) => {
       const entry = books[i];
       li.querySelector(".lb-remove")?.addEventListener("click", () => act(async () => {
-        await L.removeBook(id, entry.book_id); list.books = list.books.filter(b => b !== entry); render();
+        await L.removeEntry(id, entry); list.books = list.books.filter(b => b !== entry); render();
       }));
-      const swapWith = other => act(async () => { await L.swapBooks(id, entry, other); list.books.sort((a, b) => a.position - b.position); render(); });
+      const swapWith = other => act(async () => { await L.swapEntries(id, entry, other); list.books.sort((a, b) => a.position - b.position); render(); });
       li.querySelector(".lb-up")?.addEventListener("click", () => swapWith(books[i - 1]));
       li.querySelector(".lb-down")?.addEventListener("click", () => swapWith(books[i + 1]));
       li.querySelector(".lb-note-edit")?.addEventListener("click", () => {
-        const note = prompt("A short note about this book (up to 300 characters; empty removes it):", entry.note || "");
+        const note = prompt("A short note about this entry (up to 300 characters; empty removes it):", entry.note || "");
         if (note === null) return;
-        act(async () => { await L.setNote(id, entry.book_id, note.slice(0, L.NOTE_MAX)); entry.note = note.trim().slice(0, L.NOTE_MAX); render(); });
+        act(async () => { await L.setNote(id, entry, note.slice(0, L.NOTE_MAX)); entry.note = note.trim().slice(0, L.NOTE_MAX); render(); });
       });
     });
   }
