@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=8c9de72e">
+  <link rel="stylesheet" href="style.css?v=c57a5d2f">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -39,7 +39,7 @@
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=de0f7696",
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
-      "./js/ratings.js": "./js/ratings.js?v=20a28589",
+      "./js/ratings.js": "./js/ratings.js?v=ab6e1d6a",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
       "./js/reviews.js": "./js/reviews.js?v=b2f2f07b",
       "./js/score.js": "./js/score.js?v=98cb5507",
@@ -75,7 +75,7 @@
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=0025451a", "./js/ratings.js?v=20a28589", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
+  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=0025451a", "./js/ratings.js?v=ab6e1d6a", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
   <link rel="preload" href="./data/books.json?v=6f9e8da3" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=74e27766" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
@@ -185,7 +185,7 @@ try {
         <div class="bk-head">
           <h1 class="desk-title">${esc(book.title)}</h1>
           <p class="lead-line">${esc(book.tagline)}</p>
-          <div class="acts"><span class="pair" id="shelf" role="group" aria-label="Your lists" hidden></span><span id="my-rating"></span><span id="act-note" role="status"></span></div>
+          <div class="acts${mayBeSignedIn() ? " mine" : ""}"><span id="my-rating"></span><span class="pair" id="shelf" role="group" aria-label="Your lists" hidden></span><span id="act-note" role="status"></span></div>
         </div>
         <div class="bk-grid"><div class="bk-facts">${cells.join("")}</div><div class="bk-side">${sideCells.join("")}</div></div>
       </div>
@@ -240,7 +240,7 @@ async function showRatings(book) {
     const refresh = async () => { score.innerHTML = scoreText(await R.bookStats(book.id)); };
     score.innerHTML = scoreText(stats);
     if (!signedIn) {
-      mine.innerHTML = `<a href="account.html">Sign in</a> <span class="muted">to rate this book or mark it as read</span>`;
+      mine.innerHTML = `<span><a href="account.html">Sign in</a> <span class="muted">to rate this book or mark it as read</span></span>`;
       return;
     }
     // signed-in readers report errors in incunable's own box
@@ -248,18 +248,20 @@ async function showRatings(book) {
     report.innerHTML = `<button class="link-button" type="button">Report an error</button>`;
     report.firstElementChild.addEventListener("click", () =>
       import("./js/moderation.js").then(m => m.openReport("book", book.id, `${book.title} by ${book.author}`)));
-    // Want to read and Read (private lists): each is hidden if its list isn't set up in the database yet.
-    // A rated book counts as read, so Read can only be switched off once the rating is removed.
+    // Want to read and Have read (private lists): each is hidden if its list isn't set up in the database yet.
+    // Only one is ever on (Iram, 27 Dec 2026; the database holds to it too: update-read-or-want.sql). A rated book
+    // counts as read, so Want to read, or switching Have read off, needs the rating removed first.
     let rated = myStars != null;
     const on = { want: onList, read: marked };   // null = that list isn't there
     const pair = document.getElementById("shelf");
     pair.innerHTML = `${on.want == null ? "" : `<button type="button" id="want-btn" title="A private list; only you can see it">Want to read</button>`}${
-      on.read == null ? "" : `<button type="button" id="read-btn">Read</button>`}`;
+      on.read == null ? "" : `<button type="button" id="read-btn">Have read</button>`}`;
     pair.hidden = !pair.children.length;
     const wantBtn = document.getElementById("want-btn"), readBtn = document.getElementById("read-btn");
+    const isRead = () => rated || !!on.read, wanted = () => !!on.want && !isRead();   // on both lists from before the rule: read
     const paint = () => {
-      wantBtn?.setAttribute("aria-pressed", String(on.want));
-      readBtn?.setAttribute("aria-pressed", String(rated || on.read));
+      wantBtn?.setAttribute("aria-pressed", String(wanted()));
+      readBtn?.setAttribute("aria-pressed", String(isRead()));
       if (readBtn) readBtn.title = rated ? "You've rated this book" : "A private list; only you can see it";
     };
     let noteGone;
@@ -270,7 +272,7 @@ async function showRatings(book) {
       noteGone = setTimeout(() => { note.textContent = ""; }, 6000);
     };
     const failed = (e, full) => {
-      console.warn("Want to read / Read:", e);
+      console.warn("Want to read / Have read:", e);
       const m = e?.message || "";
       tell(/row-level security/i.test(m) ? full : /failed to fetch|network/i.test(m) ? "Couldn't reach the server. Try again." : "That didn't save. Try again later.");
     };
@@ -281,18 +283,23 @@ async function showRatings(book) {
     };
     const offWant = () => on.want ? set("want", false).catch(e => console.warn("Want to read:", e)) : null;   // read = no longer wanted
     paint();
-    wantBtn?.addEventListener("click", async () => {
-      wantBtn.disabled = true;
-      try { await set("want", !on.want); }
-      catch (e) { failed(e, "Your Want to read list is full (1,000 books)."); }
-      finally { wantBtn.disabled = false; }
-    });
-    readBtn?.addEventListener("click", async () => {
+    const change = async (work, full) => {
+      for (const btn of pair.children) btn.disabled = true;
+      try { await work(); }
+      catch (e) { failed(e, full); }
+      finally { for (const btn of pair.children) btn.disabled = false; }
+    };
+    wantBtn?.addEventListener("click", () => {
       if (rated) return tell("Rated books count as read. Remove your rating first.");
-      readBtn.disabled = true;
-      try { await set("read", !on.read); if (on.read) await offWant(); }
-      catch (e) { failed(e, READ_FULL); }
-      finally { readBtn.disabled = false; }
+      return change(async () => {
+        const add = !wanted();
+        await set("want", add);
+        if (add && on.read) await set("read", false);
+      }, "Your Want to read list is full (1,000 books).");
+    });
+    readBtn?.addEventListener("click", () => {
+      if (rated) return tell("Rated books count as read. Remove your rating first.");
+      return change(async () => { await set("read", !on.read); if (on.read) await offWant(); }, READ_FULL);
     });
     R.starWidget(mine, myStars, async stars => {
       try { await R.setRating(book.id, stars); }

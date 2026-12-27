@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=8c9de72e">
+  <link rel="stylesheet" href="style.css?v=c57a5d2f">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -39,7 +39,7 @@
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=de0f7696",
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
-      "./js/ratings.js": "./js/ratings.js?v=20a28589",
+      "./js/ratings.js": "./js/ratings.js?v=ab6e1d6a",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
       "./js/reviews.js": "./js/reviews.js?v=b2f2f07b",
       "./js/score.js": "./js/score.js?v=98cb5507",
@@ -70,7 +70,7 @@
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/auth.js?v=0025451a">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
-  <link rel="modulepreload" href="./js/ratings.js?v=20a28589">
+  <link rel="modulepreload" href="./js/ratings.js?v=ab6e1d6a">
   <link rel="modulepreload" href="./js/matches.js?v=2ffe2a06">
   <link rel="modulepreload" href="./js/engine.js?v=4eabea28">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
@@ -439,7 +439,7 @@ try {
       const rated = new Set(ratingRows.map(r => r.book_id));
       const list = (await asked.read).filter(r => !rated.has(r.book_id)).map(r => byId[r.book_id]).filter(Boolean);
       if (!list.length) return readBox.remove();
-      readBox.innerHTML = `<h2>Read, not rated <span class="side">${list.length.toLocaleString("en")} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>
+      readBox.innerHTML = `<h2>Have read, not rated <span class="side">${list.length.toLocaleString("en")} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>
         <div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`;
     } catch (e) { readBox.remove(); console.warn("Read not available:", e); }
   };
@@ -448,7 +448,8 @@ try {
   const showWant = async () => {
     const wantBox = document.getElementById("want");
     try {
-      const list = (await asked.want).map(w => byId[w.book_id]).filter(Boolean);
+      const done = new Set([...ratingRows, ...await asked.read.catch(() => [])].map(r => r.book_id));   // read = no longer wanted
+      const list = (await asked.want).filter(w => !done.has(w.book_id)).map(w => byId[w.book_id]).filter(Boolean);
       wantBox.innerHTML = `<h2>Want to read <span class="side">${list.length} ${list.length === 1 ? "book" : "books"} · only you can see this</span></h2>${
         list.length ? `<div class="grid want-grid">${list.map(b => bookTile(b)).join("")}</div>`
                     : `<p class="muted">Nothing yet. Use "Want to read" on a book's page; rating the book or marking it as read takes it off the list.</p>`}`;

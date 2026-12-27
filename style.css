@@ -683,7 +683,7 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .contents li .muted { text-align: right; }
 @media (max-width: 760px) { .contents ol { columns: 1; } }
 
-/* book page, under the summary: Want to read | Read, then your stars. The line keeps its height while they load */
+/* book page, under the summary: your stars, then Want to read | Have read. The line keeps its height while they load */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 34px; margin: 2px 0 14px; }
 .pair { --pair-line: color-mix(in srgb, var(--fg) 38%, transparent); display: inline-flex; border: 1px solid var(--pair-line); }
 .pair[hidden] { display: none; }
@@ -692,10 +692,20 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .pair button:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .pair button[aria-pressed="true"] { background: var(--link); color: var(--bg); }
 .pair button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-#my-rating { white-space: nowrap; min-width: 190px; }   /* room for "4.5 Remove", so rating a book doesn't push the stars to a new line */
+/* one line: stars, their number, the two buttons, Remove rating. It comes last and the number has its own room,
+   so rating a book moves nothing */
+#my-rating { display: contents; }
+.acts .stars-label { margin: 0 0 0 -14px; }
+.acts [data-clear] { order: 1; }
+#act-note { order: 2; }
 #act-note { font-size: 12px; color: var(--bad); }
 #act-note:empty { display: none; }
-@media (max-width: 760px) { .acts { min-height: 39px; column-gap: 12px; } .pair button { padding: 10px 11px; } }
+@media (max-width: 760px) {   /* stars and Remove rating on one line, the buttons under them */
+  .acts { min-height: 39px; }
+  .acts.mine { min-height: 69px; }
+  .acts #my-rating { display: flex; align-items: center; gap: 22px; flex: 0 0 100%; }
+  .pair button { padding: 10px 14px; }
+}
 .chat .comment:hover .chat-actions, .chat .comment:focus-within .chat-actions { opacity: 1; }
 .chat-empty { font-size: 14px; padding-top: 8px; }
 @media (hover: none) { .chat-actions { opacity: 1; } }

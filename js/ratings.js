@@ -118,7 +118,7 @@ export function starWidget(el, value, onPick) {
         `<button type="button" data-v="${i + 1}" aria-label="${asStars(i + 1)} stars"></button>`).join("")}</span>
     </span>
     <span class="stars-label num"></span>
-    <button type="button" class="link-button" data-clear hidden>Remove</button>`;
+    <button type="button" class="link-button" data-clear hidden>Remove rating</button>`;
   const fill = el.querySelector(".stars-fill");
   const label = el.querySelector(".stars-label");
   const clear = el.querySelector("[data-clear]");
