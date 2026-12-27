@@ -26,7 +26,8 @@
   --swatch-light: #f2f5f0;
   --swatch-black: #0f0f0f;
   --ui: "Atkinson Hyperlegible Next", Verdana, Tahoma, "DejaVu Sans", sans-serif;
-  --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the "incunable" wordmark and the home headline */
+  --mark: Georgia, "Times New Roman", "DejaVu Serif", serif;  /* only the home headline; the logo is drawn (layout.js) */
+  --logo-dot: var(--link); /* the diamond on the i in the header */
   color-scheme: dark;
 }
 /* The other two themes (18 Dec 2026): picked in the footer, remembered in the browser (layout.js),
@@ -48,6 +49,7 @@
   --tint: 20%;          /* weaker, and darker links, so every cover colour stays readable (t36) */
   --tint-soft: 18%;
   --band-link: #5d4a16;
+  --logo-dot: #a3392a;
   color-scheme: light;
 }
 :root[data-theme="black"] {
@@ -113,7 +115,10 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 
 .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top-row { display: flex; align-items: center; gap: 22px; padding: 10px 16px; }
-.wordmark { font-family: var(--mark); font-weight: bold; font-size: 26px; line-height: 1; color: var(--fg); letter-spacing: -.01em; }
+.wordmark { display: flex; align-items: center; gap: 8px; flex: none; color: var(--fg); }
+.logo-mark { width: 26px; height: 26px; }
+.logo-word { height: 24px; fill: currentColor; overflow: visible; }
+.logo-dot { fill: var(--logo-dot); }
 .wordmark:hover { text-decoration: none; }
 .nav { display: flex; gap: 2px; }
 .nav a { color: var(--fg); padding: 6px 10px; font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
@@ -131,7 +136,9 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 /* the longer "incunable" wordmark (19 Dec 2026): keep the menu and Sign in / username on one line down to 761px */
 @media (min-width: 761px) and (max-width: 900px) {
   .top-row { column-gap: 12px; }
-  .wordmark { font-size: 24px; }
+  .wordmark { gap: 6px; }
+  .logo-mark { width: 22px; height: 22px; }
+  .logo-word { height: 21px; }
   .nav { gap: 0; }
   .nav a { padding: 6px 4px; }
 }
@@ -412,12 +419,19 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .prose p, .prose li { font-size: 15px; line-height: 1.65; }
 .prose ul { padding-left: 20px; }
 
+/* narrow phones: the name alone, or a long username drops to a second line */
+@media (max-width: 380px) { .top .logo-mark { display: none; } }
+
 /* ---------- phone ---------- */
 
 @media (max-width: 760px) {
   .nav { display: none; }
   .menu-btn { display: inline-block; }
   .top-row { flex-wrap: wrap; gap: 10px; }
+  /* a smaller logo, so a long username still fits beside Menu */
+  .top .wordmark { gap: 5px; }
+  .top .logo-mark { width: 22px; height: 22px; }
+  .top .logo-word { height: 21px; }
   .search-wrap { order: 3; margin-left: 0; width: 100%; }
   .top { position: static; }   /* the header with its full-width search would take a quarter of the screen */
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
