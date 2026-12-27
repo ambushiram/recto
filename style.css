@@ -692,17 +692,20 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .pair button:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .pair button[aria-pressed="true"] { background: var(--link); color: var(--bg); }
 .pair button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-/* one line: stars, their number, the two buttons, Remove rating. It comes last and the number has its own room,
-   so rating a book moves nothing */
+/* one line: a box with the stars and their number (a dash until the book is rated), the two buttons, Remove rating.
+   It comes last and the number has its own cell, so rating a book moves nothing */
 #my-rating { display: contents; }
-.acts .stars-label { margin: 0 0 0 -14px; }
+.acts .stars-box { --pair-line: color-mix(in srgb, var(--fg) 38%, transparent); display: inline-flex; align-items: center; height: 33px; padding-left: 10px; border: 1px solid var(--pair-line); }
+.acts .stars-label { display: grid; place-items: center; align-self: stretch; width: 38px; margin: 0 0 0 10px; border-left: 1px solid var(--pair-line); color: var(--fg); }
+.acts .stars-label:empty::before { content: "–"; content: "–" / ""; }   /* not read out */
 .acts [data-clear] { order: 1; }
 #act-note { order: 2; }
 #act-note { font-size: 12px; color: var(--bad); }
 #act-note:empty { display: none; }
-@media (max-width: 760px) {   /* stars and Remove rating on one line, the buttons under them */
+@media (max-width: 760px) {   /* the rating's box and Remove rating on one line, the buttons under them */
   .acts { min-height: 39px; }
-  .acts.mine { min-height: 69px; }
+  .acts.mine { min-height: 86px; }
+  .acts .stars-box { height: 39px; }
   .acts #my-rating { display: flex; align-items: center; gap: 22px; flex: 0 0 100%; }
   .pair button { padding: 10px 14px; }
 }

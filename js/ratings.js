@@ -111,13 +111,13 @@ export function starsShown(stars) {
 export function starWidget(el, value, onPick) {
   let current = value, saved = value, saving = false;
   el.innerHTML = `
-    <span class="stars" role="group" aria-label="Your rating">
+    <span class="stars-box"><span class="stars" role="group" aria-label="Your rating">
       <span class="stars-base" aria-hidden="true">★★★★★</span>
       <span class="stars-fill" aria-hidden="true">★★★★★</span>
       <span class="stars-hit">${Array.from({ length: 10 }, (_, i) =>
         `<button type="button" data-v="${i + 1}" aria-label="${asStars(i + 1)} stars"></button>`).join("")}</span>
     </span>
-    <span class="stars-label num"></span>
+    <span class="stars-label num"></span></span>
     <button type="button" class="link-button" data-clear hidden>Remove rating</button>`;
   const fill = el.querySelector(".stars-fill");
   const label = el.querySelector(".stars-label");
