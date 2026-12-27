@@ -273,7 +273,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .listcard:hover { text-decoration: none; }
 .listcard .covers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
 .listcard b { color: var(--link); }
-.home-presets { margin: 16px 0 0; }
+.reviews-note { margin: 8px 0 0; }
 .listcard:hover b { text-decoration: underline; }
 
 /* ---------- forms (browse filters, recommend field) ---------- */

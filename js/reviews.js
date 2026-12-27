@@ -34,7 +34,7 @@ export async function reviewsFor(bookId) {
 }
 
 // The newest well-received reviews anywhere (net score 1 or more, not hidden, no spoilers),
-// for the front page. Returns [] on any problem, so the page falls back to its example reviews.
+// for the front page. Returns [] on any problem, so the page falls back to its placeholder reviews.
 export async function latestGoodReviews(n = 5) {
   try {
     const rows = check(await supabase.from("reviews_scored").select("id, user_id, book_id, body, created_at, score")

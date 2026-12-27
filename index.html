@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=8934cd0d">
+  <link rel="stylesheet" href="style.css?v=2093a1e4">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -41,7 +41,7 @@
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
-      "./js/reviews.js": "./js/reviews.js?v=5dcebfd4",
+      "./js/reviews.js": "./js/reviews.js?v=b2f2f07b",
       "./js/score.js": "./js/score.js?v=98cb5507",
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=12e3d375",
@@ -53,7 +53,7 @@
       "./data/books.json": "./data/books.json?v=6f9e8da3",
       "./data/content_labels.json": "./data/content_labels.json?v=d2847eae",
       "./data/covers.json": "./data/covers.json?v=b267b5a6",
-      "./data/featured.json": "./data/featured.json?v=3747b547",
+      "./data/featured.json": "./data/featured.json?v=b2ebcb83",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
       "./data/genres.json": "./data/genres.json?v=74e27766",
       "./data/lists.json": "./data/lists.json?v=4ae6db17",
@@ -79,7 +79,7 @@
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
   <link rel="preload" href="./data/covers.json?v=b267b5a6" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=4ae6db17" as="fetch" crossorigin>
-  <link rel="preload" href="./data/featured.json?v=3747b547" as="fetch" crossorigin>
+  <link rel="preload" href="./data/featured.json?v=b2ebcb83" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=d2847eae" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
@@ -97,16 +97,13 @@
   </section>
   <div class="home-cols">
     <section>
-      <h2 id="reviews-heading">Example reviews</h2>
+      <h2 id="reviews-heading">Placeholder reviews</h2>
+      <p class="reviews-note muted" id="reviews-note">Written for the site to show how reviews will look here. Reviews by readers will replace them.</p>
       <div class="reviews" id="featured"></div>
     </section>
     <aside>
       <h2>Lists <a class="side" href="lists.html">All lists</a></h2>
       <div class="listcards" id="home-lists"></div>
-      <p class="home-presets muted">By how they read: <a href="browse.html?g=horror:main&amp;t=humor:4">Funny horror</a> ·
-        <a href="browse.html?g=romance:main&amp;t=tone:4">Bleak romance</a> ·
-        <a href="browse.html?g=mystery_crime_and_thriller:main&amp;t=momentum:0-1,tone:3-4">Slow, bleak crime</a> ·
-        <a href="browse.html?g=modernism:main&amp;t=tone:3-4,humor:3-4">Bleak, funny modernism</a></p>
     </aside>
   </div>
 </main>
@@ -131,12 +128,12 @@ function strongestTraits(book) {
 
 try {
   const db = await loadData();
-  document.getElementById("book-count").textContent = `${db.books.length.toLocaleString("en")} books, sorted by genre and by how they read.`;
+  document.getElementById("book-count").textContent = `Currently ${db.books.length.toLocaleString("en")} books, sorted by genre and by how they read.`;
 
   const withCovers = dailyMix(db.books, "home").slice(0, 32);
   document.getElementById("wall").innerHTML = withCovers.map(smallCover).join("");
 
-  // one review: the reviewer's name sits on the title line
+  // one review; the placeholders have no reviewer
   const reviewCard = (book, reviewer, text) => `
     <article class="rev">
       <a href="${bookUrl(book)}">${smallCover(book)}</a>
@@ -144,13 +141,13 @@ try {
         <div class="rev-title"><a href="${bookUrl(book)}"><b>${esc(book.title)}</b></a> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span></div>
         <div class="why">${termsHtml(book.primary.map(id => db.genreById[id].name))} · <b>${esc(plainList(strongestTraits(book), true))}</b></div>
         <p>${esc(text)}</p>
-        <div class="by">by ${esc(reviewer)}</div>
+        ${reviewer ? `<div class="by">by ${esc(reviewer)}</div>` : ""}
       </div>
     </article>`;
   const featured = document.getElementById("featured");
-  featured.innerHTML = db.featured.slice(0, 4).map(({ book, reviewer, review }) => reviewCard(book, reviewer, review)).join("");
+  featured.innerHTML = db.featured.slice(0, 4).map(({ book, review }) => reviewCard(book, "", review)).join("");
 
-  // once readers have written five well-received reviews, show those instead of the examples
+  // once readers have written five well-received reviews, show those instead of the placeholders
   // (loaded separately, so the page works without the account server, and once the first screen is there)
   firstScreen().then(() => import("./js/reviews.js")).then(R => R.latestGoodReviews(5)).then(recent => {
     const usable = recent.filter(r => db.bookById[r.book_id]);
@@ -158,6 +155,7 @@ try {
     const short = text => text.length > 420 ? text.slice(0, 400).replace(/\s+\S*$/, "") + " …" : text;
     featured.innerHTML = usable.map(r => reviewCard(db.bookById[r.book_id], r.username, short(r.body))).join("");
     document.getElementById("reviews-heading").textContent = "Recent reviews";
+    document.getElementById("reviews-note").remove();
   }).catch(error => console.warn("Recent reviews not available:", error));
 
   // incunable 126 and two of the readers' lists, picked by Iram: front_page in data/lists.json is their order here.
