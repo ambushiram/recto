@@ -137,7 +137,7 @@ const FOR_YOU_HEAD = `<h2>From your ratings</h2><p class="muted rec-help">Sugges
 let db;
 let sets = [];
 let picked = [];
-const PICKS_MAX = 30;   // every pick is compared with every other and the whole catalogue: 300 took 19 seconds
+const PICKS_MAX = 10;   // Iram: with more than a few, rating them (From your ratings) works better
 let active = -1;
 
 try {
