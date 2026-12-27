@@ -21,6 +21,7 @@ export const SETTINGS = {
   pairWeight: 0.75,       // the two halves of one subject (war fiction / war nonfiction) count for more than other links
   linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
   clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
+  kinThreshold: 0.3,      // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
   metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
   singleTasteResults: 5,  // how many recs when all liked books are one taste
   perClusterResults: 2,   // how many recs per taste when there are several
@@ -330,6 +331,12 @@ export function similarity(a, b, field = "metrics") {
 
 // ---------- clustering the books a user liked ----------
 
+// Two groups share a specific genre when a book in each has it as a genre, not as an influence
+// ("Fantasy" alone doesn't count).
+function sameGenre(db, g1, g2) {
+  return g1.some(a => a.primary.some(id => !db.genreById[id]?.broad && g2.some(b => b.primary.includes(id))));
+}
+
 // Average-linkage clustering: keep merging the two most similar groups
 // until no pair of groups is more similar than the threshold.
 // Two groups also count as one taste when, together, they clearly agree on concrete
@@ -353,6 +360,7 @@ export function clusterBooks(books, db = null) {
       for (let j = i + 1; j < clusters.length; j++) {
         const s = groupSimilarity(clusters[i], clusters[j]);
         const close = s >= SETTINGS.clusterThreshold ||
+          (db && s >= SETTINGS.kinThreshold && sameGenre(db, clusters[i], clusters[j])) ||
           (db && stronglyAgree(db, [...clusters[i], ...clusters[j]]));
         if (close && (!best || s > best.s)) best = { i, j, s };
       }
@@ -396,6 +404,13 @@ function candidates(db, excluded) {
   );
 }
 
+// Fiction for fiction and nonfiction for nonfiction: linked genres would otherwise put a childhood
+// memoir among the suggestions for a coming-of-age novel. Liked books from both sides allow both.
+// The other side has its own place, the adventurous picks.
+function sameSide(liked, pool) {
+  return liked.every(b => b.side === liked[0].side) ? pool.filter(b => b.side === liked[0].side) : pool;
+}
+
 function topMatches(target, pool, n, skipIds = new Set()) {
   return pool
     .filter(b => !skipIds.has(b.id))
@@ -419,17 +434,17 @@ export function recommend(db, likedBooks) {
 
   const groups = clusters.map(group => {
     const center = centroid(group);
-    const picks = topMatches(center, pool, perCluster, used);
+    const picks = topMatches(center, sameSide(group, pool), perCluster, used);
     picks.forEach(p => used.add(p.book.id));
     return {
       liked: group,
       label: clusterLabel(db, center, group),
       shared: group.length > 1 ? agreement(db, group).terms : [],
-      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, group, p.book) })),
+      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: groupTerms(db, group, p.book) })),
     };
   });
 
-  const common = oneTaste ? null : commonGround(db, likedBooks, pool, used);
+  const common = oneTaste ? null : commonGround(db, likedBooks, sameSide(likedBooks, pool), used);
   common?.recommendations.forEach(r => used.add(r.book.id));
   return {
     oneTaste,
@@ -484,7 +499,7 @@ export function forYou(db, ratings, total = 12, read = []) {
     picks.forEach(p => used.add(p.book.id));
     return {
       because: [...group].sort((a, b) => starsOf.get(b.id) - starsOf.get(a.id)).slice(0, 3),
-      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, group, p.book) })),
+      recommendations: picks.map(p => ({ book: p.book, score: p.score, terms: groupTerms(db, group, p.book) })),
     };
   });
   return { groups };
@@ -597,6 +612,9 @@ function adventurous(db, liked, pool, used) {
 
 // ---------- taste summary ----------
 
+// "Not preachy" and "not rigorous" aren't traits worth naming: they made memoirs "speculative".
+const worthNaming = m => m.avg >= 50 || !["prescriptiveness", "rigor"].includes(m.key);
+
 // Plain words for the one-sentence summary of a taste ("bleak, introspective and morally grey").
 const METRIC_WORDS = {
   momentum:              { high: "fast-paced",           low: "slow-burning" },
@@ -617,11 +635,11 @@ const METRIC_WORDS = {
 // "A, B and C"
 export const inWords = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
-// "Your picks are all bleak, introspective and morally grey. They share existentialist fiction."
+// "Your picks are all bleak, introspective and morally grey." What they share is in the "In common" line below it.
 // For a single book: its three most distinctive traits instead. "Distinctive" means far from
 // the catalog average, so a trait almost every book has (like a simple structure) isn't picked.
 export function tasteSummary(db, liked) {
-  let metrics, genres, subject;
+  let metrics, subject;
   const unusual = m => Math.abs(m.avg - db.metricMeans[m.key]);
   if (liked.length === 1) {
     const book = liked[0];
@@ -629,19 +647,14 @@ export function tasteSummary(db, liked) {
       .filter(key => book.metrics[key] != null)
       .map(key => ({ key, avg: book.metrics[key] }))
       .filter(m => unusual(m) >= 15 && Math.abs(m.avg - 50) >= 15);
-    genres = [];
     subject = `${book.title} is`;
   } else {
-    ({ metrics, genres } = agreement(db, liked));
+    ({ metrics } = agreement(db, liked));
     subject = "Your picks are all";
   }
-  metrics = [...metrics].sort((a, b) => unusual(b) - unusual(a));
-  const words = metrics.slice(0, 3).map(m => METRIC_WORDS[m.key][m.avg >= 50 ? "high" : "low"]);
-  const genreNames = genres.slice(0, 2).map(id => lowerTerm(db.genreById[id].name));
-  if (!words.length && !genreNames.length) return null;
-  let sentence = words.length ? `${subject} ${inWords(words)}.` : "";
-  if (genreNames.length) sentence += `${sentence ? " " : ""}They share ${inWords(genreNames)}.`;
-  return sentence;
+  const words = metrics.filter(worthNaming).sort((a, b) => unusual(b) - unusual(a)).slice(0, 3)
+    .map(m => METRIC_WORDS[m.key][m.avg >= 50 ? "high" : "low"]);
+  return words.length ? `${subject} ${inWords(words)}.` : null;
 }
 
 
@@ -666,7 +679,7 @@ export function agreement(db, books) {
   const genres = sharedGenreIds(db, books);
   const terms = [
     ...genres.slice(0, 3).map(id => db.genreById[id].name),
-    ...metrics.map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
+    ...metrics.filter(worthNaming).map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
   ].slice(0, SETTINGS.maxTerms + 1);
   return { terms, genres, metrics };
 }
@@ -731,8 +744,20 @@ export function sharedTerms(db, liked, rec) {
   const { metrics } = agreement(db, [...liked, rec]);
   return [
     ...genres,
-    ...metrics.map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
+    ...metrics.filter(worthNaming).map(m => METRIC_TERMS[m.key][m.avg >= 50 ? "high" : "low"]),
   ].slice(0, SETTINGS.maxTerms);
+}
+
+// The same for a suggestion made for a group. A bigger group rarely has one genre that every book shares,
+// and traits alone say too little (three cyberpunk novels: "Fast-paced"), so then the suggested book's own
+// genres that at least half the group has come first.
+function groupTerms(db, liked, rec) {
+  const terms = sharedTerms(db, liked, rec);
+  if (sharedGenreIds(db, [rec, ...liked], rec).length) return terms;
+  const had = id => liked.filter(b => b.ownTags.has(id)).length;
+  const ids = rec.primary.filter(id => !db.genreById[id].broad && had(id) * 2 >= liked.length)
+    .sort((a, b) => had(b) - had(a)).slice(0, 2);
+  return [...ids.map(id => db.genreById[id].name), ...terms].slice(0, SETTINGS.maxTerms);
 }
 
 // A short name for a group, from its strongest specific genres.
