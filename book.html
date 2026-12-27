@@ -20,12 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=7143ff60">
+  <link rel="stylesheet" href="style.css?v=8c9de72e">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
-      "./js/auth.js": "./js/auth.js?v=8422dec7",
+      "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=39c4d2b4",
@@ -37,7 +37,7 @@
       "./js/importer.js": "./js/importer.js?v=39338536",
       "./js/layout.js": "./js/layout.js?v=00aaae5a",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
+      "./js/moderation.js": "./js/moderation.js?v=de0f7696",
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
@@ -75,7 +75,7 @@
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
-  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=8422dec7", "./js/ratings.js?v=20a28589", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
+  <script>try { if (localStorage.getItem('sb-nmvzfqxnhmliulusadbi-auth-token')) for (const file of ["./js/auth.js?v=0025451a", "./js/ratings.js?v=20a28589", "./js/supabase-lib.js?v=ca484fe4"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file })); } catch {}</script>
   <link rel="preload" href="./data/books.json?v=6f9e8da3" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=74e27766" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=c1b8eeb5" as="fetch" crossorigin>
@@ -333,7 +333,7 @@ async function showCommunity(book) {
     commentBox.innerHTML = "";
     return;
   }
-  // reporting: only for signed-in readers, loaded when it's used
+  // reporting: for everyone, signed in or not; loaded when it's used
   const M = { openReport: (...what) => import("./js/moderation.js").then(m => m.openReport(...what)) };
 
   const fail = (where, e, rlsText) => {
@@ -389,7 +389,7 @@ async function showCommunity(book) {
             ${canVote ? `<button class="vote${v === -1 ? " on" : ""}" data-vote="-1" aria-pressed="${v === -1}" aria-label="Downvote">▼</button>` : ""}
           </span>
           ${me && me.is_moderator && !own ? `<button class="link-button" data-hide="${r.hidden ? 0 : 1}">${r.hidden ? "Show again" : "Hide"}</button>` : ""}
-          ${me && !own ? `<button class="link-button report-link" data-report="${r.id}" data-who="${esc(r.username)}">Report</button>` : ""}
+          ${!own ? `<button class="link-button report-link" data-report="${r.id}" data-who="${esc(r.username)}">Report</button>` : ""}
         </div>
       </article>`;
     };
@@ -532,7 +532,7 @@ async function showCommunity(book) {
         <span class="chat-actions">
           ${me && c.user_id === me.id ? `<button class="link-button" data-delete>delete</button>` : ""}
           ${me && me.is_moderator && c.user_id !== me.id ? `<button class="link-button" data-hide="${c.hidden ? 0 : 1}">${c.hidden ? "show again" : "hide"}</button>` : ""}
-          ${me && c.user_id !== me.id ? `<button class="link-button" data-report="${c.id}" data-who="${esc(c.username)}">report</button>` : ""}
+          ${c.user_id !== me?.id ? `<button class="link-button" data-report="${c.id}" data-who="${esc(c.username)}">report</button>` : ""}
         </span>
       </div>`).join("") : `<p class="muted chat-empty">No comments yet.</p>`;
 

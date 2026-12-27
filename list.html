@@ -20,12 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=7143ff60">
+  <link rel="stylesheet" href="style.css?v=8c9de72e">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
-      "./js/auth.js": "./js/auth.js?v=8422dec7",
+      "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=39c4d2b4",
@@ -37,7 +37,7 @@
       "./js/importer.js": "./js/importer.js?v=39338536",
       "./js/layout.js": "./js/layout.js?v=00aaae5a",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
+      "./js/moderation.js": "./js/moderation.js?v=de0f7696",
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
@@ -188,7 +188,7 @@ async function readerList(db, id) {
         ${own ? `<button class="link-button" type="button" id="edit-list">${editing ? "Done editing" : "Edit list"}</button>`
               : me ? `<button class="button plain small" type="button" id="list-vote" aria-pressed="${voted}">${voted ? "Upvoted" : "Upvote"}</button>` : ""}
         <span class="muted" id="vote-count">${votes > 0 ? `${votes} ${votes === 1 ? "upvote" : "upvotes"}` : ""}</span>
-        ${me && !own ? `<button class="link-button side" type="button" id="report-list">Report</button>` : ""}
+        ${!own ? `<button class="link-button side" type="button" id="report-list">Report</button>` : ""}
         <span class="out" id="list-note" role="status"></span>
       </p>
       ${editing ? `<div class="lb-add-row"><input class="field" id="lb-add" placeholder="Add a book or series: title or author" autocomplete="off"
@@ -219,7 +219,7 @@ async function readerList(db, id) {
         <span class="chat-text">${esc(c.body)}</span>
         <span class="chat-actions">
           ${me && (c.user_id === me.id || own || me.is_moderator) ? `<button class="link-button" data-delete>delete</button>` : ""}
-          ${me && c.user_id !== me.id ? `<button class="link-button" data-report data-who="${esc(c.username)}">report</button>` : ""}
+          ${c.user_id !== me?.id ? `<button class="link-button" data-report data-who="${esc(c.username)}">report</button>` : ""}
         </span></div>`).join("") : `<p class="muted chat-empty">No comments yet.</p>`;
     out.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", () => act(async () => {
       await L.deleteListComment(Number(b.closest("[data-id]").dataset.id)); await renderComments();

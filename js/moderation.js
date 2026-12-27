@@ -1,5 +1,6 @@
 // moderation.js - reporting reviews, comments, profiles and book pages, and the moderator's tools.
-// Anyone signed in can report (up to 30 a day, checked by the database); only moderators can read reports.
+// Anyone signed in can report (up to 30 a day, checked by the database), and visitors can report what readers
+// wrote (supabase/update-visitor-reports.sql); only moderators can read reports.
 
 import { supabase, myProfile } from "./auth.js";
 import { esc } from "./ui.js";
@@ -10,14 +11,14 @@ const check = ({ data, error }) => { if (error) throw error; return data; };
 export const profileStatus = async ids => check(await supabase.rpc("profile_status", { ids }));
 
 export const REASONS = {
-  review:  ["Spam", "Offensive or hateful", "Spoilers without a warning", "Not about the book", "Belongs in Comments", "Other"],
-  comment: ["Spam", "Offensive or hateful", "Spoilers without a warning", "Other"],
-  profile: ["Offensive username", "Spam account", "Other"],
+  review:  ["Spam", "Offensive or hateful", "Illegal content", "Spoilers without a warning", "Not about the book", "Belongs in Comments", "Other"],
+  comment: ["Spam", "Offensive or hateful", "Illegal content", "Spoilers without a warning", "Other"],
+  profile: ["Offensive username", "Spam account", "Illegal content", "Other"],
   book:    ["Wrong cover", "Wrong details or description", "Duplicate book", "Other"],
   series:  ["Wrong or missing volumes", "Wrong order", "Wrong details or description", "Other"],
   author:  ["Wrong or missing books", "Wrong name or details", "Two authors on one page", "Other"],
-  list:    ["Spam", "Offensive or hateful", "Offensive title or description", "Other"],
-  list_comment: ["Spam", "Offensive or hateful", "Spoilers", "Other"],
+  list:    ["Spam", "Offensive or hateful", "Illegal content", "Offensive title or description", "Other"],
+  list_comment: ["Spam", "Offensive or hateful", "Illegal content", "Spoilers", "Other"],
 };
 const WHAT = { review: "review", comment: "comment", profile: "profile", book: "book page", series: "series page", author: "author page", list: "list", list_comment: "comment" };
 // what each reportable thing is stored in (for loading and hiding)
@@ -25,7 +26,11 @@ const TABLE = { review: "reviews", comment: "comments", list: "reader_lists", li
 
 export async function fileReport(type, id, reason, note) {
   const me = await myProfile();
-  if (!me) throw new Error("Sign in to report.");
+  if (!me) {
+    const { error } = await supabase.rpc("report_as_visitor", { kind: type, target: String(id), why: reason, details: note.trim() });
+    if (error) throw new Error(/could not find the function/i.test(error.message) ? "Sign in to report." : error.message);
+    return;
+  }
   const { error } = await supabase.from("reports").insert({
     reporter: me.id, target_type: type, target_id: String(id), reason, note: note.trim() || null,
   });
@@ -113,7 +118,7 @@ export async function openCases() {
   const byId = Object.fromEntries(profiles.map(p => [p.id, p]));
   for (const c of list) {
     c.author = c.type === "profile" ? byId[c.id] || null : c.target ? byId[c.target.user_id] || null : null;
-    for (const r of c.reports) r.reporterName = byId[r.reporter]?.username || "deleted";
+    for (const r of c.reports) r.reporterName = r.from_visitor ? "a visitor" : byId[r.reporter]?.username || "deleted";
   }
   // most reported first, then oldest
   return list.sort((a, b) => b.reports.length - a.reports.length || a.reports[0].created_at.localeCompare(b.reports[0].created_at));

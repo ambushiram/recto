@@ -270,6 +270,7 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .hero-text { position: absolute; inset: auto 0 0 0; padding: 22px 24px; background: linear-gradient(to top, var(--bg) 30%, transparent); }
 .hero-text h1 { font-family: var(--mark); font-size: 40px; line-height: 1.05; }
 .hero-text p { margin: 6px 0 0; font-size: 16px; }
+.hero-text .beta-line { font-size: 13px; }
 .home-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
 .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
 .rev { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }

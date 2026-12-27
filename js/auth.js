@@ -105,8 +105,8 @@ export function explain(error) {
   const m = String(error?.message || error || "");
   if (/invalid login credentials/i.test(m)) return "The email or password is wrong.";
   if (/email not confirmed/i.test(m)) return "Confirm your email first: open the link in the email we sent you.";
-  if (/signups? not allowed|signup.*disabled/i.test(m)) return "Sign-ups are closed during the private beta.";
-  if (/database error saving new user|invite code is needed/i.test(m)) return "The account couldn't be made: the invite code isn't valid or has already been used.";
+  if (/signups? not allowed|signup.*disabled/i.test(m)) return "New accounts can't be made at the moment. Try again later.";
+  if (/database error saving new user|invite code is needed/i.test(m)) return "The account couldn't be made. Try another username, or check your invite code if you have one.";
   if (/already registered|already been registered/i.test(m)) return "There's already an account with this email. Sign in instead.";
   if (/password should be at least|weak password/i.test(m)) return "The password is too short or too simple. Use at least 8 characters with letters and digits.";
   if (/rate limit|too many/i.test(m)) return "Too many attempts. Wait a few minutes and try again.";

@@ -20,12 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=7143ff60">
+  <link rel="stylesheet" href="style.css?v=8c9de72e">
   <script type="importmap" id="versions">
   {
     "imports": {
       "./js/ahead.js": "./js/ahead.js?v=47b9243b",
-      "./js/auth.js": "./js/auth.js?v=8422dec7",
+      "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=39c4d2b4",
@@ -37,7 +37,7 @@
       "./js/importer.js": "./js/importer.js?v=39338536",
       "./js/layout.js": "./js/layout.js?v=00aaae5a",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
-      "./js/moderation.js": "./js/moderation.js?v=1be4395b",
+      "./js/moderation.js": "./js/moderation.js?v=de0f7696",
       "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
       "./js/ratings.js": "./js/ratings.js?v=20a28589",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
@@ -68,7 +68,7 @@
   <link rel="modulepreload" href="./js/layout.js?v=00aaae5a">
   <link rel="modulepreload" href="./js/data.js?v=39c4d2b4">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
-  <link rel="modulepreload" href="./js/auth.js?v=8422dec7">
+  <link rel="modulepreload" href="./js/auth.js?v=0025451a">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ratings.js?v=20a28589">
   <link rel="modulepreload" href="./js/matches.js?v=2ffe2a06">
@@ -235,11 +235,11 @@ try {
       </div>
       <section class="profile-right" id="ratings"></section>
     </div>
-    ${me && !own ? `<p class="report profile-report"><button class="link-button" type="button" id="report-profile">Report this profile</button></p>` : ""}
+    ${!own ? `<p class="report profile-report"><button class="link-button" type="button" id="report-profile">Report this profile</button></p>` : ""}
     ${me && me.is_moderator && !own ? `<div class="mod-tools" id="mod-tools"></div>` : ""}
     </div>`;
 
-  if (me && !own) {
+  if (!own) {
     document.getElementById("report-profile").addEventListener("click", async () => {
       const M = await import("./js/moderation.js");
       M.openReport("profile", person.id, person.username);
