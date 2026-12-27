@@ -269,10 +269,10 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .rev p { margin: 4px 0 3px; font-size: 13.5px; }
 .rev .by { color: var(--muted); }
 .listcards { display: grid; gap: 16px; align-content: start; }
-.listcard { display: grid; gap: 5px; color: var(--fg); align-content: start; }   /* titles line up across a row */
+.listcard { display: grid; gap: 1px; color: var(--fg); align-content: start; }   /* titles line up across a row */
 .listcard:hover { text-decoration: none; }
-.listcard .covers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
-.listcard b { color: var(--link); }
+.listcard .covers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-bottom: 4px; }
+.listcard b { color: var(--link); line-height: 1.3; }
 .reviews-note { margin: 8px 0 0; }
 .listcard:hover b { text-decoration: underline; }
 
@@ -395,10 +395,12 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .ranked .row { grid-template-columns: 28px 56px minmax(0, 1fr); }
 .ranked .row::before { counter-increment: rank; content: counter(rank); color: var(--muted); font-size: 15px; }
 
+.listcard .card-text { margin-top: 3px; }
 .card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }   /* a reader's description can be long */
 /* incunable 126, first on the Lists page */
 .own-list { margin: 0 0 26px; }
 .own-list .covers { grid-template-columns: repeat(20, 1fr); }
+.list-up { margin: 0 0 14px; }   /* looks as far above the title as the description is below it */
 .shuffled-text { max-width: 76ch; margin: 12px 0 18px; }
 .shuffled-text p { margin: 0 0 8px; }
 

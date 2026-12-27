@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=2093a1e4">
+  <link rel="stylesheet" href="style.css?v=6a5266fe">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -123,11 +123,11 @@ try {
     const items = list.items.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     warmCovers(items.map(x => x.book), false, 12);
     box.innerHTML = `
-      <p class="muted" style="margin:0"><a href="lists.html">Lists</a></p>
+      <p class="muted list-up"><a href="lists.html">Lists</a></p>
       <h1>${esc(list.title)}</h1>
       <div class="shuffled-text">${list.description.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")}</div>
       <div class="grid">${items.map(x => `<a href="${x.url}">${cover(x.book)}<span class="t">${esc(x.title)}</span>
-        <span class="muted">${esc(x.author)}</span>${x.series ? `<span class="muted">${x.size}</span>` : ""}</a>`).join("")}</div>`;
+        <span class="s">${esc(x.author)}</span>${x.series ? `<span class="s">${x.size}</span>` : ""}</a>`).join("")}</div>`;
   }
 } catch (error) {
   showError(box, error);
