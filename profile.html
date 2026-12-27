@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Profile · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=c741127c">
+  <link rel="stylesheet" href="style.css?v=7143ff60">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -109,6 +109,7 @@ import { readerTaste } from "./js/engine.js";
 const box = document.getElementById("profile");
 const RECENT = 10;        // recent ratings shown
 const REVIEWS = 5;        // recent reviews shown
+const LISTS = 4;          // lists shown; the rest are on ?view=lists
 
 try {
   const name = param("u") || "";
@@ -151,6 +152,27 @@ try {
   });
   asked.ratings.then(rows => warmCovers(rows.map(r => byId[r.book_id]).filter(Boolean), true, 3), () => {});
   const since = new Date(person.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+  // this reader's lists, last changed first
+  const theirLists = async () => ((await asked.lists) || []).filter(l => l.user_id === person.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const listCard = (l, text = false) => `
+    <a class="listcard" href="list.html?l=${l.id}">
+      <div class="covers">${(l.first_books || []).map(id => listItem(db, id < 0 ? { series: -id } : { book: byId[id] })).filter(Boolean).map(x => smallCover(x.book)).join("")}</div>
+      <b>${esc(l.title)}</b>
+      <span class="muted">${l.books} ${l.first_books?.some(id => id < 0) ? (l.books === 1 ? "entry" : "entries") : l.books === 1 ? "book" : "books"}${l.votes > 0 ? ` · ${l.votes} ${l.votes === 1 ? "upvote" : "upvotes"}` : ""}${l.hidden ? " · hidden by a moderator" : ""}</span>
+      ${text && l.description ? `<span class="muted card-text">${esc(l.description)}</span>` : ""}
+    </a>`;
+
+  // ---------- profile.html?u=name&view=lists: every list, in the size the Lists page has ----------
+  if (param("view") === "lists") {
+    document.title = `${person.username}'s lists · incunable`;
+    const lists = await theirLists();
+    box.innerHTML = `
+      <p class="crumbs"><a class="back" href="profile.html?u=${encodeURIComponent(person.username)}">Back to ${esc(person.username)}</a></p>
+      <h1>${esc(person.username)}'s lists</h1>
+      ${lists.length ? `<p class="muted">${lists.length} ${lists.length === 1 ? "list" : "lists"}</p>
+        <div class="list-cards">${lists.map(l => listCard(l, true)).join("")}</div>` : `<p class="muted">No lists yet.</p>`}`;
+  } else {
 
   const [ratingRows, { data: reviews, error: reviewError }] = await Promise.all([asked.ratings, asked.reviews]);
   if (reviewError) throw reviewError;
@@ -402,14 +424,11 @@ try {
   const listBox = document.getElementById("lists");
   const showLists = async () => {
     try {
-      const theirs = ((await asked.lists) || []).filter(l => l.user_id === person.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-      if (!theirs.length && !own) listBox.remove();
-      else listBox.innerHTML = `<h2>Lists</h2>${theirs.length ? `<div class="list-cards">${theirs.map(l => `
-        <a class="listcard" href="list.html?l=${l.id}">
-          <div class="covers">${(l.first_books || []).map(id => listItem(db, id < 0 ? { series: -id } : { book: byId[id] })).filter(Boolean).map(x => smallCover(x.book)).join("")}</div>
-          <b>${esc(l.title)}</b>
-          <span class="muted">${l.books} ${l.first_books?.some(id => id < 0) ? (l.books === 1 ? "entry" : "entries") : l.books === 1 ? "book" : "books"}${l.votes > 0 ? ` · ${l.votes} ${l.votes === 1 ? "upvote" : "upvotes"}` : ""}${l.hidden ? " · hidden by a moderator" : ""}</span>
-        </a>`).join("")}</div>` : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
+      const lists = await theirLists();
+      if (!lists.length && !own) listBox.remove();
+      else listBox.innerHTML = `<h2>Lists</h2>${lists.length ? `<div class="list-cards small">${lists.slice(0, LISTS).map(l => listCard(l)).join("")}</div>${
+        lists.length > LISTS ? `<p class="all-lists"><a class="button plain small" href="profile.html?u=${encodeURIComponent(person.username)}&view=lists">All ${lists.length} lists</a></p>` : ""}`
+        : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
     } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
   };
 
@@ -467,6 +486,7 @@ try {
   await Promise.all([showLists(), own && showRead(), own && showWant(), own && showMatches()]);
 
   }  // end of the normal profile view
+  }  // end of everything but ?view=lists
 } catch (error) {
   showError(box, error);
 }

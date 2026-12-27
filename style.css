@@ -398,6 +398,11 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 
 .list-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; }
 .list-cards .listcard { padding: 12px 0; border-bottom: 1px solid var(--line); }
+/* a profile's four lists: two beside each other, on phones too */
+.list-cards.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.list-cards.small .listcard { padding: 8px 0; font-size: 12px; }
+.list-cards.small b { font-size: 13px; line-height: 1.3; }
+.all-lists { margin: 10px 0 0; }
 .ranked { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
 .ranked .row { grid-template-columns: 28px 56px minmax(0, 1fr); }
 .ranked .row::before { counter-increment: rank; content: counter(rank); color: var(--muted); font-size: 15px; }
