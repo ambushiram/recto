@@ -23,7 +23,9 @@ export const SETTINGS = {
   clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
   kinThreshold: 0.3,      // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
   clusterMinGenre: 0.25,  // groups whose genres are less alike than this never merge, however alike their traits
-  worldWeight: 0.1,       // how much a realistic book loses as a match for fantasy, SF or horror, and the other way round
+  worldWeight: 0.1,       // how much a realistic book loses as a match for fantasy or SF, and the other way round
+  ageWeight: 0.03,        // lost per step between children, middle grade, young adult and adult...
+  childAgeWeight: 0.1,    // ...and when the liked books are for children or middle grade
   metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
   singleTasteResults: 5,  // how many recs when all liked books are one taste
   perClusterResults: 2,   // how many recs per taste when there are several
@@ -407,7 +409,8 @@ function centroid(group) {
     const { ids, weights } = b.tagList;
     ids.forEach((g, i) => { tagVector[GENRE_IDS[g]] = (tagVector[GENRE_IDS[g]] || 0) + weights[i] / group.length; });
   }
-  return { metrics: mean("metrics"), tasteMetrics: mean("tasteMetrics"), tagVector };
+  return { metrics: mean("metrics"), tasteMetrics: mean("tasteMetrics"), tagVector,
+    age: group.reduce((sum, b) => sum + ageOf(b), 0) / group.length };
 }
 
 
@@ -431,10 +434,11 @@ function sameSide(liked, pool) {
   return liked.every(b => b.side === liked[0].side) ? pool.filter(b => b.side === liked[0].side) : pool;
 }
 
-// How far a book is from the everyday world: 1 = fantasy, science fiction or horror (or a genre right
-// under them), less when that's only an influence, 0 = none of it. Without this a political fantasy novel
-// got only realistic political novels, because they match its other genres.
-const OTHER_WORLDS = ["fantasy", "science_fiction", "horror"];
+// How far a book is from the everyday world: 1 = fantasy or science fiction (or a genre right under
+// them), less when that's only an influence, 0 = none of it. Without this a political fantasy novel got only
+// realistic political novels, because they match its other genres. Horror is left out: much of it is set in
+// our world, and Macbeth got Carrie and Pet Sematary instead of Richard III.
+const OTHER_WORLDS = ["fantasy", "science_fiction"];
 let otherWorlds = null;   // their genre numbers
 function unreal(x) {
   if (x.unreal != null) return x.unreal;
@@ -446,12 +450,46 @@ function unreal(x) {
 }
 const worldGap = (a, b) => SETTINGS.worldWeight * Math.abs(unreal(a) - unreal(b));
 
-function topMatches(target, pool, n, skipIds = new Set()) {
-  return pool
-    .filter(b => !skipIds.has(b.id))
-    .map(b => ({ book: b, score: similarity(target, b) - worldGap(target, b) }))
-    .sort((x, y) => y.score - x.score)
-    .slice(0, n);
+// Who a book is for, as a number; an average of several books carries its own (centroid)
+const AGES = { children: 0, middle_grade: 1, young_adult: 2, adult: 3 };
+const ageOf = x => x.age ?? AGES[x.audience] ?? AGES.adult;
+// (a is the liked book or group)
+const misfit = (a, b) => worldGap(a, b)
+  + (ageOf(a) < 1.5 ? SETTINGS.childAgeWeight : SETTINGS.ageWeight) * Math.abs(ageOf(a) - ageOf(b));
+
+// Books with explicit sex are never suggested for children's and young adult books, unless one of
+// the liked books has it too. In a mixed group, half or more of them for younger readers is enough.
+function ageFit(liked, pool) {
+  const young = liked.filter(b => ageOf(b) < AGES.adult).length;
+  return young * 2 >= liked.length && !liked.some(b => b.explicit) ? pool.filter(b => !b.explicit) : pool;
+}
+
+// The first n of a ranked list with no more than 2 books by one author (1 in a list of 2)
+function varied(db, ranked, n) {
+  const most = n <= 2 ? 1 : 2, count = {}, out = [];
+  for (const pick of ranked) {
+    if (out.length === n) break;
+    const keys = (pick.book.people || []).map(p => p.key).filter(key => !db.people?.pages[key]?.gathers);
+    if (keys.some(key => count[key] >= most)) continue;
+    for (const key of keys) count[key] = (count[key] || 0) + 1;
+    out.push(pick);
+  }
+  return out;
+}
+
+// The n best of a pool: likeness(book) minus cost(book), never above likeness alone. The costs take a while for
+// thousands of books, so they're worked out from the most alike down, until no book left could still get in.
+function best(db, pool, n, likeness, cost) {
+  const alike = pool.map(b => ({ book: b, score: likeness(b) })).sort((x, y) => y.score - x.score);
+  for (let some = 60; ; some *= 4) {
+    const top = varied(db, alike.slice(0, some).map(p => ({ book: p.book, score: p.score - cost(p.book) }))
+      .sort((x, y) => y.score - x.score), n);
+    if (some >= alike.length || (top.length === n && top[n - 1].score > alike[some].score)) return top;
+  }
+}
+
+function topMatches(db, target, pool, n, skipIds = new Set()) {
+  return best(db, pool.filter(b => !skipIds.has(b.id)), n, b => similarity(target, b), b => misfit(target, b));
 }
 
 // Main entry point for the recommendation page. Returns:
@@ -469,7 +507,7 @@ export function recommend(db, likedBooks) {
 
   const groups = clusters.map(group => {
     const center = centroid(group);
-    const picks = topMatches(center, sameSide(group, pool), perCluster, used);
+    const picks = topMatches(db, center, ageFit(group, sameSide(group, pool)), perCluster, used);
     picks.forEach(p => used.add(p.book.id));
     return {
       liked: group,
@@ -479,13 +517,13 @@ export function recommend(db, likedBooks) {
     };
   });
 
-  const common = oneTaste ? null : commonGround(db, likedBooks, sameSide(likedBooks, pool), used);
+  const common = oneTaste ? null : commonGround(db, likedBooks, ageFit(likedBooks, sameSide(likedBooks, pool)), used);
   common?.recommendations.forEach(r => used.add(r.book.id));
   return {
     oneTaste,
     groups,
     commonGround: common,
-    adventurous: oneTaste ? adventurous(db, likedBooks, pool, used) : [],   // only for a single taste
+    adventurous: oneTaste ? adventurous(db, likedBooks, ageFit(likedBooks, pool), used) : [],   // only for a single taste
     summary: oneTaste ? tasteSummary(db, likedBooks) : null,
   };
 }
@@ -527,10 +565,8 @@ export function forYou(db, ratings, total = 12, read = []) {
   const groups = clusters.map(({ group, weight }) => {
     const n = clusters.length === 1 ? total : Math.max(3, Math.round(total * weight / totalWeight));
     const center = centroid(group);
-    const picks = pool.filter(b => !used.has(b.id))
-      .map(b => ({ book: b, score: similarity(center, b, "tasteMetrics") - worldGap(center, b) - penalty(b) }))
-      .sort((x, y) => y.score - x.score)
-      .slice(0, n);
+    const picks = best(db, ageFit(group, pool).filter(b => !used.has(b.id)), n,
+      b => similarity(center, b, "tasteMetrics"), b => misfit(center, b) + penalty(b));
     picks.forEach(p => used.add(p.book.id));
     return {
       because: [...group].sort((a, b) => starsOf.get(b.id) - starsOf.get(a.id)).slice(0, 3),
@@ -551,9 +587,12 @@ function seriesProfile(db, series) {
 // Other series most like this one (compared by their average profiles).
 export function similarSeries(db, series, n = 5) {
   const me = seriesProfile(db, series);
+  const fits = new Set(ageFit(me.volumes, db.books));   // no explicit series for children's and young adult ones
   return db.series
     .filter(s => s.id !== series.id)
-    .map(s => ({ series: s, score: similarity(me, seriesProfile(db, s)) }))
+    .map(s => ({ series: s, profile: seriesProfile(db, s) }))
+    .filter(({ profile }) => profile.volumes.every(b => fits.has(b)))
+    .map(({ series: s, profile }) => ({ series: s, score: similarity(me, profile) - misfit(me, profile) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, n);
 }
@@ -610,13 +649,13 @@ export function similarAuthors(db, key, n = 4) {
 export function booksLikeSeries(db, series, n = 8) {
   const me = seriesProfile(db, series);
   const pool = candidates(db, me.volumes);
-  return topMatches(me, pool, n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, me.volumes, p.book) }));
+  return topMatches(db, me, ageFit(me.volumes, pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, me.volumes, p.book) }));
 }
 
 // For a book's own page: similar books from outside its series.
 export function similarBooks(db, book, n = 6) {
   const pool = candidates(db, [book]);
-  return topMatches(book, pool, n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, [book], p.book) }));
+  return topMatches(db, book, ageFit([book], pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, [book], p.book) }));
 }
 
 
