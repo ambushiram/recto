@@ -395,13 +395,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
 .ranked .row { grid-template-columns: 28px 56px minmax(0, 1fr); }
 .ranked .row::before { counter-increment: rank; content: counter(rank); color: var(--muted); font-size: 15px; }
 
-.card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }   /* a reader's description can be long */
-/* incunable 126, first on the Lists page */
-.own-list { margin: 0 0 26px; }
-.own-list .covers { grid-template-columns: repeat(20, 1fr); }
-.shuffled-text { max-width: 76ch; margin: 12px 0 18px; }
-.shuffled-text p { margin: 0 0 8px; }
-
 /* ---------- text pages (roadmap, about) ---------- */
 
 .prose { max-width: 680px; }
@@ -424,7 +417,6 @@ h2 .link-button.side { font-size: 12px; margin-left: 6px; }
   .hero-text { padding: 14px; }
   .hero-text h1 { font-size: 28px; }
   .home-cols, .reviews, .two { grid-template-columns: minmax(0, 1fr); }
-  .own-list .covers { grid-template-columns: repeat(10, 1fr); }
   .rev { grid-template-columns: 56px minmax(0, 1fr); padding: 12px 0; }
 
   .bk { grid-template-columns: 110px minmax(0, 1fr); grid-template-rows: auto; column-gap: 14px; }

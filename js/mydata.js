@@ -31,8 +31,8 @@ export async function myData(me) {
   const suggestions = await import("./suggest.js").then(S => S.mySuggestions(me));
   const ownLists = lists.filter(l => l.user_id === me.id);
   const listBooks = ownLists.length
-    ? await allRows((from, to) => supabase.from("list_books").select("id, list_id, book_id, series_id, position, note").in("list_id", ownLists.map(l => l.id))
-        .order("list_id").order("id").range(from, to))
+    ? await allRows((from, to) => supabase.from("list_books").select("list_id, book_id, position, note").in("list_id", ownLists.map(l => l.id))
+        .order("list_id").order("book_id").range(from, to))
     : [];
   // the database already only returns this reader's rows; the filter is a second safeguard
   const mine = list => list.filter(r => r.user_id === me.id).map(({ user_id, ...rest }) => rest);
@@ -57,8 +57,7 @@ export async function myData(me) {
     lists: mine(ownLists).map(l => ({ list_id: l.id, title: l.title, description: l.description, made_at: l.created_at,
       updated_at: l.updated_at, hidden_by_moderator: l.hidden,
       books: listBooks.filter(b => b.list_id === l.id).sort((a, b) => a.position - b.position)
-        .map(b => b.series_id != null ? { series_id: b.series_id, series: db.seriesById[b.series_id]?.name ?? null, note: b.note }
-          : { book_id: b.book_id, ...book(b.book_id), note: b.note }) })),
+        .map(b => ({ book_id: b.book_id, ...book(b.book_id), note: b.note })) })),
     list_comments: mine(listComments).map(c => ({ list_id: c.list_id, text: c.body, written_at: c.created_at, hidden_by_moderator: c.hidden })),
     list_upvotes: mine(listVotes).map(v => ({ list_id: v.list_id })),
     reader_matches: matches.map(m => ({ place: m.rank, username: m.username, books_in_common: m.shared, worked_out_at: m.computed_at })),

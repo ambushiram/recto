@@ -1,7 +1,7 @@
 // data.js - loads the JSON files once and prepares them for the engine.
 
 import { prepare, keepOnFirstUse, ALL_METRICS } from "./engine.js";
-import { slugify, setDimNames, listItem } from "./ui.js";
+import { slugify, setDimNames } from "./ui.js";
 
 // data/x.json with its fingerprint (?v=...) from the page's import map (see scripts/stamp.py),
 // so browsers fetch a fresh copy after a push. Without a map it's just data/x.json.
@@ -48,15 +48,8 @@ async function load() {
   // lists, front-page picks and a few pages refer to books by slug (made from title and author, the
   // same way as common.py book_slug); looked up on first use. Any that aren't in the catalogue are dropped.
   onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${keyOf(packed.people.printed[b.author] || b.author)}`, b])));
-  // db.lists: incunable's own lists, and the cards for readers' lists on the front page (those have reader_list).
-  // A list can hold a whole series as one entry ({ series: 66, first: slug of the book whose cover it shows }).
-  // items: every entry (ui.js listItem); books: the book, or the series' first book, of each
-  onFirstUse(db, "lists", () => (lists || []).map(l => {
-    const items = l.books.map(x => typeof x === "string" ? listItem(db, { book: db.bySlug[x] })
-      : listItem(db, { ...x, first: db.bySlug[x.first] })).filter(Boolean);
-    return { ...l, items, books: items.map(x => x.book) };
-  }));
-  onFirstUse(db, "listById", () => Object.fromEntries(db.lists.filter(l => l.id).map(l => [l.id, l])));
+  onFirstUse(db, "lists", () => (lists || []).map(l => ({ ...l, books: l.books.map(s => db.bySlug[s]).filter(Boolean) })));
+  onFirstUse(db, "listById", () => Object.fromEntries(db.lists.map(l => [l.id, l])));
   onFirstUse(db, "featured", () => (featured || []).map(f => ({ ...f, book: db.bySlug[f.book] })).filter(f => f.book));
   return db;
 }
@@ -198,6 +191,8 @@ export async function loadSeriesDetails(series, volumes) {
 const EXTRAS = {
   // short descriptions (from scripts/describe.py), keyed by genre id
   genre_descriptions: (db, texts) => { for (const node of db.genres.nodes) node.description = texts[node.id]?.text || ""; },
+  // the comments beside the books on incunable's own lists: list.notes, by book id (from data/lists.json)
+  list_notes: (db, notes) => { for (const list of db.lists) list.notes = Object.fromEntries(Object.entries(notes[list.id] || {}).map(([slug, note]) => [db.bySlug[slug]?.id, note])); },
 };
 export async function loadExtra(db, name) {
   EXTRAS[name](db, await getJson(`${name}.json`, true) || {});

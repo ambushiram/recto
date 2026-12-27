@@ -21,7 +21,7 @@ export async function getList(id) {
   const list = check(await supabase.from("reader_lists").select("*").eq("id", id).maybeSingle());
   if (!list) return null;
   const [books, owner] = await Promise.all([
-    supabase.from("list_books").select("id, book_id, series_id, position, note").eq("list_id", id).order("position").then(check),
+    supabase.from("list_books").select("book_id, position, note").eq("list_id", id).order("position").then(check),
     supabase.from("profiles").select("id, username").eq("id", list.user_id).maybeSingle().then(check),
   ]);
   return { ...list, books: books.sort((a, b) => a.position - b.position), username: owner?.username || "deleted" };
@@ -41,18 +41,17 @@ export async function createList(title, description) {
 export const saveList = async (id, changes) => check(await supabase.from("reader_lists").update(changes).eq("id", id));
 export const deleteList = async id => check(await supabase.from("reader_lists").delete().eq("id", id));
 
-// An entry is a book ({ book_id }) or a whole series ({ series_id }); returns the new row
-export const addEntry = async (listId, what, position) =>
-  check(await supabase.from("list_books").insert({ list_id: listId, ...what, position, note: "" }).select("id, book_id, series_id, position, note").single());
-export const removeEntry = async (listId, entry) =>
-  check(await supabase.from("list_books").delete().eq("list_id", listId).eq("id", entry.id));
-export const setNote = async (listId, entry, note) =>
-  check(await supabase.from("list_books").update({ note: note.trim() }).eq("list_id", listId).eq("id", entry.id));
+export const addBook = async (listId, bookId, position) =>
+  check(await supabase.from("list_books").insert({ list_id: listId, book_id: bookId, position, note: "" }));
+export const removeBook = async (listId, bookId) =>
+  check(await supabase.from("list_books").delete().eq("list_id", listId).eq("book_id", bookId));
+export const setNote = async (listId, bookId, note) =>
+  check(await supabase.from("list_books").update({ note: note.trim() }).eq("list_id", listId).eq("book_id", bookId));
 // swap two neighbours' positions
-export async function swapEntries(listId, a, b) {
+export async function swapBooks(listId, a, b) {
   await Promise.all([
-    supabase.from("list_books").update({ position: b.position }).eq("list_id", listId).eq("id", a.id).then(check),
-    supabase.from("list_books").update({ position: a.position }).eq("list_id", listId).eq("id", b.id).then(check),
+    supabase.from("list_books").update({ position: b.position }).eq("list_id", listId).eq("book_id", a.book_id).then(check),
+    supabase.from("list_books").update({ position: a.position }).eq("list_id", listId).eq("book_id", b.book_id).then(check),
   ]);
   [a.position, b.position] = [b.position, a.position];
 }

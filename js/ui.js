@@ -75,17 +75,6 @@ export function searchGenres(nodes, query, n) {
 
 export const bookUrl = book => `book.html?id=${book.id}`;
 export const seriesUrl = series => `series.html?id=${series.id}`;
-// One entry of a list, a book or a whole series, as { book, series, title, author, size, url }; null if it's gone.
-// For a series, book is the one whose cover stands for it, and name and count replace the series' own
-// (The Lord of the Rings is 3 of the 4 books in Middle-earth).
-export function listItem(db, { book, series, first, name, count }) {
-  if (series == null) return book ? { book, title: book.title, author: book.author, url: bookUrl(book) } : null;
-  const s = db.seriesById[series], volumes = s?.volumes.map(v => db.bookById[v.book_id]).filter(Boolean) || [];
-  if (!volumes.length) return null;
-  const n = count || volumes.length, authors = new Set(volumes.map(b => b.author));
-  return { book: first || db.bookById[db.entryPoint[s.id]] || volumes[0], series: s, title: name || s.name, url: seriesUrl(s),
-           author: authors.size === 1 ? volumes[0].author : "Several authors", size: `Series, ${n} ${n === 1 ? "book" : "books"}` };
-}
 export const authorUrl = key => `author.html?name=${encodeURIComponent(key)}`;   // key: book.people, or authorPage() in data.js
 // [{ name, key }] as links: "A, B and C"
 export const peopleLinks = people => inWords(people.map(p => `<a href="${authorUrl(p.key)}">${esc(p.name)}</a>`));

@@ -42,7 +42,7 @@ const STEPS = [
   { page: "start.html", match: /\/start\.html$/, target: "#quiz",
     text: "Not sure where to begin? Four short questions pick from a list of books that are easy to get into. Every question is optional." },
   { page: "lists.html", match: /\/lists\.html$/, target: "#lists",
-    text: "First incunable 126, the site's own list, then lists made by readers. With an account you can make your own and upvote others." },
+    text: "Lists made by incunable and by readers. With an account you can make your own and upvote others." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: "#profile-band",
     text: "Every reader has a profile with 5 favourite books, their ratings, reviews and lists. There are no avatars or follower counts. Once you've rated 20 books, yours also shows you readers with similar taste." },
   { page: "profile.html?u=ifh", match: /\/profile\.html$/, target: ".site-foot",
