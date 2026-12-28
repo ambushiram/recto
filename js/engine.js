@@ -166,21 +166,29 @@ export function prepare(books, genres, series) {
   };
 }
 
+// How many books have each score, per metric in the order of ALL_METRICS: [[score, books], ...]. data.js counts them
+// while they're still packed, which is far quicker than opening every book; plain lists of books (tests) are counted here.
+export const scoreCounts = books => books.scoreCounts ||= ALL_METRICS.map((_, k) => {
+  const found = new Map();
+  for (const b of books) { const v = b.metricList[k]; if (v === v) found.set(v, (found.get(v) || 0) + 1); }   // NaN: no score
+  return [...found];
+});
+
 function averages(books) {
-  const out = {};
+  const counts = scoreCounts(books), out = {};
   ALL_METRICS.forEach((key, k) => {
     let sum = 0, count = 0;
-    for (const b of books) { const v = b.metricList[k]; if (v === v) { sum += v; count++; } }   // NaN: no score
+    for (const [v, n] of counts[k]) { sum += v * n; count += n; }
     out[key] = sum / count;
   });
   return out;
 }
 
 function spreads(books, means) {
-  const out = {};
+  const counts = scoreCounts(books), out = {};
   ALL_METRICS.forEach((key, k) => {
     let sum = 0, count = 0;
-    for (const b of books) { const v = b.metricList[k]; if (v === v) { sum += (v - means[key]) ** 2; count++; } }
+    for (const [v, n] of counts[k]) { sum += n * (v - means[key]) ** 2; count += n; }
     out[key] = Math.sqrt(sum / count) || 1;
   });
   return out;
@@ -935,11 +943,9 @@ export function bookTraits(db, book, n = 4) {
     .map(t => {
       const k = ALL_METRICS.indexOf(t.key);
       let lower = 0, same = 0, count = 0;
-      for (const b of db.books) {
-        const v = b.metricList[k];
-        if (v !== v) continue;   // NaN: no score
-        count++;
-        if (v < t.value) lower++; else if (v === t.value) same++;
+      for (const [v, n] of scoreCounts(db.books)[k]) {
+        count += n;
+        if (v < t.value) lower += n; else if (v === t.value) same += n;
       }
       return { ...t, ends: [METRIC_TERMS[t.key].low, METRIC_TERMS[t.key].high], at: (lower + same / 2) / count };
     });

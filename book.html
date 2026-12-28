@@ -28,9 +28,9 @@
       "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=1835780a",
-      "./js/engine.js": "./js/engine.js?v=3b2bbed5",
-      "./js/filters.js": "./js/filters.js?v=afd1e4a5",
+      "./js/data.js": "./js/data.js?v=eb7eb332",
+      "./js/engine.js": "./js/engine.js?v=78c305e2",
+      "./js/filters.js": "./js/filters.js?v=3b55d6dc",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -66,8 +66,8 @@
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
-  <link rel="modulepreload" href="./js/data.js?v=1835780a">
-  <link rel="modulepreload" href="./js/engine.js?v=3b2bbed5">
+  <link rel="modulepreload" href="./js/data.js?v=eb7eb332">
+  <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
@@ -95,7 +95,7 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData, loadDetails, loadContents, param } from "./js/data.js";
+import { loadData, wantCover, loadDetails, loadContents, param } from "./js/data.js";
 import { similarBooks, bookTraits } from "./js/engine.js";
 import { REPORT_FORM_LINK } from "./js/config.js";
 import { drawn, firstScreen } from "./js/first-screen.js";
@@ -109,6 +109,7 @@ let ratingsSoon;
 try {
   const id = Number(param("id"));
   if (Number.isInteger(id) && id > 0 && id < 1e6) {   // starts on what doesn't need the catalogue while that loads
+    wantCover(id);
     loadDetails([{ id }]);
     ratingsSoon = askRatings(id);
     ratingsSoon.catch(() => {});   // showRatings says so

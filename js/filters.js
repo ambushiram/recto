@@ -1,7 +1,7 @@
 // The filter bar shared by Books (browse.html) and Series (series-all.html), decided 17 Dec 2026:
 // plain-text rows (Sort / Include / Exclude / Traits), genres counted "as a genre", "as an
 // influence" or either, and traits picked on a five-step scale, one level or a span.
-import { ALL_METRICS } from "./engine.js";
+import { ALL_METRICS, scoreCounts } from "./engine.js";
 import { esc, fold, genreHtml } from "./ui.js";
 import { groups, children, ancestors, currentId, isUnder, parentGenres } from "./genres.js";
 
@@ -57,11 +57,11 @@ export const levelOf = (cuts, value) => value == null ? null : cuts.filter(c => 
 
 // A book's level on one trait (null without a score), against all books
 export function traitLevel(db, key, book) {
-  const k = ALL_METRICS.indexOf(key);
-  const score = b => { const v = b.metricList[k]; return v === v ? v : null; };   // NaN: no score
+  const k = ALL_METRICS.indexOf(key), value = book.metricList[k];
   db.fifths ??= {};
-  db.fifths[key] ??= fifthCuts(db.books.map(score));
-  return levelOf(db.fifths[key], score(book));
+  // from the counts, so that not every book's scores have to be opened
+  db.fifths[key] ??= fifthCuts(scoreCounts(db.books)[k].flatMap(([v, n]) => Array(n).fill(v)));
+  return levelOf(db.fifths[key], value === value ? value : null);   // NaN: no score
 }
 
 // "fast", "fairly fast", "towards fast", "middle to fast", "not slow", ...
@@ -169,7 +169,7 @@ export function filterBar(db, state, changed, box) {
   const sides = groups(db);
   const sideNode = id => `<li><div class="g-line"><button type="button" class="g-pick" data-id="${id}">${SIDES[id]}</button><button type="button" class="g-open" tabindex="-1" data-id="${id}" aria-expanded="false" aria-label="Show the genres of ${SIDES[id]} (${sides[id].length})">▸</button></div><ul hidden>${sides[id].map(node).join("")}</ul></li>`;
   gpop.innerHTML = `<input type="search" class="g-search" placeholder="Search genres" aria-label="Search genres" autocomplete="off">
-    <div class="g-tree"><ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul></div>
+    <div class="g-tree"></div>
     <div class="g-results" hidden></div>`;
   const gsearch = gpop.querySelector(".g-search"), gtree = gpop.querySelector(".g-tree"), gresults = gpop.querySelector(".g-results");
   // "Fiction › Horror", or "Historical fiction + Mystery" for a genre with two parents
@@ -220,6 +220,8 @@ export function filterBar(db, state, changed, box) {
     for (const id of ["add-in", "add-out"]) $(id).setAttribute("aria-expanded", show && id === (out ? "add-out" : "add-in"));
     if (!show) { gpop.hidden = true; return; }
     addingOut = out;
+    // the tree has every genre, so it's made when it's first opened, not while the page is loading
+    if (!gtree.firstChild) gtree.innerHTML = `<ul>${sideNode("fiction")}${sideNode("nonfiction")}</ul>`;
     $(out ? "add-out" : "add-in").closest(".f-row").append(gpop);   // sits under the row that opened it
     gsearch.value = ""; gtree.hidden = false; gresults.hidden = true;
     gpop.querySelectorAll(".g-tree li > ul").forEach(u => { u.hidden = true; });

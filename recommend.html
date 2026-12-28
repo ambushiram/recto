@@ -28,9 +28,9 @@
       "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=1835780a",
-      "./js/engine.js": "./js/engine.js?v=3b2bbed5",
-      "./js/filters.js": "./js/filters.js?v=afd1e4a5",
+      "./js/data.js": "./js/data.js?v=eb7eb332",
+      "./js/engine.js": "./js/engine.js?v=78c305e2",
+      "./js/filters.js": "./js/filters.js?v=3b55d6dc",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -66,8 +66,8 @@
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
-  <link rel="modulepreload" href="./js/data.js?v=1835780a">
-  <link rel="modulepreload" href="./js/engine.js?v=3b2bbed5">
+  <link rel="modulepreload" href="./js/data.js?v=eb7eb332">
+  <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/start.js?v=dd629696">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
@@ -135,7 +135,7 @@ const setsBox = document.getElementById("sets");
 const FOR_YOU_HEAD = `<h2>From your ratings</h2><p class="muted rec-help">Suggestions based on everything you've rated.</p>`;
 
 let db;
-let sets = [];
+let sets = null;
 let picked = [];
 const PICKS_MAX = 10;   // Iram: with more than a few, rating them (From your ratings) works better
 let active = -1;
@@ -144,9 +144,6 @@ try {
   db = await loadData();
   const ids = (param("books") || "").split(",").map(Number).filter(Boolean);
   picked = [...new Set(ids)].map(id => db.bookById[id]).filter(Boolean).slice(0, PICKS_MAX);
-  sets = EXAMPLE_SETS.map(s => ({ ...s, books: s.slugs.map(slug => db.bySlug[slug]).filter(Boolean) })).filter(s => s.books.length);
-  setsBox.innerHTML = `<p class="muted">Or try one of these:</p>${sets.map((s, i) =>
-    `<button type="button" class="example-set" data-set="${i}"><span>${esc(s.books.map(b => b.title).join(" + "))}</span> <span class="muted">${esc(s.note)}</span></button>`).join("")}`;
   renderPicked();
   if (picked.length) run();
   showForYou();
@@ -228,10 +225,18 @@ function picksChanged() {
   } else if (results.innerHTML) run();
 }
 
+// made when they first show: finding books by slug goes through the whole catalogue, and with books picked nobody sees them
+function makeSets() {
+  sets = EXAMPLE_SETS.map(s => ({ ...s, books: s.slugs.map(slug => db.bySlug[slug]).filter(Boolean) })).filter(s => s.books.length);
+  setsBox.innerHTML = `<p class="muted">Or try one of these:</p>${sets.map((s, i) =>
+    `<button type="button" class="example-set" data-set="${i}"><span>${esc(s.books.map(b => b.title).join(" + "))}</span> <span class="muted">${esc(s.note)}</span></button>`).join("")}`;
+}
+
 function renderPicked() {
   pickedBox.innerHTML = picked.map(b =>
     `<span class="pick">${esc(b.title)}<button data-id="${b.id}" aria-label="Remove ${esc(b.title)}">×</button></span>`).join("")
     + (picked.length > 1 ? `<button type="button" class="link-button" id="remove-all">Remove all</button>` : "");
+  if (!picked.length && !sets) makeSets();
   setsBox.hidden = picked.length > 0 || !sets.length;
 }
 

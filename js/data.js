@@ -25,11 +25,17 @@ async function getJson(name, optional = false) {
   throw new Error(`Could not load data/${name}`);
 }
 
+let coverFirst = null;   // the book whose cover load() asks for before anything else
+export const wantCover = id => { coverFirst = id; };   // for a page that knows its book before the catalogue is there
+
 async function load() {
   const [packed, genres, names, covers, lists, featured, labels] = await Promise.all([
     getJson("books.json"), getJson("genres.json"), getJson("series.json"),
     ...["covers.json", "lists.json", "featured.json", "content_labels.json"].map(name => getJson(name, true)),
   ]);
+  // asked for before the work below, so it's on its way meanwhile
+  const first = coverFirst && coverAddress(coverFirst, covers);
+  if (first) { new Image().src = first; await null; }   // the browser sends the request at the next pause
   const books = unpackBooks(packed), series = unpackSeries(names, books);
   const explicit = new Set(labels?.explicit || []);   // book ids labelled "Explicit sex"
   const minors = new Set(labels?.minors || []);       // book ids with the note about minors (book page only, never a filter)
@@ -47,7 +53,7 @@ async function load() {
 
   // lists, front-page picks and a few pages refer to books by slug (made from title and author, the
   // same way as common.py book_slug); looked up on first use. Any that aren't in the catalogue are dropped.
-  onFirstUse(db, "bySlug", () => Object.fromEntries(books.map(b => [`${slugify(b.title)}__${keyOf(packed.people.printed[b.author] || b.author)}`, b])));
+  onFirstUse(db, "bySlug", () => bySlug(books, b => keyOf(packed.people.printed[b.author] || b.author)));
   // db.lists: incunable's own lists, and the cards for readers' lists on the front page (those have reader_list).
   // A list can hold a whole series as one entry ({ series: 66, first: slug of the book whose cover it shows }).
   // items: every entry (ui.js listItem); books: the book, or the series' first book, of each
@@ -68,6 +74,20 @@ function keyOf(author) {
   return keys.get(author);
 }
 
+// bySlug[title__author] -> the book. Finds the author's books first, so only their titles are slugged: doing it
+// for every book took 0.08 seconds on a phone, on each page that shows a list.
+function bySlug(books, authorKey) {
+  const byAuthor = new Map();
+  for (const book of books) {
+    const key = authorKey(book);
+    if (byAuthor.has(key)) byAuthor.get(key).push(book); else byAuthor.set(key, [book]);
+  }
+  return new Proxy({}, { get(_, slug) {
+    const [title, author] = String(slug).split("__");
+    return byAuthor.get(author)?.findLast(book => slugify(book.title) === title);
+  } });
+}
+
 function onFirstUse(object, name, make) {
   Object.defineProperty(object, name, { configurable: true, enumerable: true, get() {
     const value = make();
@@ -76,14 +96,14 @@ function onFirstUse(object, name, make) {
   } });
 }
 
+// The letters scores are packed as: A = 0, B = 5 ... U = 100; "-" (and anything else) = no score
+const SCORES = Float64Array.from({ length: 128 }, (_, c) => c >= 65 && c <= 85 ? (c - 65) * 5 : NaN);
+
 // books.json comes packed: see scripts/common.py site_books for what each column holds.
 // Every page unpacks every book, so what takes time per book (genres, scores) waits until it's asked for.
 export function unpackBooks(p) {
   const scoreNames = Object.keys(p.metrics), columns = Object.values(p.metrics), compared = ALL_METRICS.map(name => p.metrics[name]);
-  const score = (column, i) => {   // "-": no score; A = 0, B = 5 ... U = 100
-    const c = column.charCodeAt(i);
-    return c === 45 ? NaN : (c - 65) * 5;
-  };
+  const score = (column, i) => SCORES[column.charCodeAt(i)];
   const roles = new Map(Object.entries(p.people.roles).flatMap(([label, ids]) => ids.map(id => [id, label])));
   const primary = p.primary.split(","), influence = p.influence.split(",");
   const tags = letters => Array.from(letters, c => p.genres[c.charCodeAt(0) - 48]);
@@ -124,6 +144,12 @@ export function unpackBooks(p) {
   // the letters is far quicker than opening every book
   const letters = new Uint32Array(p.genres.length + 48);
   for (const text of [p.primary, p.influence]) for (let i = 0; i < text.length; i++) if (text[i] !== ",") letters[text.charCodeAt(i)]++;
+  // and how many have each score, per metric in the order of ALL_METRICS: [[score, books], ...]
+  onFirstUse(books, "scoreCounts", () => compared.map(column => {
+    const found = new Uint32Array(128);
+    for (let i = 0; i < column.length; i++) found[column.charCodeAt(i)]++;
+    return Array.from(found, (n, c) => [SCORES[c], n]).filter(([value, n]) => n && value === value);
+  }));
   books.tagCounts = Object.fromEntries(p.genres.map((g, i) => [g, letters[i + 48]]));
   return books;
 }
