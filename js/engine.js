@@ -20,12 +20,16 @@ export const SETTINGS = {
   parentDecay: 0.5,       // each level up the genre tree keeps half the weight
   pairWeight: 0.75,       // the two halves of one subject (war fiction / war nonfiction) count for more than other links
   linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
+  rarityPower: 0.75,      // how much rarer genres count for more: 0 = not at all, 1 = fully (see genreRarity)
   clusterThreshold: 0.38, // liked books more similar than this are treated as one taste
   kinThreshold: 0.27,     // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
   clusterMinGenre: 0.18,  // groups whose genres are less alike than this never merge, however alike their traits
   worldWeight: 0.1,       // how much a realistic book loses as a match for fantasy or SF, and the other way round
   ageWeight: 0.03,        // lost per step between children, middle grade, young adult and adult...
-  childAgeWeight: 0.1,    // ...and when the liked books are for children or middle grade
+  childAgeWeight: 0.15,   // ...and when the liked books are for children or middle grade
+  sameAuthorBonus: 0.04,  // gained by a book with an author of the liked books
+  weakestWeight: 0.5,     // Recommend: how much of the gap to the liked book a suggestion fits worst is lost
+  coverWithin: 0.12,      // a genre missing from a book's suggestions gets one if it's this close to the last of them
   metricBaseline: 0.6,    // raw metric similarity at or below this counts as "unrelated" (see metricSimilarity)
   singleTasteResults: 5,  // how many recs when all liked books are one taste
   perClusterResults: 2,   // how many recs per taste when there are several
@@ -329,8 +333,9 @@ export function metricSimilarity(a, b, field = "metrics") {
 }
 
 // Rarer genres count for more: sharing "Cosy mystery" says more about two books than sharing "Comedy fiction".
-// A genre's rarity is log(all books / books tagged with it or with something under or linked to it), worked out
-// from the catalogue on first use. Tags are counted, not books: a book with two kinds of fantasy counts twice
+// A genre's rarity is log(all books / books tagged with it or with something under or linked to it), toned down
+// by rarityPower so that the rarer of a book's two genres doesn't take over its suggestions. Worked out from
+// the catalogue on first use, so it keeps up as books are added. Tags are counted, not books: a book with two kinds of fantasy counts twice
 // for Fantasy, which hardly matters here and takes a fraction of the time.
 let rarity = null, counting = null;
 function countLater(books, chains) { rarity = null; counting = { books, chains }; }
@@ -339,7 +344,7 @@ function genreRarity() {
   const tags = books.tagCounts || {};   // data.js counts them quickly; plain lists of books (tests) are counted here
   if (!books.tagCounts) for (const b of books) for (const id of [...b.primary, ...b.influence]) tags[id] = (tags[id] || 0) + 1;
   for (const id in tags) for (const g of new Set((chains[id] || []).map(step => step[2]))) count[g] += tags[id];
-  return rarity = count.map(n => Math.max(0.1, Math.log(books.length / (n || 1))));
+  return rarity = count.map(n => Math.max(0.1, Math.log(books.length / (n || 1))) ** SETTINGS.rarityPower);
 }
 
 // cosine similarity of two tag vectors, with rarer genres counting for more: 1 = same genres, 0 = nothing in common
@@ -500,19 +505,60 @@ function varied(db, ranked, n) {
   return out;
 }
 
-// The n best of a pool: likeness(book) minus cost(book), never above likeness alone. The costs take a while for
+// The authors of some books, as keys; pages that gather books without a named author don't count
+const authorKeys = (db, books) => new Set(books.flatMap(b => (b.people || []).map(p => p.key))
+  .filter(key => !db.people?.pages[key]?.gathers));
+
+// The n best of a pool: likeness(book) minus cost(book), never more than maxGain above likeness. The costs take a while for
 // thousands of books, so they're worked out from the most alike down, until no book left could still get in.
-function best(db, pool, n, likeness, cost) {
+function best(db, pool, n, likeness, cost, maxGain = 0) {
   const alike = pool.map(b => ({ book: b, score: likeness(b) })).sort((x, y) => y.score - x.score);
   for (let some = 60; ; some *= 4) {
     const top = varied(db, alike.slice(0, some).map(p => ({ book: p.book, score: p.score - cost(p.book) }))
       .sort((x, y) => y.score - x.score), n);
-    if (some >= alike.length || (top.length === n && top[n - 1].score > alike[some].score)) return top;
+    if (some >= alike.length || (top.length === n && top[n - 1].score > alike[some].score + maxGain)) return top;
   }
 }
 
-function topMatches(db, target, pool, n, skipIds = new Set()) {
-  return best(db, pool.filter(b => !skipIds.has(b.id)), n, b => similarity(target, b), b => misfit(target, b));
+// The n books most like a target: a book, or the average of the liked ones.
+// weakest: a book that suits one of the liked books much less than the average loses points for it.
+function topMatches(db, target, liked, pool, n, { skipIds = new Set(), weakest = false } = {}) {
+  const authors = authorKeys(db, liked), bonus = SETTINGS.sameAuthorBonus;
+  const cost = b => {
+    let lost = misfit(target, b);
+    if ((b.people || []).some(p => authors.has(p.key))) lost -= bonus;
+    if (weakest && liked.length > 1) {
+      const least = Math.min(...liked.map(l => similarity(l, b)));
+      lost += SETTINGS.weakestWeight * Math.max(0, similarity(target, b) - least);
+    }
+    return lost;
+  };
+  const from = pool.filter(b => !skipIds.has(b.id)), likeness = b => similarity(target, b);
+  const top = best(db, from, n, likeness, cost, bonus);
+  return liked.length === 1 && n > 2 ? covered(db, liked[0], from, top, b => likeness(b) - cost(b)) : top;
+}
+
+// Every genre of a book in at least one of its suggestions, when there's a good enough one: otherwise one genre
+// can take them all (House of Leaves got only metafiction, no horror). It takes the place of the lowest
+// suggestion the other genres can do without, never the first.
+function covered(db, book, pool, top, score) {
+  const has = (b, genre) => b.primary.some(id => lineage(db.genreById, id).has(genre));
+  const out = [...top];
+  for (const genre of book.primary) {
+    if (out.some(p => has(p.book, genre))) continue;
+    const authors = authorKeys(db, out.map(p => p.book));
+    let found = null;
+    for (const b of pool) {
+      if (!has(b, genre) || (b.people || []).some(p => authors.has(p.key))) continue;
+      const s = score(b);
+      if (!found || s > found.score) found = { book: b, score: s };
+    }
+    if (!found || found.score < top.at(-1).score - SETTINGS.coverWithin) continue;
+    const spare = out.findLastIndex((p, i) => i > 0 &&
+      book.primary.every(g => !has(p.book, g) || out.some(q => q !== p && has(q.book, g))));
+    if (spare > 0) out.splice(spare, 1, found);
+  }
+  return out.sort((a, b) => b.score - a.score);
 }
 
 // Main entry point for the recommendation page. Returns:
@@ -530,7 +576,7 @@ export function recommend(db, likedBooks) {
 
   const groups = clusters.map(group => {
     const center = centroid(group);
-    const picks = topMatches(db, center, ageFit(group, sameSide(group, pool)), perCluster, used);
+    const picks = topMatches(db, center, group, ageFit(group, sameSide(group, pool)), perCluster, { skipIds: used, weakest: true });
     picks.forEach(p => used.add(p.book.id));
     return {
       liked: group,
@@ -672,13 +718,13 @@ export function similarAuthors(db, key, n = 4) {
 export function booksLikeSeries(db, series, n = 8) {
   const me = seriesProfile(db, series);
   const pool = candidates(db, me.volumes);
-  return topMatches(db, me, ageFit(me.volumes, pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, me.volumes, p.book) }));
+  return topMatches(db, me, me.volumes, ageFit(me.volumes, pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, me.volumes, p.book) }));
 }
 
 // For a book's own page: similar books from outside its series.
 export function similarBooks(db, book, n = 6) {
   const pool = candidates(db, [book]);
-  return topMatches(db, book, ageFit([book], pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, [book], p.book) }));
+  return topMatches(db, book, [book], ageFit([book], pool), n).map(p => ({ book: p.book, score: p.score, terms: sharedTerms(db, [book], p.book) }));
 }
 
 
