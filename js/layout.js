@@ -97,7 +97,8 @@ export function renderHeader() {
   document.addEventListener("click", event => {
     const pick = event.target.closest("[data-theme-pick]");
     if (pick) setTheme(pick.dataset.themePick);
-    if (event.target.closest("[data-tour-start]")) import("./tour.js").then(m => m.startTour());
+    const tour = event.target.closest("[data-tour-start]");
+    if (tour) import("./tour.js").then(m => m.startTour(tour.dataset.tourStart === "full"));
     if (event.target.closest("[data-beta-info]")) showWelcome();
   });
   setUpMenu();

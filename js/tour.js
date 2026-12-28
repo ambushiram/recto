@@ -1,6 +1,6 @@
 // tour.js - the tour of the site (18 Dec 2026; notes/2026-12-18-tour.md, tests t37)
-// A first visit, on whatever page, gets a small offer in the corner (phones: the bottom) of the screen. The tour is 16 steps
-// across pages; each opens its page, darkens everything but one part (Iram, 25 Dec 2026) and explains
+// A first visit, on whatever page, gets a small offer in the corner (phones: the bottom) of the screen. The tour is 7 steps
+// across pages (Iram, 28 Dec 2026); Info also starts the full one, 16 steps. Each step opens its page, darkens everything but one part (Iram, 25 Dec 2026) and explains
 // that part in a box beside it (on phones: at the bottom of the screen). Remembered in this browser: localStorage "recto-tour" once the offer is answered
 // (never offered again) and "recto-tour-step" while a tour is running, so it carries on across pages
 // (local, not session storage: a link opened from a chat app can land in another tab; a step older
@@ -14,7 +14,8 @@ const ANSWERED = "recto-tour";
 const STEP = "recto-tour-step", STALE = 30 * 60 * 1000;
 
 // page: where the step happens; match: the address it counts as (book pages swap to book-6.html once loaded)
-const STEPS = [
+// the full tour, started from Info
+const FULL = [
   { page: "index.html", match: /\/(index\.html)?$/, target: ".hero",
     text: "incunable is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour goes through each part of the site." },
   { page: "index.html", match: /\/(index\.html)?$/, target: ".search-wrap",
@@ -49,14 +50,31 @@ const STEPS = [
     text: `That's the tour. With an account (<a href="account.html?mode=signup">create one</a>) you can also import ratings from another site, in Settings. If a book is missing, send it with Suggest a book, down here. You can also switch colours or take the tour again.` },
 ];
 
+// the tour new visitors are offered: the main parts, ending where they can try something themselves
+const [BOOK, SIMILAR, LISTS] = [".band", "#similar", "#lists"].map(target => FULL.find(step => step.target === target));
+const SHORT = [
+  { ...FULL[0],
+    text: "incunable is a site for finding books to read. You can browse its catalogue by genre and by how books read, get recommendations from books you liked and, with an account, rate and review books and make lists. This tour shows the main parts." },
+  { ...FULL[3],
+    text: "Books has the whole catalogue. This bar narrows it down by genre, form, year, language and traits such as pace or tone. The filters here show psychological fiction published since 2000, on the bleak side, leaving out books about war." },
+  BOOK, SIMILAR,
+  { page: "recommend.html", match: /\/recommend\.html$/, act: 'button[data-set="0"]', target: "#results:not(:empty)",
+    text: "Recommend finds books from a few you liked, here The Stranger, Notes from Underground and The Trial. Each suggestion lists what it shares with them. When your books point in different directions, the suggestions are split by taste." },
+  LISTS,
+  { page: "recommend.html", match: /\/recommend\.html$/, target: ".adder-box",
+    text: `That's the tour. To get your own recommendations, add a few books you liked here. With an account (<a href="account.html?mode=signup">create one</a>) you can also rate books and import ratings from another site. There's a longer tour on the <a href="info.html">Info page</a>, which also covers series, authors, genres and profiles.` },
+];
+
 const store = {
   get: (area, key) => { try { return window[area].getItem(key); } catch { return null; } },
   set: (area, key, value) => { try { value == null ? window[area].removeItem(key) : window[area].setItem(key, value); } catch {} },
 };
-const stepNow = () => {
-  try { const { n, at } = JSON.parse(store.get("localStorage", STEP)); return Date.now() - at < STALE ? n : 0; } catch { return 0; }
+// the running tour: its step (0: none is running) and which of the two it is
+const running = () => {
+  try { const { n, at, full } = JSON.parse(store.get("localStorage", STEP)); return { n: Date.now() - at < STALE ? n : 0, steps: full ? FULL : SHORT }; }
+  catch { return { n: 0, steps: SHORT }; }
 };
-const setStep = n => store.set("localStorage", STEP, n ? JSON.stringify({ n, at: Date.now() }) : null);
+const setStep = (n, steps) => store.set("localStorage", STEP, n ? JSON.stringify({ n, at: Date.now(), full: steps === FULL }) : null);
 const pageUrl = page => new URL("../" + page, import.meta.url).href;
 
 let watch = null;   // stops keeping the lit part and the box in place
@@ -129,10 +147,10 @@ function beside(box, rect) {
 }
 
 function offer() {
-  const box = showBox(`<p class="tour-text">New to incunable? A short tour of the site, about 5 minutes.</p>
+  const box = showBox(`<p class="tour-text">New to incunable? A short tour of the site, about 2 minutes.</p>
     <div class="tour-bar"><button type="button" class="button">Start tour</button><button type="button" class="link-button">No thanks</button></div>`);
   const [start, no] = box.querySelectorAll("button");
-  start.addEventListener("click", startTour);
+  start.addEventListener("click", () => startTour());
   no.addEventListener("click", () => { store.set("localStorage", ANSWERED, "declined"); clear(); });
 }
 
@@ -142,32 +160,32 @@ function endTour() {
   clear();
 }
 
-function go(n) {
-  const from = STEPS[stepNow() - 1], step = STEPS[n - 1];
-  setStep(n);
-  if (from && from.page === step.page && step.match.test(location.pathname)) showStep(n, true);   // same page: no reload
+function go(n, steps) {
+  const now = running(), from = now.steps[now.n - 1], step = steps[n - 1];
+  setStep(n, steps);
+  if (from && from.page === step.page && step.match.test(location.pathname)) showStep(n, steps, true);   // same page: no reload
   else location.href = pageUrl(step.page);
 }
 
 // the box shows at once; the part is lit and scrolled to as soon as the page has drawn it
 // (book and profile pages draw after their data loads), and again if the page redraws it
-async function showStep(n, focus) {
-  const step = STEPS[n - 1], last = n === STEPS.length;
+async function showStep(n, steps, focus) {
+  const step = steps[n - 1], last = n === steps.length;
   const box = showBox(`<p class="tour-text">${step.text}</p>
-    <div class="tour-bar"><span class="tour-count">${n} of ${STEPS.length}</span>
+    <div class="tour-bar"><span class="tour-count">${n} of ${steps.length}</span>
       ${n > 1 ? `<button type="button" class="link-button" data-go="back">Back</button>` : ""}
       <button type="button" class="button" data-go="next">${last ? "Finish" : "Next"}</button>
       ${last ? "" : `<button type="button" class="link-button" data-go="end">End tour</button>`}</div>`, focus);
   box.addEventListener("click", event => {
     const which = event.target.closest("[data-go]")?.dataset.go;
-    if (which === "back") go(n - 1);
-    else if (which === "next") last ? endTour() : go(n + 1);
+    if (which === "back") go(n - 1, steps);
+    else if (which === "next") last ? endTour() : go(n + 1, steps);
     else if (which === "end") endTour();
   });
   box.classList.add("step");
   document.body.style.paddingBottom = box.offsetHeight + 40 + "px";
   // the next step's page gets ready while this one is read (once this page is there)
-  const after = STEPS[n]?.page;
+  const after = steps[n]?.page;
   firstScreen().then(() => { if (box.isConnected) prepare(after && after !== step.page ? pageUrl(after) : null); });
   const place = light(step.target, box);
   const header = document.querySelector(".top");
@@ -194,12 +212,12 @@ async function showStep(n, focus) {
   for (const type of ["wheel", "touchstart", "keydown"]) removeEventListener(type, moved);
 }
 
-// "Tour" links (footer, phone menu, Info)
-export function startTour() {
+// "Tour" links (footer, phone menu, Info); full: the long one (Info's data-tour-start="full")
+export function startTour(full = false) {
   store.set("localStorage", ANSWERED, "taken");
   const opener = document.getElementById("menu-open");
   if (opener?.getAttribute("aria-expanded") === "true") document.getElementById("menu-close")?.click();
-  go(1);
+  go(1, full ? FULL : SHORT);
 }
 
 // on every page load: carry on a running tour, or offer it once. layout.js calls this twice: at once
@@ -207,9 +225,9 @@ export function startTour() {
 export async function resumeTour(mayOffer = true) {
   await shown();   // opened ahead of a click: the step is only known once the reader is here
   if (document.querySelector(".tour")) return;
-  const n = stepNow();
-  if (n >= 1 && n <= STEPS.length) {
-    if (STEPS[n - 1].match.test(location.pathname)) showStep(n, true);
+  const { n, steps } = running();
+  if (n >= 1 && n <= steps.length) {
+    if (steps[n - 1].match.test(location.pathname)) showStep(n, steps, true);
     else setStep(0);   // the reader went elsewhere: the tour ends quietly
     return;
   }
