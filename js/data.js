@@ -119,7 +119,13 @@ export function unpackBooks(p) {
   });
 
   let id = 0;
-  return p.id.map((step, i) => new Book(i, id += step));
+  const books = p.id.map((step, i) => new Book(i, id += step));
+  // how many books have each genre (as a genre or an influence), for engine.js: one letter per tag, so counting
+  // the letters is far quicker than opening every book
+  const letters = new Uint32Array(p.genres.length + 48);
+  for (const text of [p.primary, p.influence]) for (let i = 0; i < text.length; i++) if (text[i] !== ",") letters[text.charCodeAt(i)]++;
+  books.tagCounts = Object.fromEntries(p.genres.map((g, i) => [g, letters[i + 48]]));
+  return books;
 }
 
 // Every author page: key -> { key, name, names: every name its books carry, books }. With `only`, just that key's

@@ -20,9 +20,9 @@ export const SETTINGS = {
   parentDecay: 0.5,       // each level up the genre tree keeps half the weight
   pairWeight: 0.75,       // the two halves of one subject (war fiction / war nonfiction) count for more than other links
   linkWeight: 0.5,        // a linked genre (e.g. existentialism <-> existentialist fiction) gets half weight
-  clusterThreshold: 0.4,  // liked books more similar than this are treated as one taste
-  kinThreshold: 0.3,      // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
-  clusterMinGenre: 0.25,  // groups whose genres are less alike than this never merge, however alike their traits
+  clusterThreshold: 0.38, // liked books more similar than this are treated as one taste
+  kinThreshold: 0.27,     // ...and this is enough for groups that share a specific genre (two cyberpunk novels)
+  clusterMinGenre: 0.18,  // groups whose genres are less alike than this never merge, however alike their traits
   worldWeight: 0.1,       // how much a realistic book loses as a match for fantasy or SF, and the other way round
   ageWeight: 0.03,        // lost per step between children, middle grade, young adult and adult...
   childAgeWeight: 0.1,    // ...and when the liked books are for children or middle grade
@@ -140,6 +140,7 @@ export function prepare(books, genres, series) {
   const entryPoint = {};
   for (const s of series) entryPoint[s.id] = (s.volumes.find(v => v.position >= 1) || s.volumes[0]).book_id;
 
+  countLater(books, chains.linked);
   let means = null, spread = null;
   const bookById = {};
   for (const b of books) bookById[b.id] = b;
@@ -284,15 +285,15 @@ function genreChains(genreById, linked, linkShare) {
 const scoreNumbers = scores => Float64Array.from(ALL_METRICS, key => scores[key] ?? NaN);
 const metricList = (x, field) => field === "metrics" ? (x.metricList ||= scoreNumbers(x.metrics)) : (x.tasteList ||= scoreNumbers(x[field]));
 
-// A tag vector as numbers: which genres (each has a number), their weights, and the vector's squared length
+// A tag vector as numbers: which genres (each has a number), their weights, and the vector's squared length (rareLength)
 const GENRE_NUMBER = new Map(), GENRE_IDS = [];   // id -> number, number -> id
 function genreNumber(id) {
   if (!GENRE_NUMBER.has(id)) GENRE_NUMBER.set(id, GENRE_IDS.push(id) - 1);
   return GENRE_NUMBER.get(id);
 }
-const withLength = (ids, weights) => ({ ids, weights, norm: weights.reduce((sum, w) => sum + w * w, 0), byGenre: null });
+const tagNumberList = (ids, weights) => ({ ids, weights, norm: 0, byGenre: null });
 // an average of several books (centroid) has only its tag vector; books get theirs straight from their tags
-const tagList = x => x.tagList ||= withLength(Object.keys(x.tagVector).map(genreNumber), Object.values(x.tagVector));
+const tagList = x => x.tagList ||= tagNumberList(Object.keys(x.tagVector).map(genreNumber), Object.values(x.tagVector));
 
 // a book's genres and influences with everything above and linked to them; of several weights for one genre the highest counts
 function tagNumbers(book, chains) {
@@ -305,7 +306,7 @@ function tagNumbers(book, chains) {
   };
   for (const id of book.primary) add(id, SETTINGS.primaryWeight);
   for (const id of book.influence) add(id, SETTINGS.influenceWeight);
-  return withLength(ids, weights);
+  return tagNumberList(ids, weights);
 }
 
 // 1 = identical scores, 0 = unrelated. Skips metrics either book lacks.
@@ -327,17 +328,39 @@ export function metricSimilarity(a, b, field = "metrics") {
   return Math.max(0, (raw - SETTINGS.metricBaseline) / (1 - SETTINGS.metricBaseline));
 }
 
-// cosine similarity of two tag vectors: 1 = same genres, 0 = nothing in common
+// Rarer genres count for more: sharing "Cosy mystery" says more about two books than sharing "Comedy fiction".
+// A genre's rarity is log(all books / books tagged with it or with something under or linked to it), worked out
+// from the catalogue on first use. Tags are counted, not books: a book with two kinds of fantasy counts twice
+// for Fantasy, which hardly matters here and takes a fraction of the time.
+let rarity = null, counting = null;
+function countLater(books, chains) { rarity = null; counting = { books, chains }; }
+function genreRarity() {
+  const { books, chains } = counting, count = new Float64Array(GENRE_NUMBER.size);
+  const tags = books.tagCounts || {};   // data.js counts them quickly; plain lists of books (tests) are counted here
+  if (!books.tagCounts) for (const b of books) for (const id of [...b.primary, ...b.influence]) tags[id] = (tags[id] || 0) + 1;
+  for (const id in tags) for (const g of new Set((chains[id] || []).map(step => step[2]))) count[g] += tags[id];
+  return rarity = count.map(n => Math.max(0.1, Math.log(books.length / (n || 1))));
+}
+
+// cosine similarity of two tag vectors, with rarer genres counting for more: 1 = same genres, 0 = nothing in common
 export function tagSimilarity(a, b) {
-  const x = tagList(a), y = tagList(b);
-  if (!x.norm || !y.norm) return 0;
+  const x = tagList(a), y = tagList(b), rare = rarity || genreRarity();
   if (!x.byGenre) {
-    x.byGenre = new Float64Array(GENRE_NUMBER.size);
-    x.ids.forEach((id, i) => { x.byGenre[id] = x.weights[i]; });
+    x.byGenre = new Float64Array(rare.length);
+    x.ids.forEach((id, i) => { x.byGenre[id] = x.weights[i] * rare[id]; });
   }
+  const { ids, weights } = y;
   let dot = 0;
-  for (let i = 0; i < y.ids.length; i++) if (y.ids[i] < x.byGenre.length) dot += x.byGenre[y.ids[i]] * y.weights[i];
-  return dot / Math.sqrt(x.norm * y.norm);
+  for (let i = 0; i < ids.length; i++) dot += x.byGenre[ids[i]] * weights[i];
+  return dot && dot / Math.sqrt(rareLength(x, rare) * rareLength(y, rare));
+}
+
+// a tag vector's squared length, measured the same way
+function rareLength(x, rare) {
+  if (x.norm) return x.norm;
+  let sum = 0;
+  for (let i = 0; i < x.ids.length; i++) sum += x.weights[i] * x.weights[i] * rare[x.ids[i]];
+  return x.norm = sum;
 }
 
 export function similarity(a, b, field = "metrics") {
