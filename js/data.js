@@ -102,7 +102,8 @@ const SCORES = Float64Array.from({ length: 128 }, (_, c) => c >= 65 && c <= 85 ?
 // books.json comes packed: see scripts/common.py site_books for what each column holds.
 // Every page unpacks every book, so what takes time per book (genres, scores) waits until it's asked for.
 export function unpackBooks(p) {
-  const scoreNames = Object.keys(p.metrics), columns = Object.values(p.metrics), compared = ALL_METRICS.map(name => p.metrics[name]);
+  let scoreNames, columns, compared;   // from scores.json (loadScores); until it's there, nothing may ask for a score
+  const needScores = () => { if (!columns) throw new Error("Scores asked for before loadScores(db)"); };
   const score = (column, i) => SCORES[column.charCodeAt(i)];
   const roles = new Map(Object.entries(p.people.roles).flatMap(([label, ids]) => ids.map(id => [id, label])));
   const primary = p.primary.split(","), influence = p.influence.split(",");
@@ -128,12 +129,16 @@ export function unpackBooks(p) {
     role: book => roles.get(book.id) || "",   // "Edited by" or "Translated by", for anthologies and translations
     primary: book => tags(primary[book.place]),
     influence: book => tags(influence[book.place]),
-    metrics: book => Object.fromEntries(scoreNames.map((name, k) => {
-      const v = score(columns[k], book.place);
-      return [name, v === v ? v : null];
-    })),
+    metrics: book => {
+      needScores();
+      return Object.fromEntries(scoreNames.map((name, k) => {
+        const v = score(columns[k], book.place);
+        return [name, v === v ? v : null];
+      }));
+    },
     // the scores as engine.js compares them: a number list in the order of ALL_METRICS
     metricList: book => {
+      needScores();
       const list = new Float64Array(compared.length);
       for (let k = 0; k < list.length; k++) list[k] = score(compared[k], book.place);
       return list;
@@ -147,11 +152,17 @@ export function unpackBooks(p) {
   const letters = new Uint32Array(p.genres.length + 48);
   for (const text of [p.primary, p.influence]) for (let i = 0; i < text.length; i++) if (text[i] !== ",") letters[text.charCodeAt(i)]++;
   // and how many have each score, per metric in the order of ALL_METRICS: [[score, books], ...]
-  onFirstUse(books, "scoreCounts", () => compared.map(column => {
+  onFirstUse(books, "scoreCounts", () => (needScores(), compared).map(column => {
     const found = new Uint32Array(128);
     for (let i = 0; i < column.length; i++) found[column.charCodeAt(i)]++;
     return Array.from(found, (n, c) => [SCORES[c], n]).filter(([value, n]) => n && value === value);
   }));
+  // one score of one book (NaN: none), without opening its other twelve: a trait filter asks this of every book
+  books.scoreOf = (book, key) => (needScores(), score(p.scores[key], book.place));
+  books.addScores = metrics => {
+    p.scores = metrics;
+    scoreNames = Object.keys(metrics); columns = Object.values(metrics); compared = ALL_METRICS.map(name => metrics[name]);
+  };
   books.tagCounts = Object.fromEntries(p.genres.map((g, i) => [g, letters[i + 48]]));
   return books;
 }
@@ -242,6 +253,14 @@ const EXTRAS = {
 };
 export async function loadExtra(db, name) {
   EXTRAS[name](db, await getJson(`${name}.json`, true) || {});
+}
+
+// The books' scores are a file of their own (scripts/common.py site_scores), because most pages show their first screen
+// without them. await loadScores(db) before anything that compares books or names traits: engine.js, trait filters.
+// Pages that need them at once are in stamp.py SCORES_EARLY, so that the browser fetches them early.
+let scores = null;
+export function loadScores(db) {
+  return scores ||= getJson("scores.json").then(found => db.books.addScores(found)).catch(error => { scores = null; throw error; });
 }
 
 // reads ?id=12 or ?books=1,2,3 from the address bar

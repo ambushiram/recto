@@ -28,9 +28,9 @@
       "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=48d08eda",
+      "./js/data.js": "./js/data.js?v=6bb34180",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
-      "./js/filters.js": "./js/filters.js?v=3b55d6dc",
+      "./js/filters.js": "./js/filters.js?v=711a572d",
       "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -51,13 +51,14 @@
       "./js/tour.js": "./js/tour.js?v=a9bbbe17",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
       "./js/volumes.js": "./js/volumes.js?v=b089fabe",
-      "./data/books.json": "./data/books.json?v=37d9d25e",
+      "./data/books.json": "./data/books.json?v=b8a02cc2",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
-      "./data/featured.json": "./data/featured.json?v=b2ebcb83",
+      "./data/featured.json": "./data/featured.json?v=7ed5b599",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
       "./data/genres.json": "./data/genres.json?v=c5299354",
       "./data/lists.json": "./data/lists.json?v=4ae6db17",
+      "./data/scores.json": "./data/scores.json?v=cc14afbf",
       "./data/series.json": "./data/series.json?v=0eb24d9e",
       "./data/start.json": "./data/start.json?v=ba651968",
       "./data/details": "./data/details?v=fcc1a011"
@@ -67,11 +68,11 @@
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
-  <link rel="modulepreload" href="./js/data.js?v=48d08eda">
+  <link rel="modulepreload" href="./js/data.js?v=6bb34180">
   <link rel="modulepreload" href="./js/first-screen.js?v=33d175b8">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/charts.js?v=b77e4856">
-  <link rel="modulepreload" href="./js/filters.js?v=3b55d6dc">
+  <link rel="modulepreload" href="./js/filters.js?v=711a572d">
   <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
@@ -79,13 +80,14 @@
   <link rel="modulepreload" href="./js/score.js?v=98cb5507">
   <link rel="modulepreload" href="./js/genres.js?v=63d443c5">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
-  <link rel="preload" href="./data/books.json?v=37d9d25e" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=b8a02cc2" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=c5299354" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0eb24d9e" as="fetch" crossorigin>
   <link rel="preload" href="./data/covers.json?v=0e6b1781" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=4ae6db17" as="fetch" crossorigin>
-  <link rel="preload" href="./data/featured.json?v=b2ebcb83" as="fetch" crossorigin>
+  <link rel="preload" href="./data/featured.json?v=7ed5b599" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=44b850b8" as="fetch" crossorigin>
+  <script>if (new URLSearchParams(location.search).get('t')) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: './data/scores.json?v=cc14afbf' }));</script>
   <!-- /preload -->
 </head>
 <body>
@@ -118,7 +120,7 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData } from "./js/data.js";
+import { loadData, loadScores } from "./js/data.js";
 import { fillInSteps } from "./js/first-screen.js";
 import { esc, fold, smallCover, warmCovers, seriesUrl, showError, formatYear, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
 import { loadChartStats, seriesFigure, chartScore, rankCell } from "./js/charts.js";
@@ -189,7 +191,12 @@ try {
   // "Random series": one of the series matching the filters
   let pool = [];
   $("random").addEventListener("click", () => { if (pool.length) location.href = seriesUrl(pool[Math.floor(Math.random() * pool.length)].s); });
+  let scored = false;   // the trait filters need the books' scores, which load when the first one is used
   const render = () => {
+    if (state.traits.length && !scored) {
+      loadScores(db).then(() => { scored = true; render(); }, error => showError(box, error));
+      return;
+    }
     const q = fold($("filter").value);
     const from = $("from").value === "" ? null : Number($("from").value);
     const to = $("to").value === "" ? null : Number($("to").value);

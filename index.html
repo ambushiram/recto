@@ -28,9 +28,9 @@
       "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=48d08eda",
+      "./js/data.js": "./js/data.js?v=6bb34180",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
-      "./js/filters.js": "./js/filters.js?v=3b55d6dc",
+      "./js/filters.js": "./js/filters.js?v=711a572d",
       "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -51,13 +51,14 @@
       "./js/tour.js": "./js/tour.js?v=a9bbbe17",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
       "./js/volumes.js": "./js/volumes.js?v=b089fabe",
-      "./data/books.json": "./data/books.json?v=37d9d25e",
+      "./data/books.json": "./data/books.json?v=b8a02cc2",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
-      "./data/featured.json": "./data/featured.json?v=b2ebcb83",
+      "./data/featured.json": "./data/featured.json?v=7ed5b599",
       "./data/genre_descriptions.json": "./data/genre_descriptions.json?v=0e7cc24d",
       "./data/genres.json": "./data/genres.json?v=c5299354",
       "./data/lists.json": "./data/lists.json?v=4ae6db17",
+      "./data/scores.json": "./data/scores.json?v=cc14afbf",
       "./data/series.json": "./data/series.json?v=0eb24d9e",
       "./data/start.json": "./data/start.json?v=ba651968",
       "./data/details": "./data/details?v=fcc1a011"
@@ -67,7 +68,7 @@
   <!-- preload (stamp.py) -->
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
-  <link rel="modulepreload" href="./js/data.js?v=48d08eda">
+  <link rel="modulepreload" href="./js/data.js?v=6bb34180">
   <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/first-screen.js?v=33d175b8">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
@@ -75,12 +76,12 @@
   <link rel="modulepreload" href="./js/session.js?v=0f980ba9">
   <link rel="modulepreload" href="./js/ahead.js?v=47b9243b">
   <link rel="modulepreload" href="./js/config.js?v=a737eef1">
-  <link rel="preload" href="./data/books.json?v=37d9d25e" as="fetch" crossorigin>
+  <link rel="preload" href="./data/books.json?v=b8a02cc2" as="fetch" crossorigin>
   <link rel="preload" href="./data/genres.json?v=c5299354" as="fetch" crossorigin>
   <link rel="preload" href="./data/series.json?v=0eb24d9e" as="fetch" crossorigin>
   <link rel="preload" href="./data/covers.json?v=0e6b1781" as="fetch" crossorigin>
   <link rel="preload" href="./data/lists.json?v=4ae6db17" as="fetch" crossorigin>
-  <link rel="preload" href="./data/featured.json?v=b2ebcb83" as="fetch" crossorigin>
+  <link rel="preload" href="./data/featured.json?v=7ed5b599" as="fetch" crossorigin>
   <link rel="preload" href="./data/content_labels.json?v=44b850b8" as="fetch" crossorigin>
   <!-- /preload -->
 </head>
@@ -113,16 +114,16 @@
 <script type="module">
 import { renderHeader } from "./js/layout.js";
 renderHeader();
-import { loadData } from "./js/data.js";
+import { loadData, loadScores } from "./js/data.js";
 import { ALL_METRICS, METRIC_TERMS } from "./js/engine.js";
 import { firstScreen } from "./js/first-screen.js";
 import { esc, smallCover, bookUrl, dailyMix, formatYear, plainList, termsHtml, showError } from "./js/ui.js";
 
 // the three metrics furthest from the middle of the scale ("Fast-paced", "Bleak tone", ...)
-function strongestTraits(book) {
+function strongestTraits(metrics) {
   return ALL_METRICS
-    .filter(key => book.metrics[key] != null)
-    .map(key => ({ key, value: book.metrics[key] }))
+    .filter(key => metrics[key] != null)
+    .map(key => ({ key, value: metrics[key] }))
     .sort((a, b) => Math.abs(b.value - 50) - Math.abs(a.value - 50))
     .slice(0, 3)
     .map(m => METRIC_TERMS[m.key][m.value >= 50 ? "high" : "low"]);
@@ -136,26 +137,27 @@ try {
   document.getElementById("wall").innerHTML = withCovers.map(smallCover).join("");
 
   // one review; the placeholders have no reviewer
-  const reviewCard = (book, reviewer, text) => `
+  const reviewCard = (book, metrics, reviewer, text) => `
     <article class="rev">
       <a href="${bookUrl(book)}">${smallCover(book)}</a>
       <div>
         <div class="rev-title"><a href="${bookUrl(book)}"><b>${esc(book.title)}</b></a> <span class="muted">${esc(book.author)}, ${formatYear(book.year)}</span></div>
-        <div class="why">${termsHtml(book.primary.map(id => db.genreById[id].name))} · <b>${esc(plainList(strongestTraits(book), true))}</b></div>
+        <div class="why">${termsHtml(book.primary.map(id => db.genreById[id].name))} · <b>${esc(plainList(strongestTraits(metrics), true))}</b></div>
         <p>${esc(text)}</p>
         ${reviewer ? `<div class="by">by ${esc(reviewer)}</div>` : ""}
       </div>
     </article>`;
   const featured = document.getElementById("featured");
-  featured.innerHTML = db.featured.slice(0, 4).map(({ book, review }) => reviewCard(book, "", review)).join("");
+  featured.innerHTML = db.featured.slice(0, 4).map(({ book, metrics, review }) => reviewCard(book, metrics, "", review)).join("");
 
   // once readers have written five well-received reviews, show those instead of the placeholders
   // (loaded separately, so the page works without the account server, and once the first screen is there)
-  firstScreen().then(() => import("./js/reviews.js")).then(R => R.latestGoodReviews(5)).then(recent => {
+  firstScreen().then(() => import("./js/reviews.js")).then(R => R.latestGoodReviews(5)).then(async recent => {
     const usable = recent.filter(r => db.bookById[r.book_id]);
     if (usable.length < 5) return;
+    await loadScores(db);
     const short = text => text.length > 420 ? text.slice(0, 400).replace(/\s+\S*$/, "") + " …" : text;
-    featured.innerHTML = usable.map(r => reviewCard(db.bookById[r.book_id], r.username, short(r.body))).join("");
+    featured.innerHTML = usable.map(r => reviewCard(db.bookById[r.book_id], db.bookById[r.book_id].metrics, r.username, short(r.body))).join("");
     document.getElementById("reviews-heading").textContent = "Recent reviews";
     document.getElementById("reviews-note").remove();
   }).catch(error => console.warn("Recent reviews not available:", error));

@@ -57,7 +57,7 @@ export const levelOf = (cuts, value) => value == null ? null : cuts.filter(c => 
 
 // A book's level on one trait (null without a score), against all books
 export function traitLevel(db, key, book) {
-  const k = ALL_METRICS.indexOf(key), value = book.metricList[k];
+  const k = ALL_METRICS.indexOf(key), value = db.books.scoreOf(book, key);
   db.fifths ??= {};
   // from the counts, so that not every book's scores have to be opened
   db.fifths[key] ??= fifthCuts(scoreCounts(db.books)[k].flatMap(([v, n]) => Array(n).fill(v)));
