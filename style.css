@@ -204,7 +204,6 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .why b { color: var(--fg); font-weight: 400; }
 .row.big { grid-template-columns: 56px minmax(0, 1fr); }
 .row .tagline { margin-top: 3px; }
-.author-rows { grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); column-gap: 28px; }
 .row .pos { color: var(--muted); }
 
 /* ---------- Readers like you (profile; t40) ---------- */
@@ -213,8 +212,12 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .match .t { font-weight: 700; }
 .match .why { margin-top: 2px; }
 
+/* Lists in columns are read down each column, not across (Iram, 29 Dec 2026); --rows and --columns come from
+   first-screen.js fillInSteps, or from the page. On a phone there's one column. */
+.down { display: grid; grid-auto-flow: column; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 28px; align-content: start; }
+@media (max-width: 760px) { .down { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } }
+
 /* ---------- Books List layout and Highest rated (charts.js; t39) ---------- */
-.book-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-content: start; }
 .lrow { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; }
 .lrow.ranked { grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
 .row.big.ranked { grid-template-columns: 22px 56px minmax(0, 1fr) auto; align-items: start; }
@@ -229,7 +232,6 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
   padding: 3px 5px; text-align: right; line-height: 1.2; font-size: 12px; }
 .chart-badge b { display: block; font-weight: 700; }
 .chart-badge .n { display: block; color: var(--badge-muted); font-size: 11px; }
-@media (max-width: 760px) { .book-list { grid-template-columns: minmax(0, 1fr); } }
 
 /* Settings: account and privacy on the left, password and leaving on the right */
 /* Settings is wider than the sign-in forms (.account, 520px) so each column has room; a long email wraps */
@@ -1063,7 +1065,6 @@ h2 .view-pick { margin-bottom: 2px; }
 .rev .by { font-size: 12.5px; }
 .qr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
 .qr-row .muted { display: block; }
-.two-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 .info-page { display: grid; grid-template-columns: 170px minmax(0, 680px); gap: 40px; align-items: start; }
 .info-page .toc { position: sticky; top: 76px; font-size: 13.5px; }
 .info-page .toc a { display: block; padding: 4px 0; color: var(--muted); }
@@ -1074,7 +1075,7 @@ h2 .view-pick { margin-bottom: 2px; }
 .info-page dt { color: var(--muted); }
 .info-page dd { margin: 0; }
 @media (max-width: 760px) {
-  .two-cols, .qr-list { grid-template-columns: minmax(0, 1fr); }
+  .qr-list { grid-template-columns: minmax(0, 1fr); }
   .info-page { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .info-page .toc { position: static; columns: 2; }
   .group .t + .muted { display: block; font-size: 12.5px; }

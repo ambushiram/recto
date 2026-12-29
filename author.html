@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=6de68a66">
-  <link rel="stylesheet" href="shelf.css?v=1e4556f4">
+  <link rel="stylesheet" href="style.css?v=01659efb">
+  <link rel="stylesheet" href="shelf.css?v=866a0a02">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -32,7 +32,7 @@
       "./js/data.js": "./js/data.js?v=48d08eda",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
       "./js/filters.js": "./js/filters.js?v=3b55d6dc",
-      "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
+      "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=39338536",
@@ -69,7 +69,7 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
   <link rel="modulepreload" href="./js/data.js?v=48d08eda">
-  <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
+  <link rel="modulepreload" href="./js/first-screen.js?v=33d175b8">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/shelf.js?v=12e3d375">
@@ -97,7 +97,7 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, loadDetails, loadContents, authorPage, param } from "./js/data.js";
-import { firstScreen, fillInSteps } from "./js/first-screen.js";
+import { firstScreen, fillInSteps, rowsDown } from "./js/first-screen.js";
 import { esc, cover, warmCovers, bookRow, bookUrl, authorUrl, seriesUrl, inWords, formatYear, termsHtml, positionLabel, positionShort, showError, NotFound, showShareAddress } from "./js/ui.js";
 import { similarAuthors } from "./js/engine.js";
 import { layoutSwitch, watchLayout, isGrid, shelfTile, genreFacts, published, traitRows, panelGrid, groupTraits, readOf, markRead, reportLink, watchReport } from "./js/shelf.js";
@@ -209,10 +209,10 @@ try {
     booksBox.className = groups.length > 1 ? `shelf-groups${grid ? " in-grid" : ""}` : "";
     // each group in two steps, so a long list doesn't hold up the first screen
     booksBox.innerHTML = groups.map((g, i) => `<div class="shelf-group${wide[i] ? " wide" : ""}" style="--n:${g.books.length}">${heading(g)}
-      <div class="${grid ? "grid" : "rows author-rows"}"></div></div>`).join("");
+      <div class="${grid ? "grid" : "rows"}"></div></div>`).join("");
     let left = 20;
     groups.forEach((g, i) => {
-      fillInSteps(booksBox.children[i].lastElementChild, g.books.map(b => item(b, g.series)), Math.max(left, 0));
+      fillInSteps(booksBox.children[i].lastElementChild, g.books.map(b => item(b, g.series)), Math.max(left, 0), !grid && wide[i] ? 2 : 0);
       left -= g.books.length;
     });
     markRead(box, read);
@@ -235,7 +235,7 @@ try {
   if (anthologies.length) {
     const [contents] = await Promise.all([Promise.all(anthologies.map(b => loadContents(db, b))), loadDetails(anthologies)]);
     const theirs = c => (c?.pieces || []).filter(([, names]) => names.some(([, key]) => key === slug)).map(([title]) => title);
-    document.getElementById("also-in").innerHTML = `<section class="shelf"><h2>Also in</h2><div class="rows author-rows">${anthologies.map((b, i) => {
+    document.getElementById("also-in").innerHTML = `<section class="shelf"><h2>Also in</h2><div class="rows down" style="--rows:${rowsDown(anthologies.length)}">${anthologies.map((b, i) => {
       const titles = theirs(contents[i]);
       return bookRow(b, null, titles.length ? `<div class="why">${esc(inWords(titles.map(t => `“${t}”`)))}</div>` : "", { tagline: true, author: `${b.role} ${b.author}`.trim().replace(/^E/, "e") });
     }).join("")}</div></section>`;

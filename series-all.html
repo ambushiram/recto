@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Series · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=6de68a66">
+  <link rel="stylesheet" href="style.css?v=01659efb">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -31,7 +31,7 @@
       "./js/data.js": "./js/data.js?v=48d08eda",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
       "./js/filters.js": "./js/filters.js?v=3b55d6dc",
-      "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
+      "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
       "./js/importer.js": "./js/importer.js?v=39338536",
@@ -68,7 +68,7 @@
   <link rel="preload" href="https://nmvzfqxnhmliulusadbi.supabase.co/rest/v1/rpc/closed_beta?apikey=sb_publishable_3ulAlf-_JBzuDMPdQyvNwA_oxQmK9Nc" as="fetch" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
   <link rel="modulepreload" href="./js/data.js?v=48d08eda">
-  <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
+  <link rel="modulepreload" href="./js/first-screen.js?v=33d175b8">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/charts.js?v=b77e4856">
   <link rel="modulepreload" href="./js/filters.js?v=3b55d6dc">
@@ -110,7 +110,7 @@
     <div id="filter-rows"></div>
   </div>
   <div class="count-row"><p class="muted browse-count" id="count"></p><span class="count-tools"><button type="button" class="button plain small" id="random">Random series</button></span></div>
-  <div class="list-cards" id="list"></div>
+  <div id="list"></div>
   <nav class="pager" id="pager" aria-label="Pages"></nav>
   <p class="muted missing">Is a series missing? <a href="suggest.html?kind=series">Suggest it</a>.</p>
 </main>
@@ -228,7 +228,7 @@ try {
       return `<a class="row big${fig ? " ranked" : ""}" href="${seriesUrl(x.s)}">${fig ? rankCell(start + i + 1) : ""}${smallCover(x.first)}<div><span class="t">${esc(x.s.name)}</span>
         <div class="muted">${esc(x.author)}</div><div class="why">${n} ${n === 1 ? "volume" : "volumes"}${years(x)}</div></div>${fig ? chartScore(fig) : ""}</a>`;
     });
-    fillInSteps(box, rows.length ? rows : [`<p class="muted">${empty}</p>`]);
+    fillInSteps(box, rows.length ? rows : [`<p class="muted">${empty}</p>`], 30, rows.length ? 3 : 0);
     $("pager").innerHTML = pages > 1 ? pagerHtml(page, pages) : "";
     bar.draw();
   };

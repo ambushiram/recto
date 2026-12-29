@@ -71,12 +71,31 @@ export async function firstScreen() {
   await drawn();
 }
 
+// How long each column of a list is when its columns are read downwards (1, 2, 3 ... then the next column)
+export const rowsDown = (count, columns = 2) => Math.max(1, Math.ceil(count / columns));
+
 // Fills a long list in two steps: what fits on a screen, then the rest. A newer call for the same box
-// replaces an unfinished one.
+// replaces an unfinished one. columns: how many the list has on a computer when they're read downwards (style.css .down);
+// the first step then has the top of each column.
 const filling = new WeakMap();
-export function fillInSteps(box, items, first = 30) {
+export function fillInSteps(box, items, first = 30, columns = 0) {
   const turn = {};
   filling.set(box, turn);
+  box.classList.toggle("down", columns > 0);
+  if (columns) {
+    const long = rowsDown(items.length, columns), top = Math.min(long, rowsDown(first, columns));
+    const parts = Array.from({ length: columns }, (_, c) => items.slice(c * long, (c + 1) * long));
+    const show = rows => { box.style.setProperty("--rows", rows); box.style.setProperty("--columns", columns); };
+    show(top);
+    box.innerHTML = parts.flatMap(part => part.slice(0, top)).join("");
+    if (long > top) firstScreen().then(() => {
+      if (filling.get(box) !== turn) return;
+      const ends = parts.map((_, c) => box.children[(c + 1) * top - 1]);   // looked up first: adding moves the places
+      parts.forEach((part, c) => ends[c]?.insertAdjacentHTML("afterend", part.slice(top).join("")));
+      show(long);
+    });
+    return;
+  }
   box.innerHTML = items.slice(0, first).join("");
   if (items.length > first) firstScreen().then(() => {
     if (filling.get(box) === turn) box.insertAdjacentHTML("beforeend", items.slice(first).join(""));
