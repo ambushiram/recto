@@ -187,6 +187,13 @@ export async function loadContents(db, book) {
   return contents.heading ? contents : null;   // the file couldn't be fetched
 }
 
+// The volumes of a manga or comic (data/volumes.json), or null
+export async function loadVolumes(db, book) {
+  if (!(book.id in db.people.volumes)) return null;
+  const file = await detailFile(`volumes-${book.id}`);
+  return file.volumes ? file : null;
+}
+
 // series.json has only ids and names; the volumes are the books that say they belong to it
 export function unpackSeries(p, books) {
   const volumes = new Map(p.id.map(id => [id, []]));

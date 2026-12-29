@@ -73,6 +73,36 @@ export async function readList() {
     .eq("user_id", id).order("created_at", { ascending: false }).order("book_id").range(from, to));
 }
 
+// ---------- volumes of a manga or comic (supabase/update-volumes.sql): both private to the reader ----------
+// { volume: your stars 1-10 }
+export async function volumeRatings(bookId) {
+  const id = await myId();
+  const data = await allRows((from, to) => supabase.from("volume_ratings").select("part, stars")
+    .eq("user_id", id).eq("book_id", bookId).order("part").range(from, to));
+  return Object.fromEntries(data.map(r => [r.part, r.stars]));
+}
+export async function rateVolume(bookId, part, stars) {
+  const me = await myProfile();
+  const { error } = stars == null
+    ? await supabase.from("volume_ratings").delete().eq("user_id", me.id).eq("book_id", bookId).eq("part", part)
+    : await supabase.from("volume_ratings").upsert({ user_id: me.id, book_id: bookId, part, stars }, { onConflict: "user_id,book_id,part" });
+  if (error) throw error;
+}
+// the volume the reader has read up to, 0 for none (throws if the table isn't there yet)
+export async function readUpTo(bookId) {
+  const id = await myId();
+  const { data, error } = await supabase.from("read_up_to").select("volume").eq("user_id", id).eq("book_id", bookId).maybeSingle();
+  if (error) throw error;
+  return data ? data.volume : 0;
+}
+export async function setReadUpTo(bookId, volume) {
+  const me = await myProfile();
+  const { error } = volume
+    ? await supabase.from("read_up_to").upsert({ user_id: me.id, book_id: bookId, volume }, { onConflict: "user_id,book_id" })
+    : await supabase.from("read_up_to").delete().eq("user_id", me.id).eq("book_id", bookId);
+  if (error) throw error;
+}
+
 // Supabase sends at most 1,000 rows per request; this asks page by page until a short page comes back.
 // query(from, to) builds the request for one page.
 export async function allRows(query) {
@@ -108,7 +138,8 @@ export function starsShown(stars) {
 
 // the clickable widget: ten invisible halves over five stars; onPick(stars or null) saves, and says so itself if
 // that fails. One is saved at a time and the last click wins, however slowly the answers come.
-export function starWidget(el, value, onPick) {
+// again: clicking the stars you gave takes them back, for lists of stars without room for "Remove rating"
+export function starWidget(el, value, onPick, { again = false } = {}) {
   let current = value, saved = value, saving = false;
   el.innerHTML = `
     <span class="stars-box"><span class="stars" role="group" aria-label="Your rating">
@@ -128,7 +159,7 @@ export function starWidget(el, value, onPick) {
   };
   const settle = () => {
     paint(current);
-    clear.hidden = current == null;
+    clear.hidden = again || current == null;
     el.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === current)));
   };
   const pick = async v => {
@@ -143,7 +174,7 @@ export function starWidget(el, value, onPick) {
   el.querySelectorAll("[data-v]").forEach(b => {
     b.addEventListener("mouseenter", () => paint(+b.dataset.v));
     b.addEventListener("focus", () => paint(+b.dataset.v));
-    b.addEventListener("click", () => pick(+b.dataset.v));
+    b.addEventListener("click", () => pick(again && +b.dataset.v === current ? null : +b.dataset.v));
   });
   el.querySelector(".stars").addEventListener("mouseleave", () => paint(current));
   clear.addEventListener("click", () => pick(null));

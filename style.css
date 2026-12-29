@@ -683,6 +683,30 @@ details[open] > summary .arrow { transform: rotate(-135deg); margin-top: 4px; }
 .contents li .muted { text-align: right; }
 @media (max-width: 760px) { .contents ol { columns: 1; } }
 
+/* volumes of a manga or comic (js/volumes.js), in the same box as an anthology's contents */
+.volumes h2 .side { margin-left: 10px; }
+.blurb-line { margin: 7px 0 3px; font-size: 13px; color: var(--muted); }
+.blurb-line .link-button { font-size: 13px; padding: 4px 0; }
+.volumes li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 6px; align-items: start; padding: 7px 0; }
+.volumes li :is(.n, .year, .done) { color: var(--muted); font-size: 13px; }
+.volumes li .t { font-weight: 500; }
+.volumes li.read .t { color: var(--muted); }
+.volumes .blurb { grid-column: 2 / -1; margin: 1px 0 0; font-size: 13px; color: var(--muted); }
+.volumes .rate { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.volumes .own { display: inline-flex; align-items: center; }
+.volumes .stars.small { font-size: 16px; }
+.volumes .stars-label { min-width: 20px; margin: 0 0 0 8px; font-size: 12px; }
+.volumes .stars-label:empty::before { content: "–"; content: "–" / ""; }
+.upto { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.upto select { font: 500 13px var(--ui); color: var(--fg); background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 38%, transparent); border-radius: 0; height: 33px; padding: 0 8px; }
+@media (max-width: 760px) {
+  .volumes li { grid-template-columns: 24px minmax(0, 1fr); }
+  .volumes .rate { grid-column: 2; grid-row: 3; }
+  .volumes .stars.small { font-size: 22px; line-height: 34px; }
+  .blurb-line .link-button { padding: 10px 0; }
+  .upto select { height: 39px; font-size: 16px; }
+}
+
 /* book page, under the summary: your stars, then Want to read | Have read. The line keeps its height while they load */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 34px; margin: 2px 0 14px; }
 .pair { --pair-line: color-mix(in srgb, var(--fg) 38%, transparent); display: inline-flex; border: 1px solid var(--pair-line); }

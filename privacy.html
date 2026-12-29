@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Privacy policy · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=da6e7701">
+  <link rel="stylesheet" href="style.css?v=6de68a66">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -29,7 +29,7 @@
       "./js/auth.js": "./js/auth.js?v=0025451a",
       "./js/charts.js": "./js/charts.js?v=b77e4856",
       "./js/config.js": "./js/config.js?v=a737eef1",
-      "./js/data.js": "./js/data.js?v=94ac2c73",
+      "./js/data.js": "./js/data.js?v=48d08eda",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
       "./js/filters.js": "./js/filters.js?v=3b55d6dc",
       "./js/first-screen.js": "./js/first-screen.js?v=8c5cae99",
@@ -39,8 +39,8 @@
       "./js/layout.js": "./js/layout.js?v=f1c76281",
       "./js/matches.js": "./js/matches.js?v=2ffe2a06",
       "./js/moderation.js": "./js/moderation.js?v=de0f7696",
-      "./js/mydata.js": "./js/mydata.js?v=65b9d78e",
-      "./js/ratings.js": "./js/ratings.js?v=3e574094",
+      "./js/mydata.js": "./js/mydata.js?v=43b2f1b6",
+      "./js/ratings.js": "./js/ratings.js?v=3a027802",
       "./js/readerlists.js": "./js/readerlists.js?v=5854dcec",
       "./js/reviews.js": "./js/reviews.js?v=b2f2f07b",
       "./js/score.js": "./js/score.js?v=98cb5507",
@@ -51,7 +51,8 @@
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
       "./js/tour.js": "./js/tour.js?v=a9bbbe17",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
-      "./data/books.json": "./data/books.json?v=d5ec14af",
+      "./js/volumes.js": "./js/volumes.js?v=b089fabe",
+      "./data/books.json": "./data/books.json?v=37d9d25e",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
       "./data/featured.json": "./data/featured.json?v=b2ebcb83",
@@ -60,7 +61,7 @@
       "./data/lists.json": "./data/lists.json?v=4ae6db17",
       "./data/series.json": "./data/series.json?v=0eb24d9e",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=ebd354d2"
+      "./data/details": "./data/details?v=fcc1a011"
     }
   }
   </script>
@@ -68,7 +69,7 @@
   <link rel="preconnect" href="https://nmvzfqxnhmliulusadbi.supabase.co" crossorigin>
   <link rel="modulepreload" href="./js/layout.js?v=f1c76281">
   <link rel="modulepreload" href="./js/first-screen.js?v=8c5cae99">
-  <link rel="modulepreload" href="./js/data.js?v=94ac2c73">
+  <link rel="modulepreload" href="./js/data.js?v=48d08eda">
   <link rel="modulepreload" href="./js/ui.js?v=b0d04ba6">
   <link rel="modulepreload" href="./js/engine.js?v=78c305e2">
   <link rel="modulepreload" href="./js/gate.js?v=b19dfa21">
@@ -83,7 +84,7 @@
 <main id="main">
   <article class="prose">
     <h1>Privacy policy</h1>
-    <p class="muted">Last updated: 27 December 2026</p>
+    <p class="muted">Last updated: 29 December 2026</p>
 
     <p>This page explains what personal data incunable handles, why and who else sees it. incunable has no ads, no analytics and no tracking cookies.</p>
 
@@ -100,13 +101,13 @@
       <li>your email address and password (the password only in a protected, hashed form);</li>
       <li>your username, when you joined and your privacy settings;</li>
       <li>if you joined during the closed beta: that your account has access, and the invite code you signed up with and when;</li>
-      <li>what you add: ratings, reviews, comments on books and lists, review votes, favourites, the books you mark as read, your Want to read list, lists, list upvotes, suggestions and reports;</li>
+      <li>what you add: ratings of books and of single volumes, reviews, comments on books and lists, review votes, favourites, the books you mark as read, the volume you've read a series up to, your Want to read list, lists, list upvotes, suggestions and reports;</li>
       <li>when you import ratings from a file: the date and how many were added (the file itself isn't kept). Books in it that aren't on incunable are sent only if you choose to suggest them;</li>
       <li>if you're shown to readers with similar taste: your matches (who they are, how many books you've both rated and their place in your list);</li>
       <li>security records kept by Supabase, such as sign-in times and IP addresses.</li>
     </ul>
     <p>The legal basis is Art. 6 (1) (b) GDPR: this data is needed to provide your account. Emails to confirm your address or reset your password are sent through Supabase.</p>
-    <p>Your username, reviews, comments, favourites, lists and profile are public. A list's number of upvotes is public, but not who gave them. Your ratings are public too unless you hide them in Settings; hidden ratings still count towards a book's average. Your Want to read list is private, and so are the books you mark as read without rating them: only you can see them. Your suggestions are seen only by you and the moderators. Your email address is never shown.</p>
+    <p>Your username, reviews, comments, favourites, lists and profile are public. A list's number of upvotes is public, but not who gave them. Your ratings are public too unless you hide them in Settings; hidden ratings still count towards a book's average. Your Want to read list is private, and so are the books you mark as read without rating them: only you can see them. The same goes for your ratings of single volumes and the volume you've read up to; a volume's average is shown once 5 readers have rated it. Your suggestions are seen only by you and the moderators. Your email address is never shown.</p>
     <p>Readers like you: while "Show me to readers with similar taste" is on in Settings (it is unless you switch it off), incunable compares your ratings (hidden ones too) with those of other readers who have it on once a night and lists the closest matches on your profile. Only you can see your matches. If a match keeps their ratings private, no books are named. When you switch it off, you're removed from every list straight away. The legal basis is Art. 6 (1) (b) GDPR: it is part of the service your account provides, and you can switch it off at any time.</p>
     <p>You must be at least 16 to create an account.</p>
 
@@ -124,7 +125,7 @@
     <p>Book covers, fonts and the code that connects to Supabase are stored on incunable itself; no cover, font or code service is contacted.</p>
 
     <h2>How long data is kept</h2>
-    <p>Account data is kept as long as your account exists. You can delete your account at any time in Settings: your profile, ratings, reviews, comments, lists, votes, favourites, Have read list, Want to read list, matches and suggestions are deleted straight away. Reports you made stay, without your name. Copies may remain in the hosting providers' backups and logs for a short time before they're overwritten. Once a week, incunable also makes a backup of its database (without email addresses or passwords), stored with GitHub (see above) for 35 days and then deleted automatically, so the site can be restored after a fault.</p>
+    <p>Account data is kept as long as your account exists. You can delete your account at any time in Settings: your profile, ratings, reviews, comments, lists, votes, favourites, Have read list, read volumes, Want to read list, matches and suggestions are deleted straight away. Reports you made stay, without your name. Copies may remain in the hosting providers' backups and logs for a short time before they're overwritten. Once a week, incunable also makes a backup of its database (without email addresses or passwords), stored with GitHub (see above) for 35 days and then deleted automatically, so the site can be restored after a fault.</p>
 
     <h2>Your rights</h2>
     <p>Under the GDPR you have the right to access your data, have it corrected or deleted, restrict or object to its processing and receive it in a portable format. You can download everything you created yourself under Settings &gt; Your data, and delete your account there too. For anything else, write to the email address in the <a href="impressum.html">legal notice</a>. You can also complain to a data protection authority, for example the one where you live.</p>

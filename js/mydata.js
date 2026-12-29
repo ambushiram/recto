@@ -13,8 +13,14 @@ import { loadData } from "./data.js";
 const rows = (table, columns, me) =>
   allRows((from, to) => supabase.from(table).select(columns).eq("user_id", me.id).order(columns.split(",")[1].trim()).range(from, to));
 
+// the volume tables are newer than the rest: until supabase/update-volumes.sql is run there's nothing in them to give
+const ifThere = asking => asking.catch(e => {
+  if (/PGRST205|42P01/.test(e?.code || "") || /does not exist|could not find the table/i.test(e?.message || "")) return [];
+  throw e;
+});
+
 export async function myData(me) {
-  const [db, ratings, reviews, comments, votes, favourites, wants, read, lists, listComments, listVotes] = await Promise.all([
+  const [db, ratings, reviews, comments, votes, favourites, wants, read, lists, listComments, listVotes, volumeRatings, upTo] = await Promise.all([
     loadData(),
     rows("ratings", "user_id, book_id, stars, updated_at", me),
     rows("reviews", "user_id, id, book_id, body, has_spoilers, created_at, edited_at, hidden", me),
@@ -26,6 +32,8 @@ export async function myData(me) {
     rows("reader_lists", "user_id, id, title, description, created_at, updated_at, hidden", me),
     rows("list_comments", "user_id, id, list_id, body, created_at, hidden", me),
     rows("list_votes", "user_id, list_id", me),
+    ifThere(allRows((from, to) => supabase.from("volume_ratings").select("user_id, book_id, part, stars, created_at").eq("user_id", me.id).order("book_id").order("part").range(from, to))),
+    ifThere(rows("read_up_to", "user_id, book_id, volume, created_at", me)),
   ]);
   const matches = await import("./matches.js").then(M => M.myMatches(me));
   const suggestions = await import("./suggest.js").then(S => S.mySuggestions(me));
@@ -53,6 +61,8 @@ export async function myData(me) {
     want_to_read: mine(wants).map(w => ({ book_id: w.book_id, ...book(w.book_id), added_at: w.created_at })),
     read_not_rated: mine(read).filter(r => !ratings.some(x => x.user_id === me.id && x.book_id === r.book_id))
       .map(r => ({ book_id: r.book_id, ...book(r.book_id), marked_at: r.created_at })),
+    volume_ratings: mine(volumeRatings).map(r => ({ book_id: r.book_id, ...book(r.book_id), volume: r.part, stars: r.stars / 2, rated_at: r.created_at })),
+    read_up_to_volume: mine(upTo).map(r => ({ book_id: r.book_id, ...book(r.book_id), volume: r.volume, set_at: r.created_at })),
     review_votes: mine(votes).map(v => ({ review_id: v.review_id, vote: v.value > 0 ? "up" : "down" })),
     lists: mine(ownLists).map(l => ({ list_id: l.id, title: l.title, description: l.description, made_at: l.created_at,
       updated_at: l.updated_at, hidden_by_moderator: l.hidden,
