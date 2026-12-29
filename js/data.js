@@ -108,10 +108,12 @@ export function unpackBooks(p) {
   const primary = p.primary.split(","), influence = p.influence.split(",");
   const tags = letters => Array.from(letters, c => p.genres[c.charCodeAt(0) - 48]);
 
+  let known = 0;   // how many of the authors have come up
+
   function Book(i, id) {
     this.id = id;
     this.title = p.title[i];
-    this.author = p.authors[p.author[i]];
+    this.author = p.authors[(p.author[i] || ++known) - 1];
     this.year = p.year[i];
     this.forms = p.form_sets[p.forms[i]];
     this.audience = p.audiences[p.audience[i]];
