@@ -84,7 +84,7 @@ export function showVolumes(book, data, box, actions, reader) {
     const select = label.lastElementChild;
     select.addEventListener("change", async () => {
       const to = Number(select.value);
-      if (me.isRated() && to < count) { me.tell("Rated books count as read. Remove your rating first."); return paint(); }
+      if (me.isRated() && to < count) { me.tell("Books you've rated always count as read. To unmark this one, remove your rating first."); return paint(); }
       select.disabled = true;
       try {
         // the last volume is the same as Have read, which keeps it; anything less isn't read yet

@@ -30,7 +30,7 @@
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=6bb34180",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
-      "./js/filters.js": "./js/filters.js?v=711a572d",
+      "./js/filters.js": "./js/filters.js?v=605ce0a0",
       "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -46,11 +46,11 @@
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=12e3d375",
       "./js/start.js": "./js/start.js?v=dd629696",
-      "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
+      "./js/suggest.js": "./js/suggest.js?v=8c44bfc1",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=a9bbbe17",
+      "./js/tour.js": "./js/tour.js?v=3cad5fbb",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
-      "./js/volumes.js": "./js/volumes.js?v=b089fabe",
+      "./js/volumes.js": "./js/volumes.js?v=2b14a49a",
       "./data/books.json": "./data/books.json?v=b8a02cc2",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
@@ -96,7 +96,7 @@
   <section class="rec-left">
   <div class="adder-box">
     <h2>From books you liked</h2>
-    <p class="muted rec-help">Add a few books; incunable suggests books that share what they have.</p>
+    <p class="muted rec-help">Add a few books you liked to find similar ones.</p>
     <div class="adder">
       <input class="field" id="add-book" type="text" placeholder="Add a book you liked…" aria-label="Add a book you liked" autocomplete="off">
       <button class="button" id="go">Recommend</button>
@@ -131,7 +131,7 @@ const forYouBox = document.getElementById("for-you");
 const EXAMPLE_SETS = [
   { slugs: ["the_stranger__albert_camus", "notes_from_underground__fyodor_dostoevsky", "the_trial__franz_kafka"], note: "Existentialist fiction" },
   { slugs: ["sapiens_a_brief_history_of_humankind__yuval_noah_harari", "guns_germs_and_steel__jared_diamond", "the_selfish_gene__richard_dawkins"], note: "Nonfiction" },
-  { slugs: ["the_secret_history__donna_tartt", "in_cold_blood__truman_capote", "the_haunting_of_hill_house__shirley_jackson"], note: "Three directions with something in common" },
+  { slugs: ["the_secret_history__donna_tartt", "in_cold_blood__truman_capote", "the_haunting_of_hill_house__shirley_jackson"], note: "Three groups with something in common" },
 ];
 const setsBox = document.getElementById("sets");
 // the right half's heading and help line, the same shape as the left half's
@@ -270,7 +270,7 @@ function run() {
 
   if (result.summary) html += `<p class="summary">${esc(result.summary)}</p>`;
   if (!result.oneTaste) {
-    html += `<p class="notice">Your picks point in ${groups.length} different directions. Choose one to see its suggestions.${result.commonGround.recommendations.length ? " Books that fit all your picks are further down." : ""}</p>`;
+    html += `<p class="notice">Your picks fall into ${groups.length} groups. Choose one to see its suggestions.${result.commonGround.recommendations.length ? " Books that fit all your picks are further down." : ""}</p>`;
     // the groups are tabs (the column is narrow)
     html += `<div class="gtabs" role="tablist">${groups.map((g, i) =>
       `<button role="tab" data-g="${i}" aria-selected="${i === 0}">${tabName(g)}</button>`).join("")}</div>`;
@@ -295,7 +295,7 @@ function run() {
   }
 
   if (result.adventurous.length) {
-    html += `<section><h2>If you're feeling adventurous <span class="side">from the other side of the fiction / nonfiction line</span></h2>
+    html += `<section><h2>If you're feeling adventurous <span class="side">${result.adventurous[0].book.side} close to your picks</span></h2>
       <div class="rows">${result.adventurous.map(r =>
         `<div class="via">Closest to ${esc(r.via.title)}</div>${bookRow(r.book, r.terms)}`).join("")}</div></section>`;
   }

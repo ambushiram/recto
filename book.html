@@ -30,7 +30,7 @@
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=6bb34180",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
-      "./js/filters.js": "./js/filters.js?v=711a572d",
+      "./js/filters.js": "./js/filters.js?v=605ce0a0",
       "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -46,11 +46,11 @@
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=12e3d375",
       "./js/start.js": "./js/start.js?v=dd629696",
-      "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
+      "./js/suggest.js": "./js/suggest.js?v=8c44bfc1",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=a9bbbe17",
+      "./js/tour.js": "./js/tour.js?v=3cad5fbb",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
-      "./js/volumes.js": "./js/volumes.js?v=b089fabe",
+      "./js/volumes.js": "./js/volumes.js?v=2b14a49a",
       "./data/books.json": "./data/books.json?v=b8a02cc2",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
@@ -305,7 +305,7 @@ async function showRatings(book) {
       finally { for (const btn of pair.children) btn.disabled = false; }
     };
     wantBtn?.addEventListener("click", () => {
-      if (rated) return tell("Rated books count as read. Remove your rating first.");
+      if (rated) return tell("Books you've rated always count as read. To add this one to Want to read, remove your rating first.");
       return change(async () => {
         const add = !wanted();
         await set("want", add);
@@ -315,7 +315,7 @@ async function showRatings(book) {
     readerReady({ R, signedIn, isRated: () => rated, isRead, tell,
       setRead: async value => { if (on.read == null) return; await set("read", value); if (value) await offWant(); } });
     readBtn?.addEventListener("click", () => {
-      if (rated) return tell("Rated books count as read. Remove your rating first.");
+      if (rated) return tell("Books you've rated always count as read. To unmark this one, remove your rating first.");
       return change(async () => { await set("read", !on.read); if (on.read) await offWant(); }, READ_FULL);
     });
     R.starWidget(mine, myStars, async stars => {
@@ -424,7 +424,7 @@ async function showCommunity(book) {
     reviewBox.innerHTML = `
       <h2>Reviews <span class="side">${visible.length || ""}</span></h2>
       <div class="writer">${writer}</div>
-      ${visible.length ? `<p class="help vote-note">Upvote reviews that are interesting and thought-provoking. Downvote reviews that are badly made, off topic or offensive. Not for whether you agree.</p>` : ""}
+      ${visible.length ? `<p class="help vote-note">Upvote interesting, thought-provoking reviews. Downvote badly written, off-topic or offensive ones, but not ones you just disagree with.</p>` : ""}
       ${visible.length ? visible.map(item).join("") : `<p class="muted">No reviews yet.</p>`}`;
 
     // spoilers

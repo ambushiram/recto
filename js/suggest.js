@@ -39,7 +39,7 @@ export async function sendSuggestion(me, s) {
     user_id: me.id, kind: s.kind, title: book ? (s.title || "").trim() : "", author: book ? (s.author || "").trim() : "", note: (s.note || "").trim() });
   if (error) {
     if (/row-level security/i.test(error.message))
-      throw new Error("You've sent 10 suggestions today, or this kind needs an account at least 3 days old and 5 ratings. Try again later.");
+      throw new Error("That couldn't be sent. You can send 10 suggestions a day, and suggesting books or series needs an account at least 3 days old with 5 ratings.");
     throw error;
   }
 }

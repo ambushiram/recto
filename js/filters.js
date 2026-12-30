@@ -261,7 +261,7 @@ export function filterBar(db, state, changed, box) {
 
   // the trait list: every trait on one line, its two end words around five boxes
   const pop = $("trait-pop");
-  pop.innerHTML = `<p class="pop-note">Click a box, or drag (or shift-click) across several. Each box is about a fifth of the catalogue.</p>` +
+  pop.innerHTML = `<p class="pop-note">Click a box, or drag across several. Each box holds about a fifth of all books.</p>` +
     Object.entries(TRAITS).map(([key, t]) => `<div class="trait-line" data-key="${key}"><span class="t-name">${t.name}</span>
       <span class="t-end l">${t.low}</span><span class="boxes">${[0, 1, 2, 3, 4].map(i =>
         `<button type="button" class="box" data-i="${i}" aria-label="${t.name}: ${esc(rangeText(key, i, i))}"></button>`).join("")}</span>

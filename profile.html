@@ -30,7 +30,7 @@
       "./js/config.js": "./js/config.js?v=a737eef1",
       "./js/data.js": "./js/data.js?v=6bb34180",
       "./js/engine.js": "./js/engine.js?v=78c305e2",
-      "./js/filters.js": "./js/filters.js?v=711a572d",
+      "./js/filters.js": "./js/filters.js?v=605ce0a0",
       "./js/first-screen.js": "./js/first-screen.js?v=33d175b8",
       "./js/gate.js": "./js/gate.js?v=b19dfa21",
       "./js/genres.js": "./js/genres.js?v=63d443c5",
@@ -46,11 +46,11 @@
       "./js/session.js": "./js/session.js?v=0f980ba9",
       "./js/shelf.js": "./js/shelf.js?v=12e3d375",
       "./js/start.js": "./js/start.js?v=dd629696",
-      "./js/suggest.js": "./js/suggest.js?v=ebf5a322",
+      "./js/suggest.js": "./js/suggest.js?v=8c44bfc1",
       "./js/supabase-lib.js": "./js/supabase-lib.js?v=ca484fe4",
-      "./js/tour.js": "./js/tour.js?v=a9bbbe17",
+      "./js/tour.js": "./js/tour.js?v=3cad5fbb",
       "./js/ui.js": "./js/ui.js?v=b0d04ba6",
-      "./js/volumes.js": "./js/volumes.js?v=b089fabe",
+      "./js/volumes.js": "./js/volumes.js?v=2b14a49a",
       "./data/books.json": "./data/books.json?v=b8a02cc2",
       "./data/content_labels.json": "./data/content_labels.json?v=44b850b8",
       "./data/covers.json": "./data/covers.json?v=0e6b1781",
@@ -432,7 +432,7 @@ try {
       if (!lists.length && !own) listBox.remove();
       else listBox.innerHTML = `<h2>Lists</h2>${lists.length ? `<div class="list-cards small">${lists.slice(0, LISTS).map(l => listCard(l)).join("")}</div>${
         lists.length > LISTS ? `<p class="all-lists"><a class="button plain small" href="profile.html?u=${encodeURIComponent(person.username)}&view=lists">All ${lists.length} lists</a></p>` : ""}`
-        : `<p class="muted">You haven't made a list yet. <a href="lists.html">Lists</a> has "+ New list".</p>`}`;
+        : `<p class="muted">You haven't made a list yet. You can make one on the <a href="lists.html">Lists page</a>.</p>`}`;
     } catch (e) { listBox.remove(); console.warn("Lists not available:", e); }
   };
 
