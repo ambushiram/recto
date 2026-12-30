@@ -212,10 +212,13 @@ main h2 + p, main h2 + .info, main h2 + :is(ul, ol) { margin-top: 0; }
 .match .t { font-weight: 700; }
 .match .why { margin-top: 2px; }
 
-/* Lists in columns are read down each column, not across (Iram, 29 Dec 2026); --rows and --columns come from
+/* Lists you look things up in are read down each column (.down), long lists across the rows (.across: Books in List,
+   Series, list pages; Iram, 30 Dec 2026). --rows and --columns come from
    first-screen.js fillInSteps, or from the page. On a phone there's one column. */
 .down { display: grid; grid-auto-flow: column; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 28px; align-content: start; }
 @media (max-width: 760px) { .down { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } }
+.across { display: grid; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); column-gap: 28px; align-content: start; }
+@media (max-width: 760px) { .across { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Books List layout and Highest rated (charts.js; t39) ---------- */
 .lrow { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; }

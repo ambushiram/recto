@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Books · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=01659efb">
+  <link rel="stylesheet" href="style.css?v=04b4ac67">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -122,7 +122,7 @@
 import { renderHeader } from "./js/layout.js";
 renderHeader();
 import { loadData, loadScores } from "./js/data.js";
-import { fillInSteps, rowsDown } from "./js/first-screen.js";
+import { fillInSteps } from "./js/first-screen.js";
 import { esc, bookTile, bookListRow, bookUrl, warmCovers, formatForm, showError, dailyMix, titleKey, titleCollator, pagerHtml } from "./js/ui.js";
 import { CHART_MIN, loadChartStats, rankBooks, chartBadge, chartScore, rankCell } from "./js/charts.js";
 import { readRules, writeRules, prettyQuery, bookPasses, traitPasses, traitLevel, filterBar } from "./js/filters.js";
@@ -200,7 +200,7 @@ try {
       .filter(b => to == null || b.year <= to);
     const rating = $("sort").value === "rating";
     for (const b of document.querySelectorAll("[data-layout]")) b.setAttribute("aria-pressed", String(b.dataset.layout === layout));
-    $("grid").className = layout === "list" ? "book-list" : "grid";
+    $("grid").className = layout === "list" ? "book-list across" : "grid";
     pool = books;
     $("random").hidden = !books.length;
     if (rating && !chart) {
@@ -218,9 +218,8 @@ try {
     page = Math.min(page, pages);
     const first = (page - 1) * PER_PAGE;
     const shown = sorted.slice(first, first + PER_PAGE);
-    // the top row, or the top of both columns, while the tiles are being made
-    const half = rowsDown(shown.length);
-    warmCovers(layout === "list" ? [...shown.slice(0, 5), ...shown.slice(half, half + 5)] : shown, layout === "list", 10);
+    // the first covers, while the tiles are being made
+    warmCovers(shown, layout === "list", 10);
     const what = (rating ? ` with ${CHART_MIN}+ ratings` : "");
     $("count").textContent = sorted.length > PER_PAGE
       ? `${first + 1}–${first + shown.length} of ${sorted.length.toLocaleString("en")} books${what}`
@@ -228,7 +227,7 @@ try {
     const empty = !books.length ? "No books match these filters." : `No book has ${CHART_MIN} ratings yet.`;
     fillInSteps($("grid"), !shown.length ? [`<p class="muted">${empty}</p>`] : shown.map((b, i) => layout === "list"
       ? bookListRow(b, rating ? rankCell(first + i + 1) : "", rating ? chartScore(chart.get(b.id)) : "")
-      : bookTile(b, null, 2, rating ? chartBadge(chart.get(b.id)) : "")), 30, layout === "list" && shown.length ? 2 : 0);
+      : bookTile(b, null, 2, rating ? chartBadge(chart.get(b.id)) : "")));
     $("pager").innerHTML = pages > 1 ? pagerHtml(page, pages) : "";
     bar.draw();
   };

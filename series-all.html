@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Series · incunable</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=c1a84dbf">
-  <link rel="stylesheet" href="style.css?v=01659efb">
+  <link rel="stylesheet" href="style.css?v=04b4ac67">
   <script type="importmap" id="versions">
   {
     "imports": {
@@ -235,7 +235,9 @@ try {
       return `<a class="row big${fig ? " ranked" : ""}" href="${seriesUrl(x.s)}">${fig ? rankCell(start + i + 1) : ""}${smallCover(x.first)}<div><span class="t">${esc(x.s.name)}</span>
         <div class="muted">${esc(x.author)}</div><div class="why">${n} ${n === 1 ? "volume" : "volumes"}${years(x)}</div></div>${fig ? chartScore(fig) : ""}</a>`;
     });
-    fillInSteps(box, rows.length ? rows : [`<p class="muted">${empty}</p>`], 30, rows.length ? 3 : 0);
+    box.classList.toggle("across", rows.length > 0);
+    box.style.setProperty("--columns", 3);
+    fillInSteps(box, rows.length ? rows : [`<p class="muted">${empty}</p>`]);
     $("pager").innerHTML = pages > 1 ? pagerHtml(page, pages) : "";
     bar.draw();
   };
