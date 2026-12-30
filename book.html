@@ -61,7 +61,7 @@
       "./data/scores.json": "./data/scores.json?v=cc14afbf",
       "./data/series.json": "./data/series.json?v=0eb24d9e",
       "./data/start.json": "./data/start.json?v=ba651968",
-      "./data/details": "./data/details?v=fcc1a011"
+      "./data/details": "./data/details?v=bf63d872"
     }
   }
   </script>
@@ -104,7 +104,7 @@ import { REPORT_FORM_LINK } from "./js/config.js";
 import { drawn, firstScreen } from "./js/first-screen.js";
 import { mayBeSignedIn } from "./js/session.js";
 import { scoreText, publicStats } from "./js/score.js";
-import { esc, cover, warmCovers, bookTile, seriesUrl, authorUrl, peopleLinks, inWords, genreUrl, genreHtml, formatDate, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES, traitScale } from "./js/ui.js";
+import { esc, cover, warmCovers, bookTile, bookUrl, seriesUrl, authorUrl, peopleLinks, inWords, genreUrl, genreHtml, formatDate, formatYear, formatForm, showError, NotFound, showShareAddress, EXPLICIT_LABEL, MINORS_LABEL, positionLabel, AUDIENCE_NAMES, traitScale } from "./js/ui.js";
 
 const box = document.getElementById("book");
 let ratingsSoon;
@@ -209,7 +209,7 @@ try {
       <aside class="chat" id="comments"></aside>
     </div>`;
   showRatings(book);
-  loadContents(db, book).then(c => { if (c) document.getElementById("contents").innerHTML = contentsHtml(c); });
+  loadContents(db, book).then(c => { if (c) document.getElementById("contents").innerHTML = contentsHtml(db, c); });
   loadVolumes(db, book).then(async v => {
     if (!v) return;
     const { showVolumes } = await import("./js/volumes.js");
@@ -226,10 +226,15 @@ try {
 }
 
 // What's in an anthology, closed until it's clicked: the pieces with their writers, or only the writers.
-// Writers with a page here are links.
-function contentsHtml({ heading, pieces, writers }) {
+// Writers with a page here are links, and so are pieces that are (or are from) a book with a page here.
+function contentsHtml(db, { heading, pieces, writers }) {
   const person = ([name, key]) => key ? `<a href="${authorUrl(key)}">${esc(name)}</a>` : esc(name);
-  const items = pieces ? pieces.map(([title, names]) => `<li><span>${esc(title)}</span>${names.length ? `<span class="muted">${inWords(names.map(person))}</span>` : ""}</li>`)
+  const piece = (title, page) => {
+    if (!page) return esc(title);
+    const [id, words] = page, at = title.indexOf(words);
+    return `${esc(title.slice(0, at))}<a href="${bookUrl(db.bookById[id])}">${esc(words)}</a>${esc(title.slice(at + words.length))}`;
+  };
+  const items = pieces ? pieces.map(([title, names, page]) => `<li><span>${piece(title, page)}</span>${names.length ? `<span class="muted">${inWords(names.map(person))}</span>` : ""}</li>`)
     : writers.map(w => `<li>${person(w)}</li>`);
   return `<details class="contents"><summary><h2><span>${esc(heading)}</span><span class="arrow"></span></h2></summary><ol>${items.join("")}</ol></details>`;
 }
